@@ -1,0 +1,84 @@
+# vellvm-equiv: two Lean semantics of LLVM IR, LLVM2Lean on FVM and Vellvm in Lean, proved to
+# agree on the fragments F0 to F6 under the premises and at the oracles each theorem states
+# (README.md, CLAIMS.md), with the disagreements found so far stated as theorems. The libraries after Equiv are Vellvm in Lean, a translation of
+# Vellvm and of the Rocq developments it uses (README.md, "The Vellvm libraries"; THIRD-PARTY.md).
+name = "vellvm-equiv"
+version = "0.2.0"
+# The repository holds several packages, each tagging its versions with its name.
+versionTags = { startsWith = "vellvm-equiv-v" }
+defaultTargets = ["Equiv", "EquivHarness", "Coinductive", "ITree", "Corelib", "Stdlib", "ExtLib", "Flocq", "Vellvm", "VellvmDriver", "vellvm-lean"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# FVM at its release tag (../../fvm/README.md, "Requiring FVM").
+[[require]]
+name = "fvm"
+git = "https://github.com/mistral/LLVeriM.git"
+rev = "fvm-v0.6.0"
+subDir = "fvm"
+
+# LLVM2Lean at the release checked by these proofs (README.md, "Pins").
+[[require]]
+name = "llvm2lean"
+git = "https://github.com/mistral/LLVeriM.git"
+rev = "llvm2lean-v0.4.1"
+subDir = "llvm2lean"
+
+# The theorems: the bridges, the fragments' equivalences and the differences.
+[[lean_lib]]
+name = "Equiv"
+
+# Validation only: the generated interpreter copy, kept out of Equiv's import closure.
+[[lean_lib]]
+name = "EquivHarness"
+
+# The coinductive core, vendored from ISTA-PLV/coinductive (Apache-2.0).
+[[lean_lib]]
+name = "Coinductive"
+# Upstream builds it with Lean's default options, auto-bound implicits included.
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+# Interaction trees: the part of the Rocq ITree library that Vellvm uses.
+[[lean_lib]]
+name = "ITree"
+
+# Rocq's core library (Corelib), the definitions the closure needs, ported literally.
+[[lean_lib]]
+name = "Corelib"
+
+# Rocq's standard library (Stdlib), the definitions the closure needs, ported literally.
+[[lean_lib]]
+name = "Stdlib"
+
+# coq-ext-lib, the definitions the closure needs.
+[[lean_lib]]
+name = "ExtLib"
+
+# Flocq, the definitions the closure needs.
+[[lean_lib]]
+name = "Flocq"
+
+# Vellvm's semantics (src/rocq), one Lean file per Rocq file.
+[[lean_lib]]
+name = "Vellvm"
+
+# Not a port: reading Vellvm's parsed programs into Lean, and running the Lean interpreter.
+[[lean_lib]]
+name = "VellvmDriver"
+
+# The existing interpreter CLI, smoke-tested by bench/smoke.sh.
+[[lean_exe]]
+name = "vellvm-lean"
+root = "VellvmDriver.Main"
+
+# The main theorems, stated with `sorry` and then proved, for `lake comparator` (comparator.json;
+# README.md, "Checking the main theorems"). Not default targets: comparator builds them.
+[[lean_lib]]
+name = "Challenge"
+srcDir = ".comparator"
+
+[[lean_lib]]
+name = "Solution"
+srcDir = ".comparator"

@@ -1,0 +1,2 @@
+[(TLE_Definition (mk_definition (mk_declaration (Name "main") (TYPE_Function ((TYPE_I 32))
+        [(TYPE_I 32); (TYPE_Pointer None)] false) ([], [[]; []]) [] []) [(Name "argc"); (Name "argv")] ((mk_block (Anon (0)%Z) [] [] (((IVoid (0)%Z), (TERM_Ret ((TYPE_I 32), (EXP_Integer (Number.IntDecimal (Decimal.Pos (Decimal.D0 Decimal.Nil))))))), [(METADATA_File_info (mk_file_info "third_party/llvm2lean/corpus/stage1/upstream/main.ll" (5)%Z (2)%Z (5)%Z (11)%Z))]) None), [])))]

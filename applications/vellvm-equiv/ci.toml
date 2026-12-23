@@ -1,0 +1,8 @@
+# How the maintainers' CI checks this package before each release (../../fvm/CONTRIBUTING.md,
+# "Language packages"; read by the CI's ../../.github/scripts/packages.py). The early warning
+# builds the proof library, not the full set of default targets in lakefile.toml.
+runner = "8x32gi-x86"
+timeout = 150
+targets = ["Equiv"]
+test = false
+early_warning_test = false

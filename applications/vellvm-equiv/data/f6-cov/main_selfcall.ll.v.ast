@@ -1,0 +1,2 @@
+[(TLE_Definition (mk_definition (mk_declaration (Name "main") (TYPE_Function ((TYPE_I 32))
+        [] false) ([], []) [] []) [] ((mk_block (Name "entry") [] [(((IId (Name "r")), (INSTR_Call ((TYPE_I 32), (EXP_Ident (ID_Global (Name "main")))) [] [][])), [(METADATA_File_info (mk_file_info "data/f6-cov/main_selfcall.ll" (7)%Z (6)%Z (7)%Z (23)%Z))])] (((IVoid (0)%Z), (TERM_Ret ((TYPE_I 32), (EXP_Ident (ID_Local (Name "r")))))), [(METADATA_File_info (mk_file_info "data/f6-cov/main_selfcall.ll" (8)%Z (2)%Z (8)%Z (12)%Z))]) None), [])))]

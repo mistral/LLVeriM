@@ -1,0 +1,2 @@
+[(TLE_Global (mk_global (Name "a") (TYPE_Array (140737488355328) ((TYPE_I 8))) false (Some EXP_Zero_initializer) false false []));(TLE_Definition (mk_definition (mk_declaration (Name "main") (TYPE_Function ((TYPE_I 32))
+        [] false) ([], []) [] []) [] ((mk_block (Anon (0)%Z) [] [] (((IVoid (0)%Z), (TERM_Ret ((TYPE_I 32), (EXP_Integer (Number.IntDecimal (Decimal.Pos (Decimal.D0 Decimal.Nil))))))), [(METADATA_File_info (mk_file_info "equiv/differences/D-0048-global.ll" (4)%Z (2)%Z (4)%Z (11)%Z))]) None), [])))]

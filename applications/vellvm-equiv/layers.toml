@@ -1,0 +1,13 @@
+# vellvm-equiv's row of FVM's layer gate and axiom gate (../../fvm/CONTRIBUTING.md, "Language
+# packages"), checked from this folder in the copy of FVM that Lake checked out:
+#   python3 -I .lake/packages/fvm/fvm/scripts/layers.py --language layers.toml
+#   sh .lake/packages/fvm/fvm/scripts/axioms.sh --language .
+# The roots are Equiv, the 7 libraries of Vellvm in Lean that it builds on, and VellvmDriver,
+# all in this folder.
+# LLVM2Lean, the other semantics, is a package of its own, so it is `external`; of FVM's
+# libraries, Equiv uses IEEEFloat (Equiv.Ops.FloatRound). EquivHarness is validation/test
+# code, separate from the proof roots; it needs no additional FVM library imports.
+roots = ["Equiv", "Coinductive", "ITree", "Corelib", "Stdlib", "ExtLib", "Flocq", "Vellvm", "VellvmDriver"]
+tests = ["EquivHarness"]
+external = ["Init", "Std", "Lean", "LLVM2Lean"]
+libs = ["FVM.Libraries.IEEEFloat"]

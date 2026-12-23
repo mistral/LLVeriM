@@ -1,0 +1,3 @@
+[(TLE_Declaration (mk_declaration (Name "save_ctx") (TYPE_Function ((TYPE_I 32))
+        [(TYPE_Pointer None)] false) ([], [[]]) [FNATTR_Returns_twice] []));(TLE_Definition (mk_definition (mk_declaration (Name "main") (TYPE_Function ((TYPE_I 32))
+        [] false) ([], []) [] []) [] ((mk_block (Name "entry") [] [] (((IVoid (0)%Z), (TERM_Ret ((TYPE_I 32), (EXP_Integer (Number.IntDecimal (Decimal.Pos (Decimal.D7 Decimal.Nil))))))), [(METADATA_File_info (mk_file_info "third_party/llvm2lean/corpus/stage0/fidelity/returns_twice_decl.ll" (5)%Z (2)%Z (5)%Z (11)%Z))]) None), [])))]

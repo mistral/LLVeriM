@@ -1,0 +1,100 @@
+file	entry	class	basis
+llvm2lean/bench/cases/f2/ll/matmul_2d.O0.ll	D-0002	V-deviation	memcpy source ptr align 16 over a global whose explicit align Vellvm drops: the misaligned pointer is poison in Vellvm, so the memcpy is UB; defined in LLVM2Lean
+llvm2lean/bench/cases/f2/ll/neg_offset.O0.ll	D-0002	V-deviation	memcpy source ptr align 16 over a global whose explicit align Vellvm drops: the misaligned pointer is poison in Vellvm, so the memcpy is UB; defined in LLVM2Lean
+llvm2lean/bench/cases/f2/ll/partition.O0.ll	D-0002	V-deviation	memcpy source ptr align 16 over a global whose explicit align Vellvm drops: the misaligned pointer is poison in Vellvm, so the memcpy is UB; defined in LLVM2Lean
+llvm2lean/bench/cases/f2/ll/ptr_cmp_objects.O0.ll	D-0020	both-allowed	both sides return, values differ: values computed from addresses (Vellvm's one allocator vs LLVM2Lean's oracle layouts)
+llvm2lean/bench/cases/f2/ll/restrict_alias.O0.ll	D-0017	V-deviation	noalias argument: Vellvm ignores it (defined), LLVM2Lean makes an access not based on the argument UB
+llvm2lean/bench/cases/f2/ll/reverse_inplace.O0.ll	D-0002	V-deviation	memcpy source ptr align 16 over a global whose explicit align Vellvm drops: the misaligned pointer is poison in Vellvm, so the memcpy is UB; defined in LLVM2Lean
+llvm2lean/corpus/llvm-readings/c01-tail-hide.O2.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c01-tail-hide.dse.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c01-tail-hide.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c11-tbaa-violated.O2.ll	D-0018	V-deviation	!tbaa: Vellvm ignores the tags (defined), LLVM2Lean makes accesses that alias against their tags UB
+llvm2lean/corpus/llvm-readings/c11-tbaa-violated.gvn.ll	D-0018	V-deviation	!tbaa: Vellvm ignores the tags (defined), LLVM2Lean makes accesses that alias against their tags UB
+llvm2lean/corpus/llvm-readings/c11-tbaa-violated.ll	D-0018	V-deviation	!tbaa: Vellvm ignores the tags (defined), LLVM2Lean makes accesses that alias against their tags UB
+llvm2lean/corpus/llvm-readings/c123-x3-module-strdup-strndup.instcombine.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c40-tail-musttail.dse.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c40-tail-musttail.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c44-tail-memcpy.dse.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c44-tail-memcpy.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c45-tail-nested.dse.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c45-tail-nested.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c46-tail-dyn-alloca.dse.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c46-tail-dyn-alloca.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c49-zero-null-phi-load.ll	D-0044	V-deviation	zero-byte load/store through a freed, dead, out-of-bounds or null pointer: Vellvm accesses no byte (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c50-zero-null-phi-store.ll	D-0044	V-deviation	zero-byte load/store through a freed, dead, out-of-bounds or null pointer: Vellvm accesses no byte (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c51-zero-null-store.ll	D-0044	V-deviation	zero-byte load/store through a freed, dead, out-of-bounds or null pointer: Vellvm accesses no byte (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c52-zero-freed.ll	D-0044	V-deviation	zero-byte load/store through a freed, dead, out-of-bounds or null pointer: Vellvm accesses no byte (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c52-zero-freed.simplifycfg.ll	D-0044	V-deviation	zero-byte load/store through a freed, dead, out-of-bounds or null pointer: Vellvm accesses no byte (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c53-zero-far-past.ll	D-0044	V-deviation	zero-byte load/store through a freed, dead, out-of-bounds or null pointer: Vellvm accesses no byte (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c53-zero-far-past.simplifycfg.ll	D-0044	V-deviation	zero-byte load/store through a freed, dead, out-of-bounds or null pointer: Vellvm accesses no byte (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c54-returned-mismatch.instcombine.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c54-returned-mismatch.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c55-norecurse-cycle.globalopt.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c55-norecurse-cycle.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c56-nofree-fn-free.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c57-memnone-read.early-cse.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c57-memnone-read.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c58-memnone-write.gvn.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c58-memnone-write.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c71-tail-volatile.O2.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c71-tail-volatile.dse.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c71-tail-volatile.ll	D-0021	L-deviation	tail/musttail callee reads its caller's alloca: defined in Vellvm, UB in LLVM2Lean (named reading)
+llvm2lean/corpus/llvm-readings/c78-tbaa-two-stores.licm.ll	D-0018	V-deviation	!tbaa: Vellvm ignores the tags (defined), LLVM2Lean makes accesses that alias against their tags UB
+llvm2lean/corpus/llvm-readings/c78-tbaa-two-stores.ll	D-0018	V-deviation	!tbaa: Vellvm ignores the tags (defined), LLVM2Lean makes accesses that alias against their tags UB
+llvm2lean/corpus/llvm-readings/c79-norecurse-nested-inferred.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c79-norecurse-nested-inferred.rpo-function-attrs,globalopt.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c83-frame-load.dse.ll	D-0001	V-deviation	load from a returned callee's alloca: UB in Vellvm (reading from unallocated memory), defined in LLVM2Lean (a dead stack block reads poison)
+llvm2lean/corpus/llvm-readings/c83-frame-load.ll	D-0001	V-deviation	load from a returned callee's alloca: UB in Vellvm (reading from unallocated memory), defined in LLVM2Lean (a dead stack block reads poison)
+llvm2lean/corpus/llvm-readings/c84-frame-load-inlined.ll	D-0001	V-deviation	load from a returned callee's alloca: UB in Vellvm (reading from unallocated memory), defined in LLVM2Lean (a dead stack block reads poison)
+llvm2lean/corpus/llvm-readings/c85-frame-load-speculated.attributor,simplifycfg.ll	D-0001	V-deviation	load from a returned callee's alloca: UB in Vellvm (reading from unallocated memory), defined in LLVM2Lean (a dead stack block reads poison)
+llvm2lean/corpus/llvm-readings/c85-frame-load-speculated.attributor.ll	D-0001	V-deviation	load from a returned callee's alloca: UB in Vellvm (reading from unallocated memory), defined in LLVM2Lean (a dead stack block reads poison)
+llvm2lean/corpus/llvm-readings/c91-int-provenance-addr.gvn.ll	D-0055	V-deviation	access through an inttoptr pointer whose address no exposed block holds: Vellvm accesses whatever is there (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c91-int-provenance-addr.instcombine.ll	D-0055	V-deviation	access through an inttoptr pointer whose address no exposed block holds: Vellvm accesses whatever is there (defined), LLVM2Lean gives UB
+llvm2lean/corpus/llvm-readings/c91-int-provenance-addr.ll	D-0055	V-deviation	access through an inttoptr pointer whose address no exposed block holds: Vellvm accesses whatever is there (defined), LLVM2Lean gives UB
+llvm2lean/corpus/stage0/checker/const_fold.ll	D-0010	front-end	constant expression with nsw/nuw that overflows: Vellvm evaluates it (UB), LLVM2Lean folds it at elaboration (defined)
+llvm2lean/corpus/stage0/checker/fold-assoc-nsw-wrap.ll	D-0010	front-end	constant expression with nsw/nuw that overflows: Vellvm evaluates it (UB), LLVM2Lean folds it at elaboration (defined)
+llvm2lean/corpus/stage0/checker/fold-assoc-nuw.ll	D-0010	front-end	constant expression with nsw/nuw that overflows: Vellvm evaluates it (UB), LLVM2Lean folds it at elaboration (defined)
+llvm2lean/corpus/stage0/checker/fold-cast-trunc.ll	D-0010	front-end	constant expression with nsw/nuw that overflows: Vellvm evaluates it (UB), LLVM2Lean folds it at elaboration (defined)
+llvm2lean/corpus/stage0/checker/fold-gep-poison-index.ll	D-0010	front-end	constant getelementptr inbounds with a poison index: Vellvm evaluates it (UB: loading from something that is not an address), LLVM2Lean folds it to the base at elaboration (defined, ret 7)
+llvm2lean/corpus/stage0/checker/fold-i1-add-nuw.ll	D-0010	front-end	constant expression with nsw/nuw that overflows: Vellvm evaluates it (UB), LLVM2Lean folds it at elaboration (defined)
+llvm2lean/corpus/stage0/checker/fold-i1-sub-xor.ll	D-0010	front-end	constant expression with nsw/nuw that overflows: Vellvm evaluates it (UB), LLVM2Lean folds it at elaboration (defined)
+llvm2lean/corpus/stage0/checker/fold-ptrtoint-null.ll	D-0010	front-end	constant expression with nsw/nuw that overflows: Vellvm evaluates it (UB), LLVM2Lean folds it at elaboration (defined)
+llvm2lean/corpus/stage0/checker/fold-reassoc-nsw.ll	D-0002	V-deviation	both sides return, values differ: the value is computed from the address of a global whose explicit align Vellvm drops
+llvm2lean/corpus/stage0/coverage/memnone_read.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/stage0/coverage/nofree_fn_free.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/stage0/coverage/norecurse_cycle.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/stage0/coverage/range_empty_vec.ll	D-0015	V-deviation	empty range on a vector parameter poisons every lane: Vellvm ignores range on vectors (defined), LLVM2Lean poisons the lanes and noundef on the argument makes the call UB
+llvm2lean/corpus/stage0/coverage/returned_mismatch.ll	D-0023	L-deviation	attribute memory(...)/nofree/norecurse/returned: Vellvm ignores it (defined), LLVM2Lean gives UB
+llvm2lean/corpus/stage0/fidelity/gepinb.ll	D-0007	V-deviation	getelementptr inbounds out of its object: not poison in Vellvm (defined), poison in LLVM2Lean (UB on use)
+llvm2lean/corpus/stage0/fidelity/gepinb_plain.ll	D-0007	V-deviation	getelementptr inbounds out of its object: not poison in Vellvm (defined), poison in LLVM2Lean (UB on use)
+llvm2lean/corpus/stage0/fidelity/ptraddr.ll	D-0020	both-allowed	both sides return, values differ: values computed from addresses (Vellvm's one allocator vs LLVM2Lean's oracle layouts)
+llvm2lean/corpus/stage0/provenance/llubi_attribute_dereferenceable_ub_nullary_provenance.r1.ll	D-0024	V-deviation	poison pointer passed as dereferenceable_or_null: no effect in Vellvm (defined), UB in LLVM2Lean
+llvm2lean/corpus/stage0/provenance/llubi_ptrtoaddr_no_expose.ll	D-0055	V-deviation	access through an inttoptr pointer whose address no exposed block holds: Vellvm accesses whatever is there (defined), LLVM2Lean gives UB
+llvm2lean/corpus/stage0/provenance/prv_freed_reuse.ll	D-0055	V-deviation	access through an inttoptr pointer whose address no exposed block holds: Vellvm accesses whatever is there (defined), LLVM2Lean gives UB
+llvm2lean/corpus/stage0/provenance/prv_ptr_bytes_int.ll	D-0055	V-deviation	access through an inttoptr pointer whose address no exposed block holds: Vellvm accesses whatever is there (defined), LLVM2Lean gives UB
+llvm2lean/corpus/stage0/provenance/prv_store_const.ll	D-0008	V-deviation	store to a constant global: defined in Vellvm, UB in LLVM2Lean (store to read-only memory)
+llvm2lean/corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r1.ll	D-0024	V-deviation	poison pointer passed as dereferenceable_or_null: no effect in Vellvm (defined), UB in LLVM2Lean
+llvm2lean/corpus/stage1/expanded/attribute_dereferenceable_ub_poison.r1.ll	D-0024	V-deviation	poison pointer passed as dereferenceable_or_null: no effect in Vellvm (defined), UB in LLVM2Lean
+llvm2lean/corpus/stage1/expanded/byval_misalign_callsite.ll	D-0014	V-deviation	byval argument: Vellvm passes the pointer itself and makes no copy (defined), LLVM2Lean copies the pointee (UB: null, oversize, poison or misaligned)
+llvm2lean/corpus/stage1/expanded/byval_null.ll	D-0014	V-deviation	byval argument: Vellvm passes the pointer itself and makes no copy (defined), LLVM2Lean copies the pointee (UB: null, oversize, poison or misaligned)
+llvm2lean/corpus/stage1/expanded/byval_oversize.ll	D-0014	V-deviation	byval argument: Vellvm passes the pointer itself and makes no copy (defined), LLVM2Lean copies the pointee (UB: null, oversize, poison or misaligned)
+llvm2lean/corpus/stage1/expanded/byval_poison.ll	D-0014	V-deviation	byval argument: Vellvm passes the pointer itself and makes no copy (defined), LLVM2Lean copies the pointee (UB: null, oversize, poison or misaligned)
+llvm2lean/corpus/stage1/expanded/global_constant_store.ll	D-0008	V-deviation	store to a constant global: defined in Vellvm, UB in LLVM2Lean (store to read-only memory)
+llvm2lean/corpus/stage1/expanded/intr_memory_constant_ub.ll	D-0008	V-deviation	store to a constant global: defined in Vellvm, UB in LLVM2Lean (store to read-only memory)
+llvm2lean/corpus/stage1/expanded/load_noundef_ub_poison_padding.ll	D-0016	V-deviation	non-byte-sized load whose padding bits are poison, under !noundef: Vellvm drops the padding (defined), LLVM2Lean reads poison (UB)
+llvm2lean/corpus/stage1/expanded/loadstore_uaf.r1.ll	D-0001	V-deviation	load from a returned callee's alloca: UB in Vellvm (reading from unallocated memory), defined in LLVM2Lean (a dead stack block reads poison)
+llvm2lean/corpus/stage1/upstream/byval_misalign_callsite.ll	D-0014	V-deviation	byval argument: Vellvm passes the pointer itself and makes no copy (defined), LLVM2Lean copies the pointee (UB: null, oversize, poison or misaligned)
+llvm2lean/corpus/stage1/upstream/byval_null.ll	D-0014	V-deviation	byval argument: Vellvm passes the pointer itself and makes no copy (defined), LLVM2Lean copies the pointee (UB: null, oversize, poison or misaligned)
+llvm2lean/corpus/stage1/upstream/byval_oversize.ll	D-0014	V-deviation	byval argument: Vellvm passes the pointer itself and makes no copy (defined), LLVM2Lean copies the pointee (UB: null, oversize, poison or misaligned)
+llvm2lean/corpus/stage1/upstream/byval_poison.ll	D-0014	V-deviation	byval argument: Vellvm passes the pointer itself and makes no copy (defined), LLVM2Lean copies the pointee (UB: null, oversize, poison or misaligned)
+llvm2lean/corpus/stage1/upstream/global_constant_store.ll	D-0008	V-deviation	store to a constant global: defined in Vellvm, UB in LLVM2Lean (store to read-only memory)
+llvm2lean/corpus/stage1/upstream/intr_memory_constant_ub.ll	D-0008	V-deviation	store to a constant global: defined in Vellvm, UB in LLVM2Lean (store to read-only memory)
+llvm2lean/corpus/stage1/upstream/load_noundef_ub_poison_padding.ll	D-0016	V-deviation	non-byte-sized load whose padding bits are poison, under !noundef: Vellvm drops the padding (defined), LLVM2Lean reads poison (UB)
+llvm2lean/corpus/stage2/ll/func_ptrs.O0.ll	D-0002	V-deviation	memcpy source ptr align 16 over a global whose explicit align Vellvm drops: the misaligned pointer is poison in Vellvm, so the memcpy is UB; defined in LLVM2Lean
+llvm2lean/corpus/stage2/ll/int_signed.O0.ll	D-0002	V-deviation	memcpy source ptr align 16 over a global whose explicit align Vellvm drops: the misaligned pointer is poison in Vellvm, so the memcpy is UB; defined in LLVM2Lean
+llvm2lean/corpus/stage2/ll/matrix.O0.ll	D-0002	V-deviation	load with overestimated alignment from a global whose explicit align Vellvm drops: UB in Vellvm, defined in LLVM2Lean
+llvm2lean/corpus/stage2/ll/matrix.O1.ll	D-0002	V-deviation	load with overestimated alignment from a global whose explicit align Vellvm drops: UB in Vellvm, defined in LLVM2Lean
+llvm2lean/corpus/stage2/ll/matrix.O2.ll	D-0002	V-deviation	store with overestimated alignment to a global whose explicit align Vellvm drops: UB in Vellvm, defined in LLVM2Lean
+llvm2lean/corpus/stage2/ll/select_minmax.O0.ll	D-0002	V-deviation	memcpy source ptr align 16 over a global whose explicit align Vellvm drops: the misaligned pointer is poison in Vellvm, so the memcpy is UB; defined in LLVM2Lean
+third_party/vellvm/tests/io/puts_test3.ll	D-0019	V-deviation	result of puts: Vellvm returns an i8 0 for i32 @puts, LLVM2Lean an i32 the environment chooses
+third_party/vellvm/tests/memory/memcasts.ll	D-0003	V-deviation	access without align: Vellvm checks nothing and returns a value, LLVM2Lean checks the ABI alignment and gives UB

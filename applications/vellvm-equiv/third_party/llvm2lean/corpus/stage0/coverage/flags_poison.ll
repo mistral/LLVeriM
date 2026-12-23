@@ -1,0 +1,54 @@
+; ret 0: every poison flag of the operation table violated once, frozen (det: 0) and or-ed; without the flags the result is 255 (IBinOp/CastOp.poisonCond, ICmpPred.evalBits).
+define i32 @main() {
+  %a = sub nsw i8 -128, 1
+  %b = sub nuw i8 0, 1
+  %c = mul nsw i8 64, 2
+  %d = udiv exact i8 7, 2
+  %e = sdiv exact i8 7, 2
+  %f = shl nuw i8 192, 1
+  %g = shl nsw i8 64, 1
+  %h = ashr exact i8 3, 1
+  %i = ashr i8 -128, 9
+  %j = or disjoint i8 1, 3
+  %k = trunc nuw i16 257 to i8
+  %l = trunc nsw i16 128 to i8
+  %m = icmp samesign ugt i8 -1, 1
+  %n = add nuw i8 255, 2
+  %o = mul nuw i8 128, 3
+  %q = zext nneg i8 -1 to i16
+  %qt = trunc i16 %q to i8
+  %fa = freeze i8 %a
+  %fb = freeze i8 %b
+  %fc = freeze i8 %c
+  %fd = freeze i8 %d
+  %fe = freeze i8 %e
+  %ff = freeze i8 %f
+  %fg = freeze i8 %g
+  %fh = freeze i8 %h
+  %fi = freeze i8 %i
+  %fj = freeze i8 %j
+  %fk = freeze i8 %k
+  %fl = freeze i8 %l
+  %fm = freeze i1 %m
+  %fn = freeze i8 %n
+  %fo = freeze i8 %o
+  %fq = freeze i8 %qt
+  %s1 = or i8 %fa, %fb
+  %s2 = or i8 %s1, %fc
+  %s3 = or i8 %s2, %fd
+  %s4 = or i8 %s3, %fe
+  %s5 = or i8 %s4, %ff
+  %s6 = or i8 %s5, %fg
+  %s7 = or i8 %s6, %fh
+  %s8 = or i8 %s7, %fi
+  %s9 = or i8 %s8, %fj
+  %s10 = or i8 %s9, %fk
+  %s11 = or i8 %s10, %fl
+  %mz = zext i1 %fm to i8
+  %s12 = or i8 %s11, %mz
+  %s13 = or i8 %s12, %fn
+  %s14 = or i8 %s13, %fo
+  %s15 = or i8 %s14, %fq
+  %r = zext i8 %s15 to i32
+  ret i32 %r
+}

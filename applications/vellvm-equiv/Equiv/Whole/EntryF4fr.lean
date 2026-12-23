@@ -1,0 +1,152 @@
+import Equiv.Whole.EntryF4
+
+/-!
+# The entry of `equiv_F4fr`
+
+In namespace `EntryF4`, next to the F4 lemmas it copies.
+
+`entry_of_F4fr_ba` is `EntryF4.entry_of_F4_ba` for a program of F4fr: the only uses of `InF4 p` are
+`parts_of_F4` (`@main` is defined; every definition is `defX 4`) and `main_idx_F4`, whose F4fr
+versions below are the same proofs at `fxfr? 4 true`; the uses of `InF4D` are `InF4frD.nodup` and
+`f4frD?_inert` (generic in `fr`).
+
+**Status: proved (no `sorry`).**
+-/
+
+namespace Equiv.Whole.EntryF4
+
+open Vellvm.Syntax.LLVMAst Vellvm.Syntax.CFG Vellvm.Syntax.DynamicTypes
+open Equiv.Corr LLVM2Lean.IR
+open Vellvm.Syntax.RawIdMaps
+open Equiv.Fragment (defs defNames isMain mainProtoOk InF4fr)
+open Equiv.FragX (fxfr? defX tleX)
+
+/-- The pieces of `fxfr? 4 true p` that the entry uses (`parts_of_F4` at `fr = true`). -/
+theorem parts_of_F4fr {p : Equiv.Fragment.Prog} (hp : InF4fr p) :
+    (defNames p).contains (Name (string% "main")) = true ∧
+    ∀ d ∈ defs p, ∃ env, defX 4 p true env d = true := by
+  unfold InF4fr Equiv.FragX.f4fr? fxfr? at hp
+  simp only [Bool.and_eq_true, List.all_eq_true] at hp
+  obtain ⟨⟨⟨⟨⟨-, hmain⟩, -⟩, hdefs⟩, -⟩, -⟩ := hp
+  exact ⟨hmain, fun d hd => ⟨_, hdefs d hd⟩⟩
+
+/-- **`@main`'s index** on LLVM2Lean's side (`main_idx_F4` for F4fr). -/
+theorem main_idx_F4fr {p : Equiv.Fragment.Prog} {m : Module} (hp : InF4fr p) (h : ProtoRel p m) :
+    ∃ f fn, mainIdx m = some f ∧ m.funcs[f]? = some fn ∧ fn.name = "main" := by
+  obtain ⟨hmain, -⟩ := parts_of_F4fr hp
+  rw [defNames_eq, List.contains_iff_mem, List.mem_map] at hmain
+  obtain ⟨d, hd, he⟩ := hmain
+  obtain ⟨k, hk, hdk⟩ := List.getElem_of_mem hd
+  have hk' : k < m.funcs.size := h.1 ▸ hk
+  have hr := EntryF2.protoRel_at h (List.getElem?_eq_some_iff.2 ⟨hk, hdk⟩) (Array.getElem?_eq_getElem hk')
+  have hfn : m.funcs[k].name = "main" := by
+    have := hr.1
+    rw [he, string_main] at this
+    injection this with this
+    exact (ofString_inj this).symm
+  have hany : m.funcs.any (·.name == "main") = true :=
+    Array.any_eq_true'.2 ⟨_, Array.getElem_mem hk', by simp [hfn]⟩
+  obtain ⟨f, hmi⟩ : ∃ f, mainIdx m = some f := by
+    unfold mainIdx
+    cases h' : m.funcs.findIdx? (·.name == "main") with
+    | none =>
+      rw [Array.any_eq_true'] at hany
+      obtain ⟨g, hg, hgm⟩ := hany
+      exact absurd hgm (by simpa using Array.findIdx?_eq_none_iff.1 h' g hg)
+    | some f => exact ⟨f, rfl⟩
+  obtain ⟨fn, hf, hfnm⟩ : ∃ fn, m.funcs[f]? = some fn ∧ fn.name = "main" := by
+    have := Array.of_findIdx?_eq_some (p := fun g : Func => g.name == "main") hmi
+    revert this
+    cases h' : m.funcs[f]? with
+    | none => simp
+    | some fn => intro h''; exact ⟨fn, rfl, by simpa using h''⟩
+  exact ⟨f, fn, hmi, hf, hfnm⟩
+
+
+/-- F4fr's name condition, in `interpreter_main_entry_F4`'s order (`nodup_of_F4D`). -/
+theorem nodup_of_F4frD {q : VProg} (hd : InF4frD q) :
+    ((q.m_declarations ++ q.m_definitions.map df_prototype).map dc_name ++
+      q.m_globals.map (·.g_ident)).Nodup := by
+  have h := hd.nodup
+  simpa [declNamesD, defNamesD, globNamesD, List.map_append, List.map_map,
+    Function.comp_def] using h
+
+/-- **The entry of `equiv_F4fr`**: `EntryF3.entry_of_F3_ba`'s conclusion for a program of F4fr,
+without the empty globals and declarations, with F4's name condition. -/
+theorem entry_of_F4fr_ba (p : Equiv.Fragment.Prog) (m : Module)
+    (hp : InF4fr p) (hc : CorrP p m) (hd : InF4frD (lower p))
+    (hba : mcfg_block_addresses (lower p) = []) :
+    ∃ (df : definition dtyp (cfg dtyp)) (f : FnId) (fn : Func),
+      (lower p).m_definitions[f]? = some df ∧ df ∈ (lower p).m_definitions ∧
+      (((lower p).m_declarations ++ (lower p).m_definitions.map df_prototype).map dc_name ++
+        (lower p).m_globals.map (·.g_ident)).Nodup ∧
+      dc_name (df_prototype df) = Name (string.ofString "main") ∧
+      mcfg_block_addresses (lower p) = [] ∧
+      cconv_eqb CC_Ccc (anns_cconv (dc_annotations (df_prototype df))) = true ∧
+      (dc_param_attrs (df_prototype df)).1 = [] ∧
+      (dc_param_attrs (df_prototype df)).2.all List.isEmpty = true ∧
+      (dc_attrs (df_prototype df)).all Equiv.Fragment.inertFnAttr = true ∧
+      mainIdx m = some f ∧ m.funcs[f]? = some fn ∧ m.kernels = [] ∧
+      (∃ b0, RM.find (init (df_instrs df)) (ocfg_map (blks (df_instrs df))) = some b0) ∧
+      ((df_args df = [] ∧ fn.ty = ⟨[], .int 32, false⟩ ∧ entryOK m fn [] {} = true) ∨
+       ((df_args df).length = 2 ∧ fn.ty = ⟨[.int 32, .ptr], .int 32, false⟩ ∧
+        fn.paramAttrs.all (· == {}) = true ∧
+        m.funcs.toList.all (fun g => !g.attrs.norecurse) = true ∧
+        (fn.attrs.meet {}).speculatable = false ∧
+        (fn.attrs.meet {}).mem.argKinds = false)) := by
+  obtain ⟨-, hdefs⟩ := parts_of_F4fr hp
+  have hnodup := nodup_of_F4frD hd
+  obtain ⟨ws, hcw⟩ := hc.1
+  have hk := hcw.kernels
+  have hnoattr := EntryF1.attrs_inert hcw (f4frD?_inert hd)
+  obtain ⟨f, fn, hmi, hf, hfnm⟩ := main_idx_F4fr hp hc.2
+  obtain ⟨df, w, hdf, -, hfr, hwf⟩ := Equiv.Whole.Scope.of_corrWith hcw hf
+  have hlenf : f < (defs p).length := by
+    rw [hc.2.1]; exact (Array.getElem?_eq_some_iff.1 hf).1
+  let d := (defs p)[f]
+  have hdf' : (defs p)[f]? = some d := List.getElem?_eq_getElem hlenf
+  have hdlow : df.df_prototype.dc_param_attrs = d.df_prototype.dc_param_attrs := by
+    have h := hdf
+    rw [Lower.lower_defs, List.getElem?_map, hdf'] at h
+    rw [← Option.some.inj h, EntryF2.lowerDef_param_attrs]
+  obtain ⟨env, hdx⟩ := hdefs d (List.getElem_mem hlenf)
+  obtain ⟨hmp, hpa1s, hpa2s⟩ := EntryF2.defX_proto hdx
+  have hpr := EntryF2.protoRel_at hc.2 hdf' hf
+  have hism : isMain d.df_prototype.dc_name = true := by
+    rw [hpr.1, hfnm]; exact name_main_iff.2 rfl
+  have hsigfn : mainSigL fn.ty = true := mainSig_of (hmp hism) hpr.2
+  have hpa1 : df.df_prototype.dc_param_attrs.1 = [] := by
+    rw [hdlow]; exact hpa1s
+  have hpa2 : df.df_prototype.dc_param_attrs.2.all List.isEmpty = true := by
+    rw [hdlow]; exact hpa2s
+  have hnm' : df.df_prototype.dc_name = Name (string.ofString "main") := by
+    rw [hfr.name, hfnm]
+  have hlen := hfr.len
+  have hlpa := hfr.paramAttrs_empty hpa2
+  have hat : df.df_prototype.dc_attrs.all Equiv.Fragment.inertFnAttr = true :=
+    f4frD?_inert hd df (List.mem_of_getElem? hdf)
+  obtain ⟨_, _, _, _, _, hfat⟩ := (Equiv.Corr.inertAttrsL_iff _).1 (hfr.attrs_inert hat)
+  have hcc := hfr.cconv
+  have hnr : m.funcs.toList.all (fun g => !g.attrs.norecurse) = true := by
+    simp only [List.all_eq_true, Array.mem_toList_iff]
+    intro g hg; simp [Equiv.Corr.inertAttrsL.norecurse (hnoattr g hg)]
+  refine ⟨df, f, fn, hdf, List.mem_of_getElem? hdf, hnodup, hnm', hba, ?_, hpa1, hpa2,
+    ?_, hmi, hf, hk, EntryF1.entry_b0 hfr hwf, ?_⟩
+  · rw [hcc]; rfl
+  · simp [hat]
+  · unfold mainSigL at hsigfn
+    simp only [decide_eq_true_eq] at hsigfn
+    rcases hsigfn with hty | hty
+    · left
+      rw [hty] at hlen
+      refine ⟨List.eq_nil_of_length_eq_zero hlen, hty, ?_⟩
+      simp only [entryOK, hnr, hfat, hty, FnAttrs.unchecked, FnAttrs.meet]
+      simp
+    · right
+      rw [hty] at hlen
+      refine ⟨hlen, hty, ?_, hnr, ?_, ?_⟩
+      · simpa using hlpa
+      · simp [hfat, FnAttrs.meet]
+      · simp [hfat, FnAttrs.meet, MemEffects.meet]
+
+end Equiv.Whole.EntryF4
