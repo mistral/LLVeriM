@@ -1,0 +1,59 @@
+# F5 card, port of the carve-out chain (docs: readings of LangRef, "The two readings of the
+# mustprogress carve-out"). `expected` written before any run.
+id: carveout_chain
+family: f5
+title: "The carve-out chain p (mp) -> c (mp) -> g (non-mp trivial spin) in C++"
+aspects: [progress.mustprogress, progress.divergence, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: diverges
+    reason: |
+      g has a trivial infinite loop, so Clang drops mustprogress from g; c and p (and main) are
+      mustprogress. c calls g, a function not marked mustprogress that never returns: by the carve-out
+      "the program is well-defined even if there isn't any other observable progress". The run
+      prints "a" and hangs. Under the literal reading (only the direct callee excuses its caller)
+      p and main owe progress, under the transitive one they do not; where the readings
+      disagree, LLVM2Lean claims UB only where LLVM infers `willreturn` (docs: readings of LangRef,
+      "The two readings of the mustprogress carve-out").
+    cite: [LangRef c46feed:2969-2972, 'docs: readings of LangRef, "The two readings of the mustprogress carve-out"']
+  O1:
+    verdict: ret
+    value: 0
+    stdout: "ab"
+    reason: |
+      Card corrected after reading the IR (before reading LLVM2Lean's verdict): already at
+      O1, function-attrs marks c `mustprogress noreturn willreturn memory(none)` and p's call to c is
+      deleted (p is `ret void`), so the O1 IR prints "ab" and returns 0: LLVM infers `willreturn`
+      past the carve-out (docs: readings of LangRef, "willreturn inferred past the carve-out"),
+      still in LLVM 23.1.5.
+    cite: [LangRef c46feed:2534-2541, LangRef c46feed:2969-2972]
+  O2:
+    verdict: ret
+    value: 0
+    stdout: "ab"
+    reason: |
+      Plain clang++ -O2 loses this chain's hang (docs: readings of LangRef, "willreturn inferred
+      past the carve-out"), so the O2 IR is expected to print "ab" and return, where the source
+      hangs under the transitive reading.
+    cite: [LangRef c46feed:2969-2972]
+  O2nv:
+    verdict: ret
+    value: 0
+    stdout: "ab"
+    reason: "As O2."
+    cite: [LangRef c46feed:2969-2972]
+  c:
+    verdict: diverges
+    reason: "g's trivial infinite loop is defined under P2809R3; the program prints a and hangs."
+    cite: ["[intro.progress] as amended by P2809R3 [recalled]"]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: |
+  Port of the carve-out chain (docs: readings of LangRef, "The two readings of the mustprogress
+  carve-out"). The proof side duplicates LLVM2Lean/Tests/IR/Progress/Chain.lean; this card is the
+  C++ program that compiles to the chain. chain_no_mp_viol_c is the statement for c's activation
+  (excused by the carve-out under either reading).

@@ -1,0 +1,10 @@
+/.lake/
+# scripts/corpus/run.sh: a stage's run outputs (STAGE_DIR/results, or another `results*` name).
+/corpus/*/results*/
+# bench/b1/run.sh: each case linked with its drivers.
+/bench/b1/run/
+# scripts/llvm/litmus-ir.sh (scripts/litmus/to_c.py gen, compile): the litmus suites as C programs
+# and their IR; tracked are the results and the README.
+/LLVM2Lean/Tests/IR/Concurrency/litmus/src/
+/LLVM2Lean/Tests/IR/Concurrency/litmus/ll/
+/LLVM2Lean/Tests/IR/Concurrency/litmus/manifest.jsonl

@@ -1,0 +1,32 @@
+# F5 card. `expected` written from LangRef before any run.
+id: unbounded_rec
+family: f5
+title: "Infinite recursion where every activation allocates stack: insufficient stack is UB"
+aspects: [progress.recursion, call.recursion, memory.stack, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "depth(0, &z): the address of each local escapes into the next call, so the alloca stays at every level"}
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      depth never returns: each activation allocates local (its address is passed on) and calls depth
+      again, so the stack grows without bound and some alloca eventually finds insufficient stack
+      space, which is UB. LLVM2Lean has no stack budget by default (an alloca never runs
+      out of stack, outcome oom only when no address is admissible; docs: termination and progress,
+      "The stack never runs out"), so a timeout is the expected result of llvm2lean-run (judged
+      inconclusive).
+    cite: [LangRef c46feed:12320-12323, 'docs: termination and progress, "The stack never runs out"']
+  c:
+    verdict: ub
+    reason: "Unbounded recursion exhausts the implementation's automatic storage; the C standard sets no limit, and the native run is expected to crash (SIGSEGV)."
+    cite: [C17 5.2.4.1 [recalled]]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: |
+  depth_no_budget: for every budget b, not SafeCallWithin cfg b (the run reaches stackOverflow), the
+  statement form of "unbounded"; SafeCall itself holds vacuously-in-spirit since it has no stack
+  budget (R0476; docs: termination and progress, "The stack never runs out"). Proof by
+  LLVM2Lean/Tests/IR/Progress/Budget.lean's pattern.

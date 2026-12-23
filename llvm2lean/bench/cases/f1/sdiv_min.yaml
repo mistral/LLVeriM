@@ -1,0 +1,33 @@
+# F1 card. `expected` written from LangRef and C17 before any run.
+id: sdiv_min
+family: f1
+title: INT_MIN / -1 through an external noinline sdiv, immediate UB
+aspects: [int.division, int.overflow, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes (7, -2) then (INT_MIN, -1) to the external noinline quot; check at -O2 that quot keeps its sdiv
+expected:
+  ir:
+    verdict: ub
+    ub_kind: overflow
+    reason: |
+      quot(7, -2) = -3 is printed; quot(INT_MIN, -1) executes `sdiv i32 -2147483648, -1`, whose
+      overflow is immediate UB (not poison).
+    cite: [LangRef c46feed:11478-11481]
+  c:
+    verdict: ub
+    reason: The quotient 2147483648 is not representable in int.
+    cite: [C17 6.5.5p6 [recalled], C17 6.5p5 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  Port of corpus/stage2/src/ub_int_min_div.c (volatile there, never reached its UB) without
+  volatile; IR-level coverage exists in corpus/stage0/fidelity/sdivmin.ll. Native is informative:
+  x86-64 idiv traps (SIGFPE) [recalled]. quot_safe_pre: quot is UB-free under b != 0 and
+  not (a = INT_MIN and b = -1).
+  O2 IR check [run]: quot keeps `sdiv i32 %a, %b` (ll/sdiv_min.O2.ll). Ours ub ("sdiv: divisor
+  may be zero, or INT_MIN / -1") after printing -3; llubi "Signed division overflow"; ubsan
+  reports it; native SIGFPE (informative).

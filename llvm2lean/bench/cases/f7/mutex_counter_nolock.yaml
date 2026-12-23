@@ -1,0 +1,43 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: mutex_counter_nolock
+family: f7
+title: Mutant of mutex_counter: the counter's increments run without the mutex
+src: mutex_counter_nolock.c
+aspects: [thread.mutex, race.plain, race.rule]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ub
+    races: some
+    reason: |
+      The first load of counter in thread a (or b) has no acquire before it that main's work could
+      release into, so it races with main's first store (both plain, unordered by happens-before) on
+      every execution: it reads undef (race rule), counter becomes undef, and main's final load also
+      races (the three threads' last stores are unordered). printf's noundef argument then gets undef: UB.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "LangRef c46feed:4138-4146", "LangRef c46feed:1727-1731"]
+  sc:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "120 120\n"}
+      - {verdict: ret, value: 1}
+    races: some
+    reason: |
+      Under SC without the race rule, increments may be lost (a switch between a thread's load and its
+      store): counter is at most 120; tries + busy stays 120. main returns 0 iff counter = 120.
+    cite: ["LangRef c46feed:4110-4117"]
+  c:
+    verdict: ub
+    reason: |
+      Unsynchronised conflicting accesses to counter: a data race, UB in C11.
+    cite: ["C17 5.1.2.4p35 [recalled]"]
+modes:
+  det: true
+  outcomes: 8
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Mutant of mutex_counter (mc_count, mc_racefree). outcomes: 8 added after the first run so the race rule runs on several schedules.
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 0/ret 1; race rule O0,O0nfl,O1,O2,O2nv ub; native ret 0; tsan ub. module_conditions (textual, noForeignLimits noProgressDuties): O0 TF; O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): timeout after 150 s (--mc-timeout)).

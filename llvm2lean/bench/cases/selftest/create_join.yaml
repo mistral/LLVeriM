@@ -1,0 +1,28 @@
+# Self-test card: the smallest threaded program (LLVM2Lean/Tests/IR/Concurrency/threads/src/create_join.c).
+id: create_join
+family: selftest
+title: One worker writes a global, main joins it and returns the global
+aspects: [thread.create_join]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 42
+    stdout: "g = 42\n"
+    races: none
+    reason: |
+      Thread creation and joining are synchronizes-with edges, so the worker's store of 42
+      happens before main's load after the join, and hides the initializer's write; the load
+      can see only 42. No two accesses are unordered, so nothing races.
+    cite:
+      - LangRef c46feed:4110-4118
+      - LangRef c46feed:4123-4136
+      - LangRef c46feed:4138-4146
+      - LangRef c46feed:4160-4161
+modes:
+  det: true
+  outcomes: 4
+  sched_seeds: [1, 2]
+  races: true
+  race_rule: true
+oracles: [native, llubi, tsan, genmc, dartagnan]

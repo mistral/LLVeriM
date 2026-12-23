@@ -1,0 +1,41 @@
+# F5 mutant card of count_down. `expected` written before any run.
+id: count_down_stuck
+family: f5
+title: "Mutant of count_down: the decrement is gone, a silent C11 loop that owes progress"
+aspects: [progress.mustprogress, progress.divergence, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "n = argc + 9 = 10"}
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      The loop carries llvm.loop.mustprogress (C11, non-constant condition) and, with n = 10 never
+      changing, runs forever doing only arithmetic on steps: the loop's progress requirement fails, UB.
+    cite: [LangRef c46feed:8783-8789, LangRef c46feed:2960-2970]
+  O1:
+    verdict: ret
+    value: any
+    reason: "The optimiser may treat the side-effect-free mustprogress loop as finite (LangRef 8788-8789) and remove it; the O1 IR is expected to return some value."
+    cite: [LangRef c46feed:8786-8789]
+  O2:
+    verdict: ret
+    value: any
+    reason: "As O1."
+    cite: [LangRef c46feed:8786-8789]
+  O2nv:
+    verdict: ret
+    value: any
+    reason: "As O1."
+    cite: [LangRef c46feed:8786-8789]
+  c:
+    verdict: ub
+    reason: "A loop with a non-constant controlling expression and no I/O, volatile or atomic operation may be assumed to terminate; it does not."
+    cite: [C17 6.8.5p6 [recalled]]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: |
+  Mutant of count_down. steps grows each iteration, so the loop's configurations never repeat within
+  the detector's bound (2^31 iterations to wrap): at O0 a timeout rather than ub is the detector's limit.

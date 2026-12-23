@@ -1,0 +1,39 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: treiber_free
+family: f8
+title: Treiber stack whose poppers free nodes; a concurrent pop reads next of a freed node on some schedules (mutant of treiber_stack)
+aspects: [thread.create_join, atomics.cmpxchg, heap.free, heap.uaf, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 3}, {verdict: ub}]
+    races: none
+    reason: |
+      If t1 loads top = A, then t0 pops and frees A before t1 reads A->next, t1 accesses a dead
+      allocated object: UB. Otherwise each thread pops one of 1, 2: 3.
+    cite: [LangRef c46feed:3819-3822]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 3}, {verdict: ub}]
+    races: none
+    reason: The use after free is reachable by an interleaving.
+    cite: [LangRef c46feed:3819-3822]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 3}, {verdict: ub}]
+    reason: Use of a pointer to freed storage is UB (C17 7.22.3p1, 6.2.4p2 [recalled]).
+    cite: [C17 6.2.4p2 [recalled]]
+modes:
+  det: true
+  outcomes: 256
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant of treiber_stack (the ABA/reclamation problem without the reuse). races: none because the
+  freed node's next is written only before publication. How many of the schedules reach the UB
+  is recorded below.
+  Run: 256 schedules: use after free in 3 (O1), 2 (O2, O2nv), 0 (O0, O0nfl); otherwise ret 3. Dartagnan UNKNOWN (unbounded weak-CAS loops). The O2 IR keeps 8 atomic instructions (the behaviour under test survives).
+  A later run, with each thread at its own seeded oracle under outcomes (weak cmpxchg failures sampled): use after free in 11 of 257 runs (O0, O0nfl), 12 (O1), 14 (O2, O2nv), the same in race_rule's; otherwise ret 3. Agreement unchanged (ok).

@@ -1,0 +1,33 @@
+# F4 mutant card of cpp_exceptions. `expected` written before any run.
+id: cpp_exc_uncaught
+family: f4
+title: Mutant of cpp_exceptions, the exception escapes main (std::terminate)
+aspects: [cxx.exceptions, call.exit]
+levels: [O0, O1, O2, O2nv]
+cflags: [-fexceptions, -fcxx-exceptions]
+expected:
+  ir:
+    verdict: ret
+    value: abort
+    stdout: ""
+    reason: |
+      __cxa_throw finds no handler in main (C++ main is not inside any try), so the runtime calls
+      std::terminate, which aborts; whether frames are unwound first is implementation-defined, and
+      no output was printed before the throw.
+    cite: ["[except.handle]p9 [recalled]", "[except.terminate]p1 [recalled]"]
+  c:
+    verdict: ret
+    value: abort
+    stdout: ""
+    reason: As ir.
+    cite: ["[except.terminate]p2 [recalled]"]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  Mutant cpp_exc_uncaught of card cpp_exceptions: must break main_ret.
+  Run (clang 23.1.5): ours
+  ret abort 'exception unwinding out of main (std::terminate)' at every level; native abort; llubi
+  skip; asan/ubsan exit 134, judged a mismatch by the runner: san-run is a shell script that turns
+  the child's SIGABRT into exit status 134 (a runner artefact), not an LLVM2Lean
+  disagreement.

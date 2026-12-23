@@ -1,0 +1,41 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: seqlock
+family: f8
+title: Seqlock with relaxed atomic data and fences (Boehm's C11-correct form); the reader sees (0,0) or (1,1)
+aspects: [thread.create_join, atomics.relaxed, atomics.fence, atomics.relacq, progress.mustprogress, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 3}]
+    forbidden: [{verdict: ret, value: 1}, {verdict: ret, value: 2}]
+    races: none
+    reason: |
+      If the reader's relaxed data load reads a writer store, that store follows the writer's
+      release fence, and the reader's acquire fence follows the load: the fences synchronize, so the
+      writer's odd seq store happens before the reader's second seq load, s2 != s1, and the reader
+      retries. If s1 reads the final even store (release, read by acquire) every data store happens
+      before the data loads, which then read 1. So an accepted read sees (0,0) or (1,1). All
+      shared accesses atomic: no race. The retry loop does atomic loads (progress).
+    cite: [LangRef c46feed:12614-12625, LangRef c46feed:4255-4269, LangRef c46feed:4229-4246, LangRef c46feed:8785-8789]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 3}]
+    races: none
+    reason: In an interleaving the reader accepts only if no writer step fell between its seq loads.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 3}]
+    reason: C11 fence synchronization (C17 7.17.4p2-4 [recalled]); Boehm 2012's argument; same set as LangRef.
+    cite: [C17 7.17.4 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  New C program; precedent research34/IDIOM+seqlock (litmus).
+  Run: SC: 3 (and 0 at O1+), no race; Dartagnan PASS. The O2 IR keeps 11 atomic instructions (the behaviour under test survives).

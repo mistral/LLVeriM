@@ -1,0 +1,4 @@
+# Rendered HTML (lake exe llvm2lean-manual)
+/_out/
+# Verso's cache of other manuals' cross-references (verso-sources.json)
+/.verso/

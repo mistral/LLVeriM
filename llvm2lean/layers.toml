@@ -1,0 +1,47 @@
+# LLVM2Lean's row of FVM's layer gate (FVM's CONTRIBUTING, "Language packages"), checked from this
+# folder in the copy of FVM that Lake checked out (scripts/check.sh, stage layers):
+#   python3 -I .lake/packages/fvm/fvm/scripts/layers.py --language layers.toml
+# scripts/fvm-layers.sh runs it on the package's own modules. The code is under LLVM2Lean (the kits,
+# LLVM2Lean.ProofKit and LLVM2Lean.Kit, included), with the interpreter's root beside it; the tests
+# and the validations are under LLVM2Lean.Tests (the user proofs, LLVM2Lean.Tests.Bench and
+# LLVM2Lean.Tests.CaseStudies, included) and LLVM2Lean.Validations, with the roots of the test
+# executables (ll-elab and ll-roundtrip, whose drivers are tests, and `lake test`'s). The finer
+# rules (the instance's nodes, the kits, the user proofs) are scripts/layers.py's.
+roots = ["LLVM2Lean", "Interp"]
+tests = ["LLVM2Lean.Tests", "LLVM2Lean.Validations", "MainElabRun", "MainRoundTrip", "MainTest"]
+external = ["Init", "Std", "Lean"]
+libs = [
+  "FVM.Libraries.IEEEFloat",
+  "FVM.Libraries.FrontendKit",
+  "FVM.Libraries.Concurrency.Graph",
+  "FVM.Libraries.Concurrency.Model",
+  "FVM.Libraries.Concurrency.Pool",
+  "FVM.Libraries.Concurrency.PoolLogic",
+  "FVM.Libraries.Concurrency.PoolGraph",
+  "FVM.Libraries.Memory.WeakModels",
+  "FVM.Libraries.Memory.Races",
+  "FVM.Libraries.Memory.Binding",
+  "FVM.Libraries.Memory.Product",
+  "FVM.Libraries.SyncObjects",
+  "FVM.Libraries.OS",
+  "FVM.Libraries.GpuKit",
+]
+# The axiom gate's bv_decide policy (FVM's scripts/axioms.sh, `--language`): the user proofs may use
+# `bv_decide`, their roots listed here, with the reviewed certificates below and no other. They are
+# scripts/axioms.sh's BV_DECIDE_LIBS (the libraries BenchProofs and CaseStudies, by their roots) and
+# BV_DECIDE_CERTIFICATES: change both lists together.
+bv_decide = ["LLVM2Lean.Tests.Bench", "LLVM2Lean.Tests.CaseStudies"]
+bv_decide_certificates = [
+  "BenchProofs.B1.Libfixmath20.fixed_property._native.bv_decide.ax_1_8",
+  "BenchProofs.B1.Libfixmath20.noOv_f0._native.bv_decide.ax_1_8",
+  "BenchProofs.B1.Libfixmath20.ov_mul_a._native.bv_decide.ax_1_5",
+  "BenchProofs.B1.Libfixmath20.ov_mul_b._native.bv_decide.ax_1_5",
+  "BenchProofs.B1.Sgdk295RoundedInt.cond_false._native.bv_decide.ax_1_7",
+  "BenchProofs.B1.Sgdk295RoundedInt.no_overflow._native.bv_decide.ax_1_5",
+  "BenchProofs.B1.Sgdk295RoundedInt.no_overflow_mul._native.bv_decide.ax_1_5",
+  "CaseStudies.Ported.F1.Midpoint.mid_eq._native.bv_decide.ax_1_5",
+  "CaseStudies.Ported.F1.Midpoint.mid_noOverflow._native.bv_decide.ax_1_5",
+  "CaseStudies.Second.Midpoint.mid_eq._native.bv_decide.ax_1_5",
+  "CaseStudies.Second.Midpoint.mid_eq._native.bv_decide.ax_1_10",
+  "CaseStudies.Second.Midpoint.mid_no_overflow._native.bv_decide.ax_1_5",
+]

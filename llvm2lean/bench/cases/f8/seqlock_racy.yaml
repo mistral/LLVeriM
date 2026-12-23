@@ -1,0 +1,37 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: seqlock_racy
+family: f8
+title: Seqlock with plain data; the reader's data reads race with the writer (mutant of seqlock)
+aspects: [thread.create_join, atomics.fence, race.plain, race.rule, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 3}, {verdict: ret, value: undef}]
+    races: some
+    reason: |
+      When the reader's first seq load does not read the final release store, its plain data loads
+      are not ordered by happens-before with the writer's plain stores: a data race, the loads
+      return undef, and an accepted iteration (s1 == s2 even) may return them.
+    cite: [LangRef c46feed:4138-4146, LangRef c46feed:4155-4161]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 3}]
+    races: some
+    reason: Without the race rule the seq check still filters torn reads in every interleaving; --races sees the data race when the reader reads before the writer.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 3}, {verdict: ub}]
+    reason: The plain data accesses race on some executions (UB there).
+    cite: [C17 5.1.2.4p35 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant of seqlock. race_rule may meet race-rule-poison-exit-unsupported.
+  Run: --races reports d0/d1; at O0 race_rule stays ret 3 (det schedule races nothing), at O1+ it meets the poison-exit draft. Dartagnan reports the race. The O2 IR keeps 7 atomic instructions (the behaviour under test survives).

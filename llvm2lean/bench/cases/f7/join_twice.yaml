@@ -1,0 +1,25 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: join_twice
+family: f7
+title: main joins the same thread twice
+aspects: [thread.create_join]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      After the first join the thread is no longer joinable; POSIX leaves a join of a thread that is not
+      joinable undefined. LangRef defines the IR's behaviour in the presence of the platform's threads,
+      so the library's UB is the program's.
+    cite: ["LangRef c46feed:4097-4102", "[posix] pthread_join: a thread argument that does not refer to a joinable thread is undefined behaviour [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, asan, tsan, dartagnan, genmc]
+notes: |
+  New program. LLVM2Lean: Fault.join (ThreadLib.lean:33-34), an over-approximation of POSIX's UB.
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ub; race rule O0,O0nfl,O1,O2,O2nv ub; native ret 3; asan ub, tsan ret 66. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.
+  Dartagnan PASS: it does not judge a second join (oracle gap; run.py files it card-or-oracle). llvm2lean-run: Fault.join (ub, pthread_join: thread 0 joins thread 1, which is itself, does not exist, or has been joined already). Native glibc returned 3 (ESRCH); ASan: Joining already joined thread.

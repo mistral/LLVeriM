@@ -1,0 +1,33 @@
+# F4 card. `expected` written from LangRef and C17 before any run.
+id: fnptr_dispatch
+family: f4
+title: Indirect calls through a writable table of well-typed function pointers
+aspects: [call.indirect, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "apply is noinline and external; table is an external writable global, so -O2 keeps the indirect call"}
+expected:
+  ir:
+    verdict: ret
+    value: 44
+    stdout: ""
+    reason: |
+      Each indirect call's signature (i32, i32) -> i32 matches its callee's, so the call binds
+      the arguments and returns the callee's result: 3+4, 10-3, 5*6 (no nsw overflow).
+    cite: [LangRef c46feed:14340-14351]
+  c:
+    verdict: ret
+    value: 44
+    reason: Calls through pointers of the function's own type are defined.
+    cite: [C17 6.5.2.2p9 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  Extends corpus/stage2/src/func_ptrs.c (well-typed dispatch) with a noinline dispatcher so
+  -O2 keeps the indirect call. apply_spec: for op in {0,1,2} and a table holding add, sub, mul
+  (a precondition on the global), apply returns the operation's result; needs a contract per
+  callee, the indirect-call compose case (usability: compose).
+  Run (clang 23.1.5): ours,
+  native, llubi ret 44 at every level; asan/ubsan ret 44. O2 IR check: apply keeps one indirect
+  call.

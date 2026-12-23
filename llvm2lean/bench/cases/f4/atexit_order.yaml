@@ -1,0 +1,37 @@
+# F4 card. `expected` written from C17 before any run.
+id: atexit_order
+family: f4
+title: Three handlers registered with C's atexit, run in reverse order after main returns
+aspects: [call.exit, call.libc, call.indirect]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 5
+    stdout: "main\nh3\nh2\nh1\n"
+    reason: |
+      LangRef treats a call to a function whose name and arguments match the C library's as that
+      library function, so the IR's behaviour is C's: atexit registers h1, h2, h3; main prints
+      "main" and returns 5; the exit that follows runs the handlers in reverse order.
+    cite: [LangRef c46feed:14373-14377, C17 7.22.4.2 [recalled], C17 7.22.4.4p3 [recalled], C17 5.1.2.2.3p1 [recalled]]
+  c:
+    verdict: ret
+    value: 5
+    stdout: "main\nh3\nh2\nh1\n"
+    reason: Returning from main calls exit, which calls the registered functions in reverse order of registration.
+    cite: [C17 7.22.4.4p3 [recalled], C17 5.1.2.2.3p1 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  Hole convention (README, *Expected behaviour*): `ir` was `unsupported`, LLVM2Lean's
+  verdict rather than LangRef's; it now states LangRef's behaviour (c46feed:14373-14377), the same
+  as `c`. LLVM2Lean's `unsupported` ("call to @atexit: a standard-library function without built-in
+  semantics", IR/Sem/Callback.lean:787-789; atexit in Libc.lean:636's list) is the hole
+  f4-hole-stdlib-no-builtin.
+  The supported form of handler order is card atexit_cxx (__cxa_atexit from function-local
+  statics). exit inside a handler is C17 7.22.4.4p2 UB [recalled]: not run, since C's
+  atexit is rejected and the C++ form has no clear UB rule [recalled]; pairs exit_twice covers the IR.
+  Run (clang 23.1.5): ours
+  unsupported at every level (C atexit rejected, the expected hole); llubi unsupported; native ret
+  5 (informative); asan/ubsan ret 5 with the expected output.

@@ -1,0 +1,29 @@
+# F6 card. `expected` written from LangRef before its first run (the program was split after
+# run 1, see notes).
+id: fastmath_nnan
+family: f6
+title: A NaN meets nnan arithmetic and comparison under -ffinite-math-only, inside one function (F6)
+aspects: [fp.fastmath, fp.nan, memory.punning, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+cflags: [-ffinite-math-only]
+inputs: {mechanism: argc, note: "the NaN's bits are 0x7ff8000000000000 + (argc - 1), copied into a double by memcpy, so no flag or constant folding sees a NaN"}
+expected:
+  ir:
+    verdict: ub
+    ub_kind: noundef-attribute
+    reason: |
+      -ffinite-math-only puts nnan ninf on the fmul and the fcmp. fmul nnan with a NaN operand is
+      poison, and so is fcmp nnan on it (or on the NaN itself, if -O1 folds the fmul away); the
+      zext of that i1 is poison and printf's argument is noundef: immediate UB at the call.
+    cite: [LangRef c46feed:4469-4477, LangRef c46feed:13971-13974, LangRef c46feed:5562-5564, LangRef c46feed:1727-1731]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, ubsan]
+notes: |
+  -ffinite-math-only is outside ISO C, so no `c` entry: the sanitizers have nothing to report
+  (`missed` is expected). nnan_ub: every run of main reaches UB at the printf call (O1).
+  Run 1 used the program now in fastmath_nofpclass (a NaN passed to a function taking a
+  double): LLVM2Lean said "unsupported fast-math flags on a call" at every level, so the nnan
+  semantics was never reached. This program keeps the NaN in main, with no call taking or
+  returning a double, to reach it; the call boundary stays tested by fastmath_nofpclass.

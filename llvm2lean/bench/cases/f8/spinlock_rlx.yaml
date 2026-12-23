@@ -1,0 +1,44 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: spinlock_rlx
+family: f8
+title: Spinlock with relaxed exchange and unlock; the counter accesses race (mutant of spinlock_tas)
+aspects: [thread.create_join, atomics.rmw, atomics.relaxed, race.plain, race.rule, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: undef
+    races: some
+    reason: |
+      Relaxed lock operations create no synchronizes-with edge, so the two workers' count++ are
+      never ordered by happens-before: every execution has a data race, the racing loads return
+      undef and main's read of count may see either thread's last write, which race: undef.
+    cite: [LangRef c46feed:4138-4146, LangRef c46feed:4155-4161, LangRef c46feed:4216-4227]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 4}, {verdict: ret, value: 2}]
+    races: some
+    reason: |
+      At O0 interleavings still exclude each other (the RMW is atomic): count = 4. From O1 on, LICM
+      keeps count in a register across the relaxed lock (one load at entry, count + 2 stored at
+      exit), legal because monotonic operations order only accesses to their own address; the SC
+      interleavings of that IR give 2 or 4. --races reports the counter.
+    cite: [LangRef c46feed:4110-4117, LangRef c46feed:4216-4227]
+  c:
+    verdict: ub
+    reason: The counter accesses race in every execution.
+    cite: [C17 5.1.2.4p35 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  sc corrected after the first run: the card listed only 4, but the O1, O2 and O2nv
+  IR promote count out of the loop (ll/spinlock_rlx.O1.ll @worker: count.promoted, add 2), which the
+  card's own citation allows for a program whose counter accesses race; ir (undef) is unchanged.
+  Mutant of spinlock_tas. Unlike peterson_ra, the race is visible on SC schedules. The race_rule
+  run is expected to meet race-rule-poison-exit-unsupported (linked, not redrafted).
+  Run: --races reports count on every schedule; race_rule meets the poison-exit draft. The O2 IR keeps 8 atomic instructions (the behaviour under test survives).

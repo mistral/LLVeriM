@@ -1,0 +1,8 @@
+clone3	Linux clone3 (glibc 2.34+ has no exported wrapper in 2.39; a program may declare it): starts a thread, which as an environment frame would run the module's code as sequential callbacks
+free_aligned_sized	C23 <stdlib.h>; neither glibc 2.39 nor musl 1.2.5 has it
+free_sized	C23 <stdlib.h>; neither glibc 2.39 nor musl 1.2.5 has it
+memalignment	C23 <stdlib.h>; neither glibc 2.39 nor musl 1.2.5 has it
+memset_explicit	C23 <string.h>; neither glibc 2.39 nor musl 1.2.5 has it
+reallocf	BSD extension (libbsd): frees the block when it fails
+__memccpy_chk	Apple Libc's fortified memccpy, which LLVM's TargetLibraryInfo names; neither glibc 2.39 nor musl 1.2.5 has it: a built-in (Libc.ChkFn)
+__strlen_chk	Bionic's fortified strlen, which LLVM's TargetLibraryInfo names; neither glibc 2.39 nor musl 1.2.5 has it: a built-in (Libc.ChkFn)

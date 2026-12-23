@@ -1,0 +1,31 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: mutex_counter
+family: f7
+title: Three threads increment a counter under a mutex: the final count is 3N (port)
+aspects: [thread.mutex, thread.create_join, loop.counted]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "120 120\n"
+    races: none
+    reason: |
+      Every access to counter is between lock(&m) and unlock(&m); unlock synchronises with the next
+      lock, so the accesses are totally ordered by happens-before, no read races and no increment is
+      lost: counter = 3*40 = 120. tries and busy are accessed only under m2 (trylock success or lock),
+      so tries + busy = 120 (one per iteration). main prints 120 120 and returns 0.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "[posix] pthread_create and pthread_join: creation and join synchronise (POSIX.1-2017 4.12 Memory Synchronization) [recalled]", "[posix] pthread_mutex_lock and pthread_mutex_unlock and pthread_mutex_trylock [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Port of LLVM2Lean/Tests/IR/Concurrency/threads/src/mutex_counter.c; the campaign added #ifndef NOLOCK
+  around the lock of m (the mutant's switch), which leaves this program unchanged. To do: link
+  MutexN.lean's result (hand-written step program) to this parsed module; that link is mc_count.
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 0; race rule O0,O0nfl,O1,O2,O2nv ret 0; native ret 0; tsan ret 0. module_conditions (textual, noForeignLimits noProgressDuties): O0 TF; O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): timeout after 150 s (--mc-timeout)).

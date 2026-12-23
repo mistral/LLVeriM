@@ -1,0 +1,43 @@
+# F8 mutant card of sb_sc. `expected` written from LangRef and C17 before any run.
+id: sb_rlx
+family: f8
+title: Store buffering with relaxed accesses; the weak (0,0) outcome is allowed (mutant of sb_sc)
+aspects: [thread.create_join, atomics.relaxed, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    races: none
+    reason: |
+      Monotonic accesses create no synchronizes-with edge, so no happens-before relates a store of
+      one thread to the load of the other; each load may see the initializer (0) or the other
+      thread's store (1). Coherence constrains only accesses to one address related by
+      happens-before, so (0,0) is allowed. No race: all shared accesses atomic, perfectly
+      overlapping.
+    cite: [LangRef c46feed:4123-4136, LangRef c46feed:4138-4146, LangRef c46feed:4216-4246]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    forbidden: [{verdict: ret, value: 0}]
+    races: none
+    reason: Interleavings cannot produce (0,0); llvm2lean-run explores SC schedules only.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    reason: memory_order_relaxed gives no ordering across threads; RC11 allows (0,0). Same set as LangRef.
+    cite: [C17 7.17.3p1 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant sb_rlx of sb_sc (breaks sb_sc_no_00). Port of litmus eg/SB+rlx, research34/SB. The (0,0)
+  outcome is LangRef-allowed but no SC schedule produces it: llvm2lean-run cannot show it, the `ir`
+  outcome 0 is expected unobserved (a warning, not a mismatch). Reachability of (0,0) under RC11
+  is the model tables' (eg/SB+rlx); this card's CHECK is trivially true, so Dartagnan checks races.
+  Run: SC runs show 1, 2, 3, never 0 (expected: the weak outcome is outside SC); Dartagnan PASS (races only). A control with CHECK !(0,0) FAILs under rc11 and PASSes under sc: the CHECK mechanism works. The O2 IR keeps 4 atomic instructions (the behaviour under test survives).

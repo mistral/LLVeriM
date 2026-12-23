@@ -1,0 +1,45 @@
+# F9 card. `expected` written from LangRef and C17 before any run.
+id: bitfield_chars
+family: f9
+title: Twin of bitfield_race with adjacent char fields; separate locations and bytes, no race
+aspects: [thread.create_join, race.plain, race.rule, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "1 2\n"
+    races: none
+    reason: |
+      Each thread stores one byte (i8) and the bytes differ, so the two stores do not overlap and do
+      not race; main's loads after the joins see only the thread stores (the initializer happens
+      before them).
+    cite: ["LangRef c46feed:4127-4136", "LangRef c46feed:4138-4146", "LangRef c46feed:4160-4161"]
+  sc:
+    verdict: ret
+    value: 0
+    stdout: "1 2\n"
+    races: none
+    reason: Every interleaving.
+    cite: ["LangRef c46feed:4110-4117"]
+  c:
+    verdict: ret
+    value: 0
+    stdout: "1 2\n"
+    reason: Two char members are two memory locations; no conflict.
+    cite: ["C17 3.14p2 [recalled]", "C17 5.1.2.4p4 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  New program, twin of bitfield_race.
+  Run 1: the card first used the base source with cflags; Dartagnan ran without
+  them (the runner passed cflags to GenMC only) and judged the base program, a runner bug. The variant now has its own wrapper source (src/<id>.c).
+  module_conditions: both true at O0 and O0nfl by run.py's textual check; at O1, O2, O2nv both
+  false (inferred nofree/captures(none) on the thread functions' parameter; mustprogress inferred
+  with willreturn on functions and intrinsics), so its proofs target O0 or O0nfl.
+  O2 check (run 2): the accesses stay in the O2 .ll; --races finds none and the output is the O0 one.

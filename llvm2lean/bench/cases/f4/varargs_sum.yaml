@@ -1,0 +1,36 @@
+# F4 card, ported from corpus/stage2/src/varargs.c. `expected` written before any run.
+id: varargs_sum
+family: f4
+title: User-defined variadic functions (va_start, va_arg of int and double); tracks the variadic-definition hole
+aspects: [call.variadic, call.libc, fp.arith, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 15
+    stdout: "15 2.500000\n"
+    reason: |
+      LangRef defines the variable-argument area: llvm.va_start initialises the va_list so that the
+      next va_arg (or Clang's target lowering of it) yields the first variadic argument, in order
+      after that. sum = 15, avg = 2.5; printf prints "15 2.500000\n" and main returns 15 at every level.
+    cite: [LangRef c46feed:14381-14400, LangRef c46feed:14763-14790, C17 7.16.1.1 [recalled]]
+  c:
+    verdict: ret
+    value: 15
+    stdout: "15 2.500000\n"
+    reason: va_arg reads the promoted arguments in order; printf prints them.
+    cite: [C17 7.16.1.1 [recalled], C17 7.21.6.1p8 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Port of corpus/stage2/src/varargs.c (stored verdict: ours unsupported definition of a variadic
+  function at O0-O2, llubi unsupported llvm.va_start). Kept as the hole's tracker.
+  Hole convention (README, *Expected behaviour*): `ir` was `unsupported`, LLVM2Lean's
+  verdict rather than LangRef's; it now states LangRef's behaviour, ret 15 with that stdout. LLVM2Lean's
+  `unsupported` (Frontend/Elab/Func.lean:1545) is the hole
+  f4-hole-variadic-definition; once variadic definitions are supported the card agrees with no
+  edit.
+  Run (clang 23.1.5): ours
+  unsupported 'unsupported definition of a variadic function' at every level (the expected hole);
+  llubi unsupported llvm.va_start; native ret 15 (informative); sanitizers ret 15.

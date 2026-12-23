@@ -1,0 +1,40 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: ptr_cmp_objects
+family: f2
+title: Ordering and adjacency of pointers to two distinct stack objects (layout nondeterminism)
+aspects: [memory.provenance, memory.gep, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "before and adjacent are noinline and external, so the comparisons are not folded"}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: ""}
+      - {verdict: ret, value: 1, stdout: ""}
+      - {verdict: ret, value: 3, stdout: ""}
+    forbidden:
+      - {verdict: ret, value: 2}
+    reason: |
+      icmp on pointers compares their addresses as integers, and LangRef fixes no placement of
+      two allocas: b may lie below a (0), above and apart (1), or right after a, where
+      &a + 1 (an inbounds GEP to a's end, not poison) equals &b (3). 2 needs &a + 1 == &b with
+      &b <= &a, impossible.
+    cite: [LangRef c46feed:13857-13860, LangRef c46feed:12997-13010, LangRef c46feed:3786-3791]
+  c:
+    verdict: ub
+    reason: p < q on pointers to different objects is UB (p + 1 == q is defined and may be true).
+    cite: [C17 6.5.8p5 [recalled], C17 6.5.9p6 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  cmp_outcomes: for every layout oracle, main returns 0, 1 or 3. UBSan does not check
+  relational comparisons across objects [recalled], so its c verdict is expected missed.
+  Run (clang/llubi 23.1.5): ours ret
+  1 at every level under det and all 8 oracle seeds (layout_choices 8, never another layout);
+  llubi 1; native 0 at every level; asan 1, ubsan 3, msan 3. So natively all three allowed
+  outcomes occur, while LLVM2Lean's seeds never leave the bump-pointer layout: known gap
+  oracle-seed-layout-fixed (interpreter coverage, not the semantics: Layout.decode is complete,
+  LLVM2Lean/IR/Memory/Layout.lean:127). O2 IR: before keeps icmp ult ptr, adjacent getelementptr
+  inbounds nuw i8 +4 and icmp eq ptr.

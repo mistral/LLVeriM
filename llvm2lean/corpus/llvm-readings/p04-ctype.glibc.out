@@ -1,0 +1,120 @@
+== macro -129
+isalpha-macro(-129)=0
+== macro -128
+isalpha-macro(-128)=0
+== macro -2
+isalpha-macro(-2)=0
+== macro -1
+isalpha-macro(-1)=0
+== macro 65
+isalpha-macro(65)=1024
+== macro 200
+isalpha-macro(200)=0
+== macro 255
+isalpha-macro(255)=0
+== macro 256
+isalpha-macro(256)=0
+== macro 383
+isalpha-macro(383)=0
+== macro 384
+isalpha-macro(384)=0
+== macro 100000
+isalpha-macro(100000)=1024
+== macro 2000000000
+exit 139
+== func -129
+isalpha-func(-129)=0
+== func -128
+isalpha-func(-128)=0
+== func -2
+isalpha-func(-2)=0
+== func -1
+isalpha-func(-1)=0
+== func 65
+isalpha-func(65)=1024
+== func 200
+isalpha-func(200)=0
+== func 255
+isalpha-func(255)=0
+== func 256
+isalpha-func(256)=0
+== func 383
+isalpha-func(383)=0
+== func 384
+isalpha-func(384)=0
+== func 100000
+isalpha-func(100000)=1024
+== func 2000000000
+exit 139
+== tolower -129
+tolower-macro(-129)=-129
+== tolower -128
+tolower-macro(-128)=128
+== tolower -2
+tolower-macro(-2)=254
+== tolower -1
+tolower-macro(-1)=-1
+== tolower 65
+tolower-macro(65)=97
+== tolower 200
+tolower-macro(200)=200
+== tolower 255
+tolower-macro(255)=255
+== tolower 256
+tolower-macro(256)=256
+== tolower 383
+tolower-macro(383)=383
+== tolower 384
+tolower-macro(384)=384
+== tolower 100000
+tolower-macro(100000)=100000
+== tolower 2000000000
+tolower-macro(2000000000)=2000000000
+== tolowerf -129
+tolower-func(-129)=-129
+== tolowerf -128
+tolower-func(-128)=128
+== tolowerf -2
+tolower-func(-2)=254
+== tolowerf -1
+tolower-func(-1)=-1
+== tolowerf 65
+tolower-func(65)=97
+== tolowerf 200
+tolower-func(200)=200
+== tolowerf 255
+tolower-func(255)=255
+== tolowerf 256
+tolower-func(256)=256
+== tolowerf 383
+tolower-func(383)=383
+== tolowerf 384
+tolower-func(384)=384
+== tolowerf 100000
+tolower-func(100000)=100000
+== tolowerf 2000000000
+tolower-func(2000000000)=2000000000
+== upper -129
+isupper-macro(-129)=0
+== upper -128
+isupper-macro(-128)=0
+== upper -2
+isupper-macro(-2)=0
+== upper -1
+isupper-macro(-1)=0
+== upper 65
+isupper-macro(65)=256
+== upper 200
+isupper-macro(200)=0
+== upper 255
+isupper-macro(255)=0
+== upper 256
+isupper-macro(256)=0
+== upper 383
+isupper-macro(383)=0
+== upper 384
+isupper-macro(384)=0
+== upper 100000
+isupper-macro(100000)=0
+== upper 2000000000
+exit 139

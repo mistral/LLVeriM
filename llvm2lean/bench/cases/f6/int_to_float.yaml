@@ -1,0 +1,34 @@
+# F6 card. `expected` written from LangRef before any run.
+id: int_to_float
+family: f6
+title: Rounding of sitofp, uitofp and fptrunc, exact fpext, subnormal and overflow results (F6)
+aspects: [fp.convert, fp.arith, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "every conversion is in an external noinline function"}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "9.0072e+15 1128267776 0\n9.0072e+15 1128267776 2\n-9.0072e+15 3275751424 2\n1.84467e+19 1139802112 0\n1.67772e+07 1097859072 0\n0.1 1069128089 2684354560\n1.4013e-45 916455424 0\ninf 2146435072 0\n-0 2147483648 0\n"
+    reason: |
+      sitofp/uitofp round an inexact integer in the default mode (to nearest, ties to even):
+      2^53+1 -> 2^53, 2^53+3 -> 2^53+4, 2^64-1 -> 2^64, 2^24+1 -> 2^24 in float. fptrunc runs in the
+      default environment: 0.1 to the nearest float, 1e-45 to the subnormal 2^-149 (subnormals are
+      preserved), 1e39 overflows to +inf, -0.0 stays -0.0; fpext is exact. Values and bits
+      [run: Python, correctly rounded conversions].
+    cite: [LangRef c46feed:13469-13474, LangRef c46feed:13420-13425, LangRef c46feed:13254-13257, LangRef c46feed:4338-4343]
+  c:
+    verdict: ret
+    value: 0
+    stdout: "9.0072e+15 1128267776 0\n9.0072e+15 1128267776 2\n-9.0072e+15 3275751424 2\n1.84467e+19 1139802112 0\n1.67772e+07 1097859072 0\n0.1 1069128089 2684354560\n1.4013e-45 916455424 0\ninf 2146435072 0\n-0 2147483648 0\n"
+    reason: |
+      Integer to floating conversions round per the current rounding mode when inexact; a double
+      out of float's range converts to infinity under Annex F (UB without it, C17 6.3.1.5p1).
+    cite: [C17 6.3.1.4p2 [recalled], C17 6.3.1.5p1 [recalled], C17 F.4 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  UBSan's -fsanitize=undefined includes float-cast-overflow, which flags the out-of-range
+  double -> float conversion d2f(1e39) as C-level UB without Annex F [recalled]; if it reports,
+  that is the `c` entry's Annex F reading against UBSan's, not an LLVM2Lean matter.

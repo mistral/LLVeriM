@@ -1,0 +1,21 @@
+{
+ "why": "a record without stderr, outputs, inputs_used (an older interpreter): stderr is \"\"",
+ "native": {
+  "status": 0,
+  "stdout": "hi\n",
+  "stderr": ""
+ },
+ "ours": {
+  "file": "corpus/os-ub/older.O0.ll",
+  "mode": "det",
+  "verdict": "ret",
+  "value": 0,
+  "stdout": "hi\n",
+  "ub_message": null,
+  "detail": null,
+  "stage": "run"
+ },
+ "status": "ok",
+ "notes": 0,
+ "problems": 0
+}

@@ -1,0 +1,15 @@
+import LLVM2Lean.Tests.InterpCli.Oracle
+import LLVM2Lean.Tests.InterpCli.Stage
+import LLVM2Lean.Tests.InterpCli.Proof
+import LLVM2Lean.Tests.InterpCli.Pure
+import LLVM2Lean.Tests.InterpCli.Races
+import LLVM2Lean.Tests.InterpCli.SyncObjects
+import LLVM2Lean.Tests.InterpCli.AliasMd
+import LLVM2Lean.Tests.InterpCli.MpGuard
+import LLVM2Lean.Tests.InterpCli.Facts
+import LLVM2Lean.Tests.InterpCli.AllocVariant
+import LLVM2Lean.Tests.InterpCli.Io
+import LLVM2Lean.Tests.InterpCli.OsConfig
+import LLVM2Lean.Tests.InterpCli.OsReplay
+import LLVM2Lean.Tests.InterpCli.Posix
+import LLVM2Lean.Tests.InterpCli.OsUb

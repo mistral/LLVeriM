@@ -1,0 +1,41 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: spinlock_tas
+family: f8
+title: Test-and-test-and-set spinlock (acquire exchange, release unlock) protecting a plain counter
+aspects: [thread.create_join, atomics.rmw, atomics.relacq, race.plain, progress.mustprogress, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 4
+    races: none
+    reason: |
+      An exchange that reads 0 reads the last unlock store (release) or the initializer; atomic RMWs
+      read the write immediately before them in the modification order, so lock acquisitions
+      alternate and each acquire exchange synchronizes with the previous release: the critical
+      sections are ordered by happens-before, count = 4. The spin loop is a C11 loop with a non-constant condition, so Clang marks it
+      llvm.loop.mustprogress; the loop performs atomic loads (synchronization), which LangRef counts
+      as progress (LangRef c46feed:8785-8789), so no UB from it.
+    cite: [LangRef c46feed:4216-4227, LangRef c46feed:4255-4269, LangRef c46feed:12810, LangRef c46feed:8785-8789]
+  sc:
+    verdict: ret
+    value: 4
+    races: none
+    reason: Mutual exclusion in every interleaving.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: ret
+    value: 4
+    reason: Acquire exchange / release store form a correct lock in C11; no data race.
+    cite: [C17 7.17.7.3 [recalled], C17 5.1.2.4p11 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  New C program; precedents are research34/IDIOM+lockword (litmus) and LLVM2Lean/Tests/IR/Concurrency/Rmw.lean
+  (a hand-written mutex by RMWs).
+  Run: ret 4, no race, every schedule; Dartagnan PASS. The O2 IR keeps 8 atomic instructions (the behaviour under test survives).

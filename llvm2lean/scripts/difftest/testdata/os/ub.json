@@ -1,0 +1,24 @@
+{
+ "why": "UB is reported, not failed: the native run is no reference",
+ "native": {
+  "status": 0,
+  "stdout": "0\n",
+  "stderr": ""
+ },
+ "ours": {
+  "file": "corpus/os-ub/ub_read.O0.ll",
+  "mode": "det",
+  "verdict": "ub",
+  "value": null,
+  "stdout": "",
+  "ub_message": "load of an uninitialised byte",
+  "detail": null,
+  "stage": "run",
+  "stderr": "",
+  "outputs": {},
+  "inputs_used": {}
+ },
+ "status": "ub",
+ "notes": 1,
+ "problems": 0
+}

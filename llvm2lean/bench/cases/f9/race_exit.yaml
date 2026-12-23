@@ -1,0 +1,43 @@
+# F9 card. `expected` written from LangRef and C17 before any run.
+id: race_exit
+family: f9
+title: Mutant of race_after_join; main returns a value read before the join (racy undef as exit status)
+aspects: [thread.create_join, race.plain, race.rule, call.exit]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: undef
+    races: some
+    reason: |
+      main's load before the join races with the child's store on every execution, so it returns
+      undef, and main returns it: main's result has no noundef, so the exit status is any value and
+      nothing is UB.
+    cite: ["LangRef c46feed:4123-4136", "LangRef c46feed:4138-4146", "LangRef c46feed:4157-4159"]
+  sc:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 2}
+      - {verdict: ret, value: 42}
+    races: some
+    reason: main reads before or after the child's store.
+    cite: ["LangRef c46feed:4110-4117"]
+  c:
+    verdict: ub
+    reason: main's read and the child's write race.
+    cite: ["C17 5.1.2.4p35 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Second mutant of race_after_join (raj_racefree), and F9's probe of the known hole: under
+  --race-rule a poisoned exit status is unsupported (the hole
+  race-rule-poison-exit-unsupported, found on pilot/mp_rlx). The other F9 cards print
+  racy values instead (printf's noundef: UB), so they do not meet it.
+  Run 2: the plain modes return 2 or 42 (sc); --race-rule is unsupported ("the entry function
+  returned poison") at O0, O1, O2, O2nv: that hole, 4 mismatches of class hole.
+  Dartagnan ub (racy), TSan ub: the C race.
+  O2 check (run 2): the race survives in the O2 .ll: --races reports it and --race-rule gives unsupported at O2.

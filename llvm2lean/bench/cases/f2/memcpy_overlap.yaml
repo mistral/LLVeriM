@@ -1,0 +1,27 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: memcpy_overlap
+family: f2
+title: Mutant of memmove_overlap, llvm.memcpy of overlapping ranges
+aspects: [memory.intrinsic, memory.alias, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline}
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      llvm.memcpy's source and destination must be equal or non-overlapping; buf+1..buf+6 and
+      buf..buf+5 overlap and differ, so the call is UB.
+    cite: [LangRef c46feed:16700-16702]
+  c:
+    verdict: ub
+    reason: memcpy between overlapping objects.
+    cite: [C17 7.24.2.1p2 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  Mutant memcpy_overlap of card memmove_overlap. Native is informative (UB); ASan intercepts
+  memcpy and reports memcpy-param-overlap [recalled].
+  Run (clang/llubi 23.1.5): ours ub
+  'memcpy with overlapping ranges' at every level, llubi 'memcpy with overlapping source and
+  destination', asan memcpy-param-overlap; ubsan missed (not its check); native ret 177.

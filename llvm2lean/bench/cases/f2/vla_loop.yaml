@@ -1,0 +1,32 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: vla_loop
+family: f2
+title: A variable-length array per loop iteration (llvm.stacksave and llvm.stackrestore)
+aspects: [memory.stack, loop.nested, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "tri is noinline and external"}
+expected:
+  ir:
+    verdict: ret
+    value: 56
+    stdout: ""
+    reason: |
+      Each iteration allocates k ints with a dynamic alloca between a stacksave and a
+      stackrestore, fills 1..k and adds them: sum of k(k+1)/2 for k = 1..6 is 56. The restore
+      frees the iteration's alloca, so the stack holds one VLA at a time.
+    cite: [LangRef c46feed:15548-15562, LangRef c46feed:12318-12323]
+  c:
+    verdict: ret
+    value: 56
+    reason: A VLA's lifetime ends at the end of its block, each iteration.
+    cite: [C17 6.2.4p7 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  No C VLA in any corpus; llubi cannot run stacksave (expected skip), so native and
+  ASan are the oracles.
+  Run (clang/llubi 23.1.5): ours ret
+  56 at O0, O1, O2nv; O2 unsupported (vector hole: the fill loop vectorised). llubi skips every
+  level (no llvm.stacksave); native and the sanitizers ret 56. stacksave/stackrestore survive at
+  every level, O2 included.

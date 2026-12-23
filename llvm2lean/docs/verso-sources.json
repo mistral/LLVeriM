@@ -1,0 +1,8 @@
+{"version": 0,
+ "sources": {
+   "fvm": {
+     "root": "/fvm/",
+     "shortName": "FVM",
+     "longName": "FVM manual",
+     "updateFrequency": "always",
+     "sources": [{"local": "../../fvm/docs/_out/html-multi/xref.json"}]}}}

@@ -1,0 +1,33 @@
+# F4 card. `expected` written before any run.
+id: cpp_exc_rethrow
+family: f4
+title: A handler modifies the caught exception and rethrows it (throw;, __cxa_rethrow)
+aspects: [cxx.exceptions, call.direct]
+levels: [O0, O1, O2, O2nv]
+cflags: [-fexceptions, -fcxx-exceptions]
+inputs: {mechanism: noinline, note: "thrower and relay are noinline and external"}
+expected:
+  ir:
+    verdict: ret
+    value: 10
+    stdout: "5\n"
+    reason: |
+      relay catches Err{4} by reference, increments it to 5 and rethrows the same object
+      (__cxa_rethrow); main's handler prints 5 and returns 10.
+    cite: [LangRef c46feed:10729-10741, LangRef c46feed:14439-14466, "[except.throw]p9 [recalled]"]
+  c:
+    verdict: ret
+    value: 10
+    stdout: "5\n"
+    reason: "throw; rethrows the currently handled exception object, not a copy."
+    cite: ["[except.throw]p9 [recalled]"]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  A gap of the earlier tests (rethrow). Eh.lean:194 and :415 name rethrow cases as unsupported [read]: a hole
+  is possible; the run says which.
+  Run (clang 23.1.5): ours
+  unsupported '__cxa_rethrow' at every level (IR/Sem/Eh.lean:415; rethrow is not modelled,
+  docs: calls, "The C++ exception runtime"); native ret 10 with stdout 5; llubi skip; asan/ubsan
+  ret 10.

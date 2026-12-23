@@ -1,0 +1,32 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: create_join
+family: f7
+title: Smallest threaded program: a worker writes a global, main joins and returns it (port)
+aspects: [thread.create_join, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 42
+    stdout: "g = 42\n"
+    races: none
+    reason: |
+      pthread_create synchronises with the worker's start and the worker's end with pthread_join's
+      return (platform synchronizes-with edges, LangRef's happens-before), so the store g = 42 happens
+      before main's load, which then sees only it (the initializer's write happens before the store):
+      no race, main prints and returns 42.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "[posix] pthread_create and pthread_join: creation and join synchronise (POSIX.1-2017 4.12 Memory Synchronization) [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Port of LLVM2Lean/Tests/IR/Concurrency/threads/src/create_join.c (only the include changed).
+  LLVM2Lean/Tests/IR/Concurrency/EndToEnd.lean pins the chain to Module.SafeThreads for create_join.O0.ll
+  with named links; cj_safe is that chain closed, at O0nfl (no llvm.loop.mustprogress: there is no
+  loop here, so O0 and O0nfl should coincide).
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 42; race rule O0,O0nfl,O1,O2,O2nv ret 42; native ret 42; tsan ret 42. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.

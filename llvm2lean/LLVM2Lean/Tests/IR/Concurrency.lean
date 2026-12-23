@@ -1,0 +1,33 @@
+import LLVM2Lean.Tests.IR.Concurrency.Label
+import LLVM2Lean.Tests.IR.Concurrency.Thread
+import LLVM2Lean.Tests.IR.Concurrency.ThreadSingle
+import LLVM2Lean.Tests.IR.Concurrency.ThreadLogic
+import LLVM2Lean.Tests.IR.Concurrency.ThreadSync
+import LLVM2Lean.Tests.IR.Concurrency.SyncObjects
+import LLVM2Lean.Tests.IR.Concurrency.SyncRegistry
+import LLVM2Lean.Tests.IR.Concurrency.Rmw
+import LLVM2Lean.Tests.IR.Concurrency.xthread.Pinned
+import LLVM2Lean.Tests.IR.Concurrency.Shared
+import LLVM2Lean.Tests.IR.Concurrency.LogHeap
+import LLVM2Lean.Tests.IR.Concurrency.Launch
+import LLVM2Lean.Tests.IR.Concurrency.Launch.Barrier
+import LLVM2Lean.Tests.IR.Concurrency.Launch.Rule
+import LLVM2Lean.Tests.IR.Concurrency.Launch.Uniform
+import LLVM2Lean.Tests.IR.Concurrency.Launch.Frame
+import LLVM2Lean.Tests.IR.Concurrency.Launch.K03
+import LLVM2Lean.Tests.IR.Concurrency.Launch.Calls
+import LLVM2Lean.Tests.IR.Concurrency.Bind
+import LLVM2Lean.Tests.IR.Concurrency.Races
+import LLVM2Lean.Tests.IR.Concurrency.RuleReadings
+import LLVM2Lean.Tests.IR.Concurrency.Registry
+import LLVM2Lean.Tests.IR.Concurrency.MutexN
+import LLVM2Lean.Tests.IR.Concurrency.Ticks
+import LLVM2Lean.Tests.IR.Concurrency.LogicRace
+import LLVM2Lean.Tests.IR.Concurrency.EndToEnd
+import LLVM2Lean.Tests.IR.Concurrency.EndToEndLinks
+import LLVM2Lean.Tests.IR.Concurrency.EndToEndLinked
+import LLVM2Lean.Tests.IR.Concurrency.ErrnoThreads
+import LLVM2Lean.Tests.IR.Concurrency.SigState
+import LLVM2Lean.Tests.IR.Concurrency.SingleThreaded
+
+/-! # Tests of the LLVM instance over the concurrency layer (`LLVM2Lean/IR/Concurrency/`) -/

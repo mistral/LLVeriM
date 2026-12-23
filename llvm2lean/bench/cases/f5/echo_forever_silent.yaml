@@ -1,0 +1,21 @@
+# F5 mutant card of echo_forever. `expected` written before any run.
+id: echo_forever_silent
+family: f5
+title: "Mutant of echo_forever: the endless loop prints nothing, a silent divergence C allows"
+aspects: [progress.divergence, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: diverges
+    reason: "main prints '>' and loops forever; neither main (C) nor the condition-less loop owes progress, so the silent loop is defined."
+    cite: [LangRef c46feed:2960-2973, LangRef c46feed:8783-8789]
+  c:
+    verdict: diverges
+    reason: "No controlling expression: the loop may not be assumed to terminate."
+    cite: [C17 6.8.5p6 [recalled]]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: "Mutant of echo_forever. At O0 i grows, so no configuration repeats; at O2 the loop is expected to be a bare self-loop."

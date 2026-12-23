@@ -1,0 +1,26 @@
+# F5 card, port of corpus/stage2/src/collatz.c. `expected` written before any run.
+id: collatz
+family: f5
+title: "Collatz step counts for n < 3000: partial correctness, termination for these inputs by execution"
+aspects: [progress.termination, loop.search, loop.nested, call.libc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 88
+    stdout: "2919 216\n"
+    reason: |
+      For 1 <= n < 3000 the longest trajectory is n = 2919 with 216 steps (computed independently in
+      Python); 216 & 0x7f = 88. 3n + 1 stays far below 2^64. Every loop terminates for these inputs, so
+      the C11 loops' llvm.loop.mustprogress owes nothing.
+    cite: [LangRef c46feed:8783-8789]
+modes:
+  det: true
+fuel: 20000000
+timeout: 300
+oracles: [native, llubi, ubsan]
+notes: |
+  Port of corpus/stage2/src/collatz.c (stored expectation: ret 88 at O0-O2). Inputs are
+  constants: the static steps() is inlined, and the run is the termination evidence for these inputs
+  (collatz_runs: by execution). collatz_partial: if steps(n) returns s, then s iterations of the map
+  reach 1. About 3 * 10^5 iterations: fuel raised to 2 * 10^7.

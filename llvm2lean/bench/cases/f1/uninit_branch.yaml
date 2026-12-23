@@ -1,0 +1,40 @@
+# F1 card. `expected` written from LangRef and C17 before any run.
+id: uninit_branch
+family: f1
+title: Branch on an uninitialised local that mem2reg folds to its one store (no undef left in the IR)
+aspects: [int.undef, int.poison, memory.uninit, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main calls the external noinline pick with 1 then 0
+expected:
+  ir:
+    verdict: ret
+    value: 2
+    reason: |
+      Every level, as compiled: mem2reg (-O0) and the optimiser (-O1/-O2) replace the read of the
+      never-stored x on the c == 0 path by the single stored value 7, which LangRef allows (an
+      undefined value may be any value), so the IR branches on `icmp sgt i32 7, 3`
+      (ll/uninit_branch.O0.ll) and pick returns 1 for every c; main returns 1 + 1.
+    cite: [LangRef c46feed:12320-12322, LangRef c46feed:5376-5378]
+  c:
+    verdict: ub
+    reason: x has automatic storage, its address is never taken, and it is read uninitialised.
+    cite: [C17 6.3.2.1p2 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, ubsan, msan]
+notes: |
+  Probe of the readings of undef and of uninitialised memory as poison (allowlist rule 1,
+  corpus/allowlist.txt; docs: readings of LangRef, "undef read as poison"; readings of LangRef,
+  "Uninitialised memory reads as poison"). Port of corpus/stage2/src/ub_uninit_branch.c's aspect
+  (volatile there) as a new program. A branch is UB on undef and on poison alike, so this card was
+  meant as the control for uninit_mask. Changed after a run: the card first expected `ub` at -O0 (a
+  branch on undef or poison, LangRef c46feed:10593-10594, :5505) and `ret 2` above. The -O0 IR has
+  no undef: mem2reg's single-store rewrite already used 7 for the unwritten path
+  (ll/uninit_branch.O0.ll: `%cmp = icmp sgt i32 7, 3`) [run], so LangRef gives `ret 2` and every run
+  (ours, llubi, native) returns 2. The C-level UB stays (ubsan and msan miss it: no load is left).
+  Uninitialised SSA values do not survive Clang 23.1.5's -O0 pipeline in this shape, nor with two
+  stores (uninit_phi); the probe of the uninitialised-memory deviation moved to uninit_outparam and
+  uninit_outparam_branch, where x's address escapes and the load stays [run].

@@ -1,0 +1,23 @@
+{"file": "corpus/fixture/freeze_sampled.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/freeze_sampled.ll", "mode": "seed:0", "verdict": "ret", "value": 6, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/freeze_sampled.ll", "mode": "seed:1", "verdict": "ret", "value": 9, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/freeze_listed.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/freeze_listed.ll", "mode": "seed:0", "verdict": "ret", "value": 7, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/freeze_nochoice.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/freeze_nochoice.ll", "mode": "seed:0", "verdict": "ret", "value": 7, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/freeze_none.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/freeze_none.ll", "mode": "seed:0", "verdict": "ret", "value": 7, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/seed_ub.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/seed_ub.ll", "mode": "seed:0", "verdict": "ub", "value": null, "stdout": "", "ub_message": "Branch on poison condition."}
+{"file": "corpus/fixture/seed_ub_none.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/seed_ub_none.ll", "mode": "seed:0", "verdict": "ub", "value": null, "stdout": "", "ub_message": "Branch on poison condition."}
+{"file": "corpus/fixture/seed_uninit.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/seed_uninit.ll", "mode": "seed:0", "verdict": "ret", "value": 62, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/seed_dup.ll", "mode": "det", "verdict": "ret", "value": 3, "stdout": "x\n", "ub_message": null}
+{"file": "corpus/fixture/seed_dup.ll", "mode": "seed:0", "verdict": "ret", "value": 3, "stdout": "x\n", "ub_message": null}
+{"file": "corpus/fixture/stack.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/oom.ll", "mode": "det", "verdict": "timeout", "value": null, "stdout": "", "ub_message": null, "limit": "max-mem", "detail": "Insufficient heap space."}
+{"file": "corpus/fixture/kind_mismatch.ll", "mode": "det", "verdict": "ub", "value": null, "stdout": "", "ub_message": "Division by zero."}
+{"file": "corpus/fixture/oseed_crash.ll", "mode": "det", "verdict": "ret", "value": 1, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/det_strict.ll", "mode": "det", "verdict": "ret", "value": 5, "stdout": "", "ub_message": null}
+{"file": "corpus/fixture/outcome_crash.ll", "mode": "det", "verdict": "ret", "value": 2, "stdout": "", "ub_message": null}

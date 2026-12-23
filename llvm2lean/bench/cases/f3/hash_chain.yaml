@@ -1,0 +1,31 @@
+# F3 card. `expected` written from LangRef and C17 before any run.
+id: hash_chain
+family: f3
+title: Int-to-int map with 4 chained buckets, put, update, get, delete (head and middle), clear
+aspects: [heap.malloc, heap.free, heap.struct, heap.null, loop.search, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: map_put, map_get, map_del and map_clear are external and noinline; the map is a local of main passed by address.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 12, stdout: "0 1 0 1 555 -1 0 110 10\n"}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      Keys 0..11 map to 10k, three per bucket (bucket 0 holds 8 -> 4 -> 0). put(5, 555) updates (0);
+      del(4) unlinks the middle node (1), again finds nothing (0); del(8) unlinks the head (1); then
+      get 5 = 555, 4 = -1 (default), 0 = 0, 11 = 110; size 10. Each unlink reads the node's next
+      before freeing it, and clear reads next before each free. main returns 10 + 1 + 1.
+    cite: [LangRef c46feed:2134, LangRef c46feed:3819-3824, LangRef c46feed:3838-3850]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+  env_seeds: [1]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  New program. map_refines: after each operation the buckets represent a finite
+  map (a list of key/value pairs per bucket, keys distinct, each key in bucket k % 4) and get/put/del
+  act as Finmap lookup/insert/erase.
+  Run (clang/llubi 23.1.5): ours ret 12 at every level and mode; native, llubi ret 12; ASan, UBSan, MSan ret 12. Agreement ok.

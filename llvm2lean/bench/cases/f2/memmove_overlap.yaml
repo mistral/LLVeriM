@@ -1,0 +1,34 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: memmove_overlap
+family: f2
+title: An overlapping llvm.memmove inside one buffer (defined)
+aspects: [memory.intrinsic, memory.alias, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "shift is noinline and external; main passes buf + 1, buf, 6"}
+expected:
+  ir:
+    verdict: ret
+    value: 177
+    stdout: ""
+    reason: |
+      llvm.memmove allows overlapping ranges; it moves buf[0..5] to buf[1..6], giving
+      1 1 2 3 4 5 6 8, and sum (i+1)*buf[i] = 177.
+    cite: [LangRef c46feed:16783-16786]
+  c:
+    verdict: ret
+    value: 177
+    reason: memmove copies as if through a temporary array.
+    cite: [C17 7.24.2.2p2 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+proofs:
+  - {id: shift_safe, kind: ub-free, level: O1, priority: P1, status: proved, file: LLVM2Lean/Tests/CaseStudies/F2/Memmove.lean}
+mutants:
+  - id: memcpy_overlap
+    change: "__builtin_memcpy instead of __builtin_memmove (src/memcpy_overlap.c; card memcpy_overlap)"
+    effect: "shift_safe fails for overlapping d, s (llvm.memcpy needs equal or disjoint ranges); the run reports UB"
+notes: |
+  Run (clang/llubi 23.1.5): ours ret
+  177 at every level and seed, as all oracles. O2 IR: shift keeps llvm.memmove with unknown n.

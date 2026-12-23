@@ -1,0 +1,92 @@
+# Reviewed differences between llubi and our semantics (docs: fidelity, "The reviewed allowlist").
+# compare.py consults every rule but 3 and 8 only where llubi returns a value and our semantics has
+# only UB (or a poison return), rule 3 (layout-dependent values) only when both sides return a
+# value, and rule 8 (the oracle is stricter than LangRef) only when llubi reports UB and we have
+# none.
+#
+# Format: ID | FILE_GLOB | REGEX | reason
+#   FILE_GLOB  fnmatch over the record's file path (as given, or from its last `corpus/` on)
+#   REGEX      searched in our ub_message(s) and detail; ".*" matches any
+#   A rule 8 differs: FILE_GLOB is one exact path (no glob), and REGEX, anchored at both ends,
+#   matches llubi's ub_message (compare.py refuses any other rule 8).
+# Add per-file rules under an existing ID when the interpreter cannot name the cause.
+# A per-file rule keyed on the file's current message (anchored) matches nothing once that message
+# changes (`allowlist_unused`), which sends it back to review; a `.*` rule matches any message.
+
+# 1. Uninitialised memory. For us it is poison; llubi reads a concrete value (0 under
+#    --deterministic, random bytes under --seed). A branch on it, or a poison return derived
+#    from it, is UB or poison only for us. Same rule as VeIR's LLUBI_CHECK.
+#    Our interpreter tags only C-string reads with "uninit" (Sem/Libc.lean); a branch on an
+#    uninitialised load reports "br on poison", so such files need the per-file rules below. No
+#    difference of stages S0-S2 carries the tag, so no rule matches it: a file that does gets a
+#    per-file rule here.
+# The files below read uninitialised memory or `undef` (poison for
+# us; docs: readings of LangRef, "Uninitialised memory reads as poison"; readings of LangRef, "undef
+# read as poison"); llubi --deterministic reads 0.
+1 | corpus/stage0/fidelity/undef.ll | .* | `add undef, 0`: undef is poison for us
+1 | corpus/stage0/fidelity/uninit.ll | .* | load from an uninitialised alloca
+1 | corpus/stage2/ll/ub_uninit_heap.O*.ll | .* | load from uninitialised malloc'd memory (the program's intended UB)
+1 | corpus/stage2/ll/ub_use_after_free.O2.ll | .* | Clang folded the use-after-free into `printf(..., i32 noundef undef)`
+1 | corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r1.ll | .* | the pointer comes from uninitialised memory: poison for us, null for llubi
+1 | corpus/stage0/provenance/llubi_attribute_dereferenceable_ub_nullary_provenance.r1.ll | .* | the same file re-targeted to x86-64 Linux: the pointer comes from uninitialised memory, poison for us, null for llubi
+# Under the reading of uninitialised memory as poison (docs: readings of LangRef, "Uninitialised
+# memory reads as poison"): the program reads an uninitialised stack array at an index a volatile
+# load reads (docs: memory, "Volatile accesses").
+1 | corpus/stage2/ll/ub_uninit_branch.O*.ll | ^argument 1 violates noundef$ | an uninitialised stack array element, defined in C17 and LangRef (undef); poison for us (docs: readings of LangRef, "undef read as poison"), and the poison reaches `printf`'s `noundef` argument
+
+# 2. No provenance from integers (docs: readings of LangRef, "No provenance from integers"). An
+# access through a pointer without provenance at a
+#    nonzero address, and a `gep inbounds` off one, are `unsupported` for us (docs: pointers,
+# "Accesses through an address without provenance"), not compared, unless the address alone decides
+# the answer or the `inttoptr`
+#    resolved the block it came from (`PPtr.resolveR`), which then decides it. A load of a pointer
+#    whose bytes mix the fragments of a pointer with other bytes gives such a pointer, at the
+#    address the bits spell (`loadBytesBy`); as a leaf of an aggregate or a vector, or from a
+#    fragment of a parameter's pointer, it is `unsupported` (`Fixed.loadRefusal`). No file of
+#    stages S0-S2 needs a rule here.
+
+# 3. Layout-dependent values (docs: pointers, "Block addresses as internal choices"). Addresses
+# are an internal choice: llubi's bump
+#    allocator and our all-zero oracle pick different admissible layouts, so a value computed from
+#    an address differs. compare.py applies this rule only when both sides return a value.
+#    llubi's address is admissible under our semantics.
+3 | corpus/stage0/fidelity/ptraddr.ll | .* | returns an alloca's address: llubi's (8) is admissible; the all-zero oracle picks another (48)
+
+# 5. The entry function's own return attributes (an oracle gap; we follow LangRef). llubi checks a
+#    callee's return attributes in its caller, so never those of the function it starts (`define
+#    noundef range(i32 0, 4) i32 @main() { ret i32 7 }` exits 7); we check every function's at its
+#    `ret` (LangRef "Parameter Attributes": out of `range` is poison, which `noundef` makes UB).
+#    Test pair: LLVM2Lean/Tests/IR/Sem/Pairs/ret_main.*.ll. No file of stages S0-S2 needs a rule
+#    here; a file that does gets a per-file rule, keyed on our message, which names the function
+#    (`^return value of @main violates`; Sem/Step.lean, `fnStep`). Without `noundef` our `main`
+#    returns poison, which has no message: the rule then matches `.*`.
+
+# 7. C-library UB that llubi does not check (an oracle gap; we follow the C standard). Our libc
+#    built-ins check their preconditions (Sem/Libc.lean); llubi's printf, for one, reads an
+#    argument of the wrong type and prints its low bits. C11 7.21.6.1p9: "If any argument is not
+#    the correct type for the corresponding conversion specification, the behavior is undefined."
+#    Keyed on our message, which names the cause. Found on LLVM's test-suite program
+#    2006-12-11-LoadConstants.O[012] (`%08x` given an `unsigned long`). No file of stages S0-S2
+#    needs it.
+
+# 8. The oracle is stricter than LangRef (a reviewed reading; we follow LangRef). llubi reports UB
+#    on a run that LangRef defines, and we have no UB: without this rule the row is `critical`.
+#    One rule per file, naming the file exactly, keyed on llubi's own message (anchored), so that
+#    a changed llubi message makes the rule match nothing (`allowlist_unused`) and sends the row
+#    back to review; each reason cites the LangRef line that defines the run.
+#    A load from a stack object outside its lifetime: "loading from a stack object outside its
+#    lifetime is not undefined behavior and returns a poison value instead" (LangRef
+#    c46feed:3830-3831). A frame's pop ends its blocks (dead, not freed), so a load through a
+#    pointer to a returned function's `alloca` reads poison; llubi makes any access to the popped
+#    object UB.
+8 | corpus/stage1/expanded/loadstore_uaf.r1.ll | ^Try to access a dead memory object at address 0x[0-9A-Fa-f]+\.$ | LangRef c46feed:3830-3831: the load from the returned callee's dead alloca reads poison, which main never uses: defined (dead-stack reading); llubi makes it UB
+
+# 9. Readings that follow LLVM (docs: readings of LangRef, "Readings checked against LLVM's
+# optimiser"). Where LangRef gives a violated
+#    claim no consequence but LLVM's last release (23.1.6) exploits it, we answer UB, citing the
+#    pass; llubi does not model the claim and runs the program. One rule per file, keyed on our
+#    message (anchored), so that a changed message sends the row back to review.
+9 | corpus/stage0/coverage/returned_mismatch.ll | ^returned: the result is not the argument \(LLVM replaces the call's result by it\)$ | InstCombine replaces the call's result by its `returned` argument; llubi ignores the attribute
+9 | corpus/stage0/coverage/nofree_fn_free.ll | ^nofree: a function frees memory that existed when it was called \(LLVM reads such memory as never freed\)$ | Value::canBeFreed reads an argument of a nofree function as never freed (SimplifyCFG hoists the load); llubi does not model a function's nofree
+9 | corpus/stage0/coverage/memnone_read.ll | ^memory\(\.\.\.\): the function reads memory its memory\(\.\.\.\) gives the right none \(LLVM reads such a function as reading nothing\)$ | EarlyCSE merges two calls of a memory(none) function across a store; llubi does not model memory(...)
+9 | corpus/stage0/coverage/norecurse_cycle.ll | ^norecurse: rec is on a cycle of the call graph \(LLVM localises its globals\)$ | GlobalOpt makes the global a local of the norecurse function; llubi does not model norecurse

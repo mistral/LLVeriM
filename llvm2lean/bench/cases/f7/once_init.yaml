@@ -1,0 +1,29 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: once_init
+family: f7
+title: Three threads call pthread_once on one control: init runs once
+aspects: [thread.once, thread.create_join]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 1
+    races: none
+    reason: |
+      POSIX: init runs exactly once and every pthread_once call returns after it completed (and
+      synchronises with it), so inits = 1 and main returns 1. LLVM2Lean: pthread_once is unsupported
+      (ThreadLib.lean:73): a hole.
+    cite: ["[posix] pthread_once: the first call runs init and the others wait for it and none runs it again [recalled]", "[posix] pthread_once [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  New program. Counts the hole.
+  Convention: expected.ir states LangRef's and the library's behaviour, never
+  LLVM2Lean's hole; the first run's card had ir: unsupported, changed before any judgement was used.
+  LLVM2Lean's unsupported shows as a hole mismatch whose agreement names the known gap.
+  Run: run.py agreement mismatch: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv unsupported; race rule O0,O0nfl,O1,O2,O2nv unsupported; native ret 1; tsan ret 1. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.

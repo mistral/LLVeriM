@@ -1,0 +1,38 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: dcl_singleton
+family: f8
+title: Double-checked locking with an acquire fast-path load and a release publication under a mutex
+aspects: [thread.create_join, thread.mutex, atomics.relacq, heap.malloc, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 84
+    races: none
+    reason: |
+      A fast-path acquire load that reads the pointer reads the release store, sequenced after the
+      plain v = 42, so the store happens before the read of v; the slow path is ordered by the
+      mutex (lock/unlock synchronize). Exactly one object is created; both threads read 42.
+    cite: [LangRef c46feed:4110-4118, LangRef c46feed:4255-4269]
+  sc:
+    verdict: ret
+    value: 84
+    races: none
+    reason: Same in every interleaving.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: ret
+    value: 84
+    reason: Correct C11 double-checked locking; no data race.
+    cite: [C17 5.1.2.4p11 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  New C program (static_init.cpp covers the compiler's guard, F4/F7). The mutex is a zeroed glibc
+  pthread_mutex_t, as LLVM2Lean/Tests/IR/Concurrency/threads/threads.h.
+  Run: ret 84, no race; Dartagnan PASS. The O2 IR keeps 6 atomic instructions (the behaviour under test survives).

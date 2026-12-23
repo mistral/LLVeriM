@@ -1,0 +1,49 @@
+# F9 card. `expected` written from LangRef and C17 before any run.
+id: free_race
+family: f9
+title: main frees a heap int that a thread reads, without waiting for the thread
+aspects: [thread.create_join, heap.malloc, heap.free, heap.uaf, race.free, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "42\n"}
+      - {verdict: ub}
+    reason: |
+      The store of 42 happens before the thread's load (create). LangRef's race rule speaks of reads
+      and writes, not of deallocation; the object's lifetime decides: a load after the free accesses
+      an object that is not alive (UB), a load before it reads 42, and both orders are possible.
+      nofree's wording treats a free as ordered by happens-before like an access.
+    cite: ["LangRef c46feed:3819-3821", "LangRef c46feed:2436-2442", "LangRef c46feed:4110-4117", "LangRef c46feed:4160-4161"]
+  sc:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "42\n"}
+      - {verdict: ub}
+    reason: The thread's load runs before or after main's free.
+    cite: ["LangRef c46feed:3819-3821"]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "42\n"}
+      - {verdict: ub}
+    reason: |
+      A read after the free reads an object whose lifetime ended (UB). free counts as an access to the
+      object for data races, so C likely makes every execution UB; listed as outcomes because that
+      reading is recalled, not checked.
+    cite: ["C17 6.2.4p2 [recalled]", "C17 7.22.3p2 [recalled]", "C17 5.1.2.4p35 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  races: true
+  race_rule: true
+oracles: [native, tsan, asan, genmc, dartagnan]
+notes: |
+  Mutant free_race of card free_after_join (faj_ubfree). New program (no program before it;
+  FVM's FVM/Tests/Memory/Binding/DRF/FreeRead.lean is about counters). The allocator's synchronization:
+  whether --races counts the free as a write against the thread's read is recorded after the run.
+  Run 1: sched 2 of 17 schedules ub (use after free, det among them), 15 ret 42; race_rule (det
+  schedule) ub use after free with no read poisoned: the free is not taken as a racing write.
+  Dartagnan (program_spec,cat_spec) reports safe: it checks no use after free (oracle limit).
+  O2 check (run 2): O2 keeps the behaviour: 2 of 17 schedules ub (use after free), 15 ret 42, as at O0.

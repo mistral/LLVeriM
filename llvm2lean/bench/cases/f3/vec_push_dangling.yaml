@@ -1,0 +1,36 @@
+# F3 mutant card of vec_push. `expected` written before any run.
+id: vec_push_dangling
+family: f3
+title: Mutant of vec_push, reads the first data block after realloc invalidated it
+aspects: [heap.realloc, heap.uaf, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: run is external and noinline; the stale pointer is a local of run.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: 255, stdout: "-1\n"}
+    reason: |
+      first points into the capacity-1 block; the second push's realloc invalidates it "even if the
+      function returns the same address", so first[0] accesses a dead object: UB whether or not the
+      block moved. If a realloc fails first, run returns -1 before the read.
+    cite: [LangRef c46feed:2135-2139, LangRef c46feed:3802-3807, LangRef c46feed:3819-3824]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: 255, stdout: "-1\n"}
+    reason: realloc deallocates the old object; a pointer to it is indeterminate.
+    cite: [C17 7.22.3.5p2 [recalled], C17 6.2.4p2 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, asan]
+notes: |
+  Mutant vec_push_dangling of card vec_push (src/vec_push_dangling.c includes vec_push.c with
+  MUTANT_DANGLING). glibc may grow 4 -> 8 bytes in place, so native reads a plausible 0 [recalled];
+  ASan should report heap-use-after-free.
+  Run (clang/llubi 23.1.5): ours ub at O0, O1, O2nv (realloc invalidated the old block even where glibc kept it: native ret 45, the same value as the base program); O2 unsupported (vector-int-arith-hole). ASan ub. llubi not listed (no realloc).

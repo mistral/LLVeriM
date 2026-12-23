@@ -1,0 +1,6 @@
+memcmp diff@0        runs=248 faults=149 first_fault_k=1 n=2
+memcmp diff@last     runs=248 faults=242 first_fault_k=1 n=2
+strncmp diff@0       runs=248 faults=0 first_fault_k=-1 n=0
+strncmp NUL@last     runs=248 faults=0 first_fault_k=-1 n=0
+memchr match@last    runs=248 faults=0 first_fault_k=-1 n=0
+strnlen NUL@last     runs=248 faults=0 first_fault_k=-1 n=0

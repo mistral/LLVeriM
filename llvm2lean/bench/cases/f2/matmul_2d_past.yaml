@@ -1,0 +1,28 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: matmul_2d_past
+family: f2
+title: Mutant of matmul_2d, a[1][3] is one past the end of the whole array
+aspects: [memory.bounds, memory.gep, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline}
+expected:
+  ir:
+    verdict: ub
+    ub_kind: bounds
+    reason: |
+      a[1][3] is offset 24 of the 24-byte object: the inbounds GEP is still in bounds (to the
+      end), but the load at that address is outside a's range, UB.
+    cite: [LangRef c46feed:3838-3840, LangRef c46feed:3786-3791, LangRef c46feed:12997-13010]
+  c:
+    verdict: ub
+    reason: a[1][3] is past the end of both the row and the array.
+    cite: [C17 6.5.6p8 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  Mutant matmul_2d_past of card matmul_2d. Native is informative (UB).
+  Run (clang/llubi 23.1.5): ours ub
+  out-of-bounds access at every level; llubi out of bounds (0x28 against 0x10 size 24); asan
+  global-buffer-overflow (a is a constant global in the sanitized O1 build [inferred]); ubsan
+  index 3 out of bounds; native ret 88.

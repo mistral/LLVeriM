@@ -1,0 +1,21 @@
+# F5 card. `expected` written from LangRef and C17 before any run.
+id: count_down
+family: f5
+title: "count_down: a counted loop with the measure n (the simplest termination proof)"
+aspects: [progress.termination, loop.counted, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "count_down(argc + 9): n = 10 is opaque to the external noinline function"}
+expected:
+  ir:
+    verdict: ret
+    value: 20
+    stdout: ""
+    reason: |
+      n = 10 decreases by 1 to 0 (unsigned, no overflow), steps grows by 2 each time: 20. The loop's
+      llvm.loop.mustprogress (C11) owes nothing since the loop terminates.
+    cite: [LangRef c46feed:8783-8789]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: "Total correctness: count_down(n) = 2n for every n, measure n (LoopTotal.lean, B2 template)."

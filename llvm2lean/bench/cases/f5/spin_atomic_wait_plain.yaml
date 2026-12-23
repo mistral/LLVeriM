@@ -1,0 +1,58 @@
+# F5 mutant card of spin_atomic_wait. `expected` written before any run.
+id: spin_atomic_wait_plain
+family: f5
+title: "Mutant of spin_atomic_wait: the spin reads the flag with a plain load (a race, a silent spin)"
+aspects: [progress.mustprogress, thread.create_join, race.atomic_plain, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    races: some
+    outcomes:
+      - {verdict: ret, value: 42}
+      - {verdict: ret, value: undef}
+      - {verdict: ub}
+    reason: |
+      main's plain load of flag races with the worker's atomic store (not both atomic, no
+      happens-before): a racing read returns undef. If it reads nonzero main leaves and its data load
+      may race with data = 42 (undef result) or follow it (42); while it reads 0 the loop is silent (plain
+      loads are not synchronization), so in a mustprogress function a never-ending spin is UB.
+    cite: [LangRef c46feed:4138-4168, LangRef c46feed:2960-2970]
+  sc:
+    verdict: outcomes
+    races: some
+    outcomes:
+      - {verdict: ret, value: 42}
+      - {verdict: ret, value: 0}
+      - {verdict: ub}
+    reason: |
+      Without the race rule main reads 0 until the store and then 42; a schedule that runs main forever
+      before the worker spins silently in a mustprogress function: UB. At O1, O2 and O2nv the IR has no
+      wait at all (the side-effect-free loop of mustprogress main is removed, LangRef 2966-2968): main
+      loads data right after pthread_create, so an SC schedule that runs main first returns 0. Value 0
+      added after reading the O1 IR; it is one of the source's racy outcomes too.
+    cite: [LangRef c46feed:2960-2970]
+  c:
+    verdict: ub
+    reason: "A data race on flag (plain read, atomic write, no happens-before) is UB."
+    cite: ["[intro.races] [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+fuel: 100000
+timeout: 40
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant of spin_atomic_wait (breaks saw_safe and saw_no_mp_viol). At O1, O2, O2nv the wait is
+  gone from the IR: det and sched:3 return 0, allowed. Dartagnan: "format not recognized" on the .cpp input.
+  Runs (fuel 10^5): sched:1-8 ret 42 at every level, native ret 42, TSan clean.
+  det (main runs first and spins) ends by fuel at O0/O0nfl (timeout, no ub: no mustprogress
+  over-report observed) and by the 40 s wall-clock at O1/O2/O2nv; race_rule ends by wall-clock
+  (fuel 3*10^4 takes 0.88 s). run.py files a resource race_rule record as an interpreter
+  mismatch ("no behaviour recorded"); read as inconclusive. The silent-cycle
+  detector compares whole pool configurations, so it cannot fire here: even the plain-load spin of
+  the mutant is never reported. The probe stays open (saw_no_mp_viol).
+

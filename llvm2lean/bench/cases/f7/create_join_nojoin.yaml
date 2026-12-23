@@ -1,0 +1,56 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: create_join_nojoin
+family: f7
+title: Mutant of create_join: main reads the global without joining (a race)
+aspects: [thread.create_join, race.plain, race.rule]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "g = 0\n"}
+      - {verdict: ub}
+    races: some
+    reason: |
+      Nothing orders the worker's store g = 42 with main's loads (main does not join; creation orders
+      only what main did before it). On an execution that contains the store, each load of g may see it
+      and races with it, so it returns undef (LangRef race rule), and printf's noundef argument makes it
+      UB. On an execution where main returns (exit) before the worker stores, no access conflicts: main
+      reads the initializer's 0, prints g = 0 and returns 0.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "LangRef c46feed:4138-4146", "LangRef c46feed:1727-1731"]
+  sc:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "g = 0\n"}
+      - {verdict: ret, value: 42, stdout: "g = 0\n"}
+      - {verdict: ret, value: 42, stdout: "g = 42\n"}
+    races: some
+    reason: |
+      Under SC without the race rule main's two loads of g (printf's argument, then the return value)
+      each read 0 or 42, and once 42 is read it stays: g = 0 / 0, g = 0 / 42, g = 42 / 42.
+    cite: ["LangRef c46feed:4110-4117"]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "g = 0\n"}
+      - {verdict: ub}
+    reason: |
+      A data race on g, when the worker's store happens, is UB in C11; if main exits first there is none.
+    cite: ["C17 5.1.2.4p35 [recalled]"]
+modes:
+  det: true
+  outcomes: 8
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Mutant of create_join (cj_safe): src/create_join_nojoin.c is create_join.c without the join.
+  Card corrected after the first run, by its own citations: (1) the source loads g
+  twice (printf's argument and the return), so SC also allows g = 0 / 42, as sched:3 and sched:6
+  showed; (2) an execution where main exits before the worker's store has no race (LangRef
+  c46feed:4138-4146 needs both accesses), so ir and c are outcomes {ret 0, ub}, not ub; the det run
+  under the rule (worker never scheduled) showed it. outcomes: 8 added so the rule runs on every
+  schedule.
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 0/ret 42; race rule O0,O0nfl,O1,O2,O2nv ret 0/ub; native ret 0/ret 42; tsan ub. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): ub.

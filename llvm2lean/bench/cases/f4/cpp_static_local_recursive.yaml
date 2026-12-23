@@ -1,0 +1,34 @@
+# F4 mutant card of cpp_static_local_throw. `expected` written before any run.
+id: cpp_static_local_recursive
+family: f4
+title: Mutant, the static's initialiser re-enters its own declaration (recursive guard acquire)
+aspects: [cxx.static_init, call.recursion]
+levels: [O0, O1, O2, O2nv]
+fuel: 2000000
+timeout: 60
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: abort}
+      - {verdict: diverges}
+    reason: |
+      get(2) acquires the guard and calls compute, which calls get(3): __cxa_guard_acquire on a
+      guard whose initialisation is in progress in the same thread. C++ makes this UB; the Itanium
+      ABI does not specify the runtime's answer [recalled]: libstdc++ throws recursive_init_error
+      (terminate, abort) or waits forever on the pending guard [recalled]. No run may print.
+    cite: ["[stmt.dcl]p4 [recalled]"]
+  c:
+    verdict: ub
+    reason: Control re-enters the declaration recursively while the variable is being initialised.
+    cite: ["[stmt.dcl]p4 [recalled]"]
+modes:
+  det: true
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant cpp_static_local_recursive of card cpp_static_local_throw: must break get_once_spec.
+  Run (clang 23.1.5): ours ub
+  '__cxa_guard_acquire: a recursive initialisation (the calling thread initialises it already)' at
+  every level; native abort (libstdc++ recursive_init_error, informative); llubi skip; ubsan exit
+  134 (san-run abort artefact).

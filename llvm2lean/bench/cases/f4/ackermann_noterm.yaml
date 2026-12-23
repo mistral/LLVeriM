@@ -1,0 +1,32 @@
+# F4 mutant card of ackermann. `expected` written before any run.
+id: ackermann_noterm
+family: f4
+title: Mutant of ackermann, outer call keeps m, unbounded recursion from ack(1,1)
+aspects: [call.recursion, progress.recursion, progress.divergence]
+levels: [O0, O1, O2, O2nv]
+fuel: 2000000
+timeout: 60
+expected:
+  ir:
+    verdict: diverges
+    reason: |
+      ack(1,1) -> ack(1, ack(1,0)) = ack(1,2) -> ack(1, ack(1,1)) -> ... : every call nests
+      another unfinished ack(1,1), so no execution returns. The functions are not mustprogress
+      (C, no -ffinite-loops on recursion), so the divergence owes nothing; LangRef has no
+      call-depth limit (only alloca's insufficient-stack UB, and the O0 IR has no alloca after mem2reg).
+    cite: [LangRef c46feed:14340-14344, LangRef c46feed:12320-12322]
+  c:
+    verdict: diverges
+    reason: The abstract machine recurses forever; a native run ends by exhausting the stack (an implementation limit, SIGSEGV expected).
+    cite: [C17 5.2.4.1 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi]
+notes: |
+  Mutant ackermann_noterm of card ackermann: must break ack_total. Native is expected to crash
+  with SIGSEGV (stack overflow), which the runner judges against `diverges` as a mismatch of the
+  oracle, not of LLVM2Lean: the native stack is finite.
+  Run (clang 23.1.5): ours
+  resource 'wall-clock limit (60 s) exceeded' at every level before fuel 2000000 ran out (judged
+  diverges); llubi timeout 'Maximum stack depth exceeded'; native crash SIGSEGV (stack overflow,
+  informative).

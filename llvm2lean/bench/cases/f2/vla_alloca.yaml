@@ -1,0 +1,29 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: vla_alloca
+family: f2
+title: Mutant of vla_loop, __builtin_alloca per iteration (stack grows with n)
+aspects: [memory.stack, loop.nested, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline}
+expected:
+  ir:
+    verdict: ret
+    value: 56
+    stdout: ""
+    reason: |
+      Same values as vla_loop; every alloca now lives until tri returns, which is defined while
+      the stack suffices (21 ints here).
+    cite: [LangRef c46feed:12318-12323]
+  c:
+    verdict: ret
+    value: 56
+    reason: alloca is not ISO C; GCC/Clang document its memory as freed at function return [recalled].
+    cite: [C17 6.2.4p7 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Mutant vla_alloca of card vla_loop: the run must not change, the stack-bound proof must.
+  Run (clang/llubi 23.1.5): ours ret
+  56 at O0, O1, O2nv, as native and llubi (no stacksave here); O2 unsupported (vector hole). O2
+  IR: a dynamic alloca i8 of 4k bytes per iteration, no stacksave.

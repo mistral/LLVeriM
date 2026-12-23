@@ -1,0 +1,40 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: mp_ra
+family: f8
+title: Message passing (litmus form) with a release/acquire flag and relaxed atomic data; (1,0) forbidden
+aspects: [thread.create_join, atomics.relacq, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    forbidden: [{verdict: ret, value: 1}]
+    races: none
+    reason: |
+      Return r0 + 2*r1 (r0 = flag, r1 = data). If the acquire load reads 1 it reads the release
+      store, which synchronizes with it, so the data store happens before the data load; the
+      initializer's write happens before the data store, so the load cannot see it: r1 = 1, and
+      (1,0) is forbidden. (0,0), (0,1), (1,1) are allowed. All shared accesses atomic: no race.
+    cite: [LangRef c46feed:4110-4118, LangRef c46feed:4127-4136, LangRef c46feed:4255-4269]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    races: none
+    reason: In an interleaving where the flag load reads 1, the data store came earlier.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    reason: Release/acquire synchronization (C17 5.1.2.4p11, 7.17.3 [recalled]); RC11 forbids (1,0). Same set as LangRef.
+    cite: [C17 5.1.2.4p11 [recalled], C17 7.17.3p2 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Port of litmus eg/MP+rel+acq, dat3m/mp_relacq (model tables) as a C program, non-spinning so
+  every outcome is reachable. The pilot's mp (spin form, plain payload) is pilot/mp.yaml.
+  Run: SC: 0, 2, 3 seen (0 only at O1+), 1 never; Dartagnan PASS. The O2 IR keeps 4 atomic instructions (the behaviour under test survives).

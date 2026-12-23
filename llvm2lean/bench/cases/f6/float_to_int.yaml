@@ -1,0 +1,32 @@
+# F6 card. `expected` written from LangRef and C17 before any run.
+id: float_to_int
+family: f6
+title: fptosi and fptoui at the edges of the integer range, all in range after truncation (F6)
+aspects: [fp.convert, call.direct, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "to_i32, to_u32 and to_i8 are external noinline; -O2 keeps fptosi/fptoui on unknown arguments"}
+expected:
+  ir:
+    verdict: ret
+    value: 77
+    stdout: "-123 2147483647 -2147483648 4294967295 0 -128\n"
+    reason: |
+      fptosi/fptoui round towards zero and give poison only when that integer does not fit:
+      2147483647.9 -> INT_MAX, -2147483648.9 -> INT_MIN, 4294967295.5 -> UINT_MAX, -0.75 -> 0 (fits
+      in an unsigned type), -128.9f -> -128 in i8 (LangRef's own example). No poison reaches the
+      noundef returns or printf's noundef arguments.
+    cite: [LangRef c46feed:13343-13346, LangRef c46feed:13380-13396, LangRef c46feed:1727-1731]
+  c:
+    verdict: ret
+    value: 77
+    stdout: "-123 2147483647 -2147483648 4294967295 0 -128\n"
+    reason: |
+      The fraction is discarded; UB only if the integral part is not representable, so the portable
+      range of a conversion to unsigned is (-1, UINT_MAX + 1) and -0.75 -> 0 is defined.
+    cite: [C17 6.3.1.4p1 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  to_i32_spec: for every double x with -2^31 - 1 < x < 2^31, to_i32 returns trunc(x), not poison;
+  outside, poison (UB at its noundef return). to_u32_spec: the same on (-1, 2^32).

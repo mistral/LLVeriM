@@ -1,0 +1,28 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: nested
+family: f7
+title: A worker creates and joins its own child; results travel as integers cast to pointers (port)
+aspects: [thread.create_join, memory.inttoptr]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 16
+    stdout: "16\n"
+    races: none
+    reason: |
+      leaf returns (void*)(5*3); mid joins it and returns 15 + 1; main prints 16. The pointers are only
+      converted back to integers, never dereferenced, so the missing provenance of an inttoptr pointer
+      does not matter. Joins order every step.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "[posix] pthread_create and pthread_join: creation and join synchronise (POSIX.1-2017 4.12 Memory Synchronization) [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Port of LLVM2Lean/Tests/IR/Concurrency/threads/src/nested.c (only the include changed).
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 16; race rule O0,O0nfl,O1,O2,O2nv ret 16; native ret 16; tsan ret 16. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.

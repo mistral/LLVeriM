@@ -1,0 +1,465 @@
+# llubi 23.1.6 (--deterministic --max-steps=200000 --max-stack-depth=256 --max-mem=268435456) on each case's input and outputs: scripts/llvm/recheck-readings.sh
+c01-tail-hide.dse.ll	exit 0
+c01-tail-hide.ll	exit 42
+c01-tail-hide.O2.ll	exit 0
+c03-noalias-result.gvn.ll	exit 1
+c03-noalias-result.ll	exit 2
+c03-noalias-result.O2.ll	exit 2
+c04a-mp-transitive-noinline.ll	error 1 Exceeded maximum number of execution steps.
+c04a-mp-transitive-noinline.O2.ll	exit 0
+c04b-mp-transitive-inlined.ll	error 1 Exceeded maximum number of execution steps.
+c04b-mp-transitive-inlined.O2.ll	exit 0
+c100-initializes-caller-readonly.function-attrs.ll	exit 0
+c100-initializes-caller-readonly.ll	exit 0
+c100-initializes-caller-readonly.O2.ll	exit 0
+c101-env-keep-unread.dse.ll@ctl	error 1 Unrecognized instruction: call void @kr()
+c101-env-keep-unread.dse.ll@main	error 1 Unrecognized instruction: call void @k()
+c101-env-keep-unread.ll@ctl	error 1 Unrecognized instruction: call void @kr()
+c101-env-keep-unread.ll@main	error 1 Unrecognized instruction: call void @k()
+c101-env-keep-unread.O2.ll@ctl	error 1 Unrecognized instruction: call void @kr()
+c101-env-keep-unread.O2.ll@main	error 1 Unrecognized instruction: tail call void @k()
+c102-env-revoked-arg-tail.ll@ctl	error 1 Unrecognized instruction: call void @ext(ptr %q)
+c102-env-revoked-arg-tail.ll@main	error 1 Unrecognized instruction: call void @ext(ptr %q)
+c102-env-revoked-arg-tail.O2.ll@ctl	error 1 Unrecognized instruction: call void @ext(ptr %q)
+c102-env-revoked-arg-tail.O2.ll@main	error 1 Unrecognized instruction: tail call void @ext(ptr %q)
+c103-env-unread-slot.dse.ll@w1c	error 1 Unrecognized instruction: call void @ext1c(ptr %slot)
+c103-env-unread-slot.dse.ll@w1	error 1 Unrecognized instruction: call void @ext1(ptr %slot)
+c103-env-unread-slot.dse.ll@w2c	error 1 Unrecognized instruction: call void @ext2c(ptr %slot)
+c103-env-unread-slot.dse.ll@w2	error 1 Unrecognized instruction: call void @ext2(ptr %slot)
+c103-env-unread-slot.dse.ll@w3	error 1 Unrecognized instruction: call void @ext3(ptr %slot)
+c103-env-unread-slot.ll@w1c	error 1 Unrecognized instruction: call void @ext1c(ptr %slot)
+c103-env-unread-slot.ll@w1	error 1 Unrecognized instruction: call void @ext1(ptr %slot)
+c103-env-unread-slot.ll@w2c	error 1 Unrecognized instruction: call void @ext2c(ptr %slot)
+c103-env-unread-slot.ll@w2	error 1 Unrecognized instruction: call void @ext2(ptr %slot)
+c103-env-unread-slot.ll@w3	error 1 Unrecognized instruction: call void @ext3(ptr %slot)
+c103-env-unread-slot.O2.ll@w1c	error 1 Unrecognized instruction: call void @ext1c(ptr nonnull %slot.i)
+c103-env-unread-slot.O2.ll@w1	error 1 Unrecognized instruction: call void @ext1(ptr nonnull %slot.i)
+c103-env-unread-slot.O2.ll@w2c	error 1 Unrecognized instruction: call void @ext2c(ptr nonnull %slot.i)
+c103-env-unread-slot.O2.ll@w2	error 1 Unrecognized instruction: call void @ext2(ptr nonnull %slot.i)
+c103-env-unread-slot.O2.ll@w3	error 1 Unrecognized instruction: call void @ext3(ptr nonnull %slot.i)
+c104-int-provenance-cast-pure.early-cse.ll@loop_cast	exit 2
+c104-int-provenance-cast-pure.early-cse.ll@two_casts	ub Invalid memory access via a pointer with nullary provenance.
+c104-int-provenance-cast-pure.gvn.ll@loop_cast	exit 2
+c104-int-provenance-cast-pure.gvn.ll@two_casts	ub Invalid memory access via a pointer with nullary provenance.
+c104-int-provenance-cast-pure.licm.ll@loop_cast	ub Invalid memory access via a pointer with nullary provenance.
+c104-int-provenance-cast-pure.licm.ll@two_casts	exit 2
+c104-int-provenance-cast-pure.ll@loop_cast	exit 2
+c104-int-provenance-cast-pure.ll@two_casts	exit 2
+c104-int-provenance-cast-pure.O2.ll@loop_cast	ub Invalid memory access via a pointer with nullary provenance.
+c104-int-provenance-cast-pure.O2.ll@two_casts	ub Invalid memory access via a pointer with nullary provenance.
+c105-initializes-limit-two-ways.dse.ll@dse_argread	exit 0
+c105-initializes-limit-two-ways.dse.ll@dse_readonly	exit 0
+c105-initializes-limit-two-ways.dse.ll@fa_init	exit 7
+c105-initializes-limit-two-ways.function-attrs.ll@dse_argread	exit 7
+c105-initializes-limit-two-ways.function-attrs.ll@dse_readonly	exit 7
+c105-initializes-limit-two-ways.function-attrs.ll@fa_init	exit 7
+c105-initializes-limit-two-ways.ll@dse_argread	exit 7
+c105-initializes-limit-two-ways.ll@dse_readonly	exit 7
+c105-initializes-limit-two-ways.ll@fa_init	exit 7
+c105-initializes-limit-two-ways.O2.ll@dse_argread	exit 7
+c105-initializes-limit-two-ways.O2.ll@dse_readonly	exit 7
+c105-initializes-limit-two-ways.O2.ll@fa_init	exit 7
+c106-capnone-copy-routes.instcombine.ll@cmpxchg_copy	error 1 Unrecognized instruction: %pr = cmpxchg ptr %t, i64 0, i64 0 seq_cst seq_cst, align 8
+c106-capnone-copy-routes.instcombine.ll@glob_copy	exit 0
+c106-capnone-copy-routes.instcombine.ll@ret_copy	exit 0
+c106-capnone-copy-routes.instcombine.ll@rmw_copy	error 1 Unrecognized instruction: %i = atomicrmw or ptr %t, i64 0 seq_cst, align 8
+c106-capnone-copy-routes.ll@cmpxchg_copy	error 1 Unrecognized instruction: %pr = cmpxchg ptr %t, i64 0, i64 0 seq_cst seq_cst, align 8
+c106-capnone-copy-routes.ll@glob_copy	exit 1
+c106-capnone-copy-routes.ll@ret_copy	exit 1
+c106-capnone-copy-routes.ll@rmw_copy	error 1 Unrecognized instruction: %i = atomicrmw add ptr %t, i64 0 seq_cst, align 8
+c106-capnone-copy-routes.O2.ll@cmpxchg_copy	error 1 Unrecognized instruction: %pr = cmpxchg ptr %t, i64 0, i64 0 seq_cst seq_cst, align 8
+c106-capnone-copy-routes.O2.ll@glob_copy	exit 0
+c106-capnone-copy-routes.O2.ll@ret_copy	exit 0
+c106-capnone-copy-routes.O2.ll@rmw_copy	error 1 Unrecognized instruction: %i = atomicrmw or ptr %t, i64 0 seq_cst, align 8
+c107-contract-cross.gvn.ll	exit 21
+c107-contract-cross.inline.ll	exit 21
+c107-contract-cross.ll	exit 21
+c107-contract-cross.O2.ll	exit 21
+c107-contract-cross.sroa.ll	exit 21
+c108-int-provenance-moved.gvn.ll@deadexp	exit 2
+c108-int-provenance-moved.gvn.ll@eqprop	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.gvn.ll@licmsink	exit 2
+c108-int-provenance-moved.gvn.ll@xfn_callee_assume	exit 2
+c108-int-provenance-moved.gvn.ll@xfn_caller_eq2	exit 2
+c108-int-provenance-moved.gvn.ll@xfn_optnone	exit 2
+c108-int-provenance-moved.inline,gvn.ll@deadexp	exit 2
+c108-int-provenance-moved.inline,gvn.ll@eqprop	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.inline,gvn.ll@licmsink	exit 2
+c108-int-provenance-moved.inline,gvn.ll@xfn_callee_assume	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.inline,gvn.ll@xfn_caller_eq2	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.inline,gvn.ll@xfn_optnone	exit 2
+c108-int-provenance-moved.instcombine,gvn.ll@deadexp	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.instcombine,gvn.ll@eqprop	exit 2
+c108-int-provenance-moved.instcombine,gvn.ll@licmsink	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.instcombine,gvn.ll@xfn_callee_assume	exit 2
+c108-int-provenance-moved.instcombine,gvn.ll@xfn_caller_eq2	exit 2
+c108-int-provenance-moved.instcombine,gvn.ll@xfn_optnone	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.licm.ll@deadexp	exit 2
+c108-int-provenance-moved.licm.ll@eqprop	exit 2
+c108-int-provenance-moved.licm.ll@licmsink	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.licm.ll@xfn_callee_assume	exit 2
+c108-int-provenance-moved.licm.ll@xfn_caller_eq2	exit 2
+c108-int-provenance-moved.licm.ll@xfn_optnone	exit 2
+c108-int-provenance-moved.ll@deadexp	exit 2
+c108-int-provenance-moved.ll@eqprop	exit 2
+c108-int-provenance-moved.ll@licmsink	exit 2
+c108-int-provenance-moved.ll@xfn_callee_assume	exit 2
+c108-int-provenance-moved.ll@xfn_caller_eq2	exit 2
+c108-int-provenance-moved.ll@xfn_optnone	exit 2
+c108-int-provenance-moved.O2.ll@deadexp	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.O2.ll@eqprop	exit 2
+c108-int-provenance-moved.O2.ll@licmsink	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.O2.ll@xfn_callee_assume	exit 2
+c108-int-provenance-moved.O2.ll@xfn_caller_eq2	ub Invalid memory access via a pointer with nullary provenance.
+c108-int-provenance-moved.O2.ll@xfn_optnone	ub Invalid memory access via a pointer with nullary provenance.
+c109a-norecurse-inlined-threads.globalopt.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @t2, ptr null)
+c109a-norecurse-inlined-threads.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @t2, ptr null)
+c109a-norecurse-inlined-threads.O2.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr nonnull %t, ptr null, ptr nonnull @t2, ptr null)
+c109b-norecurse-launch-space0.ll	error 1 'main' function not found in module.
+c109b-norecurse-launch-space0.O2.ll	error 1 'main' function not found in module.
+c110-free-null-test-minsize.inferattrs,instcombine.ll	exit 0
+c110-free-null-test-minsize.ll	exit 0
+c110-free-null-test-minsize.O2.ll	exit 0
+c111-volatile-unaligned.ll	exit 7
+c111-volatile-unaligned.O2.ll	exit 7
+c112a-kept-use-ipsccp-threads.ipsccp.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @t2, ptr null)
+c112a-kept-use-ipsccp-threads.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @t2, ptr null)
+c112a-kept-use-ipsccp-threads.O2.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr nonnull %t, ptr null, ptr nonnull @t2, ptr null)
+c112b-kept-use-noreturn-threads.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @t2, ptr null)
+c112b-kept-use-noreturn-threads.O2.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr nonnull %t, ptr null, ptr nonnull @t2, ptr null)
+c112c-kept-use-dead-routine-threads.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @t2, ptr null)
+c112c-kept-use-dead-routine-threads.O2.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr nonnull %t, ptr null, ptr nonnull @t2, ptr null)
+c113-noalias-site-only.gvn.ll	exit 1
+c113-noalias-site-only.ll	exit 2
+c113-noalias-site-only.O2.ll	exit 1
+c119-zero-length-mem-builtin.instcombine.ll@cp	exit 0
+c119-zero-length-mem-builtin.instcombine.ll@mv	exit 0
+c119-zero-length-mem-builtin.instcombine.ll@st	exit 0
+c119-zero-length-mem-builtin.ll@cp	error 1 Unrecognized instruction: %r = call ptr @memcpy(ptr %a, ptr @g, i64 0)
+c119-zero-length-mem-builtin.ll@mv	error 1 Unrecognized instruction: %r = call ptr @memmove(ptr %a, ptr @g, i64 0)
+c119-zero-length-mem-builtin.ll@st	error 1 Unrecognized instruction: %r = call ptr @memset(ptr %a, i32 0, i64 0)
+c119-zero-length-mem-builtin.O2.ll@cp	exit 0
+c119-zero-length-mem-builtin.O2.ll@mv	exit 0
+c119-zero-length-mem-builtin.O2.ll@st	exit 0
+c11-tbaa-violated.gvn.ll	exit 1
+c11-tbaa-violated.ll	exit 9
+c11-tbaa-violated.O2.ll	exit 1
+c121-x1-module-calloc-dse.inferattrs,dse.ll	exit 1
+c121-x1-module-calloc-dse.ll	exit 0
+c121-x1-module-calloc-dse.O2.ll	exit 1
+c122-x2-module-malloc-realloc-null.instcombine.ll	exit 1
+c122-x2-module-malloc-realloc-null.ll	error 1 Unrecognized instruction: %m = call ptr @realloc(ptr null, i64 8)
+c122-x2-module-malloc-realloc-null.O2.ll	exit 1
+c123-x3-module-strdup-strndup.instcombine.ll	exit 1
+c123-x3-module-strdup-strndup.ll	error 1 Unrecognized instruction: %m = call ptr @strndup(ptr @str, i64 10)
+c123-x3-module-strdup-strndup.O2.ll	exit 1
+c124-x7-module-malloc-dae-proto.deadargelim,inferattrs,dse.ll	exit 0
+c124-x7-module-malloc-dae-proto.ll	exit 1
+c124-x7-module-malloc-dae-proto.O2.ll	exit 1
+c125-contract-fdiv.instcombine.ll	exit 14
+c125-contract-fdiv.ll	exit 14
+c125-contract-fdiv.O2.ll	exit 14
+c18-mp-malloc-free-spin.ll	error 1 Exceeded maximum number of execution steps.
+c18-mp-malloc-free-spin.O2.ll	exit 0
+c30-noalias-caller-alloca.gvn.ll	exit 1
+c30-noalias-caller-alloca.ll	exit 2
+c30-noalias-caller-alloca.O2.ll	exit 1
+c31-noalias-outer-alloca.gvn.ll	exit 1
+c31-noalias-outer-alloca.ll	exit 2
+c31-noalias-outer-alloca.O2.ll	exit 1
+c32-noalias-ended-alloca.gvn.ll	exit 1
+c32-noalias-ended-alloca.ll	exit 2
+c32-noalias-ended-alloca.O2.ll	exit 1
+c33-noalias-heap-loaded.gvn.ll	exit 1
+c33-noalias-heap-loaded.ll	exit 2
+c33-noalias-heap-loaded.O2.ll	exit 1
+c34-noalias-heap-malloc.gvn.ll	exit 1
+c34-noalias-heap-malloc.ll	exit 2
+c34-noalias-heap-malloc.O2.ll	exit 1
+c35-noalias-fresh-global.gvn.ll	exit 1
+c35-noalias-fresh-global.ll	exit 2
+c35-noalias-fresh-global.O2.ll	exit 1
+c36-noalias-fresh-arg.gvn.ll	exit 1
+c36-noalias-fresh-arg.ll	exit 2
+c36-noalias-fresh-arg.O2.ll	exit 1
+c37-noalias-va-area.gvn.ll	error 1 Unrecognized instruction: call void @llvm.va_start.p0(ptr %ap)
+c37-noalias-va-area.ll	error 1 Unrecognized instruction: call void @llvm.va_start.p0(ptr %ap)
+c37-noalias-va-area.O2.ll	error 1 Unrecognized instruction: call void @llvm.va_start.p0(ptr nonnull %ap)
+c38-noalias-thread-stack.gvn.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @worker, ptr null)
+c38-noalias-thread-stack.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @worker, ptr null)
+c38-noalias-thread-stack.O2.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr nonnull %t, ptr null, ptr nonnull @worker, ptr null)
+c40-tail-musttail.dse.ll	exit 0
+c40-tail-musttail.ll	exit 42
+c40-tail-musttail.O2.ll	exit 0
+c41-tail-byval-call.dse.ll	exit 42
+c41-tail-byval-call.ll	exit 42
+c41-tail-byval-call.O2.ll	exit 42
+c42-tail-va-area.dse.ll	error 1 Unrecognized instruction: call void @llvm.va_start.p0(ptr %ap)
+c42-tail-va-area.ll	error 1 Unrecognized instruction: call void @llvm.va_start.p0(ptr %ap)
+c42-tail-va-area.O2.ll	error 1 Unrecognized instruction: call void @llvm.va_start.p0(ptr nonnull %ap)
+c43-tail-byval-param.dse.ll	exit 42
+c43-tail-byval-param.ll	exit 42
+c43-tail-byval-param.O2.ll	exit 42
+c44-tail-memcpy.dse.ll	exit 0
+c44-tail-memcpy.ll	exit 42
+c44-tail-memcpy.O2.ll	exit 42
+c45-tail-nested.dse.ll	exit 0
+c45-tail-nested.ll	exit 42
+c45-tail-nested.O2.ll	exit 0
+c46-tail-dyn-alloca.dse.ll	exit 0
+c46-tail-dyn-alloca.ll	exit 42
+c46-tail-dyn-alloca.O2.ll	exit 0
+c47-noalias-byval-param.gvn.ll	exit 1
+c47-noalias-byval-param.ll	exit 2
+c47-noalias-byval-param.O2.ll	exit 1
+c48-noalias-outer-byval.gvn.ll	exit 1
+c48-noalias-outer-byval.ll	exit 2
+c48-noalias-outer-byval.O2.ll	exit 1
+c49-zero-null-phi-load.ll	ub Invalid memory access via a pointer with nullary provenance.
+c49-zero-null-phi-load.O2.ll	exit 0
+c49-zero-null-phi-load.simplifycfg.ll	ub Assume on false or poison condition.
+c50-zero-null-phi-store.ll	ub Invalid memory access via a pointer with nullary provenance.
+c50-zero-null-phi-store.O2.ll	exit 0
+c50-zero-null-phi-store.simplifycfg.ll	ub Assume on false or poison condition.
+c51-zero-null-store.ll	ub Invalid memory access via a pointer with nullary provenance.
+c51-zero-null-store.O2.ll	exit 0
+c51-zero-null-store.simplifycfg.ll	ub Assume on false or poison condition.
+c52-zero-freed.instcombine.ll	exit 1
+c52-zero-freed.ll	ub Try to access a dead memory object at address 0x10.
+c52-zero-freed.O2.ll	exit 1
+c52-zero-freed.simplifycfg.ll	ub Try to access a dead memory object at address 0x10.
+c53-zero-far-past.instcombine.ll	exit 1
+c53-zero-far-past.ll	ub Memory access is out of bounds. Accessed size: 0, Address: 0x1008, Object base: 0x8, Object size: 4.
+c53-zero-far-past.O2.ll	exit 1
+c53-zero-far-past.simplifycfg.ll	ub Memory access is out of bounds. Accessed size: 0, Address: 0x1008, Object base: 0x8, Object size: 4.
+c54-returned-mismatch.instcombine.ll	exit 3
+c54-returned-mismatch.ll	exit 4
+c54-returned-mismatch.O2.ll	exit 3
+c55-norecurse-cycle.globalopt.ll	exit 2
+c55-norecurse-cycle.ll	exit 0
+c55-norecurse-cycle.O2.ll	exit 2
+c56-nofree-fn-free.ll	exit 0
+c56-nofree-fn-free.O2.ll	ub Try to access a dead memory object at address 0x10.
+c56-nofree-fn-free.simplifycfg.ll	ub Try to access a dead memory object at address 0x10.
+c57-memnone-read.early-cse.ll	exit 0
+c57-memnone-read.ll	exit 2
+c57-memnone-read.O2.ll	exit 0
+c58-memnone-write.gvn.ll	exit 5
+c58-memnone-write.ll	exit 7
+c58-memnone-write.O2.ll	exit 5
+c59-null-callee.instcombine.ll	ub Invalid memory access with a poison pointer.
+c59-null-callee.ll	ub Indirect call through invalid function pointer.
+c59-null-callee.O2.ll	exit 0
+c60-memcpy-inline-equal.instcombine.ll	exit 6
+c60-memcpy-inline-equal.ll	exit 6
+c60-memcpy-inline-equal.O2.ll	exit 6
+c61-minmax-zeros.instsimplify.ll	exit 51
+c61-minmax-zeros.ll	exit 51
+c61-minmax-zeros.O2.ll	exit 51
+c62-capnone-intread-cmp.instcombine.ll	exit 0
+c62-capnone-intread-cmp.ll	exit 1
+c62-capnone-intread-cmp.O2.ll	exit 0
+c63-capnone-addr-malloc-cmp.instsimplify.ll	exit 0
+c63-capnone-addr-malloc-cmp.ll	exit 1
+c63-capnone-addr-malloc-cmp.O2.ll	exit 0
+c64-capnone-cmp-stack-move.ll	exit 0
+c64-capnone-cmp-stack-move.memcpyopt.ll	exit 1
+c64-capnone-cmp-stack-move.O2.ll	exit 1
+c65-capnull-cmp-stack-move.ll	exit 0
+c65-capnull-cmp-stack-move.memcpyopt.ll	exit 0
+c65-capnull-cmp-stack-move.O2.ll	exit 0
+c66-delete-addr0.dse.ll	exit 7
+c66-delete-addr0.instcombine.ll	exit 7
+c66-delete-addr0.ll	exit 7
+c66-delete-addr0.O2.ll	exit 7
+c67-realloc-addr0.instcombine.ll	crash 11 Unrecognized instruction: %r = call dereferenceable_or_null(8) ptr @realloc(ptr %z, i64 8)
+c67-realloc-addr0.ll	error 1 Unrecognized instruction: %r = call ptr @realloc(ptr %z, i64 8)
+c67-realloc-addr0.O2.ll	exit 7
+c68-capnone-nullchk.instcombine.ll	exit 40
+c68-capnone-nullchk.ll	exit 40
+c68-capnone-nullchk.memcpyopt.ll	exit 40
+c68-capnone-nullchk.O2.ll	exit 40
+c69-capnone-align-facts.instcombine.ll	exit 40
+c69-capnone-align-facts.ll	exit 40
+c69-capnone-align-facts.O2.ll	exit 40
+c70-zero-size-kinds.instcombine.ll@frame_load	exit 3
+c70-zero-size-kinds.instcombine.ll@frame_memset	exit 3
+c70-zero-size-kinds.instcombine.ll@frame_store	exit 3
+c70-zero-size-kinds.instcombine.ll@freed_load	exit 3
+c70-zero-size-kinds.instcombine.ll@freed_memcpy	exit 3
+c70-zero-size-kinds.instcombine.ll@freed_memset	exit 3
+c70-zero-size-kinds.instcombine.ll@freed_store	exit 3
+c70-zero-size-kinds.instcombine.ll@lt_load	exit 3
+c70-zero-size-kinds.instcombine.ll@lt_store	exit 3
+c70-zero-size-kinds.instcombine.ll@nomodref	exit 3
+c70-zero-size-kinds.instcombine.ll@oob_load	exit 3
+c70-zero-size-kinds.instcombine.ll@oob_memcpy	exit 3
+c70-zero-size-kinds.instcombine.ll@oob_memset	exit 3
+c70-zero-size-kinds.instcombine.ll@oob_store	exit 3
+c70-zero-size-kinds.instcombine.ll@ro_memcpy	exit 3
+c70-zero-size-kinds.instcombine.ll@ro_memset	exit 3
+c70-zero-size-kinds.instcombine.ll@ro_store	exit 3
+c70-zero-size-kinds.instcombine.ll@tail_load	exit 3
+c70-zero-size-kinds.ll@frame_load	ub Try to access a dead memory object at address 0x24.
+c70-zero-size-kinds.ll@frame_memset	exit 3
+c70-zero-size-kinds.ll@frame_store	ub Try to access a dead memory object at address 0x24.
+c70-zero-size-kinds.ll@freed_load	ub Try to access a dead memory object at address 0x30.
+c70-zero-size-kinds.ll@freed_memcpy	exit 3
+c70-zero-size-kinds.ll@freed_memset	exit 3
+c70-zero-size-kinds.ll@freed_store	ub Try to access a dead memory object at address 0x30.
+c70-zero-size-kinds.ll@lt_load	exit 3
+c70-zero-size-kinds.ll@lt_store	ub Try to access a dead memory object at address 0x24.
+c70-zero-size-kinds.ll@nomodref	exit 3
+c70-zero-size-kinds.ll@oob_load	ub Memory access is out of bounds. Accessed size: 0, Address: 0x1008, Object base: 0x8, Object size: 4.
+c70-zero-size-kinds.ll@oob_memcpy	exit 3
+c70-zero-size-kinds.ll@oob_memset	exit 3
+c70-zero-size-kinds.ll@oob_store	ub Memory access is out of bounds. Accessed size: 0, Address: 0x1008, Object base: 0x8, Object size: 4.
+c70-zero-size-kinds.ll@ro_memcpy	exit 3
+c70-zero-size-kinds.ll@ro_memset	exit 3
+c70-zero-size-kinds.ll@ro_store	ub Try to write to a constant memory object: ptr 0x10 [@cg].
+c70-zero-size-kinds.ll@tail_load	exit 3
+c70-zero-size-kinds.O2.ll@frame_load	exit 3
+c70-zero-size-kinds.O2.ll@frame_memset	exit 3
+c70-zero-size-kinds.O2.ll@frame_store	exit 3
+c70-zero-size-kinds.O2.ll@freed_load	exit 3
+c70-zero-size-kinds.O2.ll@freed_memcpy	exit 3
+c70-zero-size-kinds.O2.ll@freed_memset	exit 3
+c70-zero-size-kinds.O2.ll@freed_store	exit 3
+c70-zero-size-kinds.O2.ll@lt_load	exit 3
+c70-zero-size-kinds.O2.ll@lt_store	exit 3
+c70-zero-size-kinds.O2.ll@nomodref	exit 3
+c70-zero-size-kinds.O2.ll@oob_load	exit 3
+c70-zero-size-kinds.O2.ll@oob_memcpy	exit 3
+c70-zero-size-kinds.O2.ll@oob_memset	exit 3
+c70-zero-size-kinds.O2.ll@oob_store	exit 3
+c70-zero-size-kinds.O2.ll@ro_memcpy	exit 3
+c70-zero-size-kinds.O2.ll@ro_memset	exit 3
+c70-zero-size-kinds.O2.ll@ro_store	exit 3
+c70-zero-size-kinds.O2.ll@tail_load	exit 3
+c70-zero-size-kinds.simplifycfg.ll@frame_load	ub Try to access a dead memory object at address 0x24.
+c70-zero-size-kinds.simplifycfg.ll@frame_memset	exit 3
+c70-zero-size-kinds.simplifycfg.ll@frame_store	ub Try to access a dead memory object at address 0x24.
+c70-zero-size-kinds.simplifycfg.ll@freed_load	ub Try to access a dead memory object at address 0x30.
+c70-zero-size-kinds.simplifycfg.ll@freed_memcpy	exit 3
+c70-zero-size-kinds.simplifycfg.ll@freed_memset	exit 3
+c70-zero-size-kinds.simplifycfg.ll@freed_store	ub Try to access a dead memory object at address 0x30.
+c70-zero-size-kinds.simplifycfg.ll@lt_load	exit 3
+c70-zero-size-kinds.simplifycfg.ll@lt_store	ub Try to access a dead memory object at address 0x24.
+c70-zero-size-kinds.simplifycfg.ll@nomodref	exit 3
+c70-zero-size-kinds.simplifycfg.ll@oob_load	ub Memory access is out of bounds. Accessed size: 0, Address: 0x1008, Object base: 0x8, Object size: 4.
+c70-zero-size-kinds.simplifycfg.ll@oob_memcpy	exit 3
+c70-zero-size-kinds.simplifycfg.ll@oob_memset	exit 3
+c70-zero-size-kinds.simplifycfg.ll@oob_store	ub Memory access is out of bounds. Accessed size: 0, Address: 0x1008, Object base: 0x8, Object size: 4.
+c70-zero-size-kinds.simplifycfg.ll@ro_memcpy	exit 3
+c70-zero-size-kinds.simplifycfg.ll@ro_memset	exit 3
+c70-zero-size-kinds.simplifycfg.ll@ro_store	ub Try to write to a constant memory object: ptr 0x10 [@cg].
+c70-zero-size-kinds.simplifycfg.ll@tail_load	exit 3
+c71-tail-volatile.dse.ll	exit 0
+c71-tail-volatile.ll	exit 42
+c71-tail-volatile.O2.ll	exit 0
+c72-tail-thread.dse.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @reader, ptr %p)
+c72-tail-thread.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @reader, ptr %p)
+c72-tail-thread.O2.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr nonnull %t, ptr null, ptr nonnull @reader, ptr %p)
+c73-align-down-gep.infer-alignment.ll	exit 7
+c73-align-down-gep.ll	exit 7
+c73-align-down-gep.O2.ll	exit 7
+c74-align-up-gep.infer-alignment.ll	exit 7
+c74-align-up-gep.ll	exit 7
+c74-align-up-gep.O2.ll	exit 7
+c75-ptrmask-align.infer-alignment.ll	error 1 Unrecognized instruction: %q = call ptr @llvm.ptrmask.p0.i64(ptr %p, i64 -16)
+c75-ptrmask-align.ll	error 1 Unrecognized instruction: %q = call ptr @llvm.ptrmask.p0.i64(ptr %p, i64 -16)
+c75-ptrmask-align.O2.ll	error 1 Unrecognized instruction: %q = call align 16 ptr @llvm.ptrmask.p0.i64(ptr nonnull %p, i64 -16)
+c76-norecurse-threads.globalopt.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @t2, ptr null)
+c76-norecurse-threads.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @t2, ptr null)
+c76-norecurse-threads.O2.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr nonnull %t, ptr null, ptr nonnull @t2, ptr null)
+c77-norecurse-inferred-threads.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr %t, ptr null, ptr @t2, ptr null)
+c77-norecurse-inferred-threads.O2.ll	error 1 Unrecognized instruction: %c = call i32 @pthread_create(ptr nonnull %t, ptr null, ptr nonnull @t2, ptr null)
+c78-tbaa-two-stores.licm.ll	exit 9
+c78-tbaa-two-stores.ll	exit 1
+c78-tbaa-two-stores.O2.ll	exit 9
+c79-norecurse-nested-inferred.ll	exit 2
+c79-norecurse-nested-inferred.O2.ll	exit 2
+c79-norecurse-nested-inferred.rpo-function-attrs,globalopt.ll	exit 1
+c80-norecurse-over-time.globalopt.ll	exit 6
+c80-norecurse-over-time.ll	exit 6
+c80-norecurse-over-time.O2.ll	exit 6
+c81-capnone-also-unrestricted.ll	exit 0
+c81-capnone-also-unrestricted.memcpyopt.ll	exit 0
+c81-capnone-also-unrestricted.O2.ll	exit 1
+c82-capnone-caller-ptrtoaddr.ll	exit 0
+c82-capnone-caller-ptrtoaddr.memcpyopt.ll	exit 0
+c82-capnone-caller-ptrtoaddr.O2.ll	exit 0
+c83-frame-load.dse.ll	ub Try to access a dead memory object at address 0x8.
+c83-frame-load.function-attrs.ll	ub Try to access a dead memory object at address 0x8.
+c83-frame-load.ll	ub Try to access a dead memory object at address 0x8.
+c83-frame-load.O2.ll	exit 3
+c84-frame-load-inlined.inline.ll	exit 2
+c84-frame-load-inlined.ll	ub Try to access a dead memory object at address 0x8.
+c84-frame-load-inlined.O2.ll	exit 2
+c85-frame-load-speculated.attributor.ll	exit 6
+c85-frame-load-speculated.attributor,simplifycfg.ll	ub Try to access a dead memory object at address 0x18.
+c85-frame-load-speculated.ll	exit 6
+c85-frame-load-speculated.O2.ll	exit 6
+c85-frame-load-speculated.simplifycfg.ll	exit 6
+c86-call-nonfunction.instcombine.ll	ub Indirect call through invalid function pointer.
+c86-call-nonfunction.ll	ub Indirect call through invalid function pointer.
+c86-call-nonfunction.O2.ll	ub Indirect call through invalid function pointer.
+c86-call-nonfunction.simplifycfg.ll	ub Indirect call through invalid function pointer.
+c87-gep-nusw-past.instcombine.ll	exit 23
+c87-gep-nusw-past.ll	exit 23
+c87-gep-nusw-past.O2.ll	exit 23
+c88-label-bits.instcombine.ll	exit 10
+c88-label-bits.ll	exit 10
+c88-label-bits.O2.ll	exit 10
+c89-cmpxchg-poison.instcombine.ll	error 1 Unrecognized instruction: %r = cmpxchg ptr %a, i32 poison, i32 9 seq_cst seq_cst, align 4
+c89-cmpxchg-poison.ll	error 1 Unrecognized instruction: %r = cmpxchg ptr %a, i32 poison, i32 9 seq_cst seq_cst, align 4
+c89-cmpxchg-poison.lower-atomic.ll	ub Try to access a dead memory object at address 0x10.
+c89-cmpxchg-poison.O2.ll	error 1 Unrecognized instruction: %r = cmpxchg ptr %a, i32 poison, i32 9 seq_cst seq_cst, align 4
+c90-int-provenance.gvn.ll	exit 2
+c90-int-provenance.instcombine.ll	exit 2
+c90-int-provenance.ll	exit 2
+c90-int-provenance.O2.ll	exit 2
+c91-int-provenance-addr.gvn.ll	ub Invalid memory access via a pointer with nullary provenance.
+c91-int-provenance-addr.instcombine.ll	ub Invalid memory access via a pointer with nullary provenance.
+c91-int-provenance-addr.ll	ub Invalid memory access via a pointer with nullary provenance.
+c91-int-provenance-addr.O2.ll	ub Invalid memory access via a pointer with nullary provenance.
+c92-initializes-memnone.gvn,dse.ll	error 1 'main' function not found in module.
+c92-initializes-memnone.ll	error 1 'main' function not found in module.
+c92-initializes-memnone.O2.ll	error 1 'main' function not found in module.
+c93-capnone-copy-ext.ll	error 1 Unrecognized instruction: call void @ext()
+c93-capnone-copy-ext.O2.ll	error 1 Unrecognized instruction: tail call void @ext()
+c94-zero-code-store.ll@fn_arr	exit 3
+c94-zero-code-store.ll@fn_store	exit 3
+c94-zero-code-store.ll@lbl_arr	exit 3
+c94-zero-code-store.ll@lbl_store	exit 3
+c94-zero-code-store.O2.ll@fn_arr	exit 3
+c94-zero-code-store.O2.ll@fn_store	exit 3
+c94-zero-code-store.O2.ll@lbl_arr	exit 3
+c94-zero-code-store.O2.ll@lbl_store	exit 3
+c94-zero-code-store.simplifycfg.ll@fn_arr	exit 3
+c94-zero-code-store.simplifycfg.ll@fn_store	exit 3
+c94-zero-code-store.simplifycfg.ll@lbl_arr	exit 3
+c94-zero-code-store.simplifycfg.ll@lbl_store	exit 3
+c95-int-provenance-late-exposure.gvn.ll@early	exit 2
+c95-int-provenance-late-exposure.gvn.ll@late	ub Invalid memory access via a pointer with nullary provenance.
+c95-int-provenance-late-exposure.gvn.ll@loop	exit 2
+c95-int-provenance-late-exposure.ll@early	exit 2
+c95-int-provenance-late-exposure.ll@late	ub Invalid memory access via a pointer with nullary provenance.
+c95-int-provenance-late-exposure.ll@loop	exit 2
+c95-int-provenance-late-exposure.O2.ll@early	exit 2
+c95-int-provenance-late-exposure.O2.ll@late	ub Invalid memory access via a pointer with nullary provenance.
+c95-int-provenance-late-exposure.O2.ll@loop	exit 2
+c96-int-provenance-two-blocks.ll@a_first	ub Invalid memory access via a pointer with nullary provenance.
+c96-int-provenance-two-blocks.ll@b_first	ub Invalid memory access via a pointer with nullary provenance.
+c96-int-provenance-two-blocks.O2.ll@a_first	ub Memory access is out of bounds. Accessed size: 4, Address: 0x10, Object base: 0x8, Object size: 4.
+c96-int-provenance-two-blocks.O2.ll@b_first	ub Memory access is out of bounds. Accessed size: 4, Address: 0x10, Object base: 0x8, Object size: 4.
+c97-initializes-sink.instcombine.ll	exit 7
+c97-initializes-sink.ll	exit 7
+c97-initializes-sink.O2.ll	exit 7
+c98-tail-decl-thread.dse.ll	error 1 Unrecognized instruction: %c = tail call i32 @pthread_create(ptr @tid, ptr null, ptr @reader, ptr %a)
+c98-tail-decl-thread.ll	error 1 Unrecognized instruction: %c = tail call i32 @pthread_create(ptr @tid, ptr null, ptr @reader, ptr %a)
+c98-tail-decl-thread.O2.ll	error 1 Unrecognized instruction: %c = tail call i32 @pthread_create(ptr nonnull @tid, ptr null, ptr nonnull @reader, ptr nonnull %a)
+c99-volatile-hidden-store.ll@byval	exit 2
+c99-volatile-hidden-store.ll@plain	exit 2
+c99-volatile-hidden-store.O2.ll@byval	exit 2
+c99-volatile-hidden-store.O2.ll@plain	exit 1

@@ -1,0 +1,4 @@
+# The imports between library modules of the LLVM instance that the layers or its table of nodes
+# reject today (scripts/layers.py, "The ratchet"): `<importer glob> <imported glob>  # <reason>`,
+# module names. A row that matches no violation fails the check: delete it when its import goes.
+# Add none: a new such import is what the check is for.

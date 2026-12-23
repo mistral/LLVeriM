@@ -1,0 +1,21 @@
+{
+ "why": "our crash fails",
+ "native": {
+  "status": 0,
+  "stdout": "",
+  "stderr": ""
+ },
+ "ours": {
+  "file": "corpus/os-ub/crash.O0.ll",
+  "mode": "det",
+  "verdict": "crash",
+  "value": null,
+  "stdout": "",
+  "ub_message": null,
+  "detail": "illFormed: x",
+  "stage": "run"
+ },
+ "status": "FAIL",
+ "notes": 0,
+ "problems": 1
+}

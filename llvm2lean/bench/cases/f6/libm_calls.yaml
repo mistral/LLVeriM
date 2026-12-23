@@ -1,0 +1,34 @@
+# F6 card. `expected` written from LangRef, C17 and the inventory before any run.
+id: libm_calls
+family: f6
+title: sqrt, fabs and floor from <math.h> under the default -fmath-errno (F6)
+aspects: [fp.libm, call.libc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "f is external noinline; main passes -6.25"}
+expected:
+  ir:
+    verdict: ret
+    value: 9
+    stdout: "-4.5\n"
+    reason: |
+      At O0 and O1 sqrt stays a call (it may set errno) and fabs/floor are llvm.fabs/llvm.floor
+      (ll/libm_calls.O0.ll, .O1.ll); at O2 and O2nv LLVM turns sqrt(fabs(x)) into llvm.sqrt
+      (ll/libm_calls.O2.ll:12), since a non-negative argument cannot set errno. The call is the C
+      library's sqrt, the intrinsic IEEE sqrt: 2.5 either way, + floor(-6.25) = -4.5.
+    cite: [LangRef c46feed:16983, LangRef c46feed:17892, LangRef c46feed:18309]
+  c:
+    verdict: ret
+    value: 9
+    stdout: "-4.5\n"
+    reason: sqrt(6.25) = 2.5 exactly (IEC 60559 sqrt is correctly rounded), floor(-6.25) = -7.
+    cite: [C17 7.12.7.5 [recalled], C17 7.12.9.2 [recalled], C17 F.10.4.5 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Compare libm_calls_noerrno, where -fno-math-errno makes sqrt an intrinsic.
+  Changed after run 1: `ir` was `unsupported` (the semantics' hole); it is now the C
+  library's value, and LLVM2Lean's `unsupported` at O0/O1 is the hole hole-libm-calls. The
+  O2/O2nv IR has no libm call (llvm.sqrt), where LLVM2Lean returns 9. Oracles: native cannot link
+  (undefined `floor`: llvm.floor lowers to a libm call on baseline x86-64 and the runner's native
+  link has no -lm); llubi rejects both the sqrt call and llvm.sqrt; asan/ubsan/msan ret 9 "-4.5".

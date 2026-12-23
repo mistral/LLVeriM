@@ -1,0 +1,32 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: reverse_inplace
+family: f2
+title: In-place reversal of int arrays through a pointer argument (functional)
+aspects: [memory.bounds, memory.gep, loop.counted, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "reverse is noinline and external; main passes arrays of 5, 4 and 0 elements"}
+expected:
+  ir:
+    verdict: ret
+    value: 235
+    stdout: ""
+    reason: |
+      reverse swaps a[i] and a[j] for i < j, i from 0 and j from n-1, so every access is inside
+      the n-element object main passed (pointers based on it, LangRef 3838-3863); n = 0 returns
+      at once. The checksum sum (i+1)*a[i] over {5,4,3,2,1} is 35 and over {40,30,20,10} is 200.
+    cite: [LangRef c46feed:3838-3840, LangRef c46feed:3862-3863, LangRef c46feed:12997-13010]
+  c:
+    verdict: ret
+    value: 235
+    reason: Every subscript is within its array; no arithmetic overflows.
+    cite: [C17 6.5.6p8 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  rev_spec: for any n and any pointer a to n readable and writable ints, reverse leaves a[i] =
+  old a[n-1-i] for i < n and touches nothing else (a permutation, the template for partition).
+  Run (clang/llubi 23.1.5): ours ret
+  235 at every level and seed; native, llubi, asan, ubsan, msan ret 235. O2 IR: reverse keeps its
+  scalar swap loop (inbounds nuw GEPs, no vectors).

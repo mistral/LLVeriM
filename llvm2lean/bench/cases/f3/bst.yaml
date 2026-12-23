@@ -1,0 +1,33 @@
+# F3 card. `expected` written from LangRef and C17 before any run.
+id: bst
+family: f3
+title: Binary search tree, recursive insert, lookup, in-order walk, depth and destroy
+aspects: [heap.malloc, heap.free, heap.struct, heap.null, call.recursion, progress.recursion, loop.search, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: insert, contains, inorder, depth and destroy are external and noinline; keys come from a static const array.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 142, stdout: "n=8 sorted=1 found=2 depth=4\n"}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      Inserting 50,30,70,20,40,60,80,30,65 gives 8 distinct nodes; the in-order walk writes them in
+      increasing order into out[0..7]; 65 and 20 are found, 55 is not (its search ends at 60's null
+      left child, checked before any load); the longest path 50-70-60-65 has 4 nodes; destroy frees
+      each node once after its children. main returns 100 + 40 + 2. A null malloc aborts first.
+    cite: [LangRef c46feed:2134, LangRef c46feed:3819-3824, LangRef c46feed:3838-3850]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+  env_seeds: [1]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  New program: no tree in any corpus or proof. insert_sorted states that insert keeps
+  the BST predicate and adds k to the key set; depth_stack bounds insert's recursion by the depth
+  (SafeCallWithin).
+  Run (clang/llubi 23.1.5): ours ret 142 at O0 in every mode; O1, O2, O2nv unsupported: @insert gets captures(address_is_null, ret: address, provenance) and the front end rejects a return provenance that differs from the other (Frontend/Elab/Attrs.lean:260-274; docs: pointers, "Capture through the return channel"): known gap hole-captures-ret-provenance. native and llubi ret 142 at every level; ASan, UBSan, MSan ret 142.
+  Proof levels moved from O1 to O0 after the run: the O1/O2 modules do not elaborate
+  (captures(ret:) on @insert), so an O1 proof cannot even load them; O1 targets wait for that hole.

@@ -1,0 +1,588 @@
+# Differential-test expectations: scripts/difftest/expect.py.
+# llubi: LLVM (http://llvm.org/):; LLVM version 23.1.6; Optimized build.
+# date: 2026-12-02
+# file	mode	llubi	ours	verdict	rule
+corpus/stage0/checker/const_fold.ll	det	ret 42	ret 42	agree	-
+corpus/stage0/checker/dead-unsupported.ll	det	ret 42	ret 42	agree	-
+corpus/stage0/checker/fold-assoc-nsw-wrap.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/checker/fold-assoc-nuw.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/checker/fold-cast-trunc.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/checker/fold-gep-poison-index.ll	det	ret 7	ret 7	agree	-
+corpus/stage0/checker/fold-i1-add-nuw.ll	det	ret 2	ret 2	agree	-
+corpus/stage0/checker/fold-i1-sub-xor.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/checker/fold-phi-dup-assoc.ll	det	ret 0	ret 0	agree	-
+corpus/stage0/checker/fold-ptrtoint-null.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/checker/fold-reassoc-nsw.ll	det	ret 2	ret 2	agree	-
+corpus/stage0/checker/phi_dup_spelling.ll	det	ret 42	ret 42	agree	-
+corpus/stage0/coverage/assume_align_noprov.ll	det	ub The pointer ptr 0x_ [nullary] violates align(16) assumption.	ub assume align: the pointer minus the offset is not 16-aligned	agree	-
+corpus/stage0/coverage/assume_align_poison.ll	det	ub Unexpected poison integer value.	ub assume align: poison alignment	agree	-
+corpus/stage0/coverage/assume_align_poison_off.ll	det	ub Unexpected poison integer value.	ub assume align: poison offset	agree	-
+corpus/stage0/coverage/assume_nonnull_null.ll	det	ub The pointer ptr 0x_ [nullary] violates nonnull assumption.	ub assume nonnull: a null pointer	agree	-
+corpus/stage0/coverage/assume_nonnull_ok.ll	det	ret 0	ret 0	agree	-
+corpus/stage0/coverage/bitreverse.ll	det	ret 255	ret 255	agree	-
+corpus/stage0/coverage/bitreverse_poison.ll	det	ub Branch on poison condition.	ub br on poison	agree	-
+corpus/stage0/coverage/bulk_cap.ll	det	ret 1	unsupported llvm.memset of 8388608 bytes: too large for the interpreter	skip-ours	-
+corpus/stage0/coverage/bulk_cap_oob.ll	det	ub Memory access is out of bounds. Accessed size: 8388608, Address: 0x_, Object base: 0x_, Object size: 4.	ub out-of-bounds access	agree	-
+corpus/stage0/coverage/calloc_cap.ll	det	ret 0	unsupported calloc of 8388608 bytes: too large for the interpreter	skip-ours	-
+corpus/stage0/coverage/casts_vec.ll	det	ret 12	ret 12	agree	-
+corpus/stage0/coverage/deref_noprov.ll	det	ub The value ptr 0x_ [nullary] violates dereferenceable(4) attribute.	unsupported argument N: dereferenceable(4) on a pointer without provenance: the object it is based on is not tracked	skip-ours	-
+corpus/stage0/coverage/deref_ret_noprov.ll	det	ub The value ptr 0x_ [nullary] violates dereferenceable(4) attribute.	unsupported return value of @f: dereferenceable(4) on a pointer without provenance: the object it is based on is not tracked	skip-ours	-
+corpus/stage0/coverage/deref_ret_poison.ll	det	ub The value poison violates dereferenceable(4) attribute.	ub return value of @f violates dereferenceable(4): poison pointer	agree	-
+corpus/stage0/coverage/flags_poison.ll	det	ret 0	ret 0	agree	-
+corpus/stage0/coverage/flags_poison.ll	seed:0	ret 255	ret 0	agree	-
+corpus/stage0/coverage/flags_poison.ll	seed:1	ret 255	ret 0	agree	-
+corpus/stage0/coverage/flags_poison.ll	seed:2	ret 255	ret 0	agree	-
+corpus/stage0/coverage/free_noprov.ll	det	ub freeing a pointer with nullary provenance.	unsupported free of a pointer without provenance (inttoptr): the block it is based on is not tracked	skip-ours	-
+corpus/stage0/coverage/gep_vec.ll	det	ret 3	ret 3	agree	-
+corpus/stage0/coverage/havoc_cap.ll	det	unsupported unrecognized instruction: @ext	unsupported escape analysis: reachable memory too large for the interpreter	skip-oracle	-
+corpus/stage0/coverage/ibr_nonblock.ll	det	ub Indirect branch on invalid target BB.	ub indirectbr through a pointer that is not a block address	agree	-
+corpus/stage0/coverage/ibr_other.ll	det	ub Indirect branch on unlisted target BB.	ub indirectbr to a block of another function	agree	-
+corpus/stage0/coverage/ibr_unlisted.ll	det	ub Indirect branch on unlisted target BB.	ub indirectbr to a block not in its target list	agree	-
+corpus/stage0/coverage/icall_blockaddr.ll	det	ub Indirect call through invalid function pointer.	ub call through a block address	agree	-
+corpus/stage0/coverage/icall_global.ll	det	ub Indirect call through invalid function pointer.	ub call through a pointer into a block that is not code	agree	-
+corpus/stage0/coverage/icall_noprov.ll	det	ub Indirect call through invalid function pointer.	unsupported call through a pointer without provenance at an address no block of the module holds (the environment may have code ther	skip-ours	-
+corpus/stage0/coverage/icall_null.ll	det	ub Indirect call through invalid function pointer.	ub call through a null pointer (LLVM makes it unreachable)	agree	-
+corpus/stage0/coverage/is_constant.ll	det	unsupported unrecognized instruction: @llvm.is.constant.i32	ret 0	skip-oracle	-
+corpus/stage0/coverage/load_relative_oob.ll	det	unsupported unrecognized instruction: @llvm.load.relative.i64	ub out-of-bounds access	skip-oracle	-
+corpus/stage0/coverage/memcpy_inline_equal.ll	det	ret 6	ret 6	agree	-
+corpus/stage0/coverage/memcpy_volatile.ll	det	ret 7	ret 7	agree	-
+corpus/stage0/coverage/memnone_read.ll	det	ret 2	ub memory(...): the function reads memory its memory(...) gives the right none (LLVM reads such a function as reading nothing)	allowlisted	9
+corpus/stage0/coverage/memset_volatile.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/coverage/minmax_zeros.ll	det	ret 3	ret 3	agree	-
+corpus/stage0/coverage/minnum_zeros.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/coverage/nofree_fn_free.ll	det	ret 0	ub nofree: a function frees memory that existed when it was called (LLVM reads such memory as never freed)	allowlisted	9
+corpus/stage0/coverage/norecurse_cycle.ll	det	ret 0	ub norecurse: rec is on a cycle of the call graph (LLVM localises its globals)	allowlisted	9
+corpus/stage0/coverage/prefetch.ll	det	unsupported unrecognized instruction: @llvm.prefetch.p0	ret 0	skip-oracle	-
+corpus/stage0/coverage/printf_incomplete.ll	det	ub Invalid format string in printf: missing conversion specifier.	ub printf: incomplete conversion specification	agree	-
+corpus/stage0/coverage/printf_prec_cap.ll	det	unsupported llubi printf limitation (valid C specifier reported as UB)	unsupported printf: a field width or precision too large for the interpreter	skip-oracle	-
+corpus/stage0/coverage/ptrmask.ll	det	unsupported unrecognized instruction: @llvm.ptrmask.p0.i64	ret 5	skip-oracle	-
+corpus/stage0/coverage/puts_dead.ll	det	ub Read uninitialized or poison memory while parsing C-string at offset 0.	ub C string: the object's lifetime has ended (C17 6.2.4p2)	agree	-
+corpus/stage0/coverage/range_empty.ll	det	ub The value poison violates noundef attribute.	ub argument 0 violates noundef	agree	-
+corpus/stage0/coverage/range_empty_vec.ll	det	ub The value { poison, poison } violates noundef attribute.	ub argument 0 violates noundef	agree	-
+corpus/stage0/coverage/returned_mismatch.ll	det	ret 4	ub returned: the result is not the argument (LLVM replaces the call's result by it)	allowlisted	9
+corpus/stage0/coverage/sat_intrinsics.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/coverage/select_vec.ll	det	ret 5	ret 5	agree	-
+corpus/stage0/coverage/shl_sat.ll	det	ret 255	ret 255	agree	-
+corpus/stage0/coverage/sshl_sat_oor.ll	det	ub Branch on poison condition.	ub br on poison	agree	-
+corpus/stage0/coverage/ushl_sat_oor.ll	det	ub Branch on poison condition.	ub br on poison	agree	-
+corpus/stage0/fidelity/assumefalse.ll	det	ub Assume on false or poison condition.	ub llvm.assume of false or poison	agree	-
+corpus/stage0/fidelity/deref_site.ll	det	ub The value ptr 0x_ [a] violates dereferenceable(8) attribute.	ub argument 0 violates dereferenceable(8): out-of-bounds access	agree	-
+corpus/stage0/fidelity/divzero.ll	det	ub Division by zero.	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage0/fidelity/exitcall.ll	det	ret 3	ret 3	agree	-
+corpus/stage0/fidelity/extcall.ll	det	unsupported unrecognized instruction: @rand	unsupported call to @rand: a standard-library function without built-in semantics (its contract is the standard's)	skip-oracle	-
+corpus/stage0/fidelity/flags23.ll	det	ret 11	ret 11	agree	-
+corpus/stage0/fidelity/fnan.ll	det	ret 0	ret 0	agree	-
+corpus/stage0/fidelity/fnan2.ll	det	ret 0 out=0289525e	ret 0 out=0289525e	agree	-
+corpus/stage0/fidelity/freeze.ll	det	ret 0	ret 0	agree	-
+corpus/stage0/fidelity/freeze.ll	seed:0	ret 6	ret 0	agree	-
+corpus/stage0/fidelity/freeze.ll	seed:2	ret 4	ret 0	inconclusive	-
+corpus/stage0/fidelity/freezepoison.ll	det	ret 0	ret 0	agree	-
+corpus/stage0/fidelity/freezepoison.ll	seed:0	ret 6	ret 0	agree	-
+corpus/stage0/fidelity/freezepoison.ll	seed:2	ret 4	ret 0	inconclusive	-
+corpus/stage0/fidelity/g2.ll	det	ret 16	ret 16	agree	-
+corpus/stage0/fidelity/g2_O1.ll	det	ret 16	ret 16	agree	-
+corpus/stage0/fidelity/g2_O2.ll	det	ret 16	ret 16	agree	-
+corpus/stage0/fidelity/gcd.ll	det	ret 16	ret 16	agree	-
+corpus/stage0/fidelity/gepinb.ll	det	ub Invalid memory access with a poison pointer.	ub memory access through a poison pointer	agree	-
+corpus/stage0/fidelity/gepinb_plain.ll	det	ub Invalid memory access with a poison pointer.	ub memory access through a poison pointer	agree	-
+corpus/stage0/fidelity/harness.ll	det	unsupported input rejected (parse)	unsupported parse: expected a value, found '_'	skip-oracle	-
+corpus/stage0/fidelity/i2p.ll	det	ret 5	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/fidelity/infloop.ll	det	timeout max-steps	timeout fuel (N steps) exhausted	inconclusive	-
+corpus/stage0/fidelity/loop.ll	det	timeout max-steps	timeout fuel (N steps) exhausted	inconclusive	-
+corpus/stage0/fidelity/mainargs.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/fidelity/memwrite_unread.ll	det	ret 5	ret 5	agree	-
+corpus/stage0/fidelity/misc.ll	det	unsupported input rejected (verifier)	unsupported elaborate: unsupported metadata !range	skip-oracle	-
+corpus/stage0/fidelity/mustprogress.ll	det	timeout max-steps	ub mustprogress: a silent cycle in a mustprogress activation	inconclusive	-
+corpus/stage0/fidelity/noMain.ll	det	unsupported input rejected (no-entry)	unsupported no function main	skip-oracle	-
+corpus/stage0/fidelity/noundef_site.ll	det	ub The value poison violates noundef attribute.	ub argument 0 violates noundef	agree	-
+corpus/stage0/fidelity/noundefarg.ll	det	ub The value poison violates noundef attribute.	ub argument 0 violates noundef	agree	-
+corpus/stage0/fidelity/nullload.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub null pointer dereference	agree	-
+corpus/stage0/fidelity/oob.ll	det	ub Memory access is out of bounds. Accessed size: 4, Address: 0x_, Object base: 0x_, Object size: 8.	ub out-of-bounds access	agree	-
+corpus/stage0/fidelity/phi2.ll	det	ret 2	ret 2	agree	-
+corpus/stage0/fidelity/poison_br.ll	det	ub Branch on poison condition.	ub br on poison	agree	-
+corpus/stage0/fidelity/poison_ret.ll	det	ret poison	ret poison	agree	-
+corpus/stage0/fidelity/printf.ll	det	ret 3 out=10159baf	ret 3 out=10159baf	agree	-
+corpus/stage0/fidelity/ptr_agg_int.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/fidelity/ptraddr.ll	det	ret 8	ret 80	allowlisted	3
+corpus/stage0/fidelity/putscall.ll	det	ret 0 out=98ea6e4f	ret 0 out=98ea6e4f	agree	-
+corpus/stage0/fidelity/recurse.ll	det	timeout max-stack-depth	ret 232	inconclusive	-
+corpus/stage0/fidelity/ret.ll	det	ret 42	ret 42	agree	-
+corpus/stage0/fidelity/ret1.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/fidelity/ret64.ll	det	ret 1	ret 1	agree	-
+corpus/stage0/fidelity/returns_twice_call.ll	det	unsupported unrecognized instruction: @save_ctx	unsupported call to @save_ctx, which may return twice (returns_twice): non-local jumps are not modelled	skip-oracle	-
+corpus/stage0/fidelity/returns_twice_decl.ll	det	ret 7	ret 7	agree	-
+corpus/stage0/fidelity/retvoid.ll	det	ret 0	ret 0	agree	-
+corpus/stage0/fidelity/rt.ll	det	unsupported input rejected (no-entry)	unsupported no function main	skip-oracle	-
+corpus/stage0/fidelity/samesign.ll	det	unsupported input rejected (no-entry)	unsupported no function main	skip-oracle	-
+corpus/stage0/fidelity/sdivmin.ll	det	ub Signed division overflow.	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage0/fidelity/selpoison.ll	det	ret poison	ret poison	agree	-
+corpus/stage0/fidelity/shiftover.ll	det	ret poison	ret poison	agree	-
+corpus/stage0/fidelity/udivpoison.ll	det	ub Division by zero (refine RHS to 0).	ub udiv: divisor may be zero	agree	-
+corpus/stage0/fidelity/undef.ll	det	ret 0	ret poison	allowlisted	1
+corpus/stage0/fidelity/undef.ll	seed:0	ret 6	ret poison	allowlisted	1
+corpus/stage0/fidelity/undef.ll	seed:2	ret 4	ret poison	allowlisted	1
+corpus/stage0/fidelity/uninit.ll	det	ret 0	ret poison	allowlisted	1
+corpus/stage0/fidelity/uninit.ll	seed:0	ret 62	ret poison	allowlisted	1
+corpus/stage0/fidelity/uninit.ll	seed:1	ret 104	ret poison	allowlisted	1
+corpus/stage0/fidelity/uninit.ll	seed:2	ret 76	ret poison	allowlisted	1
+corpus/stage0/fidelity/unreach.ll	det	ub Unreachable code.	ub unreachable	agree	-
+corpus/stage0/fidelity/useafterfree.ll	det	ub Try to access a dead memory object at address 0x_.	ub use after free	agree	-
+corpus/stage0/fidelity/volatile.ll	det	ret 42	ret 42	agree	-
+corpus/stage0/fidelity/volatile_atomic.ll	det	unsupported unrecognized instruction: %r = cmpxchg volatile ptr %w, i32 3, i32 30 seq_cst seq_cst, align 4	ret 42	skip-oracle	-
+corpus/stage0/fidelity/volatile_spin.ll	det	timeout max-steps	timeout fuel (N steps) exhausted	inconclusive	-
+corpus/stage0/fidelity/wrap_poison.ll	det	ub Poison argument passed to a library call at argument index 1.	ub poison argument to a library function	agree	-
+corpus/stage0/provenance/llubi_attribute_dereferenceable_ub_nullary_provenance.r0.ll	det	ub The value ptr 0x_ [nullary] violates dereferenceable(4) attribute.	ub argument 0 violates dereferenceable(4): poison pointer	agree	-
+corpus/stage0/provenance/llubi_attribute_dereferenceable_ub_nullary_provenance.r0.ll	seed:0	ub The value ptr 0x_ [nullary] violates dereferenceable(4) attribute.	ub argument 0 violates dereferenceable(4): poison pointer	agree	-
+corpus/stage0/provenance/llubi_attribute_dereferenceable_ub_nullary_provenance.r0.ll	seed:1	ub The value ptr 0x_ [nullary] violates dereferenceable(4) attribute.	ub argument 0 violates dereferenceable(4): poison pointer	agree	-
+corpus/stage0/provenance/llubi_attribute_dereferenceable_ub_nullary_provenance.r0.ll	seed:2	ub The value ptr 0x_ [nullary] violates dereferenceable(4) attribute.	ub argument 0 violates dereferenceable(4): poison pointer	agree	-
+corpus/stage0/provenance/llubi_attribute_dereferenceable_ub_nullary_provenance.r1.ll	det	ret 0	ub argument 0 violates dereferenceable_or_null(4): poison pointer	allowlisted	1
+corpus/stage0/provenance/llubi_attribute_dereferenceable_ub_nullary_provenance.r1.ll	seed:0	ub The value ptr 0x_ [nullary] violates dereferenceable_or_null(4) attribute.	ub argument 0 violates dereferenceable_or_null(4): poison pointer	agree	-
+corpus/stage0/provenance/llubi_attribute_dereferenceable_ub_nullary_provenance.r1.ll	seed:1	ub The value ptr 0x_ [nullary] violates dereferenceable_or_null(4) attribute.	ub argument 0 violates dereferenceable_or_null(4): poison pointer	agree	-
+corpus/stage0/provenance/llubi_attribute_dereferenceable_ub_nullary_provenance.r1.ll	seed:2	ub The value ptr 0x_ [nullary] violates dereferenceable_or_null(4) attribute.	ub argument 0 violates dereferenceable_or_null(4): poison pointer	agree	-
+corpus/stage0/provenance/llubi_inttoptr.ll	det	ret 0	ret 0	agree	-
+corpus/stage0/provenance/llubi_inttoptr_freed.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/llubi_inttoptr_generation.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/llubi_inttoptr_generation2.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/llubi_inttoptr_gep.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported getelementptr inbounds off a pointer without provenance on its resolved block's boundary, or outside it: an abutting blo	skip-ours	-
+corpus/stage0/provenance/llubi_inttoptr_multiobj.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported getelementptr inbounds off a pointer without provenance on its resolved block's boundary, or outside it: an abutting blo	skip-ours	-
+corpus/stage0/provenance/llubi_inttoptr_multiobj2.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/llubi_inttoptr_oob.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported getelementptr inbounds off a pointer without provenance on its resolved block's boundary, or outside it: an abutting blo	skip-ours	-
+corpus/stage0/provenance/llubi_inttoptr_oob2.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported getelementptr inbounds off a pointer without provenance on its resolved block's boundary, or outside it: an abutting blo	skip-ours	-
+corpus/stage0/provenance/llubi_inttoptr_ptrtoint_constantexpr.ll	det	ret 0	unsupported elaborate: unsupported constant: insertelement constant expression	skip-ours	-
+corpus/stage0/provenance/llubi_ptrtoaddr.ll	det	ret 0	ret 0	agree	-
+corpus/stage0/provenance/llubi_ptrtoaddr_after_ptrtoint.ll	det	ret 0	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/llubi_ptrtoaddr_no_expose.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub a pointer without provenance used where no live block whose address was exposed holds its address (nullary provenance)	agree	-
+corpus/stage0/provenance/prv_align_up.ll	det	ret 9	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_byval.ll	det	ret 39	unsupported argument N: byval on a pointer without provenance: the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_call_roundtrip.ll	det	ret 23	ret 23	agree	-
+corpus/stage0/provenance/prv_constexpr.ll	det	ret 2	ret 2	agree	-
+corpus/stage0/provenance/prv_constexpr_global_init.ll	det	ret 5	ret 5	agree	-
+corpus/stage0/provenance/prv_control_dep.ll	det	ret 27	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_deref_arg.ll	det	ret 37	unsupported argument N: dereferenceable(4) on a pointer without provenance: the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_free_offset.ll	det	ub freeing a pointer that does not point to the start of an allocation. Pointer address: 0x_, allocation base: 0x_.	unsupported free of a pointer without provenance (inttoptr): the block it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_free_roundtrip.ll	det	ret 0	unsupported free of a pointer without provenance (inttoptr): the block it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_freed_contrib.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub a pointer without provenance used where no live block whose address was exposed holds its address (nullary provenance)	agree	-
+corpus/stage0/provenance/prv_freed_reuse.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub a pointer without provenance used where no live block whose address was exposed holds its address (nullary provenance)	agree	-
+corpus/stage0/provenance/prv_gep_inbounds_base.ll	det	ret 0	unsupported getelementptr inbounds off a pointer without provenance on its resolved block's boundary, or outside it: an abutting blo	skip-ours	-
+corpus/stage0/provenance/prv_gep_inbounds_end.ll	det	ret 0	unsupported getelementptr inbounds off a pointer without provenance on its resolved block's boundary, or outside it: an abutting blo	skip-ours	-
+corpus/stage0/provenance/prv_gep_inbounds_oob.ll	det	ub Invalid memory access with a poison pointer.	ub memory access through a poison pointer	agree	-
+corpus/stage0/provenance/prv_gep_inbounds_sole.ll	det	ret 11	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_gep_index_other.ll	det	ret 17	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_lifetime_load.ll	det	ret 0	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_lifetime_store.ll	det	ub Try to access a dead memory object at address 0x_.	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_load_const.ll	det	ret 5	ret 5	agree	-
+corpus/stage0/provenance/prv_memintrin.ll	det	ret 7	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_misaligned.ll	det	ub Misaligned memory access. Address: 0x_, Required alignment: 4.	ub misaligned access	agree	-
+corpus/stage0/provenance/prv_oob_inside.ll	det	ub Memory access is out of bounds. Accessed size: 8, Address: 0x_, Object base: 0x_, Object size: 4.	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_outside_end.ll	det	ub Memory access is out of bounds. Accessed size: 4, Address: 0x_, Object base: 0x_, Object size: 4.	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_page_round.ll	det	ret 5	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_phi.ll	det	ret 21	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_ptr_bytes_int.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub a pointer without provenance used where no live block whose address was exposed holds its address (nullary provenance)	agree	-
+corpus/stage0/provenance/prv_ptr_bytes_int_exposed.ll	det	ret 3	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_realloc.ll	det	unsupported unrecognized instruction: @realloc	unsupported free of a pointer without provenance (inttoptr): the block it is based on is not tracked	skip-oracle	-
+corpus/stage0/provenance/prv_rooted_noalias.ll	det	ret 31	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_roundtrip_offset.ll	det	ret 7	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_select.ll	det	ret 19	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_slice_ops.ll	det	ret 35	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_std_align.ll	det	ret 42	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_store_const.ll	det	ub Try to write to a constant memory object: ptr 0x_ [wildcard].	ub store to read-only memory	agree	-
+corpus/stage0/provenance/prv_tagged.ll	det	ret 102	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_through_call.ll	det	ret 25	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_through_memory.ll	det	ret 23	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_transitive.ll	det	ret 33	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_two_contrib.ll	det	ret 11	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_two_contrib_gep_inbounds.ll	det	ret 11	unsupported getelementptr inbounds off a pointer without provenance: the object it is based on is not tracked	skip-ours	-
+corpus/stage0/provenance/prv_unexposed_block.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported memory access through a pointer without provenance (inttoptr): the object it is based on is not tracked	skip-ours	-
+corpus/stage1/expanded/alloca.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/alloca_large_count.ll	det	ub Alloca with large array size that overflows uint64_t. Size: -1	ub alloca of 2^63 bytes or more	agree	-
+corpus/stage1/expanded/alloca_large_size.ll	det	timeout max-mem	ret 0	inconclusive	-
+corpus/stage1/expanded/alloca_poison_count.ll	det	ub Alloca with poison array size.	ub alloca: poison element count	agree	-
+corpus/stage1/expanded/alloca_size_overflow.ll	det	ub Alloca with allocation size that overflows uint64_t. Size: -1	ub alloca of 2^63 bytes or more	agree	-
+corpus/stage1/expanded/assume_false.ll	det	ub Assume on false or poison condition.	ub llvm.assume of false or poison	agree	-
+corpus/stage1/expanded/assume_invalid_align.ll	det	ub The pointer ptr 0x_ [alloc] violates align(4294967296) assumption.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/assume_misalign.ll	det	ub The pointer ptr 0x_ [alloc] violates align(2048) assumption.	ub assume align: the pointer minus the offset is not 2048-aligned	agree	-
+corpus/stage1/expanded/assume_misalign_all_ones.ll	det	ub The pointer ptr 0x_ [nullary] violates align(2048) assumption.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/assume_non_pow2_align_offset.ll	det	ub Assume on pointer ptr 0x_ [alloc] with a nonzero adjusted address and a non-power-of-two alignment 17.	ub assume align: the pointer minus the offset is not 17-aligned	agree	-
+corpus/stage1/expanded/assume_nondereferenceable.r0.ll	det	ub The pointer ptr 0x_ [alloc] violates dereferenceable(2048) assumption.	unsupported elaborate: unsupported operand bundle "_": IR.Call has no field for bundles	skip-ours	-
+corpus/stage1/expanded/assume_nondereferenceable.r1.ll	det	ub The pointer ptr 0x_ [alloc] violates dereferenceable_or_null(2048) assumption.	unsupported elaborate: unsupported operand bundle "_": IR.Call has no field for bundles	skip-ours	-
+corpus/stage1/expanded/assume_null.ll	det	ub The pointer ptr 0x_ [nullary] violates nonnull assumption.	ub assume nonnull: a null pointer	agree	-
+corpus/stage1/expanded/assume_null_all_ones.ll	det	ub The pointer ptr 0x_ [nullary] violates nonnull assumption.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/assume_operand_bundles.ll	det	ret 0	unsupported elaborate: unsupported operand bundle "_": IR.Call has no field for bundles	skip-ours	-
+corpus/stage1/expanded/assume_poison.ll	det	ub The value poison violates noundef attribute.	ub llvm.assume of false or poison	agree	-
+corpus/stage1/expanded/assume_poison_align.ll	det	ub Assume on poison pointer.	ub assume align: poison pointer	agree	-
+corpus/stage1/expanded/assume_pow2_align_offset.ll	det	ub The pointer ptr 0x_ [alloc] violates align(16) assumption.	ub assume align: the pointer minus the offset is not 16-aligned	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r0.ll	det	ub The value ptr 0x_ [nullary] violates dereferenceable(4) attribute.	ub argument 0 violates dereferenceable(4): poison pointer	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r0.ll	seed:0	ub The value ptr 0x_ [nullary] violates dereferenceable(4) attribute.	ub argument 0 violates dereferenceable(4): poison pointer	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r0.ll	seed:1	ub The value ptr 0x_ [nullary] violates dereferenceable(4) attribute.	ub argument 0 violates dereferenceable(4): poison pointer	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r0.ll	seed:2	ub The value ptr 0x_ [nullary] violates dereferenceable(4) attribute.	ub argument 0 violates dereferenceable(4): poison pointer	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r1.ll	det	ret 0	ub argument 0 violates dereferenceable_or_null(4): poison pointer	allowlisted	1
+corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r1.ll	seed:0	ub The value ptr 0x_ [nullary] violates dereferenceable_or_null(4) attribute.	ub argument 0 violates dereferenceable_or_null(4): poison pointer	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r1.ll	seed:1	ub The value ptr 0x_ [nullary] violates dereferenceable_or_null(4) attribute.	ub argument 0 violates dereferenceable_or_null(4): poison pointer	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r1.ll	seed:2	ub The value ptr 0x_ [nullary] violates dereferenceable_or_null(4) attribute.	ub argument 0 violates dereferenceable_or_null(4): poison pointer	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_oob1.r0.ll	det	ub The value ptr 0x_ [alloc] violates dereferenceable(8) attribute.	ub argument 0 violates dereferenceable(8): out-of-bounds access	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_oob1.r1.ll	det	ub The value ptr 0x_ [alloc] violates dereferenceable_or_null(8) attribute.	ub argument 0 violates dereferenceable_or_null(8): out-of-bounds access	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_oob2.r0.ll	det	ub The value ptr 0x_ [alloc + -1] violates dereferenceable(2) attribute.	ub argument 0 violates dereferenceable(2): out-of-bounds access	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_oob2.r1.ll	det	ub The value ptr 0x_ [alloc + -1] violates dereferenceable_or_null(2) attribute.	ub argument 0 violates dereferenceable_or_null(2): out-of-bounds access	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_oob3.r0.ll	det	ub The value ptr 0x_ [alloc + 2] violates dereferenceable(3) attribute.	ub argument 0 violates dereferenceable(3): out-of-bounds access	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_oob3.r1.ll	det	ub The value ptr 0x_ [alloc + 2] violates dereferenceable_or_null(3) attribute.	ub argument 0 violates dereferenceable_or_null(3): out-of-bounds access	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_poison.r0.ll	det	ub The value poison violates dereferenceable(4) attribute.	ub argument 0 violates dereferenceable(4): poison pointer	agree	-
+corpus/stage1/expanded/attribute_dereferenceable_ub_poison.r1.ll	det	ub The value poison violates dereferenceable_or_null(4) attribute.	ub argument 0 violates dereferenceable_or_null(4): poison pointer	agree	-
+corpus/stage1/expanded/attribute_noundef_agg_ub.ll	det	ub The value { i32 0, poison } violates noundef attribute.	ub argument 0 violates noundef	agree	-
+corpus/stage1/expanded/attribute_noundef_ub.ll	det	ub The value poison violates noundef attribute.	ub argument 0 violates noundef	agree	-
+corpus/stage1/expanded/attributes.ll	det	ret 0 out=562c035b	unsupported elaborate: unsupported nofpclass on an aggregate	skip-ours	-
+corpus/stage1/expanded/bitcast_be.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/bitcast_le.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/br_poison.ll	det	ub Branch on poison condition.	ub br on poison	agree	-
+corpus/stage1/expanded/byval.ll	det	ret 0	unsupported argument N: byval without align (a target-specific alignment)	skip-ours	-
+corpus/stage1/expanded/byval_large_size.ll	det	timeout max-mem	unsupported argument N: byval without align (a target-specific alignment)	skip-ours	-
+corpus/stage1/expanded/byval_lifetime.ll	det	ub Try to access a dead memory object at address 0x_.	unsupported argument N: byval without align (a target-specific alignment)	skip-ours	-
+corpus/stage1/expanded/byval_misalign.ll	det	ub Misaligned memory access. Address: 0x_, Required alignment: 16.	unsupported ABI attributes differ between the call site and the callee (argument N: byval with different alignments on the two sides	skip-ours	-
+corpus/stage1/expanded/byval_misalign_callsite.ll	det	ub Misaligned memory access. Address: 0x_, Required alignment: 16.	ub misaligned access	agree	-
+corpus/stage1/expanded/byval_mismatch1.ll	det	ub Mismatched byval attribute between callee and callsite.	unsupported ABI attributes differ between the call site and the callee (argument N: byval on one side of the call only, or at types	skip-ours	-
+corpus/stage1/expanded/byval_mismatch2.ll	det	ub Mismatched byval attribute between callee and callsite.	unsupported ABI attributes differ between the call site and the callee (argument N: byval on one side of the call only, or at types	skip-ours	-
+corpus/stage1/expanded/byval_mismatch3.ll	det	ub Mismatched byval attribute between callee and callsite.	unsupported argument N: byval without align (a target-specific alignment)	skip-ours	-
+corpus/stage1/expanded/byval_null.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub argument 0 violates byval: null pointer dereference	agree	-
+corpus/stage1/expanded/byval_oversize.ll	det	ub Memory access is out of bounds. Accessed size: 4, Address: 0x_, Object base: 0x_, Object size: 1.	ub argument 0 violates byval: out-of-bounds access	agree	-
+corpus/stage1/expanded/byval_padding.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/byval_poison.ll	det	ub Invalid poison byval pointer argument.	ub argument 0 violates byval: poison pointer	agree	-
+corpus/stage1/expanded/call_mismatched_signature.ll	det	ub Indirect call through a function pointer with mismatched signature. Expected: void (), Actual: i32 ()	unsupported call through a mismatched function type (target-specific in LangRef)	skip-ours	-
+corpus/stage1/expanded/call_poison.ll	det	ub Indirect call through poison function pointer.	ub call through a poison pointer	agree	-
+corpus/stage1/expanded/call_unknown.ll	det	unsupported unrecognized instruction: @unknown	ret 0	skip-oracle	-
+corpus/stage1/expanded/controlflow.ll	det	ret 0	unsupported elaborate: unsupported personality null	skip-ours	-
+corpus/stage1/expanded/deterministic.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/divrem_ub1.r0.ll	det	ub Division by zero.	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage1/expanded/divrem_ub1.r1.ll	det	ub Division by zero.	ub udiv: divisor may be zero	agree	-
+corpus/stage1/expanded/divrem_ub1.r2.ll	det	ub Division by zero.	ub srem: divisor may be zero, or INT_MIN % -1	agree	-
+corpus/stage1/expanded/divrem_ub1.r3.ll	det	ub Division by zero.	ub urem: divisor may be zero	agree	-
+corpus/stage1/expanded/divrem_ub2.r0.ll	det	ub Division by zero (refine RHS to 0).	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage1/expanded/divrem_ub2.r1.ll	det	ub Division by zero (refine RHS to 0).	ub udiv: divisor may be zero	agree	-
+corpus/stage1/expanded/divrem_ub2.r2.ll	det	ub Division by zero (refine RHS to 0).	ub srem: divisor may be zero, or INT_MIN % -1	agree	-
+corpus/stage1/expanded/divrem_ub2.r3.ll	det	ub Division by zero (refine RHS to 0).	ub urem: divisor may be zero	agree	-
+corpus/stage1/expanded/divrem_ub3.r0.ll	det	ub Signed division overflow.	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage1/expanded/divrem_ub3.r1.ll	det	ub Signed division overflow. LHS: -128, RHS: -1	ub srem: divisor may be zero, or INT_MIN % -1	agree	-
+corpus/stage1/expanded/divrem_ub4.r0.ll	det	ub Signed division overflow (refine LHS to INT_MIN).	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage1/expanded/divrem_ub4.r1.ll	det	ub Signed division overflow (refine LHS to INT_MIN).	ub srem: divisor may be zero, or INT_MIN % -1	agree	-
+corpus/stage1/expanded/fp_arith_bfloat.ll	det	ret 0	unsupported elaborate: unsupported floating-point arithmetic on <2 x bfloat> (vectors are out of scope)	skip-ours	-
+corpus/stage1/expanded/fp_arith_double.ll	det	ret 0	unsupported elaborate: unsupported floating-point arithmetic on <2 x double> (vectors are out of scope)	skip-ours	-
+corpus/stage1/expanded/fp_arith_float.ll	det	ret 0	unsupported elaborate: unsupported floating-point arithmetic on <2 x float> (vectors are out of scope)	skip-ours	-
+corpus/stage1/expanded/fp_arith_fp128.ll	det	ret 0	unsupported elaborate: unsupported floating-point arithmetic on <2 x fp128> (vectors are out of scope)	skip-ours	-
+corpus/stage1/expanded/fp_arith_fp80.ll	det	ret 0	unsupported elaborate: unsupported floating-point arithmetic on x86_fp80	skip-ours	-
+corpus/stage1/expanded/fp_arith_half.ll	det	ret 0	unsupported elaborate: unsupported floating-point arithmetic on <2 x half> (vectors are out of scope)	skip-ours	-
+corpus/stage1/expanded/fp_arith_ppc_fp128.ll	det	ret 0	unsupported elaborate: unsupported type ppc_fp128: ppc_fp128 is PowerPC's; the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/fp_cast.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/fp_cmp.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/fp_denorm.ll	det	ret 0	unsupported elaborate: unsupported denormal_fpenv(positivezero|positivezero) in a function with floating-point arithmetic	skip-ours	-
+corpus/stage1/expanded/fp_fastmath.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/fp_nan_preferred.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/fp_nan_quieting.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/fp_nan_target_specific_sparc.ll	det	ret 0	unsupported elaborate: unsupported target triple sparc-unknown-linux-gnu: the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/fp_nan_target_specific_wasm32.ll	det	ret 0	unsupported elaborate: unsupported target triple wasm32-unknown-unknown: the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/fp_nan_target_specific_x86_64_linux.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/fp_nan_unchanged.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/fp_phi_select.ll	det	ret 0	unsupported elaborate: unsupported fast-math flags on a phi	skip-ours	-
+corpus/stage1/expanded/freeze.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/gep.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/global.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/global_constant_store.ll	det	ub Try to write to a constant memory object: ptr 0x_ [@constant].	ub store to read-only memory	agree	-
+corpus/stage1/expanded/global_constexpr_initializer.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/global_external.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/icmp_ptr.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/indirectbr_invalid.ll	det	ub Indirect branch on unlisted target BB.	ub indirectbr to a block not in its target list	agree	-
+corpus/stage1/expanded/indirectbr_poison.ll	det	ub Indirect branch on poison.	ub indirectbr on a poison pointer	agree	-
+corpus/stage1/expanded/infinite_loop.ll	det	timeout max-steps	timeout fuel (N steps) exhausted	inconclusive	-
+corpus/stage1/expanded/infinite_loop_error_only.ll	det	timeout max-steps	timeout fuel (N steps) exhausted	inconclusive	-
+corpus/stage1/expanded/int_arith.r0.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/int_arith.r1.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/intr_arith_overflow.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/intr_arith_sat.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/intr_bit_manip.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.clmul.i8	skip-ours	-
+corpus/stage1/expanded/intr_experimental_vector.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.experimental.cttz.elts.i8.v4i1	skip-ours	-
+corpus/stage1/expanded/intr_fp_fma.ll	det	ret 0	unsupported elaborate: unsupported call of @llvm.fma.v4f32 on vectors (vectors are out of scope)	skip-ours	-
+corpus/stage1/expanded/intr_fp_fmuladd.ll	det	ret 0	unsupported elaborate: unsupported call of @llvm.fmuladd.v4f32 on vectors (vectors are out of scope)	skip-ours	-
+corpus/stage1/expanded/intr_fp_fptoi_sat.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.fptosi.sat.i8.f32	skip-ours	-
+corpus/stage1/expanded/intr_fp_is_fpclass.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.is.fpclass.f32	skip-ours	-
+corpus/stage1/expanded/intr_fp_minmax.ll	det	ret 0	unsupported llvm.minnum or its family on vectors (vectors are out of scope)	skip-ours	-
+corpus/stage1/expanded/intr_fp_unary.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/intr_fp_vector_reduce.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.vector.reduce.fadd.v4f32	skip-ours	-
+corpus/stage1/expanded/intr_fp_vector_reduce_nondet.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.vector.reduce.fmax.v4f32	skip-ours	-
+corpus/stage1/expanded/intr_int_arith.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/intr_memory.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/intr_memory_align_ub.r0.ll	det	ub Memory transfer intrinsic with poison destination pointer.	ub memory access through a poison pointer	agree	-
+corpus/stage1/expanded/intr_memory_align_ub.r1.ll	det	ub Memory transfer intrinsic with poison source pointer.	ub memory access through a poison pointer	agree	-
+corpus/stage1/expanded/intr_memory_align_ub.r2.ll	det	ub memset called with poison destination pointer.	ub memory access through a poison pointer	agree	-
+corpus/stage1/expanded/intr_memory_constant_ub.ll	det	ub Try to write to a constant memory object: ptr 0x_ [@constant_dst].	ub store to read-only memory	agree	-
+corpus/stage1/expanded/intr_memory_len_ub.r0.ll	det	ub Memory transfer intrinsic length overflows uint64_t.	ub out-of-bounds access	agree	-
+corpus/stage1/expanded/intr_memory_len_ub.r1.ll	det	ub memset called with length overflows uint64_t.	ub out-of-bounds access	agree	-
+corpus/stage1/expanded/intr_memory_ub.r0.ll	det	ub memcpy with overlapping source and destination.	ub memcpy with overlapping ranges	agree	-
+corpus/stage1/expanded/intr_memory_ub.r1.ll	det	ub Memory transfer intrinsic with poison source pointer.	ub memory access through a poison pointer	agree	-
+corpus/stage1/expanded/intr_memory_ub.r2.ll	det	ub memset called with poison destination pointer.	ub memory access through a poison pointer	agree	-
+corpus/stage1/expanded/intr_memory_ub.r3.ll	det	ub memset called with poison length.	ub memory intrinsic: poison length	agree	-
+corpus/stage1/expanded/intr_passthrough.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.ssa.copy	skip-ours	-
+corpus/stage1/expanded/intr_vector_interleave.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.vector.interleave2.v4i32.v2i32	skip-ours	-
+corpus/stage1/expanded/intr_vector_manip.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.vector.insert.v6i32.v2i32	skip-ours	-
+corpus/stage1/expanded/intr_vector_reduce.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.vector.reduce.add.v4i32	skip-ours	-
+corpus/stage1/expanded/intr_vector_stepvector.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.stepvector.nxv4i32	skip-ours	-
+corpus/stage1/expanded/intr_vscale.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.vscale.i32	skip-ours	-
+corpus/stage1/expanded/intr_vscale_poison.ll	det	ret 0	unsupported elaborate: unsupported intrinsic @llvm.vscale.i8	skip-ours	-
+corpus/stage1/expanded/inttoptr.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/inttoptr_freed.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/inttoptr_generation.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/inttoptr_generation2.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/inttoptr_gep.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/inttoptr_multiobj.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/inttoptr_multiobj2.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/inttoptr_oob.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/inttoptr_oob2.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/inttoptr_ptrtoint_constantexpr.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/invoke_poison.ll	det	ub Indirect call through poison function pointer.	unsupported elaborate: unsupported personality null	skip-ours	-
+corpus/stage1/expanded/lib_abort.ll	det	ret abort out=14a36e84	ret abort out=14a36e84	agree	-
+corpus/stage1/expanded/lib_calloc_large_size.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/lib_calloc_size_overflow.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/lib_cxx_memory.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/lib_cxx_memory_large_size.ll	det	timeout max-mem	unsupported operator new failure (std::bad_alloc unwinding)	skip-ours	-
+corpus/stage1/expanded/lib_double_free.ll	det	ub double-freeing a memory object allocated at 0x_.	ub double free	agree	-
+corpus/stage1/expanded/lib_exit.ll	det	ret 42 out=14a36e84	ret 42 out=14a36e84	agree	-
+corpus/stage1/expanded/lib_free_nullary_pointer.ll	det	ub freeing a pointer with nullary provenance.	ub free of a pointer that is not the start of its block	agree	-
+corpus/stage1/expanded/lib_free_out_of_bound.ll	det	ub freeing a pointer that does not point to the start of an allocation. Pointer address: 0x_, allocation base: 0x_.	ub free of a pointer that is not the start of its block	agree	-
+corpus/stage1/expanded/lib_free_stack.ll	det	ub freeing a non-heap allocation at 0x_.	ub free of memory not allocated by this allocator family	agree	-
+corpus/stage1/expanded/lib_io.ll	det	ret 0 out=c32e810d	ret 0 out=c32e810d	agree	-
+corpus/stage1/expanded/lib_malloc_large_size.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/lib_memory.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/lib_nobuiltin.ll	det	unsupported unrecognized instruction: @exit	ret 42	skip-oracle	-
+corpus/stage1/expanded/lib_poison_argument.ll	det	ub Poison argument passed to a library call at argument index 0.	ub poison argument to a library function	agree	-
+corpus/stage1/expanded/lib_printf_format.ll	det	ret 0 out=fb43ff34	unsupported printf: %p of a pointer with provenance (addresses not modelled)	skip-ours	-
+corpus/stage1/expanded/lib_printf_not_enough_argument.ll	det	ub Not enough arguments provided for the format string. Required argument for 'u'.	ub printf: fewer arguments than conversions	agree	-
+corpus/stage1/expanded/lib_printf_unknown_specifier.ll	det	ub Unknown or unsupported format specifier 'm' in printf.	ub printf: invalid conversion specifier 'm'	agree	-
+corpus/stage1/expanded/lib_read_nullary_string.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub null pointer dereference	agree	-
+corpus/stage1/expanded/lib_terminate.ll	det	ret abort out=14a36e84	ret abort out=14a36e84	agree	-
+corpus/stage1/expanded/lib_uninit_string.ll	det	ub Read uninitialized or poison memory while parsing C-string at offset 0.	ub C string: a byte is uninitialised (uninit)	agree	-
+corpus/stage1/expanded/load_noundef_ub_poison.ll	det	ub The value loaded contains undefined bits.	ub !noundef: the loaded value is poison	agree	-
+corpus/stage1/expanded/load_noundef_ub_poison_padding.ll	det	ub The value loaded contains undefined bits.	ub !noundef: the loaded value is poison	agree	-
+corpus/stage1/expanded/load_noundef_ub_undef.ll	det	ub The value loaded contains undefined bits.	ub !noundef: the loaded value is poison	agree	-
+corpus/stage1/expanded/loadstore_be.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/loadstore_le.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/loadstore_misaligned.r0.ll	det	ub Misaligned memory access. Address: 0x_, Required alignment: 8.	ub misaligned access	agree	-
+corpus/stage1/expanded/loadstore_misaligned.r1.ll	det	ub Misaligned memory access. Address: 0x_, Required alignment: 8.	ub misaligned access	agree	-
+corpus/stage1/expanded/loadstore_null.r0.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub null pointer dereference	agree	-
+corpus/stage1/expanded/loadstore_null.r1.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub null pointer dereference	agree	-
+corpus/stage1/expanded/loadstore_oob1.r0.ll	det	ub Memory access is out of bounds. Accessed size: 4, Address: 0x_, Object base: 0x_, Object size: 8.	ub out-of-bounds access	agree	-
+corpus/stage1/expanded/loadstore_oob1.r1.ll	det	ub Memory access is out of bounds. Accessed size: 4, Address: 0x_, Object base: 0x_, Object size: 8.	ub out-of-bounds access	agree	-
+corpus/stage1/expanded/loadstore_overaligned.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/loadstore_poison.r0.ll	det	ub Invalid memory access with a poison pointer.	ub memory access through a poison pointer	agree	-
+corpus/stage1/expanded/loadstore_poison.r1.ll	det	ub Invalid memory access with a poison pointer.	ub memory access through a poison pointer	agree	-
+corpus/stage1/expanded/loadstore_uaf.r0.ll	det	ub Try to access a dead memory object at address 0x_.	ub store to a stack object outside its lifetime	agree	-
+corpus/stage1/expanded/loadstore_uaf.r1.ll	det	ub Try to access a dead memory object at address 0x_.	ret 0	allowlisted	8
+corpus/stage1/expanded/main.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/main2.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/metadata.ll	det	ret 0	unsupported elaborate: unsupported metadata !dereferenceable	skip-ours	-
+corpus/stage1/expanded/metadata_noundef_ub.ll	det	ub The value poison violates !noundef metadata.	ub !noundef: the loaded value is poison	agree	-
+corpus/stage1/expanded/noalias_scope.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/poison.ll	det	ret poison	ret poison	agree	-
+corpus/stage1/expanded/ptrtoaddr.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/ptrtoaddr_after_ptrtoint.ll	det	ret 0	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/ptrtoaddr_no_expose.ll	det	ub Invalid memory access via a pointer with nullary provenance.	unsupported elaborate: unsupported data layout "_": the semantics fixes x86-64 Linux	skip-ours	-
+corpus/stage1/expanded/reset_return_value_slot.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/stack_overflow.ll	det	timeout max-stack-depth	timeout fuel (N steps) exhausted	inconclusive	-
+corpus/stage1/expanded/store_dead.ll	det	ub Try to access a dead memory object at address 0x_.	ub store to a stack object outside its lifetime	agree	-
+corpus/stage1/expanded/store_dead_gep.ll	det	ub Try to access a dead memory object at address 0x_.	ub store to a stack object outside its lifetime	agree	-
+corpus/stage1/expanded/struct.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/switch_poison.ll	det	ub Switch on poison condition.	ub switch on poison	agree	-
+corpus/stage1/expanded/undef.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/undefmem_nondet.ll	det	ret 0	ret 0	agree	-
+corpus/stage1/expanded/undefmem_zero.ll	det	ub The value loaded contains undefined bits.	ub !noundef: the loaded value is poison	agree	-
+corpus/stage1/expanded/unreachable.ll	det	ub Unreachable code.	ub unreachable	agree	-
+corpus/stage1/expanded/vector.ll	det	ret 0	unsupported elaborate: unsupported type <vscale x 4 x i32>: scalable vectors are out of scope	skip-ours	-
+corpus/stage1/expanded/verify.r0.ll	det	unsupported input rejected (verifier)	unsupported elaborate: phi %x in block %next: one entry per predecessor is required (LLVM: PHINode should have one entry for each pr	skip-oracle	-
+corpus/stage1/expanded/verify.r1.ll	det	ret 0	unsupported elaborate: phi %x in block %next: one entry per predecessor is required (LLVM: PHINode should have one entry for each pr	skip-ours	-
+corpus/stage2/ll/abort_on_fail.O0.ll	det	ret abort out=8788059d	ret abort out=8788059d	agree	-
+corpus/stage2/ll/abort_on_fail.O1.ll	det	ret abort out=8788059d	ret abort out=8788059d	agree	-
+corpus/stage2/ll/abort_on_fail.O2.ll	det	ret abort out=8788059d	ret abort out=8788059d	agree	-
+corpus/stage2/ll/bitfields.O0.ll	det	ret 5 out=5a8c9f25	ret 5 out=5a8c9f25	agree	-
+corpus/stage2/ll/bitfields.O1.ll	det	ret 5 out=5a8c9f25	ret 5 out=5a8c9f25	agree	-
+corpus/stage2/ll/bitfields.O2.ll	det	ret 5 out=5a8c9f25	ret 5 out=5a8c9f25	agree	-
+corpus/stage2/ll/bits.O0.ll	det	ret 15 out=a3a3d5ce	ret 15 out=a3a3d5ce	agree	-
+corpus/stage2/ll/bits.O1.ll	det	ret 15 out=a3a3d5ce	ret 15 out=a3a3d5ce	agree	-
+corpus/stage2/ll/bits.O2.ll	det	ret 15 out=a3a3d5ce	ret 15 out=a3a3d5ce	agree	-
+corpus/stage2/ll/collatz.O0.ll	det	ret 88 out=6dead7c3	ret 88 out=6dead7c3	agree	-
+corpus/stage2/ll/collatz.O1.ll	det	ret 88 out=6dead7c3	ret 88 out=6dead7c3	agree	-
+corpus/stage2/ll/collatz.O2.ll	det	ret 88 out=6dead7c3	ret 88 out=6dead7c3	agree	-
+corpus/stage2/ll/cxx_classes.O0.ll	det	ret 27 out=2b96e4c8	ret 27 out=2b96e4c8	agree	-
+corpus/stage2/ll/cxx_classes.O1.ll	det	ret 27 out=2b96e4c8	ret 27 out=2b96e4c8	agree	-
+corpus/stage2/ll/cxx_classes.O2.ll	det	ret 27 out=2b96e4c8	ret 27 out=2b96e4c8	agree	-
+corpus/stage2/ll/cxx_exceptions.O0.ll	det	unsupported unrecognized instruction: @__cxa_allocate_exception	ret 12 out=3b7fba39	skip-oracle	-
+corpus/stage2/ll/cxx_exceptions.O1.ll	det	unsupported unrecognized instruction: @__cxa_allocate_exception	ret 12 out=3b7fba39	skip-oracle	-
+corpus/stage2/ll/cxx_exceptions.O2.ll	det	unsupported unrecognized instruction: @__cxa_allocate_exception	ret 12 out=3b7fba39	skip-oracle	-
+corpus/stage2/ll/cxx_sret.O0.ll	det	ret 27 out=3a95cfd3	ret 27 out=3a95cfd3	agree	-
+corpus/stage2/ll/cxx_sret.O1.ll	det	ret 27 out=3a95cfd3	ret 27 out=3a95cfd3	agree	-
+corpus/stage2/ll/cxx_sret.O2.ll	det	ret 27 out=3a95cfd3	unsupported elaborate: unsupported intrinsic @llvm.vector.reduce.add.v4i32	skip-ours	-
+corpus/stage2/ll/cxx_static_init.O0.ll	det	ret 0 out=9a271f2a	unsupported elaborate: unsupported @llvm.global_ctors: code that runs before or after main	skip-ours	-
+corpus/stage2/ll/cxx_static_init.O1.ll	det	ret 55 out=4c82a221	unsupported elaborate: unsupported @llvm.global_ctors: code that runs before or after main	skip-ours	-
+corpus/stage2/ll/cxx_static_init.O2.ll	det	ret 55 out=4c82a221	unsupported elaborate: unsupported @llvm.global_ctors: code that runs before or after main	skip-ours	-
+corpus/stage2/ll/cxx_templates.O0.ll	det	ret 43 out=288d9599	ret 43 out=288d9599	agree	-
+corpus/stage2/ll/cxx_templates.O1.ll	det	ret 43 out=288d9599	ret 43 out=288d9599	agree	-
+corpus/stage2/ll/cxx_templates.O2.ll	det	ret 43 out=288d9599	ret 43 out=288d9599	agree	-
+corpus/stage2/ll/deep_recursion.O0.ll	det	timeout max-stack-depth	ret 20 out=1ca33d0e	inconclusive	-
+corpus/stage2/ll/deep_recursion.O1.ll	det	ret 20 out=1ca33d0e	ret 20 out=1ca33d0e	agree	-
+corpus/stage2/ll/deep_recursion.O2.ll	det	ret 20 out=1ca33d0e	ret 20 out=1ca33d0e	agree	-
+corpus/stage2/ll/exit_nested.O0.ll	det	ret 42 out=ca916b3d	ret 42 out=ca916b3d	agree	-
+corpus/stage2/ll/exit_nested.O1.ll	det	ret 42 out=ca916b3d	ret 42 out=ca916b3d	agree	-
+corpus/stage2/ll/exit_nested.O2.ll	det	ret 42 out=ca916b3d	ret 42 out=ca916b3d	agree	-
+corpus/stage2/ll/floats.O0.ll	det	ret 123 out=b40389ea	ret 123 out=b40389ea	agree	-
+corpus/stage2/ll/floats.O1.ll	det	ret 123 out=b40389ea	ret 123 out=b40389ea	agree	-
+corpus/stage2/ll/floats.O2.ll	det	ret 123 out=b40389ea	ret 123 out=b40389ea	agree	-
+corpus/stage2/ll/func_ptrs.O0.ll	det	ret 55 out=e8d3061c	ret 55 out=e8d3061c	agree	-
+corpus/stage2/ll/func_ptrs.O1.ll	det	ret 55 out=e8d3061c	ret 55 out=e8d3061c	agree	-
+corpus/stage2/ll/func_ptrs.O2.ll	det	ret 55 out=e8d3061c	ret 55 out=e8d3061c	agree	-
+corpus/stage2/ll/globals.O0.ll	det	ret 27 out=f7aa746a	ret 27 out=f7aa746a	agree	-
+corpus/stage2/ll/globals.O1.ll	det	ret 27 out=f7aa746a	ret 27 out=f7aa746a	agree	-
+corpus/stage2/ll/globals.O2.ll	det	ret 27 out=f7aa746a	ret 27 out=f7aa746a	agree	-
+corpus/stage2/ll/goto_sm.O0.ll	det	ret 6 out=0c911ae1	ret 6 out=0c911ae1	agree	-
+corpus/stage2/ll/goto_sm.O1.ll	det	ret 6 out=0c911ae1	ret 6 out=0c911ae1	agree	-
+corpus/stage2/ll/goto_sm.O2.ll	det	ret 6 out=0c911ae1	ret 6 out=0c911ae1	agree	-
+corpus/stage2/ll/int128.O0.ll	det	ret 39 out=69e6df4e	ret 39 out=69e6df4e	agree	-
+corpus/stage2/ll/int128.O1.ll	det	ret 39 out=69e6df4e	ret 39 out=69e6df4e	agree	-
+corpus/stage2/ll/int128.O2.ll	det	ret 39 out=69e6df4e	ret 39 out=69e6df4e	agree	-
+corpus/stage2/ll/int_conv.O0.ll	det	ret 89 out=5f5a6cbc	ret 89 out=5f5a6cbc	agree	-
+corpus/stage2/ll/int_conv.O1.ll	det	ret 89 out=5f5a6cbc	ret 89 out=5f5a6cbc	agree	-
+corpus/stage2/ll/int_conv.O2.ll	det	ret 89 out=5f5a6cbc	ret 89 out=5f5a6cbc	agree	-
+corpus/stage2/ll/int_signed.O0.ll	det	ret 124 out=631139a0	ret 124 out=631139a0	agree	-
+corpus/stage2/ll/int_signed.O1.ll	det	ret 124 out=631139a0	ret 124 out=631139a0	agree	-
+corpus/stage2/ll/int_signed.O2.ll	det	ret 124 out=631139a0	ret 124 out=631139a0	agree	-
+corpus/stage2/ll/int_unsigned.O0.ll	det	ret 58 out=82f8cda6	ret 58 out=82f8cda6	agree	-
+corpus/stage2/ll/int_unsigned.O1.ll	det	ret 58 out=82f8cda6	ret 58 out=82f8cda6	agree	-
+corpus/stage2/ll/int_unsigned.O2.ll	det	ret 58 out=82f8cda6	ret 58 out=82f8cda6	agree	-
+corpus/stage2/ll/linked_list.O0.ll	det	ret 118 out=1f57a43d	ret 118 out=1f57a43d	agree	-
+corpus/stage2/ll/linked_list.O1.ll	det	ret 118 out=1f57a43d	ret 118 out=1f57a43d	agree	-
+corpus/stage2/ll/linked_list.O2.ll	det	ret 118 out=1f57a43d	ret 118 out=1f57a43d	agree	-
+corpus/stage2/ll/loops.O0.ll	det	ret 66 out=c962341b	ret 66 out=c962341b	agree	-
+corpus/stage2/ll/loops.O1.ll	det	ret 66 out=c962341b	ret 66 out=c962341b	agree	-
+corpus/stage2/ll/loops.O2.ll	det	ret 66 out=c962341b	ret 66 out=c962341b	agree	-
+corpus/stage2/ll/matrix.O0.ll	det	ret 21 out=00af5448	ret 21 out=00af5448	agree	-
+corpus/stage2/ll/matrix.O1.ll	det	ret 21 out=00af5448	ret 21 out=00af5448	agree	-
+corpus/stage2/ll/matrix.O2.ll	det	ret 21 out=00af5448	ret 21 out=00af5448	agree	-
+corpus/stage2/ll/mem_intrinsics.O0.ll	det	ret 104 out=686cfc21	ret 104 out=686cfc21	agree	-
+corpus/stage2/ll/mem_intrinsics.O1.ll	det	ret 104 out=686cfc21	ret 104 out=686cfc21	agree	-
+corpus/stage2/ll/mem_intrinsics.O2.ll	det	ret 104 out=686cfc21	ret 104 out=686cfc21	agree	-
+corpus/stage2/ll/printf_formats.O0.ll	det	ret 0 out=0a406787	ret 0 out=0a406787	agree	-
+corpus/stage2/ll/printf_formats.O1.ll	det	ret 0 out=0a406787	ret 0 out=0a406787	agree	-
+corpus/stage2/ll/printf_formats.O2.ll	det	ret 0 out=0a406787	ret 0 out=0a406787	agree	-
+corpus/stage2/ll/printf_precision.O0.ll	det	unsupported llubi printf limitation (valid C specifier reported as UB)	ret 0 out=077c5954	skip-oracle	-
+corpus/stage2/ll/printf_precision.O1.ll	det	unsupported llubi printf limitation (valid C specifier reported as UB)	ret 0 out=077c5954	skip-oracle	-
+corpus/stage2/ll/printf_precision.O2.ll	det	unsupported llubi printf limitation (valid C specifier reported as UB)	ret 0 out=077c5954	skip-oracle	-
+corpus/stage2/ll/ptr_arith.O0.ll	det	ret 38 out=e9141116	ret 38 out=e9141116	agree	-
+corpus/stage2/ll/ptr_arith.O1.ll	det	ret 38 out=e9141116	ret 38 out=e9141116	agree	-
+corpus/stage2/ll/ptr_arith.O2.ll	det	ret 38 out=e9141116	ret 38 out=e9141116	agree	-
+corpus/stage2/ll/recursion.O0.ll	det	ret 24 out=416c9ae6	ret 24 out=416c9ae6	agree	-
+corpus/stage2/ll/recursion.O1.ll	det	ret 24 out=416c9ae6	ret 24 out=416c9ae6	agree	-
+corpus/stage2/ll/recursion.O2.ll	det	ret 24 out=416c9ae6	ret 24 out=416c9ae6	agree	-
+corpus/stage2/ll/select_minmax.O0.ll	det	ret 84 out=b5c90bae	ret 84 out=b5c90bae	agree	-
+corpus/stage2/ll/select_minmax.O1.ll	det	ret 84 out=b5c90bae	ret 84 out=b5c90bae	agree	-
+corpus/stage2/ll/select_minmax.O2.ll	det	ret 84 out=b5c90bae	ret 84 out=b5c90bae	agree	-
+corpus/stage2/ll/sort_search.O0.ll	det	ret 84 out=a54fcc94	ret 84 out=a54fcc94	agree	-
+corpus/stage2/ll/sort_search.O1.ll	det	ret 84 out=a54fcc94	ret 84 out=a54fcc94	agree	-
+corpus/stage2/ll/sort_search.O2.ll	det	ret 84 out=a54fcc94	ret 84 out=a54fcc94	agree	-
+corpus/stage2/ll/strings.O0.ll	det	ret 12 out=973af8a2	ret 12 out=973af8a2	agree	-
+corpus/stage2/ll/strings.O1.ll	det	unsupported unrecognized instruction: @strlen	unsupported argument N: attribute readonly/writeonly/readnone not modelled	skip-oracle	-
+corpus/stage2/ll/strings.O2.ll	det	unsupported unrecognized instruction: @strlen	unsupported argument N: attribute readonly/writeonly/readnone not modelled	skip-oracle	-
+corpus/stage2/ll/struct_abi.O0.ll	det	ret 4 out=4a39a2d7	ret 4 out=4a39a2d7	agree	-
+corpus/stage2/ll/struct_abi.O1.ll	det	ret 4 out=4a39a2d7	ret 4 out=4a39a2d7	agree	-
+corpus/stage2/ll/struct_abi.O2.ll	det	ret 4 out=4a39a2d7	unsupported elaborate: unsupported intrinsic @llvm.vector.reduce.add.v4i64	skip-ours	-
+corpus/stage2/ll/struct_padding.O0.ll	det	ret 94 out=7d41e7a5	ret 94 out=7d41e7a5	agree	-
+corpus/stage2/ll/struct_padding.O1.ll	det	ret 94 out=7d41e7a5	unsupported alias metadata: a !tbaa.struct copy with gaps: the gap bytes are left unspecified (LangRef c46feed:7680-7708) (the run e	skip-ours	-
+corpus/stage2/ll/struct_padding.O2.ll	det	ret 94 out=7d41e7a5	ret 94 out=7d41e7a5	agree	-
+corpus/stage2/ll/switch.O0.ll	det	ret 46 out=4fb19b84	ret 46 out=4fb19b84	agree	-
+corpus/stage2/ll/switch.O1.ll	det	ret 46 out=4fb19b84	ret 46 out=4fb19b84	agree	-
+corpus/stage2/ll/switch.O2.ll	det	ret 46 out=4fb19b84	ret 46 out=4fb19b84	agree	-
+corpus/stage2/ll/ub_dangling_stack.O0.ll	det	ub Try to access a dead memory object at address 0x_.	ub argument 1 violates noundef	agree	-
+corpus/stage2/ll/ub_dangling_stack.O1.ll	det	ub Try to access a dead memory object at address 0x_.	ub argument 1 violates noundef	agree	-
+corpus/stage2/ll/ub_dangling_stack.O2.ll	det	ub Try to access a dead memory object at address 0x_.	ub argument 1 violates noundef	agree	-
+corpus/stage2/ll/ub_div_zero.O0.ll	det	ub Division by zero.	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage2/ll/ub_div_zero.O1.ll	det	ub Division by zero.	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage2/ll/ub_div_zero.O2.ll	det	ub Division by zero.	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage2/ll/ub_double_free.O0.ll	det	ub double-freeing a memory object allocated at 0x_.	ub double free	agree	-
+corpus/stage2/ll/ub_double_free.O1.ll	det	ret 0 out=7bceaba8	ret 0 out=7bceaba8	agree	-
+corpus/stage2/ll/ub_double_free.O2.ll	det	ret 0 out=7bceaba8	ret 0 out=7bceaba8	agree	-
+corpus/stage2/ll/ub_int_min_div.O0.ll	det	ub Signed division overflow.	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage2/ll/ub_int_min_div.O1.ll	det	ub Signed division overflow.	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage2/ll/ub_int_min_div.O2.ll	det	ub Signed division overflow.	ub sdiv: divisor may be zero, or INT_MIN / -1	agree	-
+corpus/stage2/ll/ub_misaligned.O0.ll	det	ub Misaligned memory access. Address: 0x_, Required alignment: 4.	ub misaligned access	agree	-
+corpus/stage2/ll/ub_misaligned.O1.ll	det	ub Misaligned memory access. Address: 0x_, Required alignment: 4.	ub misaligned access	agree	-
+corpus/stage2/ll/ub_misaligned.O2.ll	det	ub Misaligned memory access. Address: 0x_, Required alignment: 4.	ub misaligned access	agree	-
+corpus/stage2/ll/ub_null_deref.O0.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub null pointer dereference	agree	-
+corpus/stage2/ll/ub_null_deref.O1.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub null pointer dereference	agree	-
+corpus/stage2/ll/ub_null_deref.O2.ll	det	ub Invalid memory access via a pointer with nullary provenance.	ub null pointer dereference	agree	-
+corpus/stage2/ll/ub_oob_read.O0.ll	det	ub Memory access is out of bounds. Accessed size: 4, Address: 0x_, Object base: 0x_, Object size: 32.	ub out-of-bounds access	agree	-
+corpus/stage2/ll/ub_oob_read.O1.ll	det	ub Memory access is out of bounds. Accessed size: 4, Address: 0x_, Object base: 0x_, Object size: 32.	ub out-of-bounds access	agree	-
+corpus/stage2/ll/ub_oob_read.O2.ll	det	ub Memory access is out of bounds. Accessed size: 4, Address: 0x_, Object base: 0x_, Object size: 32.	ub out-of-bounds access	agree	-
+corpus/stage2/ll/ub_oob_write_heap.O0.ll	det	ub Memory access is out of bounds. Accessed size: 4, Address: 0x_, Object base: 0x_, Object size: 16.	ub out-of-bounds access	agree	-
+corpus/stage2/ll/ub_oob_write_heap.O1.ll	det	ub Memory access is out of bounds. Accessed size: 4, Address: 0x_, Object base: 0x_, Object size: 16.	ub out-of-bounds access	agree	-
+corpus/stage2/ll/ub_oob_write_heap.O2.ll	det	ret 3 out=1121cfcc	ret 3 out=1121cfcc	agree	-
+corpus/stage2/ll/ub_shift_oob.O0.ll	det	ub The value poison violates noundef attribute.	ub argument 1 violates noundef	agree	-
+corpus/stage2/ll/ub_shift_oob.O1.ll	det	ub The value poison violates noundef attribute.	ub argument 1 violates noundef	agree	-
+corpus/stage2/ll/ub_shift_oob.O2.ll	det	ub The value poison violates noundef attribute.	ub argument 1 violates noundef	agree	-
+corpus/stage2/ll/ub_signed_overflow.O0.ll	det	ub Branch on poison condition.	ub br on poison	agree	-
+corpus/stage2/ll/ub_signed_overflow.O1.ll	det	ub The value poison violates noundef attribute.	ub argument 2 violates noundef	agree	-
+corpus/stage2/ll/ub_signed_overflow.O2.ll	det	ret 52 out=65139dec	unsupported elaborate: unsupported intrinsic @llvm.vector.reduce.add.v4i32	skip-ours	-
+corpus/stage2/ll/ub_uninit_branch.O0.ll	det	ret 2 out=53c234e5	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_branch.O0.ll	seed:2	ret 1 out=4355a46b	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_branch.O1.ll	det	ret 2 out=53c234e5	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_branch.O1.ll	seed:2	ret 1 out=4355a46b	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_branch.O2.ll	det	ret 2 out=53c234e5	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_branch.O2.ll	seed:2	ret 1 out=4355a46b	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_heap.O0.ll	det	ret 1 out=4355a46b	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_heap.O0.ll	seed:0	ub The value poison violates noundef attribute.	ub argument 1 violates noundef	agree	-
+corpus/stage2/ll/ub_uninit_heap.O0.ll	seed:1	ub The value poison violates noundef attribute.	ub argument 1 violates noundef	agree	-
+corpus/stage2/ll/ub_uninit_heap.O0.ll	seed:2	ret 103 out=ce83fb76	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_heap.O1.ll	det	ret 1 out=4355a46b	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_heap.O1.ll	seed:0	ub The value poison violates noundef attribute.	ub argument 1 violates noundef	agree	-
+corpus/stage2/ll/ub_uninit_heap.O1.ll	seed:1	ub The value poison violates noundef attribute.	ub argument 1 violates noundef	agree	-
+corpus/stage2/ll/ub_uninit_heap.O1.ll	seed:2	ret 103 out=ce83fb76	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_heap.O2.ll	det	ret 0 out=9a271f2a	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_heap.O2.ll	seed:0	ret 0 out=563f5ba5	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_heap.O2.ll	seed:1	ret 0 out=b7868705	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_uninit_heap.O2.ll	seed:2	ret 0 out=3a9d02c5	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_unreachable.O0.ll	det	ub Unreachable code.	ub unreachable	agree	-
+corpus/stage2/ll/ub_unreachable.O1.ll	det	ret 20 out=53787963	ret 20 out=53787963	agree	-
+corpus/stage2/ll/ub_unreachable.O2.ll	det	ret 20 out=53787963	ret 20 out=53787963	agree	-
+corpus/stage2/ll/ub_use_after_free.O0.ll	det	ub Try to access a dead memory object at address 0x_.	ub use after free	agree	-
+corpus/stage2/ll/ub_use_after_free.O1.ll	det	ub Try to access a dead memory object at address 0x_.	ub use after free	agree	-
+corpus/stage2/ll/ub_use_after_free.O2.ll	det	ret 0 out=9a271f2a	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_use_after_free.O2.ll	seed:0	ret 139 out=563f5ba5	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_use_after_free.O2.ll	seed:1	ret 78 out=b7868705	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/ub_use_after_free.O2.ll	seed:2	ret 89 out=3a9d02c5	ub argument 1 violates noundef	allowlisted	1
+corpus/stage2/ll/union_pun.O0.ll	det	ret 72 out=cb88eeca	ret 72 out=cb88eeca	agree	-
+corpus/stage2/ll/union_pun.O1.ll	det	ret 72 out=cb88eeca	ret 72 out=cb88eeca	agree	-
+corpus/stage2/ll/union_pun.O2.ll	det	ret 72 out=cb88eeca	ret 72 out=cb88eeca	agree	-
+corpus/stage2/ll/va_copy.O0.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 108	skip-oracle	-
+corpus/stage2/ll/va_copy.O1.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 108	skip-oracle	-
+corpus/stage2/ll/va_copy.O2.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 108	skip-oracle	-
+corpus/stage2/ll/va_double.O0.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 55	skip-oracle	-
+corpus/stage2/ll/va_double.O1.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 55	skip-oracle	-
+corpus/stage2/ll/va_double.O2.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 55	skip-oracle	-
+corpus/stage2/ll/va_i128.O0.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 27	skip-oracle	-
+corpus/stage2/ll/va_i128.O1.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 27	skip-oracle	-
+corpus/stage2/ll/va_i128.O2.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 27	skip-oracle	-
+corpus/stage2/ll/va_i128b.O0.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 45	skip-oracle	-
+corpus/stage2/ll/va_i128b.O1.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 45	skip-oracle	-
+corpus/stage2/ll/va_i128b.O2.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 45	skip-oracle	-
+corpus/stage2/ll/va_ld.O0.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	unsupported elaborate: unsupported fptosi of x86_fp80 (its arithmetic is not modelled)	skip-oracle	-
+corpus/stage2/ll/va_ld.O1.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	unsupported elaborate: unsupported fptosi of x86_fp80 (its arithmetic is not modelled)	skip-oracle	-
+corpus/stage2/ll/va_ld.O2.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	unsupported elaborate: unsupported fptosi of x86_fp80 (its arithmetic is not modelled)	skip-oracle	-
+corpus/stage2/ll/va_mixed.O0.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 56	skip-oracle	-
+corpus/stage2/ll/va_mixed.O1.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 56	skip-oracle	-
+corpus/stage2/ll/va_mixed.O2.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 56	skip-oracle	-
+corpus/stage2/ll/va_noend.O0.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ub va_start or va_copy without a matching va_end before the function's exit (C17 7.16.1p1)	skip-oracle	-
+corpus/stage2/ll/va_noend.O1.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ub va_start or va_copy without a matching va_end before the function's exit (C17 7.16.1p1)	skip-oracle	-
+corpus/stage2/ll/va_noend.O2.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ub va_start or va_copy without a matching va_end before the function's exit (C17 7.16.1p1)	skip-oracle	-
+corpus/stage2/ll/va_printf.O0.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 15 out=082cc097	skip-oracle	-
+corpus/stage2/ll/va_printf.O1.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 15 out=082cc097	skip-oracle	-
+corpus/stage2/ll/va_printf.O2.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 15 out=082cc097	skip-oracle	-
+corpus/stage2/ll/va_sum.O0.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 58	skip-oracle	-
+corpus/stage2/ll/va_sum.O1.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 58	skip-oracle	-
+corpus/stage2/ll/va_sum.O2.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 58	skip-oracle	-
+corpus/stage2/ll/va_vla.O0.ll	det	unsupported unrecognized instruction: @llvm.stacksave.p0	unsupported llvm.va_start after an llvm.stacksave of the function: a later llvm.stackrestore to its token would free the variable ar	skip-oracle	-
+corpus/stage2/ll/va_vla.O1.ll	det	unsupported unrecognized instruction: @llvm.stacksave.p0	unsupported llvm.va_start after an llvm.stacksave of the function: a later llvm.stackrestore to its token would free the variable ar	skip-oracle	-
+corpus/stage2/ll/va_vla.O2.ll	det	unsupported unrecognized instruction: @llvm.stacksave.p0	unsupported llvm.va_start after an llvm.stacksave of the function: a later llvm.stackrestore to its token would free the variable ar	skip-oracle	-
+corpus/stage2/ll/varargs.O0.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 15 out=082cc097	skip-oracle	-
+corpus/stage2/ll/varargs.O1.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 15 out=082cc097	skip-oracle	-
+corpus/stage2/ll/varargs.O2.ll	det	unsupported unrecognized instruction: @llvm.va_start.p0	ret 15 out=082cc097	skip-oracle	-

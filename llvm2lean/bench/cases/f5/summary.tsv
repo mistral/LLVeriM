@@ -1,0 +1,556 @@
+# clang	clang version 23.1.6 (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)
+# llubi	LLVM version 23.1.6
+# llvm2lean-run	sha256 abed6590316e7e9bb3abe389c2f7a9063ada2d28e538b41ce58f2dec411f15e1
+card	level	run	verdict	value	stdout_sha256	status	agreement
+f5/c11_loop_assume	O0	llubi	unsupported		e3b0c44298	skip	ok
+f5/c11_loop_assume	O0	module:noForeignLimits	true			approximate	ok
+f5/c11_loop_assume	O0	module:noProgressDuties	false			approximate	ok
+f5/c11_loop_assume	O0	native	timeout		e3b0c44298	informative	ok
+f5/c11_loop_assume	O0	ours:det	timeout		ba7816bf8f	ok	ok
+f5/c11_loop_assume	O1	llubi	unsupported		e3b0c44298	skip	ok
+f5/c11_loop_assume	O1	module:noForeignLimits	true			approximate	ok
+f5/c11_loop_assume	O1	module:noProgressDuties	false			approximate	ok
+f5/c11_loop_assume	O1	native	timeout		e3b0c44298	informative	ok
+f5/c11_loop_assume	O1	ours:det	timeout		ba7816bf8f	ok	ok
+f5/c11_loop_assume	O2	llubi	unsupported		e3b0c44298	skip	ok
+f5/c11_loop_assume	O2	module:noForeignLimits	true			approximate	ok
+f5/c11_loop_assume	O2	module:noProgressDuties	false			approximate	ok
+f5/c11_loop_assume	O2	native	timeout		e3b0c44298	informative	ok
+f5/c11_loop_assume	O2	ours:det	timeout		ba7816bf8f	ok	ok
+f5/c11_loop_assume	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f5/c11_loop_assume	O2nv	module:noForeignLimits	true			approximate	ok
+f5/c11_loop_assume	O2nv	module:noProgressDuties	false			approximate	ok
+f5/c11_loop_assume	O2nv	native	timeout		e3b0c44298	informative	ok
+f5/c11_loop_assume	O2nv	ours:det	timeout		ba7816bf8f	ok	ok
+f5/carveout_chain	O0	llubi	unsupported		e3b0c44298	skip	ok
+f5/carveout_chain	O0	module:noForeignLimits	true			approximate	ok
+f5/carveout_chain	O0	module:noProgressDuties	false			approximate	ok
+f5/carveout_chain	O0	native	timeout		e3b0c44298	informative	ok
+f5/carveout_chain	O0	ours:det	timeout		ca978112ca	ok	ok
+f5/carveout_chain	O1	llubi	unsupported		e3b0c44298	skip	ok
+f5/carveout_chain	O1	module:noForeignLimits	true			approximate	ok
+f5/carveout_chain	O1	module:noProgressDuties	false			approximate	ok
+f5/carveout_chain	O1	native	ret	0	fb8e20fc2e	ok	ok
+f5/carveout_chain	O1	ours:det	ret	0	fb8e20fc2e	ok	ok
+f5/carveout_chain	O2	llubi	unsupported		e3b0c44298	skip	ok
+f5/carveout_chain	O2	module:noForeignLimits	true			approximate	ok
+f5/carveout_chain	O2	module:noProgressDuties	false			approximate	ok
+f5/carveout_chain	O2	native	ret	0	fb8e20fc2e	ok	ok
+f5/carveout_chain	O2	ours:det	ret	0	fb8e20fc2e	ok	ok
+f5/carveout_chain	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f5/carveout_chain	O2nv	module:noForeignLimits	true			approximate	ok
+f5/carveout_chain	O2nv	module:noProgressDuties	false			approximate	ok
+f5/carveout_chain	O2nv	native	ret	0	fb8e20fc2e	ok	ok
+f5/carveout_chain	O2nv	ours:det	ret	0	fb8e20fc2e	ok	ok
+f5/carveout_chain_mp	O0	llubi	unsupported		e3b0c44298	skip	incomplete
+f5/carveout_chain_mp	O0	module:noForeignLimits	true			approximate	incomplete
+f5/carveout_chain_mp	O0	module:noProgressDuties	false			approximate	incomplete
+f5/carveout_chain_mp	O0	native	timeout		e3b0c44298	informative	incomplete
+f5/carveout_chain_mp	O0	ours:det	timeout		ca978112ca	inconclusive	incomplete
+f5/carveout_chain_mp	O1	llubi	unsupported		e3b0c44298	skip	incomplete
+f5/carveout_chain_mp	O1	module:noForeignLimits	true			approximate	incomplete
+f5/carveout_chain_mp	O1	module:noProgressDuties	false			approximate	incomplete
+f5/carveout_chain_mp	O1	native	ret	0	fb8e20fc2e	ok	incomplete
+f5/carveout_chain_mp	O1	ours:det	ret	0	fb8e20fc2e	ok	incomplete
+f5/carveout_chain_mp	O2	llubi	unsupported		e3b0c44298	skip	incomplete
+f5/carveout_chain_mp	O2	module:noForeignLimits	true			approximate	incomplete
+f5/carveout_chain_mp	O2	module:noProgressDuties	false			approximate	incomplete
+f5/carveout_chain_mp	O2	native	ret	0	fb8e20fc2e	ok	incomplete
+f5/carveout_chain_mp	O2	ours:det	ret	0	fb8e20fc2e	ok	incomplete
+f5/carveout_chain_mp	O2nv	llubi	unsupported		e3b0c44298	skip	incomplete
+f5/carveout_chain_mp	O2nv	module:noForeignLimits	true			approximate	incomplete
+f5/carveout_chain_mp	O2nv	module:noProgressDuties	false			approximate	incomplete
+f5/carveout_chain_mp	O2nv	native	ret	0	fb8e20fc2e	ok	incomplete
+f5/carveout_chain_mp	O2nv	ours:det	ret	0	fb8e20fc2e	ok	incomplete
+f5/collatz	O0	llubi	ret	88	6dead7c378	ok	ok
+f5/collatz	O0	module:noForeignLimits	true			approximate	ok
+f5/collatz	O0	module:noProgressDuties	false			approximate	ok
+f5/collatz	O0	native	ret	88	6dead7c378	ok	ok
+f5/collatz	O0	ours:det	ret	88	6dead7c378	ok	ok
+f5/collatz	O1	llubi	ret	88	6dead7c378	ok	ok
+f5/collatz	O1	module:noForeignLimits	true			approximate	ok
+f5/collatz	O1	module:noProgressDuties	false			approximate	ok
+f5/collatz	O1	native	ret	88	6dead7c378	ok	ok
+f5/collatz	O1	ours:det	ret	88	6dead7c378	ok	ok
+f5/collatz	O2	llubi	ret	88	6dead7c378	ok	ok
+f5/collatz	O2	module:noForeignLimits	true			approximate	ok
+f5/collatz	O2	module:noProgressDuties	false			approximate	ok
+f5/collatz	O2	native	ret	88	6dead7c378	ok	ok
+f5/collatz	O2	ours:det	ret	88	6dead7c378	ok	ok
+f5/collatz	O2nv	llubi	ret	88	6dead7c378	ok	ok
+f5/collatz	O2nv	module:noForeignLimits	true			approximate	ok
+f5/collatz	O2nv	module:noProgressDuties	false			approximate	ok
+f5/collatz	O2nv	native	ret	88	6dead7c378	ok	ok
+f5/collatz	O2nv	ours:det	ret	88	6dead7c378	ok	ok
+f5/collatz	src	ubsan	ret	88	6dead7c378	ok	ok
+f5/count_down	O0	llubi	ret	20	e3b0c44298	ok	ok
+f5/count_down	O0	module:noForeignLimits	true			approximate	ok
+f5/count_down	O0	module:noProgressDuties	false			approximate	ok
+f5/count_down	O0	native	ret	20	e3b0c44298	ok	ok
+f5/count_down	O0	ours:det	ret	20	e3b0c44298	ok	ok
+f5/count_down	O0	ours:oseed:1	ret	20	e3b0c44298	ok	ok
+f5/count_down	O1	llubi	ret	20	e3b0c44298	ok	ok
+f5/count_down	O1	module:noForeignLimits	true			approximate	ok
+f5/count_down	O1	module:noProgressDuties	false			approximate	ok
+f5/count_down	O1	native	ret	20	e3b0c44298	ok	ok
+f5/count_down	O1	ours:det	ret	20	e3b0c44298	ok	ok
+f5/count_down	O1	ours:oseed:1	ret	20	e3b0c44298	ok	ok
+f5/count_down	O2	llubi	ret	20	e3b0c44298	ok	ok
+f5/count_down	O2	module:noForeignLimits	true			approximate	ok
+f5/count_down	O2	module:noProgressDuties	false			approximate	ok
+f5/count_down	O2	native	ret	20	e3b0c44298	ok	ok
+f5/count_down	O2	ours:det	ret	20	e3b0c44298	ok	ok
+f5/count_down	O2	ours:oseed:1	ret	20	e3b0c44298	ok	ok
+f5/count_down	O2nv	llubi	ret	20	e3b0c44298	ok	ok
+f5/count_down	O2nv	module:noForeignLimits	true			approximate	ok
+f5/count_down	O2nv	module:noProgressDuties	false			approximate	ok
+f5/count_down	O2nv	native	ret	20	e3b0c44298	ok	ok
+f5/count_down	O2nv	ours:det	ret	20	e3b0c44298	ok	ok
+f5/count_down	O2nv	ours:oseed:1	ret	20	e3b0c44298	ok	ok
+f5/count_down	src	ubsan	ret	20	e3b0c44298	ok	ok
+f5/count_down_stuck	O0	llubi	timeout		e3b0c44298	inconclusive	incomplete
+f5/count_down_stuck	O0	module:noForeignLimits	true			approximate	incomplete
+f5/count_down_stuck	O0	module:noProgressDuties	false			approximate	incomplete
+f5/count_down_stuck	O0	native	timeout		e3b0c44298	informative	incomplete
+f5/count_down_stuck	O0	ours:det	timeout		e3b0c44298	inconclusive	incomplete
+f5/count_down_stuck	O1	llubi	ret	0	e3b0c44298	ok	incomplete
+f5/count_down_stuck	O1	module:noForeignLimits	true			approximate	incomplete
+f5/count_down_stuck	O1	module:noProgressDuties	false			approximate	incomplete
+f5/count_down_stuck	O1	native	ret	0	e3b0c44298	ok	incomplete
+f5/count_down_stuck	O1	ours:det	ret	0	e3b0c44298	ok	incomplete
+f5/count_down_stuck	O2	llubi	ret	0	e3b0c44298	ok	incomplete
+f5/count_down_stuck	O2	module:noForeignLimits	true			approximate	incomplete
+f5/count_down_stuck	O2	module:noProgressDuties	false			approximate	incomplete
+f5/count_down_stuck	O2	native	ret	0	e3b0c44298	ok	incomplete
+f5/count_down_stuck	O2	ours:det	ret	0	e3b0c44298	ok	incomplete
+f5/count_down_stuck	O2nv	llubi	ret	0	e3b0c44298	ok	incomplete
+f5/count_down_stuck	O2nv	module:noForeignLimits	true			approximate	incomplete
+f5/count_down_stuck	O2nv	module:noProgressDuties	false			approximate	incomplete
+f5/count_down_stuck	O2nv	native	ret	0	e3b0c44298	ok	incomplete
+f5/count_down_stuck	O2nv	ours:det	ret	0	e3b0c44298	ok	incomplete
+f5/echo_forever	O0	llubi	unsupported		e3b0c44298	skip	ok
+f5/echo_forever	O0	module:noForeignLimits	true			approximate	ok
+f5/echo_forever	O0	module:noProgressDuties	true			approximate	ok
+f5/echo_forever	O0	native	timeout		24c880003f	informative	ok
+f5/echo_forever	O0	ours:det	timeout		5c16f731b7	ok	ok
+f5/echo_forever	O1	llubi	unsupported		e3b0c44298	skip	ok
+f5/echo_forever	O1	module:noForeignLimits	true			approximate	ok
+f5/echo_forever	O1	module:noProgressDuties	true			approximate	ok
+f5/echo_forever	O1	native	timeout		6bb1a8c9bf	informative	ok
+f5/echo_forever	O1	ours:det	timeout		5c16f731b7	ok	ok
+f5/echo_forever	O2	llubi	unsupported		e3b0c44298	skip	ok
+f5/echo_forever	O2	module:noForeignLimits	true			approximate	ok
+f5/echo_forever	O2	module:noProgressDuties	true			approximate	ok
+f5/echo_forever	O2	native	timeout		64a4234a70	informative	ok
+f5/echo_forever	O2	ours:det	timeout		5c16f731b7	ok	ok
+f5/echo_forever	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f5/echo_forever	O2nv	module:noForeignLimits	true			approximate	ok
+f5/echo_forever	O2nv	module:noProgressDuties	true			approximate	ok
+f5/echo_forever	O2nv	native	timeout		64a4234a70	informative	ok
+f5/echo_forever	O2nv	ours:det	timeout		5c16f731b7	ok	ok
+f5/echo_forever_silent	O0	llubi	unsupported		e3b0c44298	skip	ok
+f5/echo_forever_silent	O0	module:noForeignLimits	true			approximate	ok
+f5/echo_forever_silent	O0	module:noProgressDuties	true			approximate	ok
+f5/echo_forever_silent	O0	native	timeout		e3b0c44298	informative	ok
+f5/echo_forever_silent	O0	ours:det	timeout		62b67e1f68	ok	ok
+f5/echo_forever_silent	O1	llubi	unsupported		e3b0c44298	skip	ok
+f5/echo_forever_silent	O1	module:noForeignLimits	true			approximate	ok
+f5/echo_forever_silent	O1	module:noProgressDuties	true			approximate	ok
+f5/echo_forever_silent	O1	native	timeout		e3b0c44298	informative	ok
+f5/echo_forever_silent	O1	ours:det	timeout		62b67e1f68	ok	ok
+f5/echo_forever_silent	O2	llubi	unsupported		e3b0c44298	skip	ok
+f5/echo_forever_silent	O2	module:noForeignLimits	true			approximate	ok
+f5/echo_forever_silent	O2	module:noProgressDuties	true			approximate	ok
+f5/echo_forever_silent	O2	native	timeout		e3b0c44298	informative	ok
+f5/echo_forever_silent	O2	ours:det	timeout		62b67e1f68	ok	ok
+f5/echo_forever_silent	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f5/echo_forever_silent	O2nv	module:noForeignLimits	true			approximate	ok
+f5/echo_forever_silent	O2nv	module:noProgressDuties	true			approximate	ok
+f5/echo_forever_silent	O2nv	native	timeout		e3b0c44298	informative	ok
+f5/echo_forever_silent	O2nv	ours:det	timeout		62b67e1f68	ok	ok
+f5/echo_getchar	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+f5/echo_getchar	O0	module:noForeignLimits	true			approximate	mismatch
+f5/echo_getchar	O0	module:noProgressDuties	false			approximate	mismatch
+f5/echo_getchar	O0	native	ret	0	e3b0c44298	ok	mismatch
+f5/echo_getchar	O0	ours:list:0	unsupported		e3b0c44298	mismatch	mismatch
+f5/echo_getchar	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+f5/echo_getchar	O1	module:noForeignLimits	true			approximate	mismatch
+f5/echo_getchar	O1	module:noProgressDuties	false			approximate	mismatch
+f5/echo_getchar	O1	native	ret	0	e3b0c44298	ok	mismatch
+f5/echo_getchar	O1	ours:list:0	unsupported		e3b0c44298	mismatch	mismatch
+f5/echo_getchar	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+f5/echo_getchar	O2	module:noForeignLimits	true			approximate	mismatch
+f5/echo_getchar	O2	module:noProgressDuties	false			approximate	mismatch
+f5/echo_getchar	O2	native	ret	0	e3b0c44298	ok	mismatch
+f5/echo_getchar	O2	ours:list:0	unsupported		e3b0c44298	mismatch	mismatch
+f5/echo_getchar	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+f5/echo_getchar	O2nv	module:noForeignLimits	true			approximate	mismatch
+f5/echo_getchar	O2nv	module:noProgressDuties	false			approximate	mismatch
+f5/echo_getchar	O2nv	native	ret	0	e3b0c44298	ok	mismatch
+f5/echo_getchar	O2nv	ours:list:0	unsupported		e3b0c44298	mismatch	mismatch
+f5/echo_loop	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+f5/echo_loop	O0	module:noForeignLimits	true			approximate	mismatch
+f5/echo_loop	O0	module:noProgressDuties	false			approximate	mismatch
+f5/echo_loop	O0	native	unsupported		e3b0c44298	skip	mismatch
+f5/echo_loop	O0	ours:list:0	ret	abort	aaa9402664	mismatch	mismatch
+f5/echo_loop	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+f5/echo_loop	O1	module:noForeignLimits	true			approximate	mismatch
+f5/echo_loop	O1	module:noProgressDuties	false			approximate	mismatch
+f5/echo_loop	O1	native	unsupported		e3b0c44298	skip	mismatch
+f5/echo_loop	O1	ours:list:0	ret	abort	aaa9402664	mismatch	mismatch
+f5/echo_loop	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+f5/echo_loop	O2	module:noForeignLimits	true			approximate	mismatch
+f5/echo_loop	O2	module:noProgressDuties	false			approximate	mismatch
+f5/echo_loop	O2	native	unsupported		e3b0c44298	skip	mismatch
+f5/echo_loop	O2	ours:list:0	ret	abort	aaa9402664	mismatch	mismatch
+f5/echo_loop	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+f5/echo_loop	O2nv	module:noForeignLimits	true			approximate	mismatch
+f5/echo_loop	O2nv	module:noProgressDuties	false			approximate	mismatch
+f5/echo_loop	O2nv	native	unsupported		e3b0c44298	skip	mismatch
+f5/echo_loop	O2nv	ours:list:0	ret	abort	aaa9402664	mismatch	mismatch
+f5/isqrt_newton	O0	llubi	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O0	module:noForeignLimits	true			approximate	ok
+f5/isqrt_newton	O0	module:noProgressDuties	false			approximate	ok
+f5/isqrt_newton	O0	native	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O0	ours:det	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O0	ours:oseed:1	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O1	llubi	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O1	module:noForeignLimits	true			approximate	ok
+f5/isqrt_newton	O1	module:noProgressDuties	false			approximate	ok
+f5/isqrt_newton	O1	native	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O1	ours:det	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O1	ours:oseed:1	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O2	llubi	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O2	module:noForeignLimits	true			approximate	ok
+f5/isqrt_newton	O2	module:noProgressDuties	false			approximate	ok
+f5/isqrt_newton	O2	native	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O2	ours:det	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O2	ours:oseed:1	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O2nv	llubi	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O2nv	module:noForeignLimits	true			approximate	ok
+f5/isqrt_newton	O2nv	module:noProgressDuties	false			approximate	ok
+f5/isqrt_newton	O2nv	native	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O2nv	ours:det	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	O2nv	ours:oseed:1	ret	242	af8629632e	ok	ok
+f5/isqrt_newton	src	ubsan	ret	242	af8629632e	ok	ok
+f5/isqrt_newton_osc	O0	llubi	timeout		e3b0c44298	inconclusive	ok
+f5/isqrt_newton_osc	O0	module:noForeignLimits	true			approximate	ok
+f5/isqrt_newton_osc	O0	module:noProgressDuties	false			approximate	ok
+f5/isqrt_newton_osc	O0	native	timeout		e3b0c44298	informative	ok
+f5/isqrt_newton_osc	O0	ours:det	ub		e3b0c44298	ok	ok
+f5/isqrt_newton_osc	O1	llubi	timeout		e3b0c44298	inconclusive	ok
+f5/isqrt_newton_osc	O1	module:noForeignLimits	true			approximate	ok
+f5/isqrt_newton_osc	O1	module:noProgressDuties	false			approximate	ok
+f5/isqrt_newton_osc	O1	native	timeout		e3b0c44298	informative	ok
+f5/isqrt_newton_osc	O1	ours:det	ub		e3b0c44298	ok	ok
+f5/isqrt_newton_osc	O2	llubi	timeout		e3b0c44298	inconclusive	ok
+f5/isqrt_newton_osc	O2	module:noForeignLimits	true			approximate	ok
+f5/isqrt_newton_osc	O2	module:noProgressDuties	false			approximate	ok
+f5/isqrt_newton_osc	O2	native	timeout		e3b0c44298	informative	ok
+f5/isqrt_newton_osc	O2	ours:det	ub		e3b0c44298	ok	ok
+f5/isqrt_newton_osc	O2nv	llubi	timeout		e3b0c44298	inconclusive	ok
+f5/isqrt_newton_osc	O2nv	module:noForeignLimits	true			approximate	ok
+f5/isqrt_newton_osc	O2nv	module:noProgressDuties	false			approximate	ok
+f5/isqrt_newton_osc	O2nv	native	timeout		e3b0c44298	informative	ok
+f5/isqrt_newton_osc	O2nv	ours:det	ub		e3b0c44298	ok	ok
+f5/nested_lex	O0	llubi	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O0	module:noForeignLimits	true			approximate	ok
+f5/nested_lex	O0	module:noProgressDuties	false			approximate	ok
+f5/nested_lex	O0	native	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O0	ours:det	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O0	ours:oseed:1	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O1	llubi	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O1	module:noForeignLimits	true			approximate	ok
+f5/nested_lex	O1	module:noProgressDuties	false			approximate	ok
+f5/nested_lex	O1	native	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O1	ours:det	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O1	ours:oseed:1	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O2	llubi	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O2	module:noForeignLimits	true			approximate	ok
+f5/nested_lex	O2	module:noProgressDuties	false			approximate	ok
+f5/nested_lex	O2	native	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O2	ours:det	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O2	ours:oseed:1	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O2nv	llubi	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O2nv	module:noForeignLimits	true			approximate	ok
+f5/nested_lex	O2nv	module:noProgressDuties	false			approximate	ok
+f5/nested_lex	O2nv	native	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O2nv	ours:det	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	O2nv	ours:oseed:1	ret	15	e3b0c44298	ok	ok
+f5/nested_lex	src	ubsan	ret	15	e3b0c44298	ok	ok
+f5/nested_lex_noa	O0	llubi	timeout		e3b0c44298	inconclusive	incomplete
+f5/nested_lex_noa	O0	module:noForeignLimits	true			approximate	incomplete
+f5/nested_lex_noa	O0	module:noProgressDuties	false			approximate	incomplete
+f5/nested_lex_noa	O0	native	timeout		e3b0c44298	informative	incomplete
+f5/nested_lex_noa	O0	ours:det	timeout		e3b0c44298	inconclusive	incomplete
+f5/nested_lex_noa	O1	llubi	ret	0	e3b0c44298	ok	incomplete
+f5/nested_lex_noa	O1	module:noForeignLimits	true			approximate	incomplete
+f5/nested_lex_noa	O1	module:noProgressDuties	false			approximate	incomplete
+f5/nested_lex_noa	O1	native	ret	0	e3b0c44298	ok	incomplete
+f5/nested_lex_noa	O1	ours:det	ret	0	e3b0c44298	ok	incomplete
+f5/nested_lex_noa	O2	llubi	ret	0	e3b0c44298	ok	incomplete
+f5/nested_lex_noa	O2	module:noForeignLimits	true			approximate	incomplete
+f5/nested_lex_noa	O2	module:noProgressDuties	false			approximate	incomplete
+f5/nested_lex_noa	O2	native	ret	0	e3b0c44298	ok	incomplete
+f5/nested_lex_noa	O2	ours:det	ret	0	e3b0c44298	ok	incomplete
+f5/nested_lex_noa	O2nv	llubi	ret	0	e3b0c44298	ok	incomplete
+f5/nested_lex_noa	O2nv	module:noForeignLimits	true			approximate	incomplete
+f5/nested_lex_noa	O2nv	module:noProgressDuties	false			approximate	incomplete
+f5/nested_lex_noa	O2nv	native	ret	0	e3b0c44298	ok	incomplete
+f5/nested_lex_noa	O2nv	ours:det	ret	0	e3b0c44298	ok	incomplete
+f5/spin_atomic_wait	O0	module:noForeignLimits	true			approximate	mismatch
+f5/spin_atomic_wait	O0	module:noProgressDuties	false			approximate	mismatch
+f5/spin_atomic_wait	O0	native	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0	ours:det	resource		e3b0c44298	inconclusive	mismatch
+f5/spin_atomic_wait	O0	ours:race_rule	resource		e3b0c44298	inconclusive	mismatch
+f5/spin_atomic_wait	O0	ours:sched:1	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0	ours:sched:2	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0	ours:sched:3	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0	ours:sched:4	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0	ours:sched:5	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0	ours:sched:6	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0	ours:sched:7	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0	ours:sched:8	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f5/spin_atomic_wait	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f5/spin_atomic_wait	O0nfl	native	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0nfl	ours:det	resource		e3b0c44298	inconclusive	mismatch
+f5/spin_atomic_wait	O0nfl	ours:race_rule	resource		e3b0c44298	inconclusive	mismatch
+f5/spin_atomic_wait	O0nfl	ours:sched:1	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0nfl	ours:sched:2	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0nfl	ours:sched:3	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0nfl	ours:sched:4	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0nfl	ours:sched:5	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0nfl	ours:sched:6	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0nfl	ours:sched:7	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O0nfl	ours:sched:8	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O1	module:noForeignLimits	true			approximate	mismatch
+f5/spin_atomic_wait	O1	module:noProgressDuties	false			approximate	mismatch
+f5/spin_atomic_wait	O1	native	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O1	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O1	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O1	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O1	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O1	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O1	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O1	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O1	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2	module:noForeignLimits	true			approximate	mismatch
+f5/spin_atomic_wait	O2	module:noProgressDuties	false			approximate	mismatch
+f5/spin_atomic_wait	O2	native	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2nv	module:noForeignLimits	true			approximate	mismatch
+f5/spin_atomic_wait	O2nv	module:noProgressDuties	false			approximate	mismatch
+f5/spin_atomic_wait	O2nv	native	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2nv	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2nv	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2nv	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2nv	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2nv	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2nv	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2nv	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	O2nv	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait	src	dartagnan	unsupported		e3b0c44298	skip	mismatch
+f5/spin_atomic_wait	src	genmc	skip			skip	mismatch
+f5/spin_atomic_wait	src	tsan	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0	module:noForeignLimits	true			approximate	mismatch
+f5/spin_atomic_wait_plain	O0	module:noProgressDuties	false			approximate	mismatch
+f5/spin_atomic_wait_plain	O0	native	ret	42	e3b0c44298	informative	mismatch
+f5/spin_atomic_wait_plain	O0	ours:det	resource		e3b0c44298	inconclusive	mismatch
+f5/spin_atomic_wait_plain	O0	ours:race_rule	resource		e3b0c44298	inconclusive	mismatch
+f5/spin_atomic_wait_plain	O0	ours:sched:1	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0	ours:sched:2	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0	ours:sched:3	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0	ours:sched:4	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0	ours:sched:5	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0	ours:sched:6	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0	ours:sched:7	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0	ours:sched:8	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f5/spin_atomic_wait_plain	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f5/spin_atomic_wait_plain	O0nfl	native	ret	42	e3b0c44298	informative	mismatch
+f5/spin_atomic_wait_plain	O0nfl	ours:det	resource		e3b0c44298	inconclusive	mismatch
+f5/spin_atomic_wait_plain	O0nfl	ours:race_rule	resource		e3b0c44298	inconclusive	mismatch
+f5/spin_atomic_wait_plain	O0nfl	ours:sched:1	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0nfl	ours:sched:2	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0nfl	ours:sched:3	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0nfl	ours:sched:4	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0nfl	ours:sched:5	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0nfl	ours:sched:6	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0nfl	ours:sched:7	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O0nfl	ours:sched:8	ret	42	e3b0c44298	ok	mismatch
+f5/spin_atomic_wait_plain	O1	module:noForeignLimits	true			approximate	mismatch
+f5/spin_atomic_wait_plain	O1	module:noProgressDuties	false			approximate	mismatch
+f5/spin_atomic_wait_plain	O1	native	ret	0	e3b0c44298	informative	mismatch
+f5/spin_atomic_wait_plain	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O1	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O1	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O1	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O1	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O1	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O1	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O1	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O1	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2	module:noForeignLimits	true			approximate	mismatch
+f5/spin_atomic_wait_plain	O2	module:noProgressDuties	false			approximate	mismatch
+f5/spin_atomic_wait_plain	O2	native	ret	0	e3b0c44298	informative	mismatch
+f5/spin_atomic_wait_plain	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2nv	module:noForeignLimits	true			approximate	mismatch
+f5/spin_atomic_wait_plain	O2nv	module:noProgressDuties	false			approximate	mismatch
+f5/spin_atomic_wait_plain	O2nv	native	ret	0	e3b0c44298	informative	mismatch
+f5/spin_atomic_wait_plain	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2nv	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2nv	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2nv	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2nv	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2nv	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2nv	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2nv	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	O2nv	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+f5/spin_atomic_wait_plain	src	dartagnan	unsupported		e3b0c44298	skip	mismatch
+f5/spin_atomic_wait_plain	src	genmc	skip			skip	mismatch
+f5/spin_atomic_wait_plain	src	tsan	ub		e3b0c44298	ok	mismatch
+f5/spin_c	O0	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_c	O0	module:noForeignLimits	true			approximate	ok
+f5/spin_c	O0	module:noProgressDuties	true			approximate	ok
+f5/spin_c	O0	native	timeout		e3b0c44298	informative	ok
+f5/spin_c	O0	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_c	O1	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_c	O1	module:noForeignLimits	true			approximate	ok
+f5/spin_c	O1	module:noProgressDuties	true			approximate	ok
+f5/spin_c	O1	native	timeout		e3b0c44298	informative	ok
+f5/spin_c	O1	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_c	O2	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_c	O2	module:noForeignLimits	true			approximate	ok
+f5/spin_c	O2	module:noProgressDuties	true			approximate	ok
+f5/spin_c	O2	native	timeout		e3b0c44298	informative	ok
+f5/spin_c	O2	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_c	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_c	O2nv	module:noForeignLimits	true			approximate	ok
+f5/spin_c	O2nv	module:noProgressDuties	true			approximate	ok
+f5/spin_c	O2nv	native	timeout		e3b0c44298	informative	ok
+f5/spin_c	O2nv	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_c_cond	O0	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_c_cond	O0	module:noForeignLimits	true			approximate	ok
+f5/spin_c_cond	O0	module:noProgressDuties	false			approximate	ok
+f5/spin_c_cond	O0	native	timeout		e3b0c44298	informative	ok
+f5/spin_c_cond	O0	ours:det	ub		6b86b273ff	ok	ok
+f5/spin_c_cond	O1	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_c_cond	O1	module:noForeignLimits	true			approximate	ok
+f5/spin_c_cond	O1	module:noProgressDuties	true			approximate	ok
+f5/spin_c_cond	O1	native	timeout		e3b0c44298	informative	ok
+f5/spin_c_cond	O1	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_c_cond	O2	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_c_cond	O2	module:noForeignLimits	true			approximate	ok
+f5/spin_c_cond	O2	module:noProgressDuties	true			approximate	ok
+f5/spin_c_cond	O2	native	timeout		e3b0c44298	informative	ok
+f5/spin_c_cond	O2	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_c_cond	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_c_cond	O2nv	module:noForeignLimits	true			approximate	ok
+f5/spin_c_cond	O2nv	module:noProgressDuties	true			approximate	ok
+f5/spin_c_cond	O2nv	native	timeout		e3b0c44298	informative	ok
+f5/spin_c_cond	O2nv	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_cpp	O0	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp	O0	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp	O0	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp	O0	native	timeout		e3b0c44298	informative	ok
+f5/spin_cpp	O0	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_cpp	O1	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp	O1	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp	O1	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp	O1	native	timeout		e3b0c44298	informative	ok
+f5/spin_cpp	O1	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_cpp	O2	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp	O2	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp	O2	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp	O2	native	timeout		e3b0c44298	informative	ok
+f5/spin_cpp	O2	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_cpp	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp	O2nv	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp	O2nv	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp	O2nv	native	timeout		e3b0c44298	informative	ok
+f5/spin_cpp	O2nv	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_cpp_nt	O0	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp_nt	O0	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp_nt	O0	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp_nt	O0	native	timeout		e3b0c44298	informative	ok
+f5/spin_cpp_nt	O0	ours:det	ub		6b86b273ff	ok	ok
+f5/spin_cpp_nt	O1	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp_nt	O1	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp_nt	O1	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp_nt	O1	native	ret	0	6b86b273ff	ok	ok
+f5/spin_cpp_nt	O1	ours:det	ret	0	6b86b273ff	ok	ok
+f5/spin_cpp_nt	O2	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp_nt	O2	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp_nt	O2	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp_nt	O2	native	ret	0	6b86b273ff	ok	ok
+f5/spin_cpp_nt	O2	ours:det	ret	0	6b86b273ff	ok	ok
+f5/spin_cpp_nt	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp_nt	O2nv	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp_nt	O2nv	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp_nt	O2nv	native	ret	0	6b86b273ff	ok	ok
+f5/spin_cpp_nt	O2nv	ours:det	ret	0	6b86b273ff	ok	ok
+f5/spin_cpp_nt_io	O0	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp_nt_io	O0	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp_nt_io	O0	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp_nt_io	O0	native	timeout		e3b0c44298	informative	ok
+f5/spin_cpp_nt_io	O0	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_cpp_nt_io	O1	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp_nt_io	O1	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp_nt_io	O1	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp_nt_io	O1	native	timeout		e3b0c44298	informative	ok
+f5/spin_cpp_nt_io	O1	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_cpp_nt_io	O2	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp_nt_io	O2	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp_nt_io	O2	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp_nt_io	O2	native	timeout		e3b0c44298	informative	ok
+f5/spin_cpp_nt_io	O2	ours:det	timeout		6b86b273ff	ok	ok
+f5/spin_cpp_nt_io	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f5/spin_cpp_nt_io	O2nv	module:noForeignLimits	true			approximate	ok
+f5/spin_cpp_nt_io	O2nv	module:noProgressDuties	false			approximate	ok
+f5/spin_cpp_nt_io	O2nv	native	timeout		e3b0c44298	informative	ok
+f5/spin_cpp_nt_io	O2nv	ours:det	timeout		6b86b273ff	ok	ok
+f5/unbounded_rec	O0	llubi	timeout		e3b0c44298	inconclusive	incomplete
+f5/unbounded_rec	O0	module:noForeignLimits	true			approximate	incomplete
+f5/unbounded_rec	O0	module:noProgressDuties	true			approximate	incomplete
+f5/unbounded_rec	O0	native	crash		e3b0c44298	informative	incomplete
+f5/unbounded_rec	O0	ours:det	resource		e3b0c44298	inconclusive	incomplete
+f5/unbounded_rec	O1	llubi	timeout		e3b0c44298	inconclusive	incomplete
+f5/unbounded_rec	O1	module:noForeignLimits	true			approximate	incomplete
+f5/unbounded_rec	O1	module:noProgressDuties	true			approximate	incomplete
+f5/unbounded_rec	O1	native	crash		e3b0c44298	informative	incomplete
+f5/unbounded_rec	O1	ours:det	resource		e3b0c44298	inconclusive	incomplete
+f5/unbounded_rec	O2	llubi	timeout		e3b0c44298	inconclusive	incomplete
+f5/unbounded_rec	O2	module:noForeignLimits	true			approximate	incomplete
+f5/unbounded_rec	O2	module:noProgressDuties	true			approximate	incomplete
+f5/unbounded_rec	O2	native	crash		e3b0c44298	informative	incomplete
+f5/unbounded_rec	O2	ours:det	resource		e3b0c44298	inconclusive	incomplete
+f5/unbounded_rec	O2nv	llubi	timeout		e3b0c44298	inconclusive	incomplete
+f5/unbounded_rec	O2nv	module:noForeignLimits	true			approximate	incomplete
+f5/unbounded_rec	O2nv	module:noProgressDuties	true			approximate	incomplete
+f5/unbounded_rec	O2nv	native	crash		e3b0c44298	informative	incomplete
+f5/unbounded_rec	O2nv	ours:det	resource		e3b0c44298	inconclusive	incomplete

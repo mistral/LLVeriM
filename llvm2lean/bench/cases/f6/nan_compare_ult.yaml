@@ -1,0 +1,22 @@
+# F6 mutant card of nan_compare. `expected` written before any run.
+id: nan_compare_ult
+family: f6
+title: Mutant of nan_compare, the sort compares with !(x >= y), true on NaN (F6)
+src: nan_compare_ult.c
+aspects: [fp.nan, loop.nested, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: as nan_compare}
+expected:
+  ir:
+    verdict: ret
+    value: 227
+    stdout: "200 72 200 11\nNaN 0.5 NaN 1 2 3 end\n"
+    reason: |
+      !(x >= y) is fcmp uge negated, i.e. ult: true when either operand is a NaN, so a NaN moves
+      left past every element [run: Python, same comparisons].
+    cite: [LangRef c46feed:13925-13964]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, ubsan]
+notes: Mutant of nan_compare (isort_nan_spec must fail on it). The final printf changed after run 1 as in nan_compare.

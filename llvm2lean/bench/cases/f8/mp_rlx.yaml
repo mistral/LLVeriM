@@ -1,0 +1,39 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: mp_rlx
+family: f8
+title: Message passing (litmus form), all relaxed atomics; (1,0) allowed (mutant of mp_ra)
+aspects: [thread.create_join, atomics.relaxed, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    races: none
+    reason: |
+      Monotonic accesses create no synchronizes-with edge; the data load may see the initializer
+      even after the flag load read 1 (different addresses: coherence does not apply). All four
+      outcomes allowed. No race.
+    cite: [LangRef c46feed:4123-4136, LangRef c46feed:4216-4246]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    forbidden: [{verdict: ret, value: 1}]
+    races: none
+    reason: No interleaving gives (1,0).
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    reason: Relaxed accesses do not synchronize; RC11 allows (1,0). Same set as LangRef.
+    cite: [C17 7.17.3p1 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant of mp_ra (breaks mp_ra_no_10). Port of eg/MP+rlx+rlx, dat3m/mp_relaxed. The weak
+  outcome 1 is LangRef-allowed but no SC schedule shows it (a warning, expected).
+  Run: SC: 0, 2, 3, never 1; the weak outcome 1 is unseen as expected. The O2 IR keeps 4 atomic instructions (the behaviour under test survives).

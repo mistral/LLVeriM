@@ -1,0 +1,38 @@
+# F1 card. `expected` written from LangRef and C17 before any run.
+id: abs_int
+family: f1
+title: Absolute value of INT_MIN by negation, poison reaching printf's noundef argument
+aspects: [int.overflow, int.poison, int.intrinsic, call.libc, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes -5 then INT_MIN to the external noinline show_abs; check at -O2 that show_abs keeps llvm.abs(x, true) and the printf call
+expected:
+  ir:
+    verdict: ub
+    ub_kind: noundef-attribute
+    reason: |
+      show_abs(-5) prints "5\n". At show_abs(INT_MIN), -O0 computes `sub nsw i32 0, x`, which is
+      poison on signed overflow; -O1/-O2 compute llvm.abs(x, true), poison at INT_MIN. The
+      poison value is passed to printf at a call-site argument marked noundef, which is
+      immediate UB. Before that, the select/phi that picks it does not stop poison.
+    cite:
+      - LangRef c46feed:11281-11282
+      - LangRef c46feed:16488-16491
+      - LangRef c46feed:16495-16498
+      - LangRef c46feed:5550-5566
+  c:
+    verdict: ub
+    reason: -INT_MIN is not representable in int, so the negation is signed overflow (UB).
+    cite: [C17 6.5p5 [recalled], C17 6.5.3.3p3 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  New program (no other C-level program reaches llvm.abs). Native is informative
+  (UB): x86-64 gives INT_MIN back, so it prints -2147483648 [inferred].
+  O2 IR check [run]: show_abs computes llvm.abs.i32(x, i1 true) and passes it to printf's noundef
+  argument (ll/abs_int.O2.ll); -O0 has `sub nsw i32 0, x`. Ours ub ("argument 1 violates
+  noundef") at every level, after printing 5; llubi ub ("poison violates noundef"); ubsan reports
+  the negation; native prints -2147483648 (informative).

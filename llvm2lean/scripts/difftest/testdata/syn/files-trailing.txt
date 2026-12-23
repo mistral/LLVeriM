@@ -1,0 +1,3 @@
+a.ll 
+	scripts/difftest/testdata/syn/x.ll	
+

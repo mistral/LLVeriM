@@ -1,0 +1,39 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: treiber_stack
+family: f8
+title: Treiber stack with weak cmpxchg retry loops; every node is popped exactly once (no free)
+aspects: [thread.create_join, atomics.cmpxchg, atomics.relacq, heap.malloc, progress.mustprogress, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 6
+    races: none
+    reason: |
+      A successful cmpxchg is an atomic RMW (it reads the write immediately before it in top's
+      modification order), so pushes and pops are linearised on top; a weak cmpxchg may fail
+      spuriously, which the loops retry. A pop that reads a node pushed by a release cmpxchg
+      through an acquire load or cmpxchg synchronizes with it, so the node's plain fields are read
+      after they were written. No node is freed or reused: each of 1, 2, 3 is popped once, sum 6.
+    cite: [LangRef c46feed:12702-12711, LangRef c46feed:4224-4227, LangRef c46feed:4255-4269, LangRef c46feed:8785-8789]
+  sc:
+    verdict: ret
+    value: 6
+    races: none
+    reason: Same in every interleaving, including spurious failures.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: ret
+    value: 6
+    reason: compare_exchange_weak may fail spuriously (C17 7.17.7.4p4 [recalled]); the algorithm is race-free without reclamation.
+    cite: [C17 7.17.7.4 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  New C program; precedents LLVM2Lean/Tests/IR/Sem/AtomicSync.lean (spurious weak failure), Atomic.lean.
+  Run: ret 6 on every schedule. Dartagnan UNKNOWN (weak cmpxchg retry loops are never fully unrolled, bound 4): oracle gap. The O2 IR keeps 13 atomic instructions (the behaviour under test survives).

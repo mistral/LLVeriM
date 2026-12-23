@@ -1,0 +1,539 @@
+# clang	clang version 23.1.6 (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)
+# llubi	LLVM version 23.1.6
+# llvm2lean-run	sha256 abed6590316e7e9bb3abe389c2f7a9063ada2d28e538b41ce58f2dec411f15e1
+card	level	run	verdict	value	stdout_sha256	status	agreement
+f1/abs_int	O0	llubi	ub		f0b5c2c221	ok	ok
+f1/abs_int	O0	module:noForeignLimits	true			approximate	ok
+f1/abs_int	O0	module:noProgressDuties	true			approximate	ok
+f1/abs_int	O0	native	ret	0	34db7100bb	informative	ok
+f1/abs_int	O0	ours:det	ub		f0b5c2c221	ok	ok
+f1/abs_int	O0	ours:oseed:1	ub		f0b5c2c221	ok	ok
+f1/abs_int	O1	llubi	ub		f0b5c2c221	ok	ok
+f1/abs_int	O1	module:noForeignLimits	true			approximate	ok
+f1/abs_int	O1	module:noProgressDuties	true			approximate	ok
+f1/abs_int	O1	native	ret	0	34db7100bb	informative	ok
+f1/abs_int	O1	ours:det	ub		f0b5c2c221	ok	ok
+f1/abs_int	O1	ours:oseed:1	ub		f0b5c2c221	ok	ok
+f1/abs_int	O2	llubi	ub		f0b5c2c221	ok	ok
+f1/abs_int	O2	module:noForeignLimits	true			approximate	ok
+f1/abs_int	O2	module:noProgressDuties	true			approximate	ok
+f1/abs_int	O2	native	ret	0	34db7100bb	informative	ok
+f1/abs_int	O2	ours:det	ub		f0b5c2c221	ok	ok
+f1/abs_int	O2	ours:oseed:1	ub		f0b5c2c221	ok	ok
+f1/abs_int	O2nv	llubi	ub		f0b5c2c221	ok	ok
+f1/abs_int	O2nv	module:noForeignLimits	true			approximate	ok
+f1/abs_int	O2nv	module:noProgressDuties	true			approximate	ok
+f1/abs_int	O2nv	native	ret	0	34db7100bb	informative	ok
+f1/abs_int	O2nv	ours:det	ub		f0b5c2c221	ok	ok
+f1/abs_int	O2nv	ours:oseed:1	ub		f0b5c2c221	ok	ok
+f1/abs_int	src	ubsan	ub		e3b0c44298	ok	ok
+f1/abs_int_safe	O0	llubi	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O0	module:noForeignLimits	true			approximate	ok
+f1/abs_int_safe	O0	module:noProgressDuties	true			approximate	ok
+f1/abs_int_safe	O0	native	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O0	ours:det	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O0	ours:oseed:1	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O1	llubi	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O1	module:noForeignLimits	true			approximate	ok
+f1/abs_int_safe	O1	module:noProgressDuties	true			approximate	ok
+f1/abs_int_safe	O1	native	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O1	ours:det	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O1	ours:oseed:1	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O2	llubi	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O2	module:noForeignLimits	true			approximate	ok
+f1/abs_int_safe	O2	module:noProgressDuties	true			approximate	ok
+f1/abs_int_safe	O2	native	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O2	ours:det	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O2	ours:oseed:1	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O2nv	llubi	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O2nv	module:noForeignLimits	true			approximate	ok
+f1/abs_int_safe	O2nv	module:noProgressDuties	true			approximate	ok
+f1/abs_int_safe	O2nv	native	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O2nv	ours:det	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	O2nv	ours:oseed:1	ret	0	5c936a5517	ok	ok
+f1/abs_int_safe	src	ubsan	ret	0	5c936a5517	ok	ok
+f1/checked_mul	O0	llubi	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O0	module:noForeignLimits	true			approximate	ok
+f1/checked_mul	O0	module:noProgressDuties	true			approximate	ok
+f1/checked_mul	O0	native	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O0	ours:det	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O0	ours:oseed:1	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O1	llubi	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O1	module:noForeignLimits	true			approximate	ok
+f1/checked_mul	O1	module:noProgressDuties	false			approximate	ok
+f1/checked_mul	O1	native	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O1	ours:det	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O1	ours:oseed:1	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O2	llubi	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O2	module:noForeignLimits	true			approximate	ok
+f1/checked_mul	O2	module:noProgressDuties	false			approximate	ok
+f1/checked_mul	O2	native	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O2	ours:det	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O2	ours:oseed:1	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O2nv	llubi	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O2nv	module:noForeignLimits	true			approximate	ok
+f1/checked_mul	O2nv	module:noProgressDuties	false			approximate	ok
+f1/checked_mul	O2nv	native	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O2nv	ours:det	ret	6	5bc4835046	ok	ok
+f1/checked_mul	O2nv	ours:oseed:1	ret	6	5bc4835046	ok	ok
+f1/checked_mul	src	ubsan	ret	6	5bc4835046	ok	ok
+f1/checked_mul_u	O0	llubi	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O0	module:noForeignLimits	true			approximate	ok
+f1/checked_mul_u	O0	module:noProgressDuties	true			approximate	ok
+f1/checked_mul_u	O0	native	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O0	ours:det	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O0	ours:oseed:1	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O1	llubi	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O1	module:noForeignLimits	true			approximate	ok
+f1/checked_mul_u	O1	module:noProgressDuties	false			approximate	ok
+f1/checked_mul_u	O1	native	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O1	ours:det	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O1	ours:oseed:1	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O2	llubi	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O2	module:noForeignLimits	true			approximate	ok
+f1/checked_mul_u	O2	module:noProgressDuties	false			approximate	ok
+f1/checked_mul_u	O2	native	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O2	ours:det	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O2	ours:oseed:1	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O2nv	llubi	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O2nv	module:noForeignLimits	true			approximate	ok
+f1/checked_mul_u	O2nv	module:noProgressDuties	false			approximate	ok
+f1/checked_mul_u	O2nv	native	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O2nv	ours:det	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	O2nv	ours:oseed:1	ret	12	2b0c24c59e	ok	ok
+f1/checked_mul_u	src	ubsan	ret	12	2b0c24c59e	ok	ok
+f1/cmp3way	O0	llubi	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O0	module:noForeignLimits	true			approximate	ok
+f1/cmp3way	O0	module:noProgressDuties	true			approximate	ok
+f1/cmp3way	O0	native	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O0	ours:det	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O0	ours:oseed:1	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O1	llubi	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O1	module:noForeignLimits	true			approximate	ok
+f1/cmp3way	O1	module:noProgressDuties	false			approximate	ok
+f1/cmp3way	O1	native	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O1	ours:det	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O1	ours:oseed:1	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O2	llubi	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O2	module:noForeignLimits	true			approximate	ok
+f1/cmp3way	O2	module:noProgressDuties	false			approximate	ok
+f1/cmp3way	O2	native	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O2	ours:det	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O2	ours:oseed:1	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O2nv	llubi	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O2nv	module:noForeignLimits	true			approximate	ok
+f1/cmp3way	O2nv	module:noProgressDuties	false			approximate	ok
+f1/cmp3way	O2nv	native	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O2nv	ours:det	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	O2nv	ours:oseed:1	ret	10	640a2f7eaa	ok	ok
+f1/cmp3way	src	ubsan	ret	10	640a2f7eaa	ok	ok
+f1/gcd	O0	llubi	ret	33	e3b0c44298	ok	ok
+f1/gcd	O0	module:noForeignLimits	true			approximate	ok
+f1/gcd	O0	module:noProgressDuties	false			approximate	ok
+f1/gcd	O0	native	ret	33	e3b0c44298	ok	ok
+f1/gcd	O0	ours:det	ret	33	e3b0c44298	ok	ok
+f1/gcd	O0	ours:oseed:1	ret	33	e3b0c44298	ok	ok
+f1/gcd	O0	ours:oseed:2	ret	33	e3b0c44298	ok	ok
+f1/gcd	O1	llubi	ret	33	e3b0c44298	ok	ok
+f1/gcd	O1	module:noForeignLimits	true			approximate	ok
+f1/gcd	O1	module:noProgressDuties	false			approximate	ok
+f1/gcd	O1	native	ret	33	e3b0c44298	ok	ok
+f1/gcd	O1	ours:det	ret	33	e3b0c44298	ok	ok
+f1/gcd	O1	ours:oseed:1	ret	33	e3b0c44298	ok	ok
+f1/gcd	O1	ours:oseed:2	ret	33	e3b0c44298	ok	ok
+f1/gcd	O2	llubi	ret	33	e3b0c44298	ok	ok
+f1/gcd	O2	module:noForeignLimits	true			approximate	ok
+f1/gcd	O2	module:noProgressDuties	false			approximate	ok
+f1/gcd	O2	native	ret	33	e3b0c44298	ok	ok
+f1/gcd	O2	ours:det	ret	33	e3b0c44298	ok	ok
+f1/gcd	O2	ours:oseed:1	ret	33	e3b0c44298	ok	ok
+f1/gcd	O2	ours:oseed:2	ret	33	e3b0c44298	ok	ok
+f1/gcd	O2nv	llubi	ret	33	e3b0c44298	ok	ok
+f1/gcd	O2nv	module:noForeignLimits	true			approximate	ok
+f1/gcd	O2nv	module:noProgressDuties	false			approximate	ok
+f1/gcd	O2nv	native	ret	33	e3b0c44298	ok	ok
+f1/gcd	O2nv	ours:det	ret	33	e3b0c44298	ok	ok
+f1/gcd	O2nv	ours:oseed:1	ret	33	e3b0c44298	ok	ok
+f1/gcd	O2nv	ours:oseed:2	ret	33	e3b0c44298	ok	ok
+f1/gcd	src	asan	ret	33	e3b0c44298	ok	ok
+f1/gcd	src	msan	ret	33	e3b0c44298	ok	ok
+f1/gcd	src	ubsan	ret	33	e3b0c44298	ok	ok
+f1/gcd_div0	O0	llubi	ub		e3b0c44298	ok	ok
+f1/gcd_div0	O0	module:noForeignLimits	true			approximate	ok
+f1/gcd_div0	O0	module:noProgressDuties	false			approximate	ok
+f1/gcd_div0	O0	native	crash		e3b0c44298	informative	ok
+f1/gcd_div0	O0	ours:det	ub		e3b0c44298	ok	ok
+f1/gcd_div0	O1	llubi	ub		e3b0c44298	ok	ok
+f1/gcd_div0	O1	module:noForeignLimits	true			approximate	ok
+f1/gcd_div0	O1	module:noProgressDuties	false			approximate	ok
+f1/gcd_div0	O1	native	crash		e3b0c44298	informative	ok
+f1/gcd_div0	O1	ours:det	ub		e3b0c44298	ok	ok
+f1/gcd_div0	O2	llubi	ub		e3b0c44298	ok	ok
+f1/gcd_div0	O2	module:noForeignLimits	true			approximate	ok
+f1/gcd_div0	O2	module:noProgressDuties	false			approximate	ok
+f1/gcd_div0	O2	native	crash		e3b0c44298	informative	ok
+f1/gcd_div0	O2	ours:det	ub		e3b0c44298	ok	ok
+f1/gcd_div0	O2nv	llubi	ub		e3b0c44298	ok	ok
+f1/gcd_div0	O2nv	module:noForeignLimits	true			approximate	ok
+f1/gcd_div0	O2nv	module:noProgressDuties	false			approximate	ok
+f1/gcd_div0	O2nv	native	crash		e3b0c44298	informative	ok
+f1/gcd_div0	O2nv	ours:det	ub		e3b0c44298	ok	ok
+f1/gcd_div0	src	ubsan	ub		e3b0c44298	ok	ok
+f1/midpoint	O0	llubi	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O0	module:noForeignLimits	true			approximate	ok
+f1/midpoint	O0	module:noProgressDuties	true			approximate	ok
+f1/midpoint	O0	native	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O0	ours:det	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O0	ours:oseed:1	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O1	llubi	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O1	module:noForeignLimits	true			approximate	ok
+f1/midpoint	O1	module:noProgressDuties	false			approximate	ok
+f1/midpoint	O1	native	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O1	ours:det	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O1	ours:oseed:1	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O2	llubi	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O2	module:noForeignLimits	true			approximate	ok
+f1/midpoint	O2	module:noProgressDuties	false			approximate	ok
+f1/midpoint	O2	native	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O2	ours:det	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O2	ours:oseed:1	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O2nv	llubi	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O2nv	module:noForeignLimits	true			approximate	ok
+f1/midpoint	O2nv	module:noProgressDuties	false			approximate	ok
+f1/midpoint	O2nv	native	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O2nv	ours:det	ret	15	c95b2587b3	ok	ok
+f1/midpoint	O2nv	ours:oseed:1	ret	15	c95b2587b3	ok	ok
+f1/midpoint	src	ubsan	ret	15	c95b2587b3	ok	ok
+f1/midpoint_naive	O0	llubi	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O0	module:noForeignLimits	true			approximate	ok
+f1/midpoint_naive	O0	module:noProgressDuties	true			approximate	ok
+f1/midpoint_naive	O0	native	ret	15	9ded383f14	informative	ok
+f1/midpoint_naive	O0	ours:det	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O0	ours:oseed:1	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O1	llubi	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O1	module:noForeignLimits	true			approximate	ok
+f1/midpoint_naive	O1	module:noProgressDuties	false			approximate	ok
+f1/midpoint_naive	O1	native	ret	15	9ded383f14	informative	ok
+f1/midpoint_naive	O1	ours:det	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O1	ours:oseed:1	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O2	llubi	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O2	module:noForeignLimits	true			approximate	ok
+f1/midpoint_naive	O2	module:noProgressDuties	false			approximate	ok
+f1/midpoint_naive	O2	native	ret	15	9ded383f14	informative	ok
+f1/midpoint_naive	O2	ours:det	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O2	ours:oseed:1	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O2nv	llubi	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O2nv	module:noForeignLimits	true			approximate	ok
+f1/midpoint_naive	O2nv	module:noProgressDuties	false			approximate	ok
+f1/midpoint_naive	O2nv	native	ret	15	9ded383f14	informative	ok
+f1/midpoint_naive	O2nv	ours:det	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	O2nv	ours:oseed:1	ub		e3b0c44298	ok	ok
+f1/midpoint_naive	src	ubsan	ub		e3b0c44298	ok	ok
+f1/rotate	O0	llubi	ub		9246c942cf	ok	ok
+f1/rotate	O0	module:noForeignLimits	true			approximate	ok
+f1/rotate	O0	module:noProgressDuties	true			approximate	ok
+f1/rotate	O0	native	ret	0	f5d146eb5b	informative	ok
+f1/rotate	O0	ours:det	ub		9246c942cf	ok	ok
+f1/rotate	O0	ours:oseed:1	ub		9246c942cf	ok	ok
+f1/rotate	O1	llubi	ub		9246c942cf	ok	ok
+f1/rotate	O1	module:noForeignLimits	true			approximate	ok
+f1/rotate	O1	module:noProgressDuties	false			approximate	ok
+f1/rotate	O1	native	ret	0	f5d146eb5b	informative	ok
+f1/rotate	O1	ours:det	ub		9246c942cf	ok	ok
+f1/rotate	O1	ours:oseed:1	ub		9246c942cf	ok	ok
+f1/rotate	O2	llubi	ub		9246c942cf	ok	ok
+f1/rotate	O2	module:noForeignLimits	true			approximate	ok
+f1/rotate	O2	module:noProgressDuties	false			approximate	ok
+f1/rotate	O2	native	ret	0	f5d146eb5b	informative	ok
+f1/rotate	O2	ours:det	ub		9246c942cf	ok	ok
+f1/rotate	O2	ours:oseed:1	ub		9246c942cf	ok	ok
+f1/rotate	O2nv	llubi	ub		9246c942cf	ok	ok
+f1/rotate	O2nv	module:noForeignLimits	true			approximate	ok
+f1/rotate	O2nv	module:noProgressDuties	false			approximate	ok
+f1/rotate	O2nv	native	ret	0	f5d146eb5b	informative	ok
+f1/rotate	O2nv	ours:det	ub		9246c942cf	ok	ok
+f1/rotate	O2nv	ours:oseed:1	ub		9246c942cf	ok	ok
+f1/rotate	src	ubsan	ub		e3b0c44298	ok	ok
+f1/rotate_masked	O0	llubi	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O0	module:noForeignLimits	true			approximate	ok
+f1/rotate_masked	O0	module:noProgressDuties	true			approximate	ok
+f1/rotate_masked	O0	native	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O0	ours:det	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O0	ours:oseed:1	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O1	llubi	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O1	module:noForeignLimits	true			approximate	ok
+f1/rotate_masked	O1	module:noProgressDuties	false			approximate	ok
+f1/rotate_masked	O1	native	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O1	ours:det	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O1	ours:oseed:1	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O2	llubi	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O2	module:noForeignLimits	true			approximate	ok
+f1/rotate_masked	O2	module:noProgressDuties	false			approximate	ok
+f1/rotate_masked	O2	native	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O2	ours:det	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O2	ours:oseed:1	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O2nv	llubi	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O2nv	module:noForeignLimits	true			approximate	ok
+f1/rotate_masked	O2nv	module:noProgressDuties	false			approximate	ok
+f1/rotate_masked	O2nv	native	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O2nv	ours:det	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	O2nv	ours:oseed:1	ret	0	f5d146eb5b	ok	ok
+f1/rotate_masked	src	ubsan	ret	0	f5d146eb5b	ok	ok
+f1/sdiv_min	O0	llubi	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O0	module:noForeignLimits	true			approximate	ok
+f1/sdiv_min	O0	module:noProgressDuties	true			approximate	ok
+f1/sdiv_min	O0	native	crash		e3b0c44298	informative	ok
+f1/sdiv_min	O0	ours:det	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O0	ours:oseed:1	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O1	llubi	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O1	module:noForeignLimits	true			approximate	ok
+f1/sdiv_min	O1	module:noProgressDuties	false			approximate	ok
+f1/sdiv_min	O1	native	crash		e3b0c44298	informative	ok
+f1/sdiv_min	O1	ours:det	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O1	ours:oseed:1	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O2	llubi	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O2	module:noForeignLimits	true			approximate	ok
+f1/sdiv_min	O2	module:noProgressDuties	false			approximate	ok
+f1/sdiv_min	O2	native	crash		e3b0c44298	informative	ok
+f1/sdiv_min	O2	ours:det	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O2	ours:oseed:1	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O2nv	llubi	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O2nv	module:noForeignLimits	true			approximate	ok
+f1/sdiv_min	O2nv	module:noProgressDuties	false			approximate	ok
+f1/sdiv_min	O2nv	native	crash		e3b0c44298	informative	ok
+f1/sdiv_min	O2nv	ours:det	ub		0f90e0b353	ok	ok
+f1/sdiv_min	O2nv	ours:oseed:1	ub		0f90e0b353	ok	ok
+f1/sdiv_min	src	ubsan	ub		e3b0c44298	ok	ok
+f1/sdiv_min_guarded	O0	llubi	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O0	module:noForeignLimits	true			approximate	ok
+f1/sdiv_min_guarded	O0	module:noProgressDuties	true			approximate	ok
+f1/sdiv_min_guarded	O0	native	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O0	ours:det	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O0	ours:oseed:1	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O1	llubi	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O1	module:noForeignLimits	true			approximate	ok
+f1/sdiv_min_guarded	O1	module:noProgressDuties	false			approximate	ok
+f1/sdiv_min_guarded	O1	native	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O1	ours:det	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O1	ours:oseed:1	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O2	llubi	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O2	module:noForeignLimits	true			approximate	ok
+f1/sdiv_min_guarded	O2	module:noProgressDuties	false			approximate	ok
+f1/sdiv_min_guarded	O2	native	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O2	ours:det	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O2	ours:oseed:1	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O2nv	llubi	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O2nv	module:noForeignLimits	true			approximate	ok
+f1/sdiv_min_guarded	O2nv	module:noProgressDuties	false			approximate	ok
+f1/sdiv_min_guarded	O2nv	native	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O2nv	ours:det	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	O2nv	ours:oseed:1	ret	0	48baccff1f	ok	ok
+f1/sdiv_min_guarded	src	ubsan	ret	0	48baccff1f	ok	ok
+f1/select_freeze	O0	llubi	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O0	module:noForeignLimits	true			approximate	ok
+f1/select_freeze	O0	module:noProgressDuties	true			approximate	ok
+f1/select_freeze	O0	native	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O0	ours:det	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O0	ours:oseed:1	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O0	ours:oseed:2	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O0	ours:oseed:3	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O1	llubi	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O1	module:noForeignLimits	true			approximate	ok
+f1/select_freeze	O1	module:noProgressDuties	false			approximate	ok
+f1/select_freeze	O1	native	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O1	ours:det	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O1	ours:oseed:1	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O1	ours:oseed:2	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O1	ours:oseed:3	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2	llubi	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2	module:noForeignLimits	true			approximate	ok
+f1/select_freeze	O2	module:noProgressDuties	false			approximate	ok
+f1/select_freeze	O2	native	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2	ours:det	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2	ours:oseed:1	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2	ours:oseed:2	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2	ours:oseed:3	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2nv	llubi	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2nv	module:noForeignLimits	true			approximate	ok
+f1/select_freeze	O2nv	module:noProgressDuties	false			approximate	ok
+f1/select_freeze	O2nv	native	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2nv	ours:det	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2nv	ours:oseed:1	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2nv	ours:oseed:2	ret	4	7de1555df0	ok	ok
+f1/select_freeze	O2nv	ours:oseed:3	ret	4	7de1555df0	ok	ok
+f1/select_freeze	src	ubsan	ret	4	7de1555df0	ok	ok
+f1/srem_min	O0	llubi	ub		4355a46b19	ok	ok
+f1/srem_min	O0	module:noForeignLimits	true			approximate	ok
+f1/srem_min	O0	module:noProgressDuties	true			approximate	ok
+f1/srem_min	O0	native	crash		e3b0c44298	informative	ok
+f1/srem_min	O0	ours:det	ub		4355a46b19	ok	ok
+f1/srem_min	O0	ours:oseed:1	ub		4355a46b19	ok	ok
+f1/srem_min	O1	llubi	ub		4355a46b19	ok	ok
+f1/srem_min	O1	module:noForeignLimits	true			approximate	ok
+f1/srem_min	O1	module:noProgressDuties	false			approximate	ok
+f1/srem_min	O1	native	crash		e3b0c44298	informative	ok
+f1/srem_min	O1	ours:det	ub		4355a46b19	ok	ok
+f1/srem_min	O1	ours:oseed:1	ub		4355a46b19	ok	ok
+f1/srem_min	O2	llubi	ub		4355a46b19	ok	ok
+f1/srem_min	O2	module:noForeignLimits	true			approximate	ok
+f1/srem_min	O2	module:noProgressDuties	false			approximate	ok
+f1/srem_min	O2	native	crash		e3b0c44298	informative	ok
+f1/srem_min	O2	ours:det	ub		4355a46b19	ok	ok
+f1/srem_min	O2	ours:oseed:1	ub		4355a46b19	ok	ok
+f1/srem_min	O2nv	llubi	ub		4355a46b19	ok	ok
+f1/srem_min	O2nv	module:noForeignLimits	true			approximate	ok
+f1/srem_min	O2nv	module:noProgressDuties	false			approximate	ok
+f1/srem_min	O2nv	native	crash		e3b0c44298	informative	ok
+f1/srem_min	O2nv	ours:det	ub		4355a46b19	ok	ok
+f1/srem_min	O2nv	ours:oseed:1	ub		4355a46b19	ok	ok
+f1/srem_min	src	ubsan	ub		e3b0c44298	ok	ok
+f1/uninit_branch	O0	llubi	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O0	module:noForeignLimits	true			approximate	ok
+f1/uninit_branch	O0	module:noProgressDuties	true			approximate	ok
+f1/uninit_branch	O0	native	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O0	ours:det	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O0	ours:oseed:1	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O0	ours:oseed:2	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O1	llubi	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O1	module:noForeignLimits	true			approximate	ok
+f1/uninit_branch	O1	module:noProgressDuties	false			approximate	ok
+f1/uninit_branch	O1	native	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O1	ours:det	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O1	ours:oseed:1	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O1	ours:oseed:2	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O2	llubi	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O2	module:noForeignLimits	true			approximate	ok
+f1/uninit_branch	O2	module:noProgressDuties	false			approximate	ok
+f1/uninit_branch	O2	native	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O2	ours:det	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O2	ours:oseed:1	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O2	ours:oseed:2	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O2nv	llubi	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O2nv	module:noForeignLimits	true			approximate	ok
+f1/uninit_branch	O2nv	module:noProgressDuties	false			approximate	ok
+f1/uninit_branch	O2nv	native	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O2nv	ours:det	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O2nv	ours:oseed:1	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	O2nv	ours:oseed:2	ret	2	e3b0c44298	ok	ok
+f1/uninit_branch	src	msan	ret	2	e3b0c44298	missed	ok
+f1/uninit_branch	src	ubsan	ret	2	e3b0c44298	missed	ok
+f1/uninit_mask	O0	llubi	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O0	module:noForeignLimits	true			approximate	ok
+f1/uninit_mask	O0	module:noProgressDuties	true			approximate	ok
+f1/uninit_mask	O0	native	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O0	ours:det	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O0	ours:oseed:1	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O0	ours:oseed:2	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O1	llubi	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O1	module:noForeignLimits	true			approximate	ok
+f1/uninit_mask	O1	module:noProgressDuties	false			approximate	ok
+f1/uninit_mask	O1	native	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O1	ours:det	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O1	ours:oseed:1	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O1	ours:oseed:2	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O2	llubi	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O2	module:noForeignLimits	true			approximate	ok
+f1/uninit_mask	O2	module:noProgressDuties	false			approximate	ok
+f1/uninit_mask	O2	native	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O2	ours:det	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O2	ours:oseed:1	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O2	ours:oseed:2	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O2nv	llubi	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O2nv	module:noForeignLimits	true			approximate	ok
+f1/uninit_mask	O2nv	module:noProgressDuties	false			approximate	ok
+f1/uninit_mask	O2nv	native	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O2nv	ours:det	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O2nv	ours:oseed:1	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	O2nv	ours:oseed:2	ret	1	e3b0c44298	ok	ok
+f1/uninit_mask	src	msan	ret	1	e3b0c44298	missed	ok
+f1/uninit_mask	src	ubsan	ret	1	e3b0c44298	missed	ok
+f1/uninit_outparam	O0	llubi	ret	0	4355a46b19	ok	mismatch
+f1/uninit_outparam	O0	module:noForeignLimits	true			approximate	mismatch
+f1/uninit_outparam	O0	module:noProgressDuties	true			approximate	mismatch
+f1/uninit_outparam	O0	native	ret	0	4355a46b19	ok	mismatch
+f1/uninit_outparam	O0	ours:det	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O0	ours:oseed:1	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O0	ours:oseed:2	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O1	llubi	ret	0	4355a46b19	ok	mismatch
+f1/uninit_outparam	O1	module:noForeignLimits	true			approximate	mismatch
+f1/uninit_outparam	O1	module:noProgressDuties	false			approximate	mismatch
+f1/uninit_outparam	O1	native	ret	0	4355a46b19	ok	mismatch
+f1/uninit_outparam	O1	ours:det	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O1	ours:oseed:1	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O1	ours:oseed:2	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O2	llubi	ret	0	4355a46b19	ok	mismatch
+f1/uninit_outparam	O2	module:noForeignLimits	true			approximate	mismatch
+f1/uninit_outparam	O2	module:noProgressDuties	false			approximate	mismatch
+f1/uninit_outparam	O2	native	ret	0	4355a46b19	ok	mismatch
+f1/uninit_outparam	O2	ours:det	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O2	ours:oseed:1	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O2	ours:oseed:2	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O2nv	llubi	ret	0	4355a46b19	ok	mismatch
+f1/uninit_outparam	O2nv	module:noForeignLimits	true			approximate	mismatch
+f1/uninit_outparam	O2nv	module:noProgressDuties	false			approximate	mismatch
+f1/uninit_outparam	O2nv	native	ret	0	4355a46b19	ok	mismatch
+f1/uninit_outparam	O2nv	ours:det	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O2nv	ours:oseed:1	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	O2nv	ours:oseed:2	ub		e3b0c44298	mismatch	mismatch
+f1/uninit_outparam	src	msan	ret	0	4355a46b19	missed	mismatch
+f1/uninit_outparam	src	ubsan	ret	0	4355a46b19	missed	mismatch
+f1/uninit_outparam_branch	O0	llubi	ret	0	1121cfccd5	mismatch	mismatch
+f1/uninit_outparam_branch	O0	module:noForeignLimits	true			approximate	mismatch
+f1/uninit_outparam_branch	O0	module:noProgressDuties	true			approximate	mismatch
+f1/uninit_outparam_branch	O0	native	ret	0	53c234e5e8	informative	mismatch
+f1/uninit_outparam_branch	O0	ours:det	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O0	ours:oseed:1	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O0	ours:oseed:2	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O1	llubi	ret	0	1121cfccd5	mismatch	mismatch
+f1/uninit_outparam_branch	O1	module:noForeignLimits	true			approximate	mismatch
+f1/uninit_outparam_branch	O1	module:noProgressDuties	false			approximate	mismatch
+f1/uninit_outparam_branch	O1	native	ret	0	1121cfccd5	informative	mismatch
+f1/uninit_outparam_branch	O1	ours:det	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O1	ours:oseed:1	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O1	ours:oseed:2	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O2	llubi	ret	0	1121cfccd5	mismatch	mismatch
+f1/uninit_outparam_branch	O2	module:noForeignLimits	true			approximate	mismatch
+f1/uninit_outparam_branch	O2	module:noProgressDuties	false			approximate	mismatch
+f1/uninit_outparam_branch	O2	native	ret	0	1121cfccd5	informative	mismatch
+f1/uninit_outparam_branch	O2	ours:det	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O2	ours:oseed:1	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O2	ours:oseed:2	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O2nv	llubi	ret	0	1121cfccd5	mismatch	mismatch
+f1/uninit_outparam_branch	O2nv	module:noForeignLimits	true			approximate	mismatch
+f1/uninit_outparam_branch	O2nv	module:noProgressDuties	false			approximate	mismatch
+f1/uninit_outparam_branch	O2nv	native	ret	0	1121cfccd5	informative	mismatch
+f1/uninit_outparam_branch	O2nv	ours:det	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O2nv	ours:oseed:1	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	O2nv	ours:oseed:2	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	src	msan	ub		e3b0c44298	ok	mismatch
+f1/uninit_outparam_branch	src	ubsan	ret	0	53c234e5e8	missed	mismatch
+f1/uninit_phi	O0	llubi	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O0	module:noForeignLimits	true			approximate	ok
+f1/uninit_phi	O0	module:noProgressDuties	true			approximate	ok
+f1/uninit_phi	O0	native	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O0	ours:det	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O0	ours:oseed:1	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O0	ours:oseed:2	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O1	llubi	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O1	module:noForeignLimits	true			approximate	ok
+f1/uninit_phi	O1	module:noProgressDuties	false			approximate	ok
+f1/uninit_phi	O1	native	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O1	ours:det	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O1	ours:oseed:1	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O1	ours:oseed:2	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O2	llubi	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O2	module:noForeignLimits	true			approximate	ok
+f1/uninit_phi	O2	module:noProgressDuties	false			approximate	ok
+f1/uninit_phi	O2	native	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O2	ours:det	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O2	ours:oseed:1	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O2	ours:oseed:2	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O2nv	llubi	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O2nv	module:noForeignLimits	true			approximate	ok
+f1/uninit_phi	O2nv	module:noProgressDuties	false			approximate	ok
+f1/uninit_phi	O2nv	native	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O2nv	ours:det	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O2nv	ours:oseed:1	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	O2nv	ours:oseed:2	ret	0	4355a46b19	ok	ok
+f1/uninit_phi	src	msan	ret	0	4355a46b19	missed	ok
+f1/uninit_phi	src	ubsan	ret	0	4355a46b19	missed	ok

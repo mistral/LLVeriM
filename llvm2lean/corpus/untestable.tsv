@@ -1,0 +1,23 @@
+# Features LLVM2Lean models from LangRef at its pin (c46feed, a `main` commit) that LLVM's newest
+# published release, the reference tools (scripts/llvm-release.sh: 23.1.6), lacks: untestable on a
+# release until 24.1.0 is tagged, when the pin moves to it and the rows it parses go (docs: limits,
+# "Features untestable on the LLVM release"). The difftest (scripts/difftest/compare.py,
+# `untestable`) reports a pair on a file whose code (comments left out) matches a row as
+# `untestable`, with the row, not as a failure: for a `rejected` row only when llubi rejected the
+# file before running it, so that a release that parses the feature makes the file testable again;
+# for an `ignored` row always (llubi runs the file without the feature's meaning). Features whose IR
+# the release parses alike but whose LangRef text differs (the memory model, the `tail` frame text,
+# the `noalias` thread clause) cannot be told from a file (docs: limits, "Features untestable on the
+# LLVM release"). Checked with LLVM 23.1.6's `llvm-as` and `opt -passes=verify` on one probe per
+# row.
+#
+# Format: feature<TAB>llvm<TAB>regex<TAB>where; llvm is `rejected` (the release does not parse
+# it) or `ignored` (it parses it and gives it no meaning); where is the pin's LangRef lines.
+the `nofreeobj` parameter attribute	rejected	(?<![!\w.])nofreeobj\b	LangRef c46feed:1593-1616
+`!nofreeobj` metadata on `inttoptr`	ignored	!nofreeobj\b	LangRef c46feed:13606-13610
+the `bitextract` instruction	rejected	=\s*bitextract\b	LangRef c46feed:11938-11987
+the `bitinsert` instruction	rejected	=\s*bitinsert\b	LangRef c46feed:11989-12037
+`elementwise` atomic `load`	rejected	\bload\s+atomic\s+(?:volatile\s+)?elementwise\b	LangRef c46feed:4316-4334, 12364-12402
+`elementwise` atomic `store`	rejected	\bstore\s+atomic\s+(?:volatile\s+)?elementwise\b	LangRef c46feed:4316-4334, 12504-12540
+`atomicrmw xchg` of a fixed vector	rejected	\batomicrmw\s+(?:volatile\s+)?(?:elementwise\s+)?xchg\s+ptr(?:\s+addrspace\(\d+\))?\s+[^,]+,\s*<	LangRef c46feed:12781
+`addrspacecast nonnull`	rejected	\baddrspacecast\s+nonnull\b	LangRef c46feed:13731-13732, 13769-13772

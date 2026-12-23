@@ -1,0 +1,40 @@
+# Self-test card: a racy program (LLVM2Lean/Tests/IR/Concurrency/threads/src/race_counter.c).
+id: race_counter
+family: selftest
+title: Two unsynchronised increments of a global, printed after the join
+aspects: [race.plain, race.rule, thread.create_join]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ub
+    ub_kind: noundef-attribute
+    races: some
+    reason: |
+      main's store and the worker's store are unordered writes to the same bytes, a data race.
+      Both happen before main's load after the join and neither hides the other, so that load
+      returns undef; it is passed to printf as a noundef argument, which is UB, on every
+      execution.
+    cite:
+      - LangRef c46feed:4138-4146
+      - LangRef c46feed:4157-4159
+      - LangRef c46feed:1727-1731
+  sc:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 1, stdout: "1\n"}
+      - {verdict: ret, value: 2, stdout: "2\n"}
+    reason: |
+      Without the race rule, the SC interleavings of the two read-increment-write sequences end
+      with 1 (one increment lost) or 2.
+    cite: [LangRef c46feed:4123-4136]
+  c:
+    verdict: ub
+    reason: Two conflicting non-atomic accesses not ordered by happens-before are a data race.
+    cite:
+      - C17 5.1.2.4p35 [recalled]
+modes:
+  det: true
+  outcomes: 8
+  races: true
+  race_rule: true
+oracles: [native, llubi, tsan, genmc, dartagnan]

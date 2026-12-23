@@ -1,0 +1,33 @@
+# F4 card. `expected` written from LangRef and C17 before any run.
+id: ackermann
+family: f4
+title: Ackermann-Peter function, nested recursion terminating by a lexicographic measure
+aspects: [call.recursion, progress.recursion, progress.termination, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "ack is noinline and external: main passes (2,3) and (3,3)"}
+expected:
+  ir:
+    verdict: ret
+    value: 70
+    stdout: ""
+    reason: |
+      ack(2,3) = 2*3+3 = 9 and ack(3,3) = 2^(3+3) - 3 = 61; every n + 1 stays far below 2^32
+      (add without flags never gives poison), recursion depth stays below 70. main returns 70.
+    cite: [LangRef c46feed:14340-14344, LangRef c46feed:12320-12322]
+  c:
+    verdict: ret
+    value: 70
+    reason: As ir; unsigned arithmetic, no overflow.
+    cite: [C17 6.2.5p9 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  ack_total: total correctness by the lexicographic measure (m, n): the outer call decreases m,
+  the inner call keeps m and decreases n. No lexicographic proof existed in the package before
+  it. ack_stack: depth bound ack(m,n) + m frames (P2). Stack exhaustion on large
+  inputs (ack(3, 16) needs a depth near 2^19) is not run: the call count (~4^n) exceeds any fuel;
+  it stays a statement to prove (SafeCallWithin fails for a fixed budget).
+  Run (clang 23.1.5): ours,
+  native, llubi ret 70 at every level; sanitizers ret 70. O2 IR check: the inner recursive call
+  stays (outer call TRE'd), so the nested recursion survives at O2.

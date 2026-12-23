@@ -1,0 +1,38 @@
+# F4 card. `expected` written from LangRef and C17 before any run.
+id: fact_rec
+family: f4
+title: Recursive factorial on unsigned, three calls from main; the family's stack-bound card
+aspects: [call.direct, call.recursion, progress.recursion, progress.termination, memory.stack, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "fact is noinline and external: main passes the constants 5, 12, 0"}
+expected:
+  ir:
+    verdict: ret
+    value: 122
+    stdout: ""
+    reason: |
+      fact(5) = 120, fact(12) = 479001600 (below 2^32, so no wrap matters; unsigned mul without
+      flags wraps modulo 2^32 anyway and never yields poison), fact(0) = 1; main returns
+      120 + 1 + 1. The recursion depth is at most 12, each frame's allocas (none after mem2reg)
+      fit any reasonable stack; LangRef has no call-depth rule, only alloca's insufficient-stack UB.
+    cite: [LangRef c46feed:11353, LangRef c46feed:12320-12322, LangRef c46feed:14340-14344]
+  c:
+    verdict: ret
+    value: 122
+    reason: Unsigned arithmetic wraps and every product here fits; recursion is allowed.
+    cite: [C17 6.2.5p9 [recalled], C17 6.5.2.2p11 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  fact_stack: SafeCallWithin (IR/Progress/Budget.lean:510) of fact(n) with a budget linear in n
+  (frames only: the O0 IR after mem2reg has no alloca). fact_total: total correctness against
+  Nat.factorial mod 2^32 by the measure n (a call-level recursion rule, IR/Own/Rec.lean:
+  ltripleL_call_rec_total_wf). No earlier proof bounded a C function's stack.
+  Run (clang 23.1.5): ours
+  ret 122 at O0, O1, O2nv (det, oseeds); O2 unsupported (fact's TRE'd loop is vectorised: <4 x i32>
+  mul and llvm.vector.reduce.mul), a known hole; native, llubi ret 122 at every level,
+  asan/ubsan/msan ret 122. O2 IR check: fact is a loop at O2 and O2nv (tail recursion eliminated,
+  only main's 3 calls remain); the recursion under test exists at O0 and O1, so fact_stack is
+  stated at O0.

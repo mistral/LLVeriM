@@ -1,0 +1,34 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: neg_offset_under
+family: f2
+title: Mutant of neg_offset, end[-5] reads one element before the array
+aspects: [memory.gep, memory.bounds, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline}
+expected:
+  ir:
+    verdict: ub
+    ub_kind: null-provenance
+    reason: |
+      end[-5] is 4 bytes before a: the inbounds GEP leaves the object, so its result is poison,
+      and a load through a poison pointer is immediate UB (if the optimiser rewrites the
+      address without inbounds, the load is still outside a's range, UB).
+    cite: [LangRef c46feed:12966-12967, LangRef c46feed:12997-13010, LangRef c46feed:5554-5556, LangRef c46feed:3838-3840]
+  c:
+    verdict: ub
+    reason: end - 5 is before the first element of a.
+    cite: [C17 6.5.6p8 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  Mutant neg_offset_under of card neg_offset. Native is informative (UB).
+  Run (clang/llubi 23.1.5): ours ub
+  'memory access through a poison pointer' at O0, O1, O2nv, as llubi ('Invalid memory access with
+  a poison pointer'); O2 unsupported (vector hole) where llubi still reports UB. asan and ubsan
+  missed (asan: a[-1] lands in another live stack slot [inferred]); native 253 / 52 / 92 / 52 by
+  level (informative: UB).
+  ub_kind changed from bounds to null-provenance after the first run: the UB is the
+  load through the poison pointer the inbounds GEP makes (the card's own cite, LangRef
+  c46feed:5554-5556), which compare.py's UB_KINDS files under null-provenance, as both ours and
+  llubi were classified. The verdict (ub) is unchanged; results/ predate this (soft warnings only).

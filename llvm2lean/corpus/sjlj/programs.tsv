@@ -1,0 +1,46 @@
+id	group	vary	o0	o2	c17	jmd	mark	row
+rt	frame	rt.c	-	-	first\nsecond v=5\nthird v=1\n	-	-	docs: non-local jumps, "The primitives and where they take effect": both returns; longjmp(b, 0) arrives as 1
+two_frames	frame	two_frames.c	-	-	before\nback in main\n	-	-	docs: non-local jumps, "Frames the jump passes": a jump passes two frames
+retframe	frame	retframe.c	-	-	UB	-	-	docs: non-local jumps, "The buffer and the record": the recording activation has returned
+unsetbuf	frame	unsetbuf.c	-	-	UB	-	-	docs: non-local jumps, "The buffer and the record": no setjmp on the buffer
+modlocal	frame	modlocal.c	-	-	indet.	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read
+modlocal_vol	frame	modlocal_vol.c	-	-	i=7\n	-	-	docs: non-local jumps, "Memory at the landing": C check, a volatile local keeps its value
+loopredef	frame	loopredef.c	-	-	indet.	-	-	docs: non-local jumps, "Memory at the landing": a level redefined since the record
+loopsj	frame	loopsj.c	-	-	count=3\n	-	-	docs: non-local jumps, "Memory at the landing": a setjmp in a loop, nothing read changed
+sjlj	frame	sjlj.c	-	-	indet.	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed and a volatile local
+ptrread	frame	ptrread.c	-	-	indet.	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read through a callee's pointer
+memcpyread	frame	memcpyread.c	-	-	indet.	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read by memcpy
+memsetfix	frame	memsetfix.c	-	-	i=0\n	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local written before any read
+vlascope	frame	vlascope.c	-	-	UB	-	-	docs: non-local jumps, "Memory at the landing": a variably modified scope left since the record (unsupported)
+vlaloop	frame	vlaloop.c	-	-	rounds=200000\n	-	-	docs: non-local jumps, "Memory at the landing": the stack restored at each landing
+bufcopy	frame	bufcopy.c	-	-	UB	-	-	docs: non-local jumps, "The buffer and the record": a jump through a copied buffer
+bufover	frame	bufover.c	-	-	UB	-	-	docs: non-local jumps, "The buffer and the record": an overwritten buffer
+bufrestore	frame	bufrestore.c	-	-	unclear	-	-	docs: non-local jumps, "The buffer and the record": a buffer overwritten then restored (the watch drops the record)
+indirect	frame	indirect.c	-	-	UB	-	-	docs: non-local jumps, "The primitives and where they take effect": setjmp through a pointer
+thread	frame	thread.c	-	-	landed=1\n	-	-	docs: non-local jumps, "Threads": a module that starts a thread (its primitives unsupported)
+P1	shape	P1_f.c	M0.c	g.c,x_mk.c	1\n	1/1/0	D-1	docs: non-local jumps, "Memory at the landing": shape P1
+P2	shape	P2_f.c	M0.c	g.c,x_mk.c	1\n	1/1/0	D-1	docs: non-local jumps, "Memory at the landing": shape P2
+P5	shape	P5_f.c	Mn.c	g.c,x_g5.c	4\n	4/0/0	D-1	docs: non-local jumps, "Memory at the landing": shape P5
+P11	shape	P11_f.c	M0.c	g.c,x_work.c	1\n	1/1/1	-	docs: non-local jumps, "Memory at the landing": shape P11
+N1	shape	N1_f.c	M0.c	g.c	1\n	1/1/0	D-1	docs: non-local jumps, "Memory at the landing": shape N1
+N2	shape	N2_f.c	M0.c	g.c,x_use.c	1\n	1/1/1	-	docs: non-local jumps, "Memory at the landing": shape N2
+N7	shape	N7_f.c	M0.c	g.c	1\n	1/1/2	D-1	docs: non-local jumps, "Memory at the landing": shape N7
+P3	shape	P3_f.c	Mq.c	g.c	1\n	1/1/1	-	docs: non-local jumps, "Memory at the landing": shape P3
+P8	shape	P8_f.c	M8.c	g.c,x_g5.c	4\n	4/4/4	-	docs: non-local jumps, "Memory at the landing": shape P8
+P10	shape	P10_f.c	M10.c	g.c	1\n	1/1/0	D-4	docs: non-local jumps, "Memory at the landing": shape P10
+N9	shape	N9_f.c	Mq.c	g.c,x_workq.c	1\n	1/1/1	-	docs: non-local jumps, "Memory at the landing": shape N9
+P4	shape	P4_f.c	M4.c	g.c	indet.	1/1/0	-	docs: non-local jumps, "Memory at the landing": shape P4
+P10s	shape	P10s_f.c	Ms.c	g.c	indet.	1/1/0	-	docs: non-local jumps, "Memory at the landing": shape P10s
+N6	shape	N6_f.c	Ms.c	g.c	indet.	1/1/1	-	docs: non-local jumps, "Memory at the landing": shape N6
+P9	shape	P9_f.c	Mik.c	g.c	indet.	1/1/2	-	docs: non-local jumps, "Memory at the landing": shape P9
+P9u	shape	P9u_f.c	Mik.c	g.c,x_usev.c	indet.	1/1/1	-	docs: non-local jumps, "Memory at the landing": shape P9u
+N8	shape	N8_f.c	Mik.c	g.c	indet.	1/1/2	-	docs: non-local jumps, "Memory at the landing": shape N8
+N3	shape	N3_f.c	M0.c	g.c,x_work.c	indet.	1/1/0	-	docs: non-local jumps, "Memory at the landing": shape N3
+N4	shape	N4_f.c	M0.c	g.c,x_reg.c	indet.	1/1/1	-	docs: non-local jumps, "Memory at the landing": shape N4
+N5	shape	N5_f.c	Mik.c	g.c	1\n	1/1/1	-	docs: non-local jumps, "Memory at the landing": shape N5
+G1	shape	G1_f.cpp	-	g.c	1\n	1/0/0	D-5	docs: non-local jumps, "Memory at the landing": shape G1
+P6	shape	P6_f.c	M0.c	g.c,x_h6.c	0\n	0/5/5	D-2	docs: non-local jumps, "Memory at the landing": shape P6
+P6s	shape	P6s_f.c	M0.c	g.c,x_h6.c	0\n	0/5/5	D-2	docs: non-local jumps, "Memory at the landing": shape P6s
+P7	shape	P7_f.c	Mg.c	g.c,x_g9.c	12\n	12/12/12	-	docs: non-local jumps, "Memory at the landing": shape P7
+P7b	shape	P7b_f.c	Mg.c	g.c,x_g9b.c	12\n	12/17/12	D-3	docs: non-local jumps, "Memory at the landing": shape P7b
+N10	shape	N10_f.c	M0.c	g.c,x_box.c	1\n	-	-	docs: non-local jumps, "Memory at the landing": an alloca stored into a captured alloca is captured

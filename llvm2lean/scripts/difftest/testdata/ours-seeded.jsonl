@@ -1,0 +1,20 @@
+{"file": "corpus/fixture/freeze_sampled.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "stage": "run"}
+{"file": "corpus/fixture/freeze_sampled.ll", "mode": "oseed:0", "verdict": "ret", "value": 6, "stdout": "", "ub_message": null, "stage": "run"}
+{"file": "corpus/fixture/freeze_sampled.ll", "mode": "oseed:1", "verdict": "ret", "value": 200, "stdout": "", "ub_message": null, "stage": "run"}
+{"file": "corpus/fixture/freeze_listed.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "outcomes": [{"verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "modes": ["det"]}, {"verdict": "ret", "value": 7, "stdout": "", "ub_message": null, "modes": ["oseed:1"]}, {"verdict": "timeout", "value": null, "stdout": "", "ub_message": null, "modes": ["oseed:2"], "detail": "fuel (10 steps) exhausted"}], "outcomes_complete": false, "stage": "run"}
+{"file": "corpus/fixture/freeze_nochoice.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "internal_choices": 0, "stage": "run"}
+{"file": "corpus/fixture/freeze_none.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "stage": "run"}
+{"file": "corpus/fixture/seed_ub.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "internal_choices": 2, "stage": "run"}
+{"file": "corpus/fixture/seed_ub.ll", "mode": "oseed:0", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "internal_choices": 2, "stage": "run"}
+{"file": "corpus/fixture/seed_ub_none.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "internal_choices": 2, "stage": "run"}
+{"file": "corpus/fixture/seed_uninit.ll", "mode": "det", "verdict": "ub", "value": null, "stdout": "", "ub_message": "br on poison [uninit]", "stage": "run"}
+{"file": "corpus/fixture/seed_uninit.ll", "mode": "oseed:0", "verdict": "ub", "value": null, "stdout": "", "ub_message": "br on poison [uninit]", "stage": "run"}
+{"file": "corpus/fixture/seed_dup.ll", "mode": "det", "verdict": "ret", "value": 3, "stdout": "x\n", "ub_message": null, "stage": "run"}
+{"file": "corpus/fixture/stack.ll", "mode": "det", "verdict": "resource", "value": null, "stdout": "", "ub_message": null, "limit": "stack", "detail": "Lean stack overflow"}
+{"file": "corpus/fixture/oom.ll", "mode": "det", "verdict": "resource", "value": null, "stdout": "", "ub_message": null, "limit": "rss", "detail": "resident memory above 2048 MiB"}
+{"file": "corpus/fixture/kind_mismatch.ll", "mode": "det", "verdict": "ub", "value": null, "stdout": "", "ub_message": "out-of-bounds access", "stage": "run"}
+{"file": "corpus/fixture/oseed_crash.ll", "mode": "det", "verdict": "ret", "value": 1, "stdout": "", "ub_message": null, "stage": "run"}
+{"file": "corpus/fixture/oseed_crash.ll", "mode": "oseed:0", "verdict": "ret", "value": 1, "stdout": "", "ub_message": null, "stage": "run"}
+{"file": "corpus/fixture/oseed_crash.ll", "mode": "oseed:1", "verdict": "crash", "value": null, "stdout": "", "ub_message": null, "detail": "llvm2lean-run died by signal 11"}
+{"file": "corpus/fixture/det_strict.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "outcomes": [{"verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "modes": ["det"]}, {"verdict": "ret", "value": 5, "stdout": "", "ub_message": null, "modes": ["oseed:1"]}], "outcomes_complete": false, "stage": "run"}
+{"file": "corpus/fixture/outcome_crash.ll", "mode": "det", "verdict": "ret", "value": 2, "stdout": "", "ub_message": null, "outcomes": [{"verdict": "ret", "value": 2, "stdout": "", "ub_message": null, "modes": ["det"]}, {"verdict": "crash", "value": null, "stdout": "", "ub_message": null, "modes": ["oseed:2"], "detail": "seeded passes disagree"}], "outcomes_complete": false, "stage": "run"}

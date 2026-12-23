@@ -1,0 +1,35 @@
+# F1 card. `expected` written from LangRef and C17 before any run.
+id: uninit_mask
+family: f1
+title: Uninitialised local masked by zero; mem2reg folds it to its one store (no undef left in the IR)
+aspects: [int.undef, int.poison, memory.uninit, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main calls the external noinline masked with 1 then 0
+expected:
+  ir:
+    verdict: ret
+    value: 1
+    reason: |
+      Every level, as compiled: the read of the never-stored x on the c == 0 path is replaced by
+      the single stored value 7 (an undefined value may be any value), so masked returns 7 & c
+      (ll/uninit_mask.O0.ll: `and i32 7, %c`): masked(1) = 1, masked(0) = 0, main returns 1.
+    cite: [LangRef c46feed:12320-12322, LangRef c46feed:5376-5378]
+  c:
+    verdict: ub
+    reason: x has automatic storage, its address is never taken, and it is read uninitialised.
+    cite: [C17 6.3.2.1p2 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, ubsan, msan]
+notes: |
+  Meant as the probe of where reading undef as poison changes a verdict (docs: readings of LangRef,
+  "undef read as poison"). Reason changed after a run (verdicts unchanged): the card expected
+  `and undef, 0` at -O0, but mem2reg's single-store rewrite put 7 in place of the unwritten read
+  (ll/uninit_mask.O0.ll) [run], so no undef reaches LLVM2Lean and every run returns 1. The deviation
+  probe moved to uninit_outparam (address escapes: the load from the alloca stays). Allowlist rule
+  1's census: the header of corpus/allowlist.txt says 33 of 4,442 GCC torture modules and 1 of 342
+  test-suite modules; the file holds 34 distinct torture modules under rule 1, plus 2 regression
+  files [run: grep].

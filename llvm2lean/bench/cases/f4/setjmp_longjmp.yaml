@@ -1,0 +1,31 @@
+# F4 card. `expected` written before any run.
+id: setjmp_longjmp
+family: f4
+title: setjmp in main, longjmp from a noinline callee; tracks the setjmp/longjmp hole
+aspects: [call.libc, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 42
+    reason: |
+      LangRef marks setjmp returns_twice (it "can return twice") and treats calls to C library
+      functions as those functions, so the IR's behaviour is C's: longjmp(env, 7) makes the setjmp
+      call return 7 a second time; r + 35 = 42 at every level.
+    cite: [LangRef c46feed:2705-2709, LangRef c46feed:14373-14377, C17 7.13.2.1p2-4 [recalled]]
+  c:
+    verdict: ret
+    value: 42
+    reason: longjmp(env, 7) returns control to the setjmp call with value 7; r + 35 = 42. r is not modified between setjmp and longjmp, so its value is determinate.
+    cite: [C17 7.13.2.1p2-4 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  The hole f4-hole-returns-twice is closed: the module declares setjmp and longjmp, so it runs on
+  the jump machine (docs: non-local jumps), ret 42 at every level, as native.
+  `--assumptions` lists setjmp-context for the call: the source writes `int r = setjmp(env);`,
+  outside the four contexts C17 7.13.1.1p4 allows, so the C program is UB by p5 [recalled]; the IR
+  keeps no trace of it. The card keeps the source and states the assumption.
+  Run (clang 23.1.6): ours ret 42 at every level; llubi unsupported setjmp; native ret 42;
+  asan/ubsan ret 42.

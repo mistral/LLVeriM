@@ -1,0 +1,7 @@
+# Justified hits of scripts/vocab.py: `<path glob> <identifier glob>  # <reason>`.
+# A row that matches no hit is an error: delete it when its hits are fixed.
+
+LLVM2Lean/FrameWrap/StepConj.lean NoReturn  # FVM's predicate NoReturn (FVM.Core.Trace.StepActivation), a run that never returns: generic, not the attribute
+LLVM2Lean/FrameWrap/StepConj.lean ActNoReturn  # FVM's predicate ActNoReturn (FVM.Core.Trace.StepActivation), an activation that never returns: generic, not the attribute
+LLVM2Lean/FrameWrap/StepConj.lean noReturn_iff  # the lemma that carries FVM's NoReturn through a step simulation, named after it
+LLVM2Lean/FrameWrap/StepConj.lean actNoReturn_iff  # the lemma that carries FVM's ActNoReturn through a step simulation, named after it

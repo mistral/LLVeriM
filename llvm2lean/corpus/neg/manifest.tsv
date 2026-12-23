@@ -1,0 +1,496 @@
+# Negative corpus (scripts/neg/neg.py build). LLVM: LLVM (http://llvm.org/): LLVM version 23.1.6. Upstream: llvm/test/Verifier at llvmorg-23.1.6, tree 994f123e5ed5c2937b41fbf7408f01102592c8c6; its inputs are vendored under corpus/neg/llvm/ (README.md, LICENSE.TXT there).
+file	sha	source	command	llvm	llvm_stage	llvm_as	error
+corpus/stage0/fidelity/misc.ll	d0978be145d0	corpus	llvm-as -disable-output	rejected	verify	rejected	Ranges are only for loads, calls and invokes!
+corpus/stage1/expanded/verify.r0.ll	8d1d245d374b	corpus	llvm-as -disable-output	rejected	verify	rejected	PHINode should have one entry for each predecessor of its parent basic block!
+corpus/neg/cases/alias-aliasee-not-pointer.ll	59e848fbb599	hand	llvm-as -disable-output	rejected	parse	rejected	5:17: An alias or ifunc must have pointer type
+corpus/neg/cases/alias-aliasee-null.ll	919cc7ff1929	hand	llvm-as -disable-output	rejected	verify	rejected	Aliasee should be either GlobalValue or ConstantExpr
+corpus/neg/cases/alias-available-externally.ll	83167e98ad52	hand	llvm-as -disable-output	rejected	verify	rejected	available_externally alias must point to available_externally global value
+corpus/neg/cases/alias-cycle.ll	c500b469f601	hand	llvm-as -disable-output	rejected	verify	rejected	Aliases cannot form a cycle
+corpus/neg/cases/alias-folds-to-null.ll	3be348b1433b	hand	llvm-as -disable-output	rejected	verify	rejected	Aliasee should be either GlobalValue or ConstantExpr
+corpus/neg/cases/alias-to-declaration.ll	6bceeb6bcd1d	hand	llvm-as -disable-output	rejected	verify	rejected	Alias must point to a definition
+corpus/neg/cases/alias-to-interposable-alias.ll	d205ba02eacf	hand	llvm-as -disable-output	rejected	verify	rejected	Alias cannot point to an interposable alias
+corpus/neg/cases/alias-unused-bad-gep-index.ll	5c7e4707c24c	hand	llvm-as -disable-output	rejected	parse	rejected	6:17: invalid getelementptr indices
+corpus/neg/cases/allockind-free-zeroed.ll	c50ccf872ef3	hand	llvm-as -disable-output	rejected	verify	rejected	'allockind("free")' doesn't allow uninitialized, zeroed, or aligned modifiers.
+corpus/neg/cases/allockind-zeroed-uninitialized.ll	02fdca959426	hand	llvm-as -disable-output	rejected	verify	rejected	'allockind()' can't be both zeroed and uninitialized
+corpus/neg/cases/allocsize-non-int-param.ll	3d152e26ddd6	hand	llvm-as -disable-output	rejected	verify	rejected	'allocsize' element size argument must refer to an integer parameter
+corpus/neg/cases/assume-align-i128.ll	da2517a2341f	hand	llvm-as -disable-output	rejected	verify	rejected	second argument should be an integer with a maximum width of 64 bits
+corpus/neg/cases/assume-align-offset-i128.ll	0f8634f2c757	hand	llvm-as -disable-output	rejected	verify	rejected	third argument should be an integer with a maximum width of 64 bits if present
+corpus/neg/cases/assume-bundle-false-cond.ll	1b94c6adc4ba	hand	llvm-as -disable-output	rejected	verify	rejected	assume with operand bundles must have i1 true condition
+corpus/neg/cases/assume-cold-with-args.ll	e8d85448b33d	hand	llvm-as -disable-output	rejected	verify	rejected	cold assumptions should have no arguments
+corpus/neg/cases/blockaddress-numeric-after-def.ll	77717c9dfc30	hand	llvm-as -disable-output	rejected	parse	rejected	12:35: cannot take address of numeric label after the function is defined
+corpus/neg/cases/call-immarg-only-at-call.ll	006085ea5e59	hand	llvm-as -disable-output	rejected	verify	rejected	immarg attribute only applies to intrinsics
+corpus/neg/cases/call-sret-returned.ll	661e43565e3e	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'sret and returned' are incompatible!
+corpus/neg/cases/call-two-nest.ll	a5a1dcd9a344	hand	llvm-as -disable-output	rejected	verify	rejected	More than one parameter has attribute nest!
+corpus/neg/cases/call-two-returned.ll	357a5a125df2	hand	llvm-as -disable-output	rejected	verify	rejected	More than one parameter has attribute returned!
+corpus/neg/cases/cc-amdgpu-cs-byval.ll	fe66058545ac	hand	llvm-as -disable-output	rejected	verify	rejected	Calling convention disallows byval
+corpus/neg/cases/cc-amdgpu-cs-sret.ll	771c898951c4	hand	llvm-as -disable-output	rejected	verify	rejected	Calling convention does not allow sret
+corpus/neg/cases/cc-amdgpu-kernel-nonvoid.ll	9fe4eff8587f	hand	llvm-as -disable-output	rejected	verify	rejected	Calling convention requires void return type
+corpus/neg/cases/cc-fastcc-varargs.ll	008477de7dad	hand	llvm-as -disable-output	rejected	verify	rejected	Calling convention does not support varargs or perfect forwarding!
+corpus/neg/cases/cc-not-callable.ll	063d56549842	hand	llvm-as -disable-output	rejected	verify	rejected	calling convention does not permit calls
+corpus/neg/cases/cc-number-too-large.ll	8e766aad5ec7	hand	llvm-as -disable-output	rejected	parse	rejected	5:12: expected 32-bit integer (too large)
+corpus/neg/cases/cc-whole-wave-first-arg.ll	45c787cf0b04	hand	llvm-as -disable-output	rejected	verify	rejected	Calling convention requires first argument to be i1
+corpus/neg/cases/cc-whole-wave-inreg.ll	1126563a4ce1	hand	llvm-as -disable-output	rejected	verify	rejected	Calling convention requires first argument to not be inreg
+corpus/neg/cases/cc-whole-wave-varargs.ll	8aded9029596	hand	llvm-as -disable-output	rejected	verify	rejected	Calling convention does not support varargs or perfect forwarding!
+corpus/neg/cases/dead-block-bad-cast.ll	51decc07fb63	hand	llvm-as -disable-output	rejected	parse	rejected	10:14: invalid cast opcode for cast from 'i32' to 'i64'
+corpus/neg/cases/dead-block-call-arity.ll	2cdfc683a751	hand	llvm-as -disable-output	rejected	parse	rejected	11:8: not enough parameters specified for call
+corpus/neg/cases/dead-block-catch-non-pointer.ll	8d90a5d43b9b	hand	llvm-as -disable-output	rejected	verify	rejected	Catch operand does not have pointer type!
+corpus/neg/cases/dead-block-intrinsic-sig.ll	2c880ec009ba	hand	llvm-as -disable-output	rejected	verify	rejected	Invalid user of intrinsic instruction!
+corpus/neg/cases/dead-block-landingpad-not-first.ll	0a16bed8baef	hand	llvm-as -disable-output	rejected	verify	rejected	LandingPadInst not the first non-PHI instruction in the block.
+corpus/neg/cases/dead-block-md-nonnull-int.ll	ec8580f56085	hand	llvm-as -disable-output	rejected	verify	rejected	nonnull applies only to pointer types
+corpus/neg/cases/dead-block-phi-not-grouped.ll	7a97e0df739d	hand	llvm-as -disable-output	rejected	verify	rejected	PHI nodes not grouped at top of basic block!
+corpus/neg/cases/dead-block-redefinition.ll	d6138b3e136e	hand	llvm-as -disable-output	rejected	parse	rejected	11:3: multiple definition of local value named 'x'
+corpus/neg/cases/dead-block-ret-type.ll	1439e609d0c6	hand	llvm-as -disable-output	rejected	parse	rejected	10:7: value doesn't match function result type 'i32'
+corpus/neg/cases/dead-block-select-cond.ll	a4e46e78865f	hand	llvm-as -disable-output	rejected	parse	rejected	10:15: select condition must be i1 or <n x i1>
+corpus/neg/cases/dead-block-switch-case-type.ll	6f9e9f7c6d12	hand	llvm-as -disable-output	rejected	verify	rejected	Switch constants must all be same type as switch value!
+corpus/neg/cases/dead-block-two-landingpads.ll	8fc61373e262	hand	llvm-as -disable-output	rejected	verify	rejected	LandingPadInst not the first non-PHI instruction in the block.
+corpus/neg/cases/dead-block-undefined-value.ll	8529127e79df	hand	llvm-as -disable-output	rejected	parse	rejected	10:16: use of undefined value '%nope'
+corpus/neg/cases/decl-personality.ll	9cada1513cc1	hand	llvm-as -disable-output	rejected	verify	rejected	Function declaration shouldn't have a personality routine
+corpus/neg/cases/define-intrinsic.ll	ec6fb874e2a9	hand	llvm-as -disable-output	rejected	verify	rejected	llvm intrinsics cannot be defined!
+corpus/neg/cases/dso-local-dllimport.ll	0be31c713d58	hand	llvm-as -disable-output	rejected	parse	rejected	5:35: dso_location and DLL-StorageClass mismatch
+corpus/neg/cases/entry-pred-unreachable.ll	07d42c9eae2a	hand	llvm-as -disable-output	rejected	verify	rejected	Entry block to function must not have predecessors!
+corpus/neg/cases/fn-builtin-on-declaration.ll	6612af8b7efb	hand	llvm-as -disable-output	rejected	parse	rejected	6:19: 'builtin' attribute not valid on function
+corpus/neg/cases/fn-minsize-optdebug.ll	a17c95f01e6e	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'minsize and optdebug' are incompatible!
+corpus/neg/cases/fn-minsize-optnone.ll	6e1a1a29de4a	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'minsize and optnone' are incompatible!
+corpus/neg/cases/fn-noinline-alwaysinline.ll	28d80af59823	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'noinline and alwaysinline' are incompatible!
+corpus/neg/cases/fn-optdebug-optnone.ll	120dae3c8c68	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'optdebug and optnone' are incompatible!
+corpus/neg/cases/fn-optnone-without-noinline.ll	058ffe25b296	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'optnone' requires 'noinline'!
+corpus/neg/cases/fn-optsize-optdebug.ll	af7bbbd3eb60	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'optsize and optdebug' are incompatible!
+corpus/neg/cases/fn-optsize-optnone.ll	675441a0d5d1	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'optsize and optnone' are incompatible!
+corpus/neg/cases/fn-sanitize-realtime-both.ll	306bedf478cd	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'sanitize_realtime and sanitize_realtime_blocking' are incompatible!
+corpus/neg/cases/fn-sret-nonvoid-return.ll	b688c813965e	hand	llvm-as -disable-output	rejected	parse	rejected	6:9: functions with 'sret' argument must return void
+corpus/neg/cases/fn-writable-memory-read.ll	c4e2947fbb42	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute writable and memory without argmem: write are incompatible!
+corpus/neg/cases/fp-nan-payload-bfloat.ll	f1d3745a6177	hand	llvm-as -disable-output	rejected	parse	rejected	6:20: floating point constant invalid for type
+corpus/neg/cases/fp-nan-payload-float.ll	0c4456139723	hand	llvm-as -disable-output	rejected	parse	rejected	6:19: floating point constant invalid for type
+corpus/neg/cases/fp-nan-payload-half.ll	68a0f697d291	hand	llvm-as -disable-output	rejected	parse	rejected	6:18: floating point constant invalid for type
+corpus/neg/cases/fp-nan-payload-qnan.ll	029688a766e6	hand	llvm-as -disable-output	rejected	parse	rejected	6:19: floating point constant invalid for type
+corpus/neg/cases/fp128-double-pattern.ll	89bb7568adec	hand	llvm-as -disable-output	rejected	parse	rejected	6:19: floating point constant does not have type 'fp128'
+corpus/neg/cases/gep-struct-index-i64.ll	585412131feb	hand	llvm-as -disable-output	rejected	parse	rejected	9:36: invalid getelementptr indices
+corpus/neg/cases/gep-vector-i1.ll	8c0bf5556c50	hand	llvm-as -disable-output	rejected	verify	rejected	GEP into vector with non-byte-addressable element type
+corpus/neg/cases/global-appending-nonarray.ll	7f1814ba20f5	hand	llvm-as -disable-output	rejected	verify	rejected	Only global arrays can have appending linkage!
+corpus/neg/cases/int-attr-call-arg-align.ll	6f22be01e472	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'align 4' applied to incompatible type!
+corpus/neg/cases/int-attr-call-arg-captures-none.ll	5c7eb03b4c21	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'captures(none)' applied to incompatible type!
+corpus/neg/cases/int-attr-call-arg-nest.ll	337a2543c1e4	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'nest' applied to incompatible type!
+corpus/neg/cases/int-attr-call-arg-noalias.ll	600809bdbe2c	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'noalias' applied to incompatible type!
+corpus/neg/cases/int-attr-call-arg-nonnull.ll	a6d977f3340e	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'nonnull' applied to incompatible type!
+corpus/neg/cases/int-attr-call-arg-readnone.ll	649dfe9a4b92	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'readnone' applied to incompatible type!
+corpus/neg/cases/int-attr-call-arg-readonly.ll	673cd655acba	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'readonly' applied to incompatible type!
+corpus/neg/cases/int-attr-call-ret-align.ll	2b57d8654025	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'align 4' applied to incompatible type!
+corpus/neg/cases/int-attr-call-ret-noalias.ll	e31c6db859e8	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'noalias' applied to incompatible type!
+corpus/neg/cases/int-attr-call-ret-nonnull.ll	437e9d5d796a	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'nonnull' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-param-align.ll	5f3b01e9670f	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'align 4' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-param-byval.ll	830ce05aff78	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'byval(i32)' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-param-captures-none.ll	8f5c694a381c	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'captures(none)' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-param-dereferenceable.ll	aa20c6be55a0	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'dereferenceable(4)' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-param-nest.ll	dfcd933e7307	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'nest' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-param-noalias.ll	b9e93eea32a6	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'noalias' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-param-nonnull.ll	659968f13f0e	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'nonnull' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-param-readnone.ll	b06ee9f67117	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'readnone' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-param-readonly.ll	237870c37d69	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'readonly' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-param-writable.ll	26ad7d56bbc5	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'writable' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-ret-align.ll	135ed433f2a2	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'align 4' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-ret-dereferenceable.ll	08f8d91a3bce	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'dereferenceable(4)' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-ret-noalias.ll	f2fa6e739937	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'noalias' applied to incompatible type!
+corpus/neg/cases/int-attr-decl-ret-nonnull.ll	2b8a5f526731	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'nonnull' applied to incompatible type!
+corpus/neg/cases/int-attr-def-param-align.ll	b153aca25550	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'align 4' applied to incompatible type!
+corpus/neg/cases/int-attr-def-param-captures-none.ll	f172cbbc582b	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'captures(none)' applied to incompatible type!
+corpus/neg/cases/int-attr-def-param-nest.ll	c34cab00fbc4	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'nest' applied to incompatible type!
+corpus/neg/cases/int-attr-def-param-noalias.ll	f8707db8cfdc	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'noalias' applied to incompatible type!
+corpus/neg/cases/int-attr-def-param-nonnull.ll	3259e391c8a2	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'nonnull' applied to incompatible type!
+corpus/neg/cases/int-attr-def-param-readnone.ll	e2083816f639	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'readnone' applied to incompatible type!
+corpus/neg/cases/int-attr-def-param-readonly.ll	37d7449d2776	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'readonly' applied to incompatible type!
+corpus/neg/cases/int-attr-def-ret-align.ll	c60c130f7379	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'align 4' applied to incompatible type!
+corpus/neg/cases/int-attr-def-ret-noalias.ll	4b1f090e00c5	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'noalias' applied to incompatible type!
+corpus/neg/cases/int-attr-def-ret-nonnull.ll	34e0eeca97f8	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'nonnull' applied to incompatible type!
+corpus/neg/cases/intrinsic-unknown-decl-attrs.ll	4fb836827777	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'readonly and writeonly' are incompatible!
+corpus/neg/cases/intrinsic-unused-bad-signature.ll	97d628a1bb56	hand	llvm-as -disable-output	rejected	verify	rejected	intrinsic argument 1 type (matching overload type 0) expected i32, but got i64
+corpus/neg/cases/local-name-too-long.ll	09f0de4b4929	hand	llvm-as -disable-output	rejected	parse	rejected	7:12: name is too long which can result in name collisions, consider making the name shorter or increasing -non-global-value-max-name-size
+corpus/neg/cases/md-align-on-call.ll	537e5ae3191c	hand	llvm-as -disable-output	rejected	verify	rejected	align applies only to load instructions, use attributes for calls or invokes
+corpus/neg/cases/md-constant-invalid-float.ll	f45bb575648c	hand	llvm-as -disable-output	rejected	parse	rejected	9:14: floating point constant invalid for type
+corpus/neg/cases/md-nonnull-on-call.ll	8ae7b0dbf849	hand	llvm-as -disable-output	rejected	verify	rejected	nonnull applies only to load instructions, use attributes for calls or invokes
+corpus/neg/cases/md-noundef-on-call.ll	16a58507e8aa	hand	llvm-as -disable-output	rejected	verify	rejected	noundef applies only to load instructions
+corpus/neg/cases/musttail-abi-attr-mismatch.ll	104388d47c5b	hand	llvm-as -disable-output	rejected	verify	rejected	cannot guarantee tail call due to mismatched ABI impacting function attributes
+corpus/neg/cases/musttail-tailcc-inreg.ll	92899a0288df	hand	llvm-as -disable-output	rejected	verify	rejected	inreg attribute not allowed in tailcc musttail caller
+corpus/neg/cases/name-nul-comdat.ll	3b11fd424b4c	hand	llvm-as -disable-output	rejected	parse	rejected	5:1: NUL character is not allowed in names
+corpus/neg/cases/name-nul-global.ll	d6a7cbe54f09	hand	llvm-as -disable-output	rejected	parse	rejected	5:1: NUL character is not allowed in names
+corpus/neg/cases/name-nul-label.ll	533926168673	hand	llvm-as -disable-output	rejected	parse	rejected	8:1: NUL character is not allowed in names
+corpus/neg/cases/orphan-landingpad-catch-int.ll	b7618a9d879c	hand	llvm-as -disable-output	rejected	verify	rejected	Catch operand does not have pointer type!
+corpus/neg/cases/orphan-landingpad-no-personality.ll	b6f52a0aa41e	hand	llvm-as -disable-output	rejected	verify	rejected	LandingPadInst needs to be in a function with a personality.
+corpus/neg/cases/param-byval-nest.ll	f7e4835ebae4	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'byval', 'inalloca', 'preallocated', 'inreg', 'nest', 'byref', and 'sret' are incompatible!
+corpus/neg/cases/param-immarg-on-non-intrinsic.ll	796176e1a19a	hand	llvm-as -disable-output	rejected	verify	rejected	immarg attribute only applies to intrinsics
+corpus/neg/cases/param-readnone-readonly.ll	6fe1a915ae2c	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'readnone and readonly' are incompatible!
+corpus/neg/cases/param-readnone-writeonly.ll	bb69f2a86ec7	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'readnone and writeonly' are incompatible!
+corpus/neg/cases/param-readonly-writeonly.ll	bbf1a7fae4c4	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'readonly and writeonly' are incompatible!
+corpus/neg/cases/param-sret-third.ll	6cd3895d494c	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'sret' is not on first or second parameter!
+corpus/neg/cases/param-two-nest.ll	60eda53bf9ea	hand	llvm-as -disable-output	rejected	verify	rejected	More than one parameter has attribute nest!
+corpus/neg/cases/param-two-returned.ll	738f7c09eeca	hand	llvm-as -disable-output	rejected	verify	rejected	More than one parameter has attribute returned!
+corpus/neg/cases/param-two-sret.ll	8836a959efb7	hand	llvm-as -disable-output	rejected	verify	rejected	Cannot have multiple 'sret' parameters!
+corpus/neg/cases/param-two-swiftasync.ll	a2576e18b842	hand	llvm-as -disable-output	rejected	verify	rejected	Cannot have multiple 'swiftasync' parameters!
+corpus/neg/cases/param-two-swiftself.ll	18165a9ab423	hand	llvm-as -disable-output	rejected	verify	rejected	Cannot have multiple 'swiftself' parameters!
+corpus/neg/cases/param-writable-readnone.ll	6cb32d6fbf57	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes writable and readnone are incompatible!
+corpus/neg/cases/param-writable-readonly.ll	a3830632d273	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes writable and readonly are incompatible!
+corpus/neg/cases/param-zeroext-signext.ll	9fbc8499d462	hand	llvm-as -disable-output	rejected	verify	rejected	Attributes 'zeroext and signext' are incompatible!
+corpus/neg/cases/phi-empty-array-vs-zero.ll	5020d8527d07	hand	llvm-as -disable-output	rejected	verify	rejected	PHI node has multiple entries for the same basic block with different incoming values!
+corpus/neg/cases/phi-global-vs-alias.ll	bfdee10c5bec	hand	llvm-as -disable-output	rejected	verify	rejected	PHI node has multiple entries for the same basic block with different incoming values!
+corpus/neg/cases/phi-same-pred-different-values.ll	b192c80e3f25	hand	llvm-as -disable-output	rejected	verify	rejected	PHI node has multiple entries for the same basic block with different incoming values!
+corpus/neg/cases/pointer-to-metadata.ll	1378367351a8	hand	llvm-as -disable-output	rejected	parse	rejected	5:25: pointer to this type is invalid
+corpus/neg/cases/ptr-attr-call-arg-signext.ll	d46d0ffdae31	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'signext' applied to incompatible type!
+corpus/neg/cases/ptr-attr-decl-param-signext.ll	c1837fcaf6a4	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'signext' applied to incompatible type!
+corpus/neg/cases/ptr-attr-decl-param-zeroext.ll	823634fb31ce	hand	llvm-as -disable-output	rejected	verify	rejected	Attribute 'zeroext' applied to incompatible type!
+corpus/neg/cases/switch-case-type.ll	94b8e5282036	hand	llvm-as -disable-output	rejected	verify	rejected	Switch constants must all be same type as switch value!
+corpus/neg/cases/tbaa-access-not-on-path.ll	c638e27c48ab	hand	llvm-as -disable-output	rejected	verify	rejected	Did not see access type in access path!
+corpus/neg/cases/tbaa-before-first-field.ll	901dddb82345	hand	llvm-as -disable-output	rejected	verify	rejected	Could not find TBAA parent in struct type node
+corpus/neg/cases/tbaa-dead-block.ll	279c34ddc6cf	hand	llvm-as -disable-output	rejected	verify	rejected	Offset not zero at the point of scalar access
+corpus/neg/cases/tbaa-flag-two.ll	fa0f78e76d60	hand	llvm-as -disable-output	rejected	verify	rejected	Immutability part of the struct tag metadata must be either 0 or 1
+corpus/neg/cases/tbaa-not-access.ll	07862f3d17f6	hand	llvm-as -disable-output	rejected	verify	rejected	This instruction shall not have a TBAA access tag!
+corpus/neg/cases/tbaa-offsets-decreasing.ll	215d9b7474d6	hand	llvm-as -disable-output	rejected	verify	rejected	Offsets must be increasing!
+corpus/neg/cases/tbaa-scalar-offset.ll	c2f2a98e69e6	hand	llvm-as -disable-output	rejected	verify	rejected	Offset not zero at the point of scalar access
+corpus/neg/cases/type-forward-ref-non-struct-global.ll	9d3a1edc837a	hand	llvm-as -disable-output	rejected	parse	rejected	7:1: forward references to non-struct type
+corpus/neg/cases/type-forward-ref-non-struct.ll	7329690329c6	hand	llvm-as -disable-output	rejected	parse	rejected	6:17: invalid type for function argument
+corpus/neg/cases/typed-pointer-to-label.ll	b97924cfaf12	hand	llvm-as -disable-output	rejected	parse	rejected	5:22: basic block pointers are invalid
+corpus/neg/cases/undefined-md-in-named.ll	ad33861bba9d	hand	llvm-as -disable-output	rejected	parse	rejected	5:16: use of undefined metadata '!5'
+corpus/neg/cases/vector-too-large-used.ll	aebf318ec50d	hand	llvm-as -disable-output	rejected	parse	rejected	7:23: size too large for vector
+corpus/neg/cases/vector-too-large.ll	3bc41498a915	hand	llvm-as -disable-output	rejected	parse	rejected	5:23: size too large for vector
+corpus/neg/llvm/Verifier-neg/amdgpu-stridemark-tokenlike/function-arg.ll	37e1ccd6d39f	verifier	llvm-as	rejected	verify	rejected	Function takes token but isn't an intrinsic
+corpus/neg/llvm/Verifier-neg/amdgpu-stridemark-tokenlike/function-return.ll	e99592eedd3b	verifier	llvm-as	rejected	verify	rejected	Function returns a token but isn't an intrinsic
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/arbitrary-fp-to-int.ll	940f860cb7cd	verifier	llvm-as -disable-output	rejected	verify	rejected	intrinsic return type (overload type 0) expected any fp or fp vector, but got i32
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/arbitrary-fp-to-ptr.ll	9156a9fef42a	verifier	llvm-as -disable-output	rejected	verify	rejected	intrinsic return type (overload type 0) expected any fp or fp vector, but got ptr
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/bad-interpretation-empty.ll	ef95db58f277	verifier	llvm-as -disable-output	rejected	verify	rejected	interpretation metadata string must not be empty
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/bad-interpretation-unknown.ll	b29af27c3b0e	verifier	llvm-as -disable-output	rejected	verify	rejected	unsupported interpretation metadata string
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/bad-rounding.ll	fed4993f7759	verifier	llvm-as -disable-output	rejected	verify	rejected	unsupported rounding mode argument
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/int-to-arbitrary-fp.ll	ae4b834562cc	verifier	llvm-as -disable-output	rejected	verify	rejected	intrinsic argument 0 type (overload type 1) expected any fp or fp vector, but got i32
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/ptr-to-arbitrary-fp.ll	14a8385eafc4	verifier	llvm-as -disable-output	rejected	verify	rejected	intrinsic argument 0 type (overload type 1) expected any fp or fp vector, but got ptr
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/vec-ptr-to-arbitrary-fp.ll	39d0a14039b5	verifier	llvm-as -disable-output	rejected	verify	rejected	intrinsic argument 0 type (overload type 1) expected any fp or fp vector, but got <4 x ptr>
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/vec-size-mismatch.ll	8cba162080f0	verifier	llvm-as -disable-output	rejected	verify	rejected	floating-point and integer vector operands must have the same element count
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/vec-to-scalar-mismatch.ll	cfed858e42d3	verifier	llvm-as -disable-output	rejected	verify	rejected	if floating-point operand is a vector, integer operand must also be a vector
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/width-from-mismatch.ll	877fc1b8fcc3	verifier	llvm-as -disable-output	rejected	verify	rejected	integer type bit width must equal the arbitrary FP format width
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/width-to-mismatch.ll	2a37bd4d5f9c	verifier	llvm-as -disable-output	rejected	verify	rejected	integer type bit width must equal the arbitrary FP format width
+corpus/neg/llvm/Verifier-neg/arbitrary-fp-convert/width-vec-mismatch.ll	742342a4b4d5	verifier	llvm-as -disable-output	rejected	verify	rejected	integer type bit width must equal the arbitrary FP format width
+corpus/neg/llvm/Verifier-neg/branch-weight/invalid-name1.ll	e14079cb0469	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	expected either branch_weights or VP profile name
+corpus/neg/llvm/Verifier-neg/branch-weight/invalid-name2.ll	9e41e4df95e6	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	expected either branch_weights or VP profile name
+corpus/neg/llvm/Verifier-neg/branch-weight/invalid-unknown-placement.ll	71e3378602b1	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	'unknown' !prof should only appear on instructions on which 'branch_weights' would
+corpus/neg/llvm/Verifier-neg/branch-weight/unknown-empty.ll	7589e94a1221	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	the 'unknown' !prof operand should not be an empty string
+corpus/neg/llvm/Verifier-neg/branch-weight/unknown-invalid.ll	13aff266b13a	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	'unknown' !prof should have a single additional operand
+corpus/neg/llvm/Verifier-neg/branch-weight/unknown-noargs.ll	502254a01e0b	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	'unknown' !prof should have a single additional operand
+corpus/neg/llvm/Verifier-neg/branch-weight/unknown-on-function2.ll	681620339820	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	'unknown' !prof should have an additional operand of type string
+corpus/neg/llvm/Verifier-neg/branch-weight/wrong-count.ll	d137c4587e1a	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	Wrong number of operands
+corpus/neg/llvm/Verifier-neg/intrinsic-bad-arg-type1/test0.ll	2ea6508e45b7	verifier	opt -S -passes=verify -disable-output	rejected	verify	rejected	intrinsic return type expected void, but got float
+corpus/neg/llvm/Verifier-neg/intrinsic-bad-arg-type1/test1.ll	81f23cf73cf1	verifier	opt -S -passes=verify -disable-output	rejected	verify	rejected	intrinsic return vector element type expected i8, but got i32
+corpus/neg/llvm/Verifier-neg/intrinsic-bad-arg-type1/test2.ll	bc8ff3bce2e7	verifier	opt -S -passes=verify -disable-output	rejected	verify	rejected	intrinsic return type expected vector with 16 elements, but got <vscale x 16 x i32>
+corpus/neg/llvm/Verifier-neg/invalid-eh.r0.ll	dd49f1d453cd	verifier	llvm-as -disable-output	rejected	verify	rejected	CatchReturnInst needs to be provided a CatchPad
+corpus/neg/llvm/Verifier-neg/invalid-eh.r1.ll	7b58dc50703d	verifier	llvm-as -disable-output	rejected	verify	rejected	Entry block to function must not have predecessors!
+corpus/neg/llvm/Verifier-neg/invalid-eh.r10.ll	33bc6185da55	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	A single unwind edge may only enter one EH pad
+corpus/neg/llvm/Verifier-neg/invalid-eh.r11.ll	59c3bba9ec67	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	A cleanupret must exit its cleanup
+corpus/neg/llvm/Verifier-neg/invalid-eh.r12.ll	2097baa4091d	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	EH pad cannot handle exceptions raised within it
+corpus/neg/llvm/Verifier-neg/invalid-eh.r13.ll	f1c1ce78d391	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Unwind edges out of a funclet pad must have the same unwind dest
+corpus/neg/llvm/Verifier-neg/invalid-eh.r14.ll	acd5f765feb2	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Unwind edges out of a funclet pad must have the same unwind dest
+corpus/neg/llvm/Verifier-neg/invalid-eh.r15.ll	eb8405260907	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Unwind edges out of a catch must have the same unwind dest as the parent catchswitch
+corpus/neg/llvm/Verifier-neg/invalid-eh.r16.ll	c03a75638dc4	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Unwind edges out of a catch must have the same unwind dest as the parent catchswitch
+corpus/neg/llvm/Verifier-neg/invalid-eh.r17.ll	10452bb02c8a	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	EH pads can't handle each other's exceptions
+corpus/neg/llvm/Verifier-neg/invalid-eh.r18.ll	6a55d03d39f8	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	EH pads can't handle each other's exceptions
+corpus/neg/llvm/Verifier-neg/invalid-eh.r19.ll	80f1684eda19	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Catchswitch cannot unwind to one of its catchpads
+corpus/neg/llvm/Verifier-neg/invalid-eh.r2.ll	c4ed01c55dbd	verifier	llvm-as -disable-output	rejected	verify	rejected	CleanupReturnInst needs to be provided a CleanupPad
+corpus/neg/llvm/Verifier-neg/invalid-eh.r20.ll	bda32fd15620	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Catchswitch cannot unwind to one of its catchpads
+corpus/neg/llvm/Verifier-neg/invalid-eh.r21.ll	498f7cc6c75c	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	The unwind destination does not have an exception handling instruction!
+corpus/neg/llvm/Verifier-neg/invalid-eh.r22.ll	9b99833c88bd	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	CatchPadInst needs to be directly nested in a CatchSwitchInst.
+corpus/neg/llvm/Verifier-neg/invalid-eh.r23.ll	1a0686a7b550	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	A single unwind edge may only enter one EH pad
+corpus/neg/llvm/Verifier-neg/invalid-eh.r24.ll	8389bc3a8dfa	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	EH pad jumps through a cycle of pads
+corpus/neg/llvm/Verifier-neg/invalid-eh.r25.ll	241396542ba2	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	A cleanupret must exit its cleanup
+corpus/neg/llvm/Verifier-neg/invalid-eh.r3.ll	fa27575ce0ee	verifier	llvm-as -disable-output	rejected	verify	rejected	CatchSwitchInst needs to be in a function with a personality.
+corpus/neg/llvm/Verifier-neg/invalid-eh.r4.ll	7ce0ded872c3	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	CleanupPadInst has an invalid parent.
+corpus/neg/llvm/Verifier-neg/invalid-eh.r5.ll	dad0c11120a9	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Block containg CatchPadInst must be jumped to only by its catchswitch.
+corpus/neg/llvm/Verifier-neg/invalid-eh.r6.ll	fd1bee8cff72	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	CatchSwitchInst has an invalid parent.
+corpus/neg/llvm/Verifier-neg/invalid-eh.r7.ll	54cb3b5a54a2	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	CatchSwitchInst handlers must be catchpads
+corpus/neg/llvm/Verifier-neg/invalid-eh.r8.ll	9a9c324e8fb9	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	EH pad cannot handle exceptions raised within it
+corpus/neg/llvm/Verifier-neg/invalid-eh.r9.ll	bc86c2851727	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	EH pad cannot handle exceptions raised within it
+corpus/neg/llvm/Verifier-neg/llvm.loop.estimated_trip_count.r23.ll	af79fbaa0adb	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Expected second operand to be an integer constant of type i32 or smaller
+corpus/neg/llvm/Verifier-neg/llvm.loop.estimated_trip_count.r27.ll	a3bf0083c7e6	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Expected second operand to be an integer constant of type i32 or smaller
+corpus/neg/llvm/Verifier-neg/llvm.loop.estimated_trip_count.r3.ll	b26f0d186f4f	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Expected two operands
+corpus/neg/llvm/Verifier-neg/llvm.loop.estimated_trip_count.r32.ll	c6380efcf383	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Expected second operand to be an integer constant of type i32 or smaller
+corpus/neg/llvm/Verifier-neg/llvm.loop.estimated_trip_count.r36.ll	a04a11482338	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	Expected two operands
+corpus/neg/llvm/Verifier-neg/module-flags-note-gnu-property-elf-pauthabi/err1.ll	1032e58fcf76	verifier	llvm-as	rejected	verify	rejected	either both or no 'aarch64-elf-pauthabi-platform' and 'aarch64-elf-pauthabi-version' module flags must be present
+corpus/neg/llvm/Verifier-neg/module-flags-note-gnu-property-elf-pauthabi/err2.ll	8e8e028773bf	verifier	llvm-as	rejected	verify	rejected	either both or no 'aarch64-elf-pauthabi-platform' and 'aarch64-elf-pauthabi-version' module flags must be present
+corpus/neg/llvm/Verifier-neg/value-profile/invalid-count.ll	30046e410320	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	VP !prof should have an even number of arguments after 'VP'
+corpus/neg/llvm/Verifier-neg/value-profile/invalid-duplicate-values.ll	286411c4d831	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	VP !prof should not have duplicate profile values
+corpus/neg/llvm/Verifier-neg/value-profile/invalid-kind.ll	c68dd62a3a72	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	Invalid VP !prof kind
+corpus/neg/llvm/Verifier-neg/value-profile/invalid-place.ll	437fe06413aa	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	VP !prof indirect call or memop size expected to be applied to CallBase instructions only
+corpus/neg/llvm/Verifier-neg/value-profile/invalid-value-not-const-int.ll	a436b3f38354	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	VP !prof value operand is not a const int
+corpus/neg/llvm/Verifier/2002-04-13-RetTypes.ll	35435d25316d	verifier	llvm-as	rejected	parse	rejected	9:6: value doesn't match function result type 'i32'
+corpus/neg/llvm/Verifier/2002-11-05-GetelementptrPointers.ll	a4b0cd963574	verifier	llvm-as	rejected	parse	rejected	8:28: invalid getelementptr indices
+corpus/neg/llvm/Verifier/2004-05-21-SwitchConstantMismatch.ll	fea290d74c4a	verifier	llvm-as	rejected	parse	rejected	5:1: expected top-level entity
+corpus/neg/llvm/Verifier/2006-12-12-IntrinsicDefine.ll	805ae73f83c3	verifier	llvm-as	rejected	verify	rejected	llvm intrinsics cannot be defined!
+corpus/neg/llvm/Verifier/2007-12-21-InvokeParamAttrs.ll	fa176e289d0f	verifier	llvm-as	rejected	verify	rejected	Attribute 'signext' applied to incompatible type!
+corpus/neg/llvm/Verifier/2008-01-11-VarargAttrs.ll	aaf146f0d268	verifier	llvm-as	rejected	verify	rejected	Attribute 'sret' cannot be used for vararg call arguments!
+corpus/neg/llvm/Verifier/2008-03-01-AllocaSized.ll	7478334959fe	verifier	llvm-as	rejected	parse	rejected	6:14: invalid type for alloca
+corpus/neg/llvm/Verifier/2008-09-02-FunctionNotes2.ll	086f58f521d8	verifier	llvm-as -disable-output	rejected	verify	rejected	Attributes 'noinline and alwaysinline' are incompatible!
+corpus/neg/llvm/Verifier/2008-11-15-RetVoid.ll	62f6da113139	verifier	llvm-as	rejected	parse	rejected	5:7: value doesn't match function result type 'void'
+corpus/neg/llvm/Verifier/2009-05-29-InvokeResult1.ll	38679f4c49fc	verifier	llvm-as	rejected	verify	rejected	The unwind destination does not have an exception handling instruction!
+corpus/neg/llvm/Verifier/2009-05-29-InvokeResult2.ll	92a51d71efe6	verifier	llvm-as	rejected	verify	rejected	The unwind destination does not have an exception handling instruction!
+corpus/neg/llvm/Verifier/2009-05-29-InvokeResult3.ll	3fff219cab7d	verifier	llvm-as	rejected	verify	rejected	The unwind destination does not have an exception handling instruction!
+corpus/neg/llvm/Verifier/AmbiguousPhi.ll	cb05a7282629	verifier	llvm-as	rejected	verify	rejected	PHI node has multiple entries for the same basic block with different incoming values!
+corpus/neg/llvm/Verifier/PhiGrouping.ll	291f0848cb2b	verifier	llvm-as	rejected	verify	rejected	PHI nodes not grouped at top of basic block!
+corpus/neg/llvm/Verifier/SelfReferential.ll	7f0166a158d5	verifier	llvm-as	rejected	verify	rejected	Only PHI nodes may reference their own value!
+corpus/neg/llvm/Verifier/aarch64-ldstxr.ll	63f83f126445	verifier	opt -passes=verify -S	rejected	verify	rejected	Intrinsic requires elementtype attribute on first argument.
+corpus/neg/llvm/Verifier/absolute_symbol.ll	df3da8e547cb	verifier	llvm-as	rejected	verify	rejected	It should have at least one range!
+corpus/neg/llvm/Verifier/access_group.ll	8d6beadf7f2f	verifier	llvm-as	rejected	verify	rejected	Access scope list contains invalid access scope
+corpus/neg/llvm/Verifier/alias-scope-metadata.ll	e1672346a183	verifier	llvm-as	rejected	verify	rejected	scope list must consist of MDNodes
+corpus/neg/llvm/Verifier/alias.ll	42758cf2c7f3	verifier	llvm-as	rejected	verify	rejected	Alias must point to a definition
+corpus/neg/llvm/Verifier/align-md.ll	cb48a5d4521b	verifier	llvm-as	rejected	verify	rejected	align applies only to load instructions, use attributes for calls or invokes
+corpus/neg/llvm/Verifier/align.ll	76379eb08aa9	verifier	llvm-as	rejected	verify	rejected	Attribute 'align 4' applied to incompatible type!
+corpus/neg/llvm/Verifier/alloc-size-failedparse.ll	64e3b162ed9b	verifier	llvm-as	rejected	parse	rejected	7:39: 'allocsize' indices can't refer to the same parameter
+corpus/neg/llvm/Verifier/alloc-variant-zeroed.ll	ec1498a4eb77	verifier	llvm-as	rejected	verify	rejected	'alloc-variant-zeroed' must not be empty
+corpus/neg/llvm/Verifier/allockind.ll	4984450633bc	verifier	llvm-as	rejected	verify	rejected	'allockind()' requires exactly one of alloc, realloc, and free
+corpus/neg/llvm/Verifier/allocsize.ll	25a676793df4	verifier	llvm-as	rejected	verify	rejected	'allocsize' element size argument is out of bounds
+corpus/neg/llvm/Verifier/amdgpu-cc.ll	e86825e08875	verifier	llvm-as	rejected	verify	rejected	Calling convention requires void return type
+corpus/neg/llvm/Verifier/amdgpu-expected-active-lanes.ll	573ab0bc7eac	verifier	llvm-as -disable-output	rejected	verify	rejected	!amdgpu.expected.active.lanes must have exactly one operand
+corpus/neg/llvm/Verifier/annotation-metadata.ll	77a2584aa469	verifier	llvm-as -disable-output	rejected	verify	rejected	annotation must have at least one operand
+corpus/neg/llvm/Verifier/anyptr-bad.ll	95b7adbcf595	verifier	opt -passes=verify	rejected	verify	rejected	intrinsic return type (overload type 0) expected any pointer type, but got <2 x ptr>
+corpus/neg/llvm/Verifier/arm-intrinsics.ll	1e63715cfb9e	verifier	opt -passes=verify -S	rejected	verify	rejected	Intrinsic requires elementtype attribute on first argument.
+corpus/neg/llvm/Verifier/array_allocated.ll	38749b84f97a	verifier	llvm-as -disable-output	rejected	verify	rejected	allocated can only appear in array type
+corpus/neg/llvm/Verifier/array_associated.ll	2f0354b05b1b	verifier	llvm-as -disable-output	rejected	verify	rejected	associated can only appear in array type
+corpus/neg/llvm/Verifier/array_dataLocation.ll	953dd0f611a0	verifier	llvm-as -disable-output	rejected	verify	rejected	dataLocation can only appear in array type
+corpus/neg/llvm/Verifier/array_rank.ll	d2c5fe1fdfd0	verifier	llvm-as -disable-output	rejected	verify	rejected	rank can only appear in array type
+corpus/neg/llvm/Verifier/associated-metadata.ll	00f30e6b8287	verifier	llvm-as -disable-output	rejected	verify	rejected	associated value must be pointer typed
+corpus/neg/llvm/Verifier/assume-bundles.ll	dd8d31031c4f	verifier	opt -passes=verify	rejected	verify	rejected	tags must be valid attribute names
+corpus/neg/llvm/Verifier/atomics.ll	2b1f971e6e91	verifier	opt -passes=verify	rejected	verify	rejected	atomic store operand must have integer, byte, pointer, floating point, or vector type!
+corpus/neg/llvm/Verifier/bitcast-address-space-nested-global-cycle.ll	aa2f99836ec3	verifier	llvm-as -disable-output	rejected	parse	rejected	9:66: invalid cast opcode for cast from 'ptr' to 'ptr addrspace(1)'
+corpus/neg/llvm/Verifier/bitcast-address-space-nested-global.ll	605a80283267	verifier	llvm-as -disable-output	rejected	parse	rejected	10:54: invalid cast opcode for cast from 'ptr' to 'ptr addrspace(1)'
+corpus/neg/llvm/Verifier/bitcast-address-space-through-constant-inttoptr-inside-gep-instruction.ll	8ea9b6deb68b	verifier	llvm-as -disable-output	rejected	parse	rejected	10:47: invalid cast opcode for cast from 'ptr addrspace(1)' to 'ptr addrspace(2)'
+corpus/neg/llvm/Verifier/bitcast-address-space-through-constant-inttoptr.ll	133a798576e9	verifier	llvm-as -disable-output	rejected	parse	rejected	11:86: invalid cast opcode for cast from 'ptr addrspace(2)' to 'ptr addrspace(1)'
+corpus/neg/llvm/Verifier/bitcast-address-space-through-gep-2.ll	93a35e273afb	verifier	llvm-as -disable-output	rejected	parse	rejected	16:65: invalid cast opcode for cast from 'ptr addrspace(2)' to 'ptr addrspace(3)'
+corpus/neg/llvm/Verifier/bitcast-address-space-through-gep.ll	659aeb313536	verifier	llvm-as -disable-output	rejected	parse	rejected	13:47: invalid cast opcode for cast from 'ptr addrspace(2)' to 'ptr addrspace(1)'
+corpus/neg/llvm/Verifier/bitcast-address-space-through-inttoptr.ll	1c70a78931f0	verifier	llvm-as -disable-output	rejected	parse	rejected	7:20: invalid cast opcode for cast from 'ptr addrspace(1)' to 'ptr addrspace(2)'
+corpus/neg/llvm/Verifier/bitcast-address-spaces.ll	d809bf6469c2	verifier	llvm-as -disable-output	rejected	parse	rejected	7:19: invalid cast opcode for cast from 'ptr' to 'ptr addrspace(1)'
+corpus/neg/llvm/Verifier/bitcast-alias-address-space.ll	bac9dd94b2a0	verifier	llvm-as -disable-output	rejected	parse	rejected	10:34: invalid cast opcode for cast from 'ptr addrspace(2)' to 'ptr addrspace(1)'
+corpus/neg/llvm/Verifier/bitcast-pointer-vector-neg.ll	e1078a566299	verifier	llvm-as -disable-output	rejected	parse	rejected	8:16: invalid cast opcode for cast from 'ptr' to '<2 x ptr>'
+corpus/neg/llvm/Verifier/bitcast-vector-pointer-as-neg.ll	fe170c0c71d2	verifier	llvm-as -disable-output	rejected	parse	rejected	12:20: invalid cast opcode for cast from '<4 x ptr addrspace(1)>' to '<2 x ptr addrspace(2)>'
+corpus/neg/llvm/Verifier/bitcast-vector-pointer-as.ll	424649367039	verifier	llvm-as -disable-output	rejected	parse	rejected	8:20: invalid cast opcode for cast from '<4 x ptr>' to '<4 x ptr addrspace(1)>'
+corpus/neg/llvm/Verifier/bitcast-vector-pointer-neg.ll	1c961032b753	verifier	llvm-as -disable-output	rejected	parse	rejected	8:16: invalid cast opcode for cast from '<2 x ptr>' to 'ptr'
+corpus/neg/llvm/Verifier/branch-prot-attrs.ll	3c34345fd3b2	verifier	llvm-as	rejected	verify	rejected	invalid value for 'sign-return-address' attribute: non-loaf
+corpus/neg/llvm/Verifier/bswap.ll	ad37e79061d5	verifier	llvm-as	rejected	verify	rejected	bswap must be an even number of bytes
+corpus/neg/llvm/Verifier/byref.ll	f7b0e84cd900	verifier	llvm-as	rejected	verify	rejected	Attribute 'byref' does not support unsized types!
+corpus/neg/llvm/Verifier/byval-1.ll	0d303fc9eb85	verifier	llvm-as	rejected	verify	rejected	Attribute 'byval(i32)' applied to incompatible type!
+corpus/neg/llvm/Verifier/byval-size-limit.ll	3eb462b06363	verifier	llvm-as	rejected	verify	rejected	huge 'byval' arguments are unsupported
+corpus/neg/llvm/Verifier/call-to-non-callable-functions.ll	adbb4e90d11a	verifier	llvm-as	rejected	verify	rejected	calling convention does not permit calls
+corpus/neg/llvm/Verifier/callbr-intrinsic.ll	eec73fb79669	verifier	opt -S	rejected	verify	rejected	callbr amdgcn_kill only supports one indirect dest
+corpus/neg/llvm/Verifier/callbr.ll	bb93703a8675	verifier	opt -S -passes=verify -disable-output	rejected	verify	rejected	Number of label constraints does not match number of callbr dests
+corpus/neg/llvm/Verifier/callee-type-metadata.ll	e40d36ae0f23	verifier	llvm-as -disable-output	rejected	verify	rejected	The callee_type metadata must be a list of callgraph metadata nodes
+corpus/neg/llvm/Verifier/captures-metadata.ll	ae08ddd036f1	verifier	opt -passes=verify	rejected	verify	rejected	!captures metadata can only be applied to store instructions
+corpus/neg/llvm/Verifier/cc-flags.ll	1adef67f478a	verifier	opt -S	rejected	verify	rejected	invalid reference flags
+corpus/neg/llvm/Verifier/comdat-decl1.ll	aee56b636270	verifier	llvm-as	rejected	verify	rejected	Declaration may not be in a Comdat!
+corpus/neg/llvm/Verifier/comdat-decl2.ll	fcd3d5d0eeea	verifier	llvm-as	rejected	verify	rejected	Declaration may not be in a Comdat!
+corpus/neg/llvm/Verifier/comdat.ll	dcf67d89f8d7	verifier	llvm-as	rejected	verify	rejected	'common' global may not be in a Comdat!
+corpus/neg/llvm/Verifier/comdat2.ll	b461d5846f9c	verifier	opt -mtriple=x86_64-pc-win32	rejected	verify	accepted	comdat global value has private linkage
+corpus/neg/llvm/Verifier/commandline-meta1.ll	5c39bbdde6da	verifier	llvm-as	rejected	verify	rejected	incorrect number of operands in llvm.commandline metadata
+corpus/neg/llvm/Verifier/commandline-meta2.ll	46eeb8cdf4eb	verifier	llvm-as	rejected	verify	rejected	invalid value for llvm.commandline metadata entry operand(the operand should be a string)
+corpus/neg/llvm/Verifier/commandline-meta3.ll	f27f7ca56502	verifier	llvm-as	rejected	verify	rejected	invalid value for llvm.commandline metadata entry operand(the operand should be a string)
+corpus/neg/llvm/Verifier/commandline-meta4.ll	b0d103c4b235	verifier	llvm-as	rejected	verify	rejected	invalid value for llvm.commandline metadata entry operand(the operand should be a string)
+corpus/neg/llvm/Verifier/convergencectrl-invalid.ll	907c3464ffce	verifier	llvm-as	rejected	verify	rejected	Entry or anchor intrinsic cannot have a convergencectrl token operand.
+corpus/neg/llvm/Verifier/cttz-undef-arg.ll	8c982e0924be	verifier	llvm-as	rejected	verify	rejected	immarg operand has non-immediate parameter
+corpus/neg/llvm/Verifier/dbg-orphaned-compileunit.ll	9ab72824624d	verifier	llvm-as -disable-output	rejected	verify	rejected	DICompileUnit not listed in llvm.dbg.cu
+corpus/neg/llvm/Verifier/dbg-typerefs.ll	98a7432bf5bd	verifier	llvm-as -disable-output	rejected	verify	rejected	invalid base type
+corpus/neg/llvm/Verifier/dead-on-return.ll	e2c29d2c980a	verifier	llvm-as -disable-output	rejected	verify	rejected	Attribute 'dead_on_return' applied to incompatible type!
+corpus/neg/llvm/Verifier/dead-on-unwind.ll	a67c002ee6d8	verifier	llvm-as -disable-output	rejected	verify	rejected	Attribute 'dead_on_unwind' applied to incompatible type!
+corpus/neg/llvm/Verifier/denormal_fpenv.ll	0e4ad7c083c1	verifier	llvm-as -disable-output	rejected	verify	rejected	denormal_fpenv attribute may not apply to call sites
+corpus/neg/llvm/Verifier/deoptimize-intrinsic.ll	158620dd358f	verifier	opt -passes=verify	rejected	verify	rejected	calls to experimental_deoptimize must be followed by a return
+corpus/neg/llvm/Verifier/dereferenceable-md.ll	2f167bdd322e	verifier	llvm-as	rejected	verify	rejected	dereferenceable, dereferenceable_or_null apply only to load and inttoptr instructions, use attributes for calls or invokes
+corpus/neg/llvm/Verifier/dicompositetype-elements-null.ll	c0aca47852ba	verifier	opt -S	rejected	verify	rejected	DISubprogram contains null entry in `elements` field
+corpus/neg/llvm/Verifier/diderivedtype-address-space-atomic-type.ll	f7926ed94946	verifier	opt -S	rejected	verify	rejected	DWARF address space only applies to pointer or reference types
+corpus/neg/llvm/Verifier/diderivedtype-address-space-const-type.ll	deba63943816	verifier	opt -S	rejected	verify	rejected	DWARF address space only applies to pointer or reference types
+corpus/neg/llvm/Verifier/diderivedtype-address-space-friend.ll	d3d3df47ed28	verifier	opt -S	rejected	verify	rejected	DWARF address space only applies to pointer or reference types
+corpus/neg/llvm/Verifier/diderivedtype-address-space-inheritance.ll	2020f030d7e8	verifier	opt -S	rejected	verify	rejected	DWARF address space only applies to pointer or reference types
+corpus/neg/llvm/Verifier/diderivedtype-address-space-member.ll	366bc4896bb2	verifier	opt -S	rejected	verify	rejected	DWARF address space only applies to pointer or reference types
+corpus/neg/llvm/Verifier/diderivedtype-address-space-ptr-to-member-type.ll	0ae6539d3662	verifier	opt -S	rejected	verify	rejected	DWARF address space only applies to pointer or reference types
+corpus/neg/llvm/Verifier/diderivedtype-address-space-restrict-type.ll	b140a9e28b40	verifier	opt -S	rejected	verify	rejected	DWARF address space only applies to pointer or reference types
+corpus/neg/llvm/Verifier/diderivedtype-address-space-typedef.ll	03a5c6af88d3	verifier	opt -S	rejected	verify	rejected	DWARF address space only applies to pointer or reference types
+corpus/neg/llvm/Verifier/diderivedtype-address-space-volatile-type.ll	e8e70bc7959a	verifier	opt -S	rejected	verify	rejected	DWARF address space only applies to pointer or reference types
+corpus/neg/llvm/Verifier/diderivedtype-extradata-tuple.ll	9258d1db76af	verifier	opt -S	rejected	verify	rejected	extraData must be ConstantAsMetadata, MDString, DIObjCProperty, or MDTuple with single ConstantAsMetadata operand
+corpus/neg/llvm/Verifier/diexpression-dwarf-entry-value.ll	cc7b41da4af7	verifier	opt -S	rejected	verify	rejected	invalid expression
+corpus/neg/llvm/Verifier/diexpression-entry-value.ll	34b1bceb0535	verifier	opt -S	rejected	verify	rejected	invalid expression
+corpus/neg/llvm/Verifier/diexpression-swap.ll	b227c54bfa88	verifier	opt -S	rejected	verify	rejected	invalid expression
+corpus/neg/llvm/Verifier/digenericsubrange-count-upperBound.ll	f10f7bd4c989	verifier	llvm-as -disable-output	rejected	verify	rejected	GenericSubrange can have any one of count or upperBound
+corpus/neg/llvm/Verifier/digenericsubrange-missing-stride.ll	1cca7808b5b5	verifier	llvm-as -disable-output	rejected	verify	rejected	GenericSubrange must contain stride
+corpus/neg/llvm/Verifier/dilocation-in-wrong-place.ll	a63af77227e4	verifier	llvm-as	rejected	verify	rejected	DILocation not allowed within this metadata node
+corpus/neg/llvm/Verifier/disubrange-count-upperBound.ll	3dbc79004f02	verifier	llvm-as -disable-output	rejected	verify	rejected	Subrange can have any one of count or upperBound
+corpus/neg/llvm/Verifier/dllstorage.ll	dae26575ae0e	verifier	opt -passes=verify	rejected	verify	rejected	dllexport GlobalValue must have default or protected visibility
+corpus/neg/llvm/Verifier/dominates.ll	9d4089023887	verifier	llvm-as	rejected	verify	rejected	Instruction does not dominate all uses!
+corpus/neg/llvm/Verifier/element-wise-atomic-memory-intrinsics.ll	0ddc6155c688	verifier	opt -passes=verify	rejected	verify	rejected	immarg operand has non-immediate parameter
+corpus/neg/llvm/Verifier/elementtype.ll	c42c12afccc0	verifier	llvm-as	rejected	verify	rejected	Attribute 'elementtype(i32)' applied to incompatible type!
+corpus/neg/llvm/Verifier/elf-section-properties.ll	70e50655fc2f	verifier	llvm-as -disable-output	rejected	verify	rejected	elf_section_properties metadata must have two operands
+corpus/neg/llvm/Verifier/errno-tbaa-metadata-1.ll	053065330996	verifier	llvm-as	rejected	verify	rejected	llvm.errno.tbaa must have at least one operand
+corpus/neg/llvm/Verifier/errno-tbaa-metadata-2.ll	6b2a4c6e8bda	verifier	llvm-as	rejected	verify	rejected	Malformed struct tag metadata: base and access-type should be non-null and point to Metadata nodes
+corpus/neg/llvm/Verifier/force-opaque-ptr.ll	01b22583e1a3	verifier	opt -passes=verify -S	rejected	verify	rejected	Invalid user of intrinsic instruction!
+corpus/neg/llvm/Verifier/fp-intrinsics.ll	4934843d5a2e	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	invalid rounding mode argument
+corpus/neg/llvm/Verifier/fpmath.ll	4a2e6eea6f15	verifier	llvm-as	rejected	verify	rejected	fpmath requires a floating point result!
+corpus/neg/llvm/Verifier/frameescape.ll	34d7612703ca	verifier	llvm-as	rejected	verify	rejected	multiple calls to llvm.localescape in one function
+corpus/neg/llvm/Verifier/function-metadata-bad.ll	b3bd3c27c6d4	verifier	llvm-as	rejected	verify	rejected	expected string with name of the !prof annotation
+corpus/neg/llvm/Verifier/gc_none_token.ll	3847f625c486	verifier	opt -passes=verify -S	rejected	verify	rejected	gc relocate is incorrectly tied to the statepoint
+corpus/neg/llvm/Verifier/gc_relocate_addrspace.ll	7c979023d3c9	verifier	llvm-as -disable-output	rejected	verify	rejected	gc.statepoint callee argument must have elementtype attribute
+corpus/neg/llvm/Verifier/gc_relocate_operand.ll	615731b6afac	verifier	llvm-as -disable-output	rejected	verify	rejected	gc.statepoint callee argument must have elementtype attribute
+corpus/neg/llvm/Verifier/gc_relocate_out_of_bounds.ll	1c391307f577	verifier	llvm-as -disable-output	rejected	verify	rejected	gc.relocate: statepoint base index out of bounds
+corpus/neg/llvm/Verifier/gc_relocate_return.ll	6eacabdda2f5	verifier	llvm-as -disable-output	rejected	verify	rejected	gc.statepoint callee argument must have elementtype attribute
+corpus/neg/llvm/Verifier/gcread-ptrptr.ll	606239a4f84c	verifier	llvm-as	rejected	verify	rejected	Enclosing function does not use GC.
+corpus/neg/llvm/Verifier/gcroot.ll	1d0e6b59b0cd	verifier	llvm-as	rejected	verify	rejected	Enclosing function does not use GC.
+corpus/neg/llvm/Verifier/gcwrite-ptrptr.ll	24277a4c9e3e	verifier	llvm-as	rejected	verify	rejected	Enclosing function does not use GC.
+corpus/neg/llvm/Verifier/gep-vector-non-byte-element.ll	e7d948920bf1	verifier	llvm-as	rejected	verify	rejected	GEP into vector with non-byte-addressable element type
+corpus/neg/llvm/Verifier/get-active-lane-mask.ll	dfbd218adbdb	verifier	llvm-as -disable-output	rejected	verify	rejected	get_active_lane_mask: element type is not i1
+corpus/neg/llvm/Verifier/get_dynamic_area_offset.ll	89c060e390b9	verifier	llvm-as -disable-output	rejected	verify	rejected	get_dynamic_area_offset result type must be scalar integer matching alloca address space width
+corpus/neg/llvm/Verifier/get_vector_length.ll	2fb2e089cd69	verifier	llvm-as	rejected	verify	rejected	get_vector_length: VF must be positive
+corpus/neg/llvm/Verifier/global-ctors-2.ll	c59e1199d662	verifier	llvm-as	rejected	verify	rejected	the third field of the element type is mandatory, specify ptr null to migrate from the obsoleted 2-field form
+corpus/neg/llvm/Verifier/global-ctors-dtors-uses.ll	1af4fb7ca9c0	verifier	llvm-as	rejected	verify	rejected	invalid uses of intrinsic global variable
+corpus/neg/llvm/Verifier/global-ctors.ll	234c47b29095	verifier	llvm-as	rejected	verify	rejected	wrong type for intrinsic global variable
+corpus/neg/llvm/Verifier/global-initializer-sized.ll	84fee12b98d4	verifier	llvm-as	rejected	verify	rejected	Global variable initializer must be sized
+corpus/neg/llvm/Verifier/global-var-too-big.ll	fecb021145ae	verifier	opt -S -passes=verify	rejected	verify	rejected	Global variable is too large to fit into the address space
+corpus/neg/llvm/Verifier/guard-intrinsic.ll	3260f92d3577	verifier	opt -S -passes=verify	rejected	verify	rejected	experimental_guard must have exactly one "deopt" operand bundle
+corpus/neg/llvm/Verifier/ident-meta1.ll	3202fbd3e8f7	verifier	llvm-as	rejected	verify	rejected	incorrect number of operands in llvm.ident metadata
+corpus/neg/llvm/Verifier/ident-meta2.ll	1c11e1bcba2a	verifier	llvm-as	rejected	verify	rejected	invalid value for llvm.ident metadata entry operand(the operand should be a string)
+corpus/neg/llvm/Verifier/ident-meta3.ll	91e1cfec5023	verifier	llvm-as	rejected	verify	rejected	invalid value for llvm.ident metadata entry operand(the operand should be a string)
+corpus/neg/llvm/Verifier/ident-meta4.ll	f44dbd540a1c	verifier	llvm-as	rejected	verify	rejected	invalid value for llvm.ident metadata entry operand(the operand should be a string)
+corpus/neg/llvm/Verifier/ifunc-opaque.ll	a1505c3c0ab9	verifier	llvm-as	rejected	verify	rejected	IFunc must have a Function resolver
+corpus/neg/llvm/Verifier/ifunc.ll	2b5dde3ebb02	verifier	llvm-as	rejected	verify	rejected	IFunc should have private, internal, linkonce, weak, linkonce_odr, weak_odr, or external linkage!
+corpus/neg/llvm/Verifier/immarg-param-attribute-invalid.ll	9df6fd7ffe67	verifier	llvm-as	rejected	verify	rejected	immarg operand has non-immediate parameter
+corpus/neg/llvm/Verifier/inalloca-vararg.ll	ce814f0d9144	verifier	llvm-as	rejected	verify	rejected	inalloca isn't on the last argument!
+corpus/neg/llvm/Verifier/inalloca1.ll	e892a6c4f268	verifier	llvm-as	rejected	verify	rejected	Attributes 'byval', 'inalloca', 'preallocated', 'inreg', 'nest', 'byref', and 'sret' are incompatible!
+corpus/neg/llvm/Verifier/inalloca3.ll	d0bb6ec3e7eb	verifier	llvm-as	rejected	verify	rejected	inalloca argument for call has mismatched alloca
+corpus/neg/llvm/Verifier/initializes-attr.ll	b097bbd890a1	verifier	llvm-as	rejected	parse	rejected	10:64: Invalid (unordered or overlapping) range list
+corpus/neg/llvm/Verifier/inline-asm-indirect-operand.ll	df8186724ada	verifier	llvm-as	rejected	verify	rejected	Operand for indirect constraint must have pointer type
+corpus/neg/llvm/Verifier/inline-history-metadata.ll	30ffa2aa3f43	verifier	opt -passes=verify	rejected	verify	rejected	!inline_history should only exist on calls
+corpus/neg/llvm/Verifier/insert-extract-intrinsics-invalid.ll	851828d61f95	verifier	opt -passes=verify -S	rejected	verify	rejected	vector_extract index must be a constant multiple of the result type's known minimum vector length.
+corpus/neg/llvm/Verifier/intrinsic-addr-taken.ll	ed37c4a998f8	verifier	llvm-as	rejected	verify	rejected	Invalid user of intrinsic instruction!
+corpus/neg/llvm/Verifier/intrinsic-arg-overloading-struct-ret.ll	6ed9f442fb71	verifier	opt -passes=verify -S	rejected	verify	rejected	intrinsic return struct element 0 type (matching overload type 0) expected <4 x i32>, but got <4 x i64>
+corpus/neg/llvm/Verifier/intrinsic-cmp.ll	2224a5c5eba3	verifier	opt -S -passes=verify	rejected	verify	rejected	return type and arguments must have the same number of elements
+corpus/neg/llvm/Verifier/intrinsic-immarg.ll	39ba3cb480b4	verifier	llvm-as	rejected	verify	rejected	immarg operand has non-immediate parameter
+corpus/neg/llvm/Verifier/invalid-cleanuppad-chain.ll	7df0adc93a4d	verifier	llvm-as -disable-output	rejected	verify	rejected	CleanupReturnInst needs to be provided a CleanupPad
+corpus/neg/llvm/Verifier/invalid-disubrange-lowerBound.ll	37a449a83290	verifier	llvm-as -disable-output	rejected	verify	rejected	LowerBound must be signed constant or DIVariable or DIExpression
+corpus/neg/llvm/Verifier/invalid-disubrange-stride.ll	eae6b625911e	verifier	llvm-as -disable-output	rejected	verify	rejected	Stride must be signed constant or DIVariable or DIExpression
+corpus/neg/llvm/Verifier/invalid-disubrange-upperBound.ll	d4daa6ba7e1e	verifier	llvm-as -disable-output	rejected	verify	rejected	UpperBound must be signed constant or DIVariable or DIExpression
+corpus/neg/llvm/Verifier/invalid-frame-pointer-attr-empty.ll	b1cd2a3a6d3b	verifier	llvm-as	rejected	verify	rejected	invalid value for 'frame-pointer' attribute:
+corpus/neg/llvm/Verifier/invalid-frame-pointer-attr-no-value.ll	8ba4d4eec821	verifier	llvm-as	rejected	verify	rejected	invalid value for 'frame-pointer' attribute:
+corpus/neg/llvm/Verifier/invalid-frame-pointer-attr.ll	d589b96acc04	verifier	llvm-as	rejected	verify	rejected	invalid value for 'frame-pointer' attribute: arst
+corpus/neg/llvm/Verifier/invalid-label-param.ll	92d8b80086dc	verifier	llvm-as	rejected	parse	rejected	5:18: invalid type for function argument
+corpus/neg/llvm/Verifier/invalid-patchable-function-entry.ll	a86cd89ae7ef	verifier	llvm-as	rejected	verify	rejected	"patchable-function-entry" takes an unsigned integer:
+corpus/neg/llvm/Verifier/invalid-statepoint.ll	dda82494621b	verifier	opt -passes=verify	rejected	verify	rejected	gc.statepoint callee argument must have elementtype attribute
+corpus/neg/llvm/Verifier/invalid-strbool-attr.ll	672c9e4e9db5	verifier	llvm-as	rejected	verify	rejected	invalid value for 'no-jump-tables' attribute: yes
+corpus/neg/llvm/Verifier/invalid-target-feature.ll	60f5319c7e28	verifier	llvm-as -disable-output	rejected	verify	rejected	target feature 'foobar' must start with a '+' or '-'
+corpus/neg/llvm/Verifier/invalid-vp-intrinsics.ll	9923867757e7	verifier	llvm-as -disable-output	rejected	verify	rejected	VP cast intrinsic first argument and result vector lengths must be equal
+corpus/neg/llvm/Verifier/invalid-warn-stack-size.ll	56c2ebb3cfca	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	"warn-stack-size" takes an unsigned integer: -1
+corpus/neg/llvm/Verifier/invariant-load-metadata-invalid.ll	f7b50239feed	verifier	opt -passes=verify -S	rejected	verify	rejected	invariant.load metadata is only for loads and readonly intrinsic calls
+corpus/neg/llvm/Verifier/invariant.group.ll	79590d797a26	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	invariant.group metadata is only for loads and stores
+corpus/neg/llvm/Verifier/invoke.ll	11161e2618e0	verifier	llvm-as	rejected	verify	rejected	The unwind destination does not have an exception handling instruction!
+corpus/neg/llvm/Verifier/issue176674.ll	c5221b1bb0cf	verifier	llvm-as	rejected	other	rejected	Unexpected intrinsic
+corpus/neg/llvm/Verifier/issue176674_1.ll	d5c92aa26bc3	verifier	llvm-as	rejected	other	rejected	Intrinsic has invalid signature
+corpus/neg/llvm/Verifier/issue176674_2.ll	e1c73f5e23e7	verifier	llvm-as	rejected	other	rejected	Intrinsic has invalid signature
+corpus/neg/llvm/Verifier/jumptable.ll	e7b74c310c82	verifier	llvm-as -disable-output	rejected	verify	rejected	Attribute 'jumptable' requires 'unnamed_addr'
+corpus/neg/llvm/Verifier/kcfi-operand-bundles.ll	81431dd8e1d5	verifier	opt -passes=verify	rejected	verify	rejected	Multiple kcfi operand bundles
+corpus/neg/llvm/Verifier/llvm.compiler_used-invalid-type.ll	c699a0e45871	verifier	llvm-as	rejected	verify	rejected	wrong type for intrinsic global variable
+corpus/neg/llvm/Verifier/llvm.fptrunc.round.ll	49cc47f32fed	verifier	opt -passes=verify	rejected	verify	rejected	unsupported rounding mode argument
+corpus/neg/llvm/Verifier/llvm.is.fpclass.ll	7426f822fa8d	verifier	llvm-as	rejected	verify	rejected	immarg operand has non-immediate parameter
+corpus/neg/llvm/Verifier/llvm.used-invalid-init.ll	38c84b154055	verifier	llvm-as	rejected	verify	rejected	wrong initializer for intrinsic global variable
+corpus/neg/llvm/Verifier/llvm.used-invalid-init2.ll	058e1c0b39b9	verifier	llvm-as	rejected	verify	rejected	invalid llvm.used member
+corpus/neg/llvm/Verifier/llvm.used-invalid-type.ll	ca97082ed583	verifier	llvm-as	rejected	verify	rejected	wrong type for intrinsic global variable
+corpus/neg/llvm/Verifier/llvm.used-invalid-type2.ll	ce1a2fbd49bd	verifier	llvm-as	rejected	verify	rejected	Only global arrays can have appending linkage!
+corpus/neg/llvm/Verifier/llvm.vp.is.fpclass.ll	e5d2e1a5de4f	verifier	llvm-as	rejected	verify	rejected	immarg operand has non-immediate parameter
+corpus/neg/llvm/Verifier/logical-pointer-required-failure.ll	3552589f1fbc	verifier	llvm-as -disable-output	rejected	verify	rejected	Non-logical getelementptr disallowed for this module.
+corpus/neg/llvm/Verifier/masked-divrem.ll	9b3bd3c24883	verifier	opt -S -passes=verify	rejected	verify	rejected	intrinsic return type (overload type 0) expected any integer vector, but got <4 x float>
+corpus/neg/llvm/Verifier/masked-load-store.ll	02ea6792adfc	verifier	opt -S -passes=verify -disable-output	rejected	verify	rejected	intrinsic argument 1 type (same vector width of overload type 0) expected vector with vscale x 4 elements (overload type 0 is <vscale x 4 x i32>), but got <4 x i1>
+corpus/neg/llvm/Verifier/matrix-intrinsics.ll	42e98d5805c0	verifier	opt -S -disable-output	rejected	verify	rejected	Result of a matrix operation does not fit in the returned vector!
+corpus/neg/llvm/Verifier/mdcompositetype-templateparams-tuple.ll	8de6fac50eae	verifier	llvm-as -disable-output	rejected	verify	rejected	invalid template params
+corpus/neg/llvm/Verifier/mdcompositetype-templateparams.ll	5d4bef2232fc	verifier	llvm-as -disable-output	rejected	verify	rejected	invalid template parameter
+corpus/neg/llvm/Verifier/mem-cache-hint.ll	110eadedd4d6	verifier	llvm-as -disable-output	rejected	verify	rejected	!mem.cache_hint is only valid on memory operations
+corpus/neg/llvm/Verifier/memcpy-inline.ll	a34aa0ca892d	verifier	opt -passes=verify	rejected	parse	rejected	6:53: alignment is not a power of two
+corpus/neg/llvm/Verifier/memcpy.ll	a57f13f706f1	verifier	opt -passes=verify	rejected	parse	rejected	6:46: alignment is not a power of two
+corpus/neg/llvm/Verifier/memprof-metadata-bad.ll	408e47b12b12	verifier	llvm-as -disable-output	rejected	verify	rejected	!memprof annotations should have at least 1 metadata operand (MemInfoBlock)
+corpus/neg/llvm/Verifier/memset-inline.ll	141d6eea66aa	verifier	opt -passes=verify	rejected	parse	rejected	6:50: alignment is not a power of two
+corpus/neg/llvm/Verifier/memset-pattern-unsized.ll	784fe1c7484e	verifier	opt -passes=verify	rejected	verify	rejected	unsized types cannot be used as memset patterns
+corpus/neg/llvm/Verifier/memset-pattern.ll	7f5301976b74	verifier	opt -passes=verify	rejected	parse	rejected	6:68: alignment is not a power of two
+corpus/neg/llvm/Verifier/metadata-function-kcfi-type.ll	93bac98e1193	verifier	llvm-as -disable-output	rejected	verify	rejected	function must have a single !kcfi_type attachment
+corpus/neg/llvm/Verifier/metadata-function-prof.ll	70548b1fa41f	verifier	llvm-as -disable-output	rejected	verify	rejected	function declaration may not have a !prof attachment
+corpus/neg/llvm/Verifier/mmra.ll	b506d593a1c4	verifier	opt -S -passes=verify	rejected	verify	rejected	!mmra metadata attached to unexpected instruction kind
+corpus/neg/llvm/Verifier/modular-format.ll	cdf1dd60d277	verifier	llvm-as	rejected	verify	rejected	modular-format attribute requires at least 5 arguments
+corpus/neg/llvm/Verifier/module-flags-1.ll	3dfc2a31462e	verifier	llvm-as	rejected	verify	rejected	incorrect number of operands in module flag
+corpus/neg/llvm/Verifier/module-flags-2.ll	8582162eaf8b	verifier	llvm-as	rejected	verify	rejected	invalid behavior operand in module flag (expected constant integer)
+corpus/neg/llvm/Verifier/module-flags-3.ll	64ab57ed786f	verifier	llvm-as	rejected	verify	rejected	invalid ID operand in module flag (expected metadata string)
+corpus/neg/llvm/Verifier/module-flags-cgprofile.ll	3eda5325f396	verifier	llvm-as	rejected	verify	rejected	expected a MDNode triple
+corpus/neg/llvm/Verifier/module-flags-semantic-interposition.ll	2c209e5c58ca	verifier	llvm-as	rejected	verify	rejected	SemanticInterposition metadata requires constant integer argument
+corpus/neg/llvm/Verifier/musttail-invalid.ll	849967ee9d48	verifier	llvm-as	rejected	verify	rejected	cannot guarantee tail call due to mismatched calling conv
+corpus/neg/llvm/Verifier/naked.ll	fc223858cf16	verifier	llvm-as	rejected	verify	rejected	cannot use argument of naked function
+corpus/neg/llvm/Verifier/noalias-addrspace.ll	67a7293d2561	verifier	llvm-as	rejected	verify	rejected	It should have at least one range!
+corpus/neg/llvm/Verifier/noalias_scope_decl.ll	6fbb9ffa6608	verifier	llvm-as -disable-output --verify-noalias-scope-decl-dom	rejected	verify	rejected	!id.scope.list must point to a list with a single scope
+corpus/neg/llvm/Verifier/nofpclass-metadata.ll	0acd6e240cec	verifier	llvm-as -disable-output	rejected	verify	rejected	nofpclass is only for loads
+corpus/neg/llvm/Verifier/nofpclass.ll	3569598e91fb	verifier	llvm-as -disable-output	rejected	verify	rejected	Attribute 'nofpclass(nan)' applied to incompatible type!
+corpus/neg/llvm/Verifier/nofree_metadata.ll	e04f5b9f1c52	verifier	llvm-as	rejected	verify	rejected	nofree applies only to inttoptr instruction
+corpus/neg/llvm/Verifier/non-integer-gep-index.ll	ba2dbeab8973	verifier	-	skipped	-	-	RUN 0: input %s.bc not available
+corpus/neg/llvm/Verifier/nonnull-metadata.ll	0572dcee4d01	verifier	llvm-as	rejected	verify	rejected	nonnull applies only to pointer types
+corpus/neg/llvm/Verifier/noundef-metadata.ll	9d5e959e9fc3	verifier	llvm-as	rejected	verify	rejected	noundef metadata must be empty
+corpus/neg/llvm/Verifier/noundef.ll	9ee5a1859799	verifier	llvm-as	rejected	verify	rejected	Attribute 'noundef' applied to incompatible type!
+corpus/neg/llvm/Verifier/opaque-ptr-invalid.ll	fc4796b30594	verifier	opt -passes=verify	rejected	verify	rejected	Attribute 'inalloca' does not support unsized types!
+corpus/neg/llvm/Verifier/operand-bundles-wineh.ll	0e67b547d7d2	verifier	opt -passes=verify	rejected	verify	rejected	Missing funclet token on intrinsic call
+corpus/neg/llvm/Verifier/operand-bundles.ll	db85b6ae6ef5	verifier	opt -passes=verify	rejected	verify	rejected	Instruction does not dominate all uses!
+corpus/neg/llvm/Verifier/param-align.ll	caa8f9ac41ea	verifier	llvm-as	rejected	verify	rejected	Incorrect alignment of argument passed to called function!
+corpus/neg/llvm/Verifier/param-attr-align.ll	700efe537684	verifier	llvm-as	rejected	parse	rejected	6:55: huge alignments are not supported yet
+corpus/neg/llvm/Verifier/param-ret-align.ll	98cbb4ee88a8	verifier	llvm-as	rejected	verify	rejected	Incorrect alignment of return type to called function!
+corpus/neg/llvm/Verifier/preallocated-invalid.ll	2c5aff231e1b	verifier	opt -S -passes=verify	rejected	verify	rejected	Invalid user of intrinsic instruction!
+corpus/neg/llvm/Verifier/ptrauth-constant.ll	7a6d9d2634bc	verifier	opt -passes=verify	rejected	verify	rejected	signed ptrauth constant deactivation symbol must be a global value or null
+corpus/neg/llvm/Verifier/ptrauth-operand-bundles.ll	7aa5a22f7816	verifier	opt -passes=verify	rejected	verify	rejected	Multiple ptrauth operand bundles
+corpus/neg/llvm/Verifier/ptrmask.ll	31c14366fee2	verifier	llvm-as	rejected	verify	rejected	llvm.ptrmask intrinsic first argument must be pointer or vector of pointers
+corpus/neg/llvm/Verifier/range-attr.ll	91412369b0b2	verifier	llvm-as	rejected	verify	rejected	Attribute 'range(i8 1, 0)' applied to incompatible type!
+corpus/neg/llvm/Verifier/range-metadata.ll	00cc60476911	verifier	llvm-as	rejected	verify	rejected	Ranges are only for loads, calls and invokes!
+corpus/neg/llvm/Verifier/reduction-intrinsics.ll	f5f414334f26	verifier	opt -S -passes=verify -disable-output	rejected	verify	rejected	intrinsic argument 0 type (overload type 0) expected any fp vector, but got float
+corpus/neg/llvm/Verifier/ref.ll	58e195320583	verifier	llvm-as -disable-output	rejected	verify	rejected	ref value must be pointer typed
+corpus/neg/llvm/Verifier/reloc-none.ll	9c96799a36a3	verifier	llvm-as -disable-output	rejected	verify	rejected	llvm.reloc.none argument must be a metadata string
+corpus/neg/llvm/Verifier/resume.ll	df9cba80a5c8	verifier	llvm-as	rejected	verify	rejected	ResumeInst needs to be in a function with a personality.
+corpus/neg/llvm/Verifier/rtsan-attrs.ll	c813266b434f	verifier	llvm-as -disable-output	rejected	verify	rejected	Attributes 'sanitize_realtime and sanitize_realtime_blocking' are incompatible!
+corpus/neg/llvm/Verifier/sat-intrinsics.ll	e17b2cc4691c	verifier	opt -S -passes=verify	rejected	verify	rejected	intrinsic argument 0 type (matching overload type 0) expected i32, but got float
+corpus/neg/llvm/Verifier/scalable-global-vars.ll	9df644d5e10f	verifier	opt -S -passes=verify	rejected	verify	rejected	Globals cannot contain scalable types
+corpus/neg/llvm/Verifier/scalable-vector-struct-alloca.ll	e1067c8f1128	verifier	opt -S -passes=verify	rejected	parse	rejected	5:15: Cannot allocate unsized type
+corpus/neg/llvm/Verifier/scalable-vector-struct-gep.ll	c8c8c7431d7a	verifier	opt -S -passes=verify	rejected	parse	rejected	7:41: getelementptr cannot target structure that contains scalable vector type
+corpus/neg/llvm/Verifier/scalable-vector-struct-load.ll	dd1466d96d13	verifier	opt -S -passes=verify	rejected	parse	rejected	5:13: loading unsized types is not allowed
+corpus/neg/llvm/Verifier/scalable-vector-struct-store.ll	e57c1051d3a6	verifier	opt -S -passes=verify	rejected	parse	rejected	7:9: storing unsized types is not allowed
+corpus/neg/llvm/Verifier/scatter_gather.ll	b06ad27ac4a7	verifier	opt -passes=verify -disable-output	rejected	verify	rejected	intrinsic argument 1 type (same vector width of overload type 0) expected vector (overload type 0 is <16 x float>), but got ptr
+corpus/neg/llvm/Verifier/sme-attributes.ll	4bf5e813daf2	verifier	llvm-as	rejected	verify	rejected	Attributes 'aarch64_pstate_sm_enabled and aarch64_pstate_sm_compatible' are incompatible!
+corpus/neg/llvm/Verifier/speculatable-callsite-invalid.ll	88bb698968ef	verifier	llvm-as	rejected	verify	rejected	speculatable attribute may not apply to call sites
+corpus/neg/llvm/Verifier/sret.ll	9ff9fbab1704	verifier	llvm-as	rejected	verify	rejected	Cannot have multiple 'sret' parameters!
+corpus/neg/llvm/Verifier/stepvector-intrinsic.ll	75ad56db7139	verifier	opt -S -passes=verify -disable-output	rejected	verify	rejected	intrinsic return type (overload type 0) expected any vector type, but got i32
+corpus/neg/llvm/Verifier/structured-alloca-bad.ll	e3c9ac8e443c	verifier	llvm-as -disable-output	rejected	verify	rejected	@llvm.structured.alloca calls require elementtype attribute.
+corpus/neg/llvm/Verifier/structured-gep-indices-bad.ll	994989029323	verifier	llvm-as -disable-output	rejected	verify	rejected	Reached a non-composite type with more indices to process
+corpus/neg/llvm/Verifier/swiftasync.ll	5d436148bbd8	verifier	llvm-as	rejected	verify	rejected	Cannot have multiple 'swiftasync' parameters!
+corpus/neg/llvm/Verifier/swifterror.ll	d27b43234cad	verifier	llvm-as	rejected	verify	rejected	swifterror value can only be loaded and stored from, or as a swifterror argument!
+corpus/neg/llvm/Verifier/swifterror2.ll	655ce84bebae	verifier	llvm-as	rejected	parse	rejected	4:9: this attribute does not apply to return values
+corpus/neg/llvm/Verifier/swifterror3.ll	1510e7f9d173	verifier	llvm-as	rejected	parse	rejected	4:17: expected type
+corpus/neg/llvm/Verifier/swiftself.ll	acdc629061e9	verifier	llvm-as	rejected	verify	rejected	Cannot have multiple 'swiftself' parameters!
+corpus/neg/llvm/Verifier/swifttailcc-musttail.ll	c5c7d8947b34	verifier	opt -passes=verify	rejected	verify	rejected	inreg attribute not allowed in swifttailcc musttail caller
+corpus/neg/llvm/Verifier/tailcc-musttail.ll	2f0ce4f4b55e	verifier	opt -passes=verify	rejected	verify	rejected	inreg attribute not allowed in tailcc musttail caller
+corpus/neg/llvm/Verifier/target-ext-vector-invalid.ll	59e3e78276a0	verifier	llvm-as	rejected	parse	rejected	6:20: invalid vector element type
+corpus/neg/llvm/Verifier/tbaa-cyclic.ll	76f7bb6062f9	verifier	llvm-as -disable-output	rejected	verify	rejected	Access type node must be a valid scalar type
+corpus/neg/llvm/Verifier/tbaa.ll	abaa415aed74	verifier	llvm-as	rejected	verify	rejected	Struct tag metadata must have either 3 or 4 operands
+corpus/neg/llvm/Verifier/threadlocal.ll	8af23c361cc4	verifier	llvm-as	rejected	verify	rejected	llvm.threadlocal.address first argument must be a GlobalValue
+corpus/neg/llvm/Verifier/token1.ll	e793dbdba1ad	verifier	llvm-as -disable-output	rejected	verify	rejected	Function takes token but isn't an intrinsic
+corpus/neg/llvm/Verifier/token2.ll	b58079de770d	verifier	llvm-as	rejected	parse	rejected	8:17: select values cannot have token type
+corpus/neg/llvm/Verifier/token3.ll	2cce6b83e7fd	verifier	llvm-as	rejected	parse	rejected	5:10: invalid type for alloca
+corpus/neg/llvm/Verifier/token4.ll	87a8b14efa00	verifier	llvm-as	rejected	parse	rejected	3:23: invalid type for global variable
+corpus/neg/llvm/Verifier/token5.ll	6fc1b045375f	verifier	llvm-as	rejected	verify	rejected	Function takes token but isn't an intrinsic
+corpus/neg/llvm/Verifier/token6.ll	4900bdbc52e6	verifier	llvm-as	rejected	verify	rejected	Function returns a token but isn't an intrinsic
+corpus/neg/llvm/Verifier/token7.ll	939878cc4275	verifier	llvm-as	rejected	verify	rejected	Return type cannot be token for indirect call!
+corpus/neg/llvm/Verifier/tokenlike1.ll	911e182f065e	verifier	llvm-as -disable-output	rejected	verify	rejected	Function takes token but isn't an intrinsic
+corpus/neg/llvm/Verifier/tokenlike5.ll	ea36f37b547c	verifier	llvm-as	rejected	verify	rejected	Function takes token but isn't an intrinsic
+corpus/neg/llvm/Verifier/tokenlike6.ll	f24a9427eb8c	verifier	llvm-as	rejected	verify	rejected	Function returns a token but isn't an intrinsic
+corpus/neg/llvm/Verifier/tokenlike7.ll	c7454937bb7e	verifier	llvm-as	rejected	verify	rejected	Return type cannot be token for indirect call!
+corpus/neg/llvm/Verifier/unsized-types-alloca.ll	027417f2eae5	verifier	opt -passes=verify	rejected	parse	rejected	6:15: Cannot allocate unsized type
+corpus/neg/llvm/Verifier/unsized-types-load.ll	5959ddc8fde0	verifier	opt -passes=verify	rejected	parse	rejected	4:13: loading unsized types is not allowed
+corpus/neg/llvm/Verifier/unsized-types-store.ll	7b7e0e8c8a6e	verifier	opt -passes=verify	rejected	parse	rejected	4:9: storing unsized types is not allowed
+corpus/neg/llvm/Verifier/used-uses.ll	2dda638021e1	verifier	llvm-as	rejected	verify	rejected	invalid uses of intrinsic global variable
+corpus/neg/llvm/Verifier/varargs-intrinsic.ll	9c665fae0521	verifier	llvm-as	rejected	verify	rejected	intrinsic was not defined with variable arguments!
+corpus/neg/llvm/Verifier/variadic.ll	55e4a4da0a92	verifier	opt -S -passes=verify	rejected	verify	rejected	va_start called in a non-varargs function
+corpus/neg/llvm/Verifier/variant-part.ll	d3318fe141e6	verifier	llvm-as -disable-output	rejected	verify	rejected	discriminator can only appear on variant part
+corpus/neg/llvm/Verifier/vector-function-abi-variant.ll	345e262df48b	verifier	llvm-as	rejected	verify	rejected	invalid name for a VFABI variant: _ZGV_LLVM_M4v_foo(vector_foo)
+corpus/neg/llvm/Verifier/vp-intrinsics-bad.ll	1c89d4f3fa8d	verifier	opt -passes=verify --disable-output	rejected	verify	rejected	intrinsic return type (overload type 0) expected any integer vector, but got <8 x float>
+corpus/neg/llvm/Verifier/vscale_range.ll	fc7abd7af1d8	verifier	llvm-as	rejected	verify	rejected	'vscale_range' minimum must be greater than 0
+corpus/neg/llvm/Verifier/writable-attr.ll	8a4c5aed4db0	verifier	llvm-as -disable-output	rejected	verify	rejected	Attribute 'writable' applied to incompatible type!
+corpus/neg/llvm/Verifier/x86_amx1.ll	c610c7fb1e5b	verifier	llvm-as	rejected	parse	rejected	3:30: invalid array element type
+corpus/neg/llvm/Verifier/x86_amx2.ll	cd1e26f682da	verifier	llvm-as	rejected	parse	rejected	5:25: invalid vector element type
+corpus/neg/llvm/Verifier/x86_amx3.ll	8108c79ca780	verifier	llvm-as	rejected	parse	rejected	5:10: invalid type for alloca
+corpus/neg/llvm/Verifier/x86_amx4.ll	80ec21920cc6	verifier	llvm-as	rejected	parse	rejected	3:23: invalid type for global variable
+corpus/neg/llvm/Verifier/x86_amx5.ll	fcd8d8d6b6f4	verifier	llvm-as	rejected	verify	rejected	Function takes x86_amx but isn't an intrinsic
+corpus/neg/llvm/Verifier/x86_amx6.ll	87c2bd51520c	verifier	llvm-as	rejected	verify	rejected	Function returns a x86_amx but isn't an intrinsic
+corpus/neg/llvm/Verifier/x86_amx7.ll	8d8f7c44b21f	verifier	llvm-as	rejected	verify	rejected	Return type cannot be x86_amx for indirect call!
+corpus/neg/llvm/Verifier/x86_amx9.ll	e1129b6e4896	verifier	llvm-as	rejected	verify	rejected	const x86_amx is not allowed in argument!
+corpus/neg/llvm/Verifier/x86_intr.ll	d704fa2d1ab9	verifier	llvm-as	rejected	verify	rejected	Calling convention parameter requires byval

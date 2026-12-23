@@ -1,0 +1,27 @@
+# Self-test card: the oracle_lists and oracle_sweep modes. det takes malloc's success; the answer
+# 1 at malloc's allocSucceeds position makes it return null. det reads 12 positions here
+# (11 block placements, 1 allocation success): the sweep flips each once, and the list puts the 1
+# at position 10, after the placements made before the malloc. Both outcomes must be seen (observe_all). O0 only: the optimiser may delete a malloc/free pair it can see through.
+id: malloc_null
+family: selftest
+title: A checked malloc, made to fail through the internal oracle
+aspects: [heap.malloc, heap.null]
+levels: [O0]
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "ok 7\n"}
+      - {verdict: ret, value: 1, stdout: "null\n"}
+    observe_all: true
+    reason: |
+      malloc either returns a block, which the program writes, reads and frees (ret 0), or null,
+      which the check catches (ret 1). Neither path has UB; the null path needs the allocation to fail.
+    cite:
+      - C17 7.22.3p1 [recalled]
+      - LangRef c46feed:12471
+modes:
+  det: true
+  oracle_lists: [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]]
+  oracle_sweep: 12
+oracles: [native, llubi]

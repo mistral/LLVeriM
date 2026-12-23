@@ -1,0 +1,58 @@
+# F3 card. `expected` written from LangRef and C17 before any run.
+id: malloc_null
+family: f3
+title: Writes through an unchecked malloc result, UB exactly when malloc returns null
+aspects: [heap.malloc, heap.null, heap.free, loop.counted, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: fill(n) is external and noinline; main calls fill(8).
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 28, stdout: "28\n"}
+      - {verdict: ub}
+    observe_all: true
+    reason: |
+      malloc returns a new block or null. A block: fill stores 0..7, sums 28, frees, and main prints
+      and returns 28. Null: the first store goes through a null pointer, associated with no
+      address: UB. Both behaviours are allowed for the IR at every level (a removed allocation
+      would be served by a virtual allocator that does not fail, which only drops the UB outcome).
+    cite: [LangRef c46feed:2134, LangRef c46feed:3838-3850, LangRef c46feed:2155-2160]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 28, stdout: "28\n"}
+      - {verdict: ub}
+    reason: malloc may return a null pointer; indirection through it is UB.
+    cite: [C17 7.22.3.4p3 [recalled], C17 6.5.3.2p4 [recalled]]
+modes:
+  det: true
+  outcomes: 4
+  oracle_seeds: [1, 2, 3]
+  env_seeds: [1, 2, 3]
+  oracle_sweep: 18
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  The null path needs the environment. LLVM2Lean makes malloc's success an internal
+  choice (Libc.lean heapAlloc/allocOk; docs: library functions, "Allocations that may fail") that
+  fails only at the answer 1, which a seed's 64-bit answer is once in 2^64 (Interp.lean, *The seeded
+  oracles*): so oracle_seeds, env_seeds, env_lists and outcomes are expected to show only ret 28 (a
+  missing-outcome warning, not a mismatch). The null run needs --oracle-list with the answer 1 at
+  malloc's allocSucceeds position, or a fail seed that answers 1 there (README "Internal choices").
+  Added after run 1: oracle_sweep: 18, the largest det read count of run 1 (O0: layout 17
+  + alloc 1; O1 15 + 1; O2nv 14 + 1), so one sweep run per level answers malloc's success 1.
+  observe_all: true on `ir`, since each level's .ll keeps the call to @malloc (one call at O0, O1,
+  O2, O2nv), so LangRef allows the null outcome at every level and the sweep must show it; the
+  expected outcomes are unchanged.
+  Run with the sweep: the null path is reached at O0 (osweep:16),
+  O1 (osweep:14) and O2nv (osweep:13): ub "null pointer dereference"; every other run ret 28, so both
+  outcomes are seen and those levels agree. O2 stays unsupported (vector-int-arith-hole), 27 hole
+  mismatches, the card's only ones.
+  Run: every mode at O0, O1, O2nv gives ret 28; no seed reached the null path, as
+  predicted. The first run also had env_lists [[1], [1,1], [0,1]] (removed after it): --env-list 1
+  and 1,1 gave ret 28 with empty stdout, --env-list 0,1 printed "28\n". An odd environment answer
+  is printf's write error (LLVM2Lean/IR/Sem/Libc.lean:59-64, C17 7.21.6.3p3 [recalled]: printf may
+  fail and return a negative value), not malloc's failure: documented, not a finding. O2 is
+  unsupported (vectorised fill loop, vector-int-arith-hole).

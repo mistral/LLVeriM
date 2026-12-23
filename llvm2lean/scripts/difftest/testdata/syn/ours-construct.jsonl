@@ -1,0 +1,2 @@
+{"file": "a.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "detail": null, "stage": "run"}
+{"file": "scripts/difftest/testdata/syn/x.ll", "mode": "det", "verdict": "unsupported", "value": null, "stdout": "", "ub_message": null, "detail": "elaborate: function @main: block %0: instruction %add: unsupported floating-point arithmetic", "stage": "elab"}

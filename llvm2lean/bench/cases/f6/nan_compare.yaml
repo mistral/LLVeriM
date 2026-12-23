@@ -1,0 +1,33 @@
+# F6 card. `expected` written from LangRef before any run.
+id: nan_compare
+family: f6
+title: Ordered and unordered fcmp predicates on a NaN, and insertion sort by < with NaNs (F6)
+aspects: [fp.nan, fp.arith, loop.nested, memory.gep, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "the NaN is make_nan(0.0) = 0/0 in an external noinline function; preds and isort are external noinline"}
+expected:
+  ir:
+    verdict: ret
+    value: 227
+    stdout: "200 72 200 11\n1 3 NaN 0.5 2 NaN end\n"
+    reason: |
+      0/0 is NaN (invalid operation); its sign and payload are nondeterministic but the program never
+      prints a NaN's bits. Ordered predicates (olt ole oeq ogt oge) are false and unordered ones
+      (une, uge from !(a<b), uno from a != a) true when an operand is a NaN: preds(NaN,1) = 0xC8,
+      preds(1,NaN) = 0x48, preds(NaN,NaN) = 0xC8, preds(1,2) = 0x0B. Insertion sort by `<` stops
+      at every NaN, so the array is only sorted between NaNs [run: Python, same comparisons].
+    cite: [LangRef c46feed:4370-4391, LangRef c46feed:13925-13964, LangRef c46feed:11494]
+modes:
+  det: true
+  oracle_seeds: [1, 2, 3]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  isort_nan_spec: isort on {3, 1, NaN, 2, 0.5, NaN} gives {1, 3, NaN, 0.5, 2, NaN}, for every NaN
+  payload and sign (the oracle seeds vary them). preds_spec: for all a b, preds a b is the mask of
+  the IEEE predicates. LangRef's fcmp says "QNAN"; every NaN here is quiet (no input NaN).
+  Changed after run 1: the final printf("\n") became printf("end\n"), since -O1 turns the
+  former into putchar, which llubi lacks ("unrecognized instruction: %putchar"); LLVM2Lean and
+  native agreed with the old output at every level.
+  Run 2: the card's `stdout` still had a newline before `end`, which the new program does not
+  print (the old final printf was the line's only newline): corrected, by the program text alone;
+  LLVM2Lean, native, llubi and the sanitizers all printed `... NaN end\n` at every level.

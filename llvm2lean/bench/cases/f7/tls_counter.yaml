@@ -1,0 +1,30 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: tls_counter
+family: f7
+title: A _Thread_local counter bumped by each thread separately
+aspects: [thread.tls, thread.create_join]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 231
+    races: none
+    reason: |
+      LangRef: a thread_local variable has one copy per thread (LangRef c46feed:600-603), as
+      C11's _Thread_local: worker 0 counts to 2, worker 1 to 3, main's copy stays 1; main returns
+      231. LLVM2Lean's front end rejects thread_local globals (LLVM2Lean/Frontend/Elab/Module.lean:108,234): a hole.
+    cite: ["LangRef c46feed:600-603", "C17 6.2.4p4 [recalled]", "LangRef c46feed:600-603"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  New program. Counts the thread_local hole.
+  Convention: expected.ir states LangRef's and the library's behaviour, never
+  LLVM2Lean's hole; the first run's card had ir: unsupported, changed before any judgement was used.
+  LLVM2Lean's unsupported shows as a hole mismatch whose agreement names the known gap.
+  Run: run.py agreement mismatch: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv unsupported; race rule O0,O0nfl,O1,O2,O2nv unsupported; native ret 231; tsan ret 231. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TF; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.
+  The race_rule run of an elaboration failure has no race_rule field, so run.py judges it interpreter (no behaviour recorded): a runner issue. At O0nfl noProgressDuties still fails textually, on the declaration of llvm.threadlocal.address (willreturn).

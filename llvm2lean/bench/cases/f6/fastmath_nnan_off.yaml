@@ -1,0 +1,19 @@
+# F6 mutant card of fastmath_nnan. `expected` written before any run.
+id: fastmath_nnan_off
+family: f6
+title: Mutant of fastmath_nnan, the same NaN under default flags, a defined run (F6)
+aspects: [fp.nan, memory.punning, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: argc, note: as fastmath_nnan}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "0\n"
+    reason: NaN * 2.0 is a NaN; fcmp ogt with a NaN operand is false, so printf prints 0.
+    cite: [LangRef c46feed:4370-4391, LangRef c46feed:13925-13941]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: Mutant of fastmath_nnan (nnan_ub must fail on it).

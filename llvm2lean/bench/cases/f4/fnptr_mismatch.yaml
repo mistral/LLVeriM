@@ -1,0 +1,35 @@
+# F4 mutant card of fnptr_dispatch. `expected` written before any run.
+id: fnptr_mismatch
+family: f4
+title: Mutant of fnptr_dispatch, a call of int(int) through int(*)(int,int)
+aspects: [call.indirect, call.abi, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "as fnptr_dispatch"}
+expected:
+  ir:
+    verdict: ret
+    value: 9
+    stdout: ""
+    reason: |
+      LangRef makes a call whose signature differs from the callee's target-specific, "likely"
+      UB only for a significant mismatch. On x86-64 SysV an extra integer argument goes in a
+      register the callee never reads, so neg(5) = -5 and main returns 7 + 7 - 5 = 9. LLVM2Lean
+      answers every such call unsupported but two K&R shapes (docs: calls, "Calls at another type"),
+      so an unsupported verdict is a gap of coverage, not a finding.
+    cite: [LangRef c46feed:14346-14354, 'docs: calls, "Calls at another type"']
+  c:
+    verdict: ub
+    reason: Calling a function through a pointer to an incompatible function type is UB.
+    cite: [C17 6.3.2.3p8 [recalled], C17 6.5.2.2p9 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant fnptr_mismatch of card fnptr_dispatch. IR-level coverage exists:
+  corpus/stage1/expanded/call_mismatched_signature.ll (difftest: ours unsupported, skip-ours).
+  UBSan's -fsanitize=function may or may not cover C at -O1 (informative).
+  Run (clang 23.1.5): ours ub
+  'call through a mismatched function type' at every level, llubi ub (mismatched signature) at
+  every level, native ret 9, ubsan reports (-fsanitize=function). Over-report against LangRef's
+  target-specific rule, of low severity (docs: calls, "Calls at another type"); llubi agrees with
+  LLVM2Lean.

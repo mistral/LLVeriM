@@ -1,0 +1,44 @@
+id	kind	twin	rule	expect	stdout	note
+read_freed	ub	read_live	R2	ub	-	a freed heap block (C17 6.2.4p2)
+read_reused	ub	read_reused_ok	R2	ub	-	a freed block whose address a new malloc reuses (POSIX 2.1.1's named case)
+read_null	ub	read_null0	R2	ub	-	a null buffer with count 4; Linux answers EFAULT
+read_short	ub	read_exact	R2	ub	-	a 7-byte stack array, count 8, 4 bytes of input: Linux succeeds (R2 alone)
+read_heap_short	ub	read_live	R2	ub	-	a 7-byte heap block, count 8
+read_const	ub	read_mut	R2	ub	-	a const array (read-only); Linux answers EFAULT
+read_literal	ub	read_mut	R2	ub	-	a string literal (read-only); Linux answers EFAULT
+read_dead_stack	ub	read_exact	R2	ub	-	a stack array whose function has returned
+read_past_end	ub	read_live	R2	ub	-	an 8-byte block from offset 4, count 8
+write_freed	ub	write_live	R2	ub	-	a freed heap block
+write_dead_stack	ub	write_live	R2	ub	-	a stack array whose function has returned
+write_null	ub	write_null0	R2	ub	-	a null buffer with count 4; Linux answers EFAULT
+write_short	ub	write_exact	R2	ub	-	a 3-byte block, count 4
+write_past_end	ub	write_exact	R2	ub	-	a 4-byte block from offset 2, count 4
+fstat_small	ub	fstat_ok	R2	ub	-	a 100-byte block for the 144 bytes of struct stat
+fstat_null	ub	fstat_ok	R2	ub	-	a null buffer (glibc declares it nonnull)
+fstat_freed	ub	fstat_ok	R2	ub	-	a freed block
+clock_null	ub	clock_ok	R2	ub	-	a null timespec (glibc declares it nonnull); the vDSO faults
+clock_small	ub	clock_ok	R2	ub	-	an 8-byte block for the 16 bytes of struct timespec
+clock_freed	ub	clock_ok	R2	ub	-	a freed block
+random_short	ub	random_ok	R2	ub	-	an 8-byte block, length 16
+random_freed	ub	random_ok	R2	ub	-	a freed block
+random_null	ub	random_ok	R2	ub	-	a null buffer with length 4; Linux answers EFAULT
+read_live	defined	-	-	ret 0	-	twin
+read_reused_ok	defined	-	-	ret 0	-	twin
+read_null0	defined	-	-	ret 0	-	twin: a null buffer of no byte is not checked
+read_exact	defined	-	-	ret 0	-	twin
+read_mut	defined	-	-	ret 0	-	twin
+write_live	defined	-	-	ret 0	abc\n	twin; writes abc
+write_null0	defined	-	-	ret 0	-	twin: a null buffer of no byte is not checked
+write_exact	defined	-	-	ret 0	ab\n	twin; writes ab
+fstat_ok	defined	-	-	ret 0	-	twin
+clock_ok	defined	-	-	ret 0	-	twin
+random_ok	defined	-	-	ret 0	-	twin
+close_write	defined	-	-	ret 7	-	write(1) after close(1): -1, errno EBADF
+close_puts	defined	-	-	ret 0	-	puts after close(1) writes nothing
+write_badfd	defined	-	-	ret 7	-	write(5): -1, errno EBADF
+lseek_pipe	defined	-	-	ret 5	-	lseek on standard output, a pipe or an outside stream: ESPIPE
+exit_skips	defined	-	-	ret 3	-	_exit skips the exit handlers
+exit_upper	defined	-	-	ret 4	-	_Exit(260): the status's low byte
+pids	defined	-	-	ret 0	-	getpid positive, getppid not negative
+read_stdin	defined	-	-	ret 0	-	echoes standard input; the zero oracle gives no byte, the native run the file's
+thread_write	unsupported	-	-	unsupported	-	a system call outside the main thread

@@ -1,0 +1,63 @@
+strcmp(abc,abe)=-2 strcmp(abe,abc)=2 strcmp(ab\x80,abc)=29
+memcmp(abc,abe,3)=-2 memcmp(ab\x80,abc,3)=29 memcmp(z,y,7)=14 memcmp(z,y,6)=14 memcmp(z,y,40-byte path)=n/a
+memcmp(64 bytes, diff at 37 by 3)=-3 strncmp(abc,abe,3)=-2
+strtol badbase    123                    base=1 -> 0 end=UNCHANGED errno=22
+strtol badbase    123                    base=37 -> 0 end=UNCHANGED errno=22
+strtol badbase    123                    base=-1 -> 0 end=UNCHANGED errno=22
+strtol 0x         0x                     base=16 -> 0 end= errno=12345
+   end offset 1
+strtol 0x         0x                     base=0 -> 0 end= errno=12345
+   end offset 1
+strtol 0xg         -0xg                  base=16 -> 0 end= errno=12345
+   end offset 3
+strtol noconv     abc                    base=10 -> 0 end= errno=12345
+   end offset 0
+strtol noconv                            base=10 -> 0 end= errno=12345
+   end offset 0
+strtol sign       -                      base=10 -> 0 end= errno=12345
+   end offset 0
+strtol ok         42                     base=10 -> 42 end= errno=12345
+   end offset 2
+strtol big        99999999999999999999   base=10 -> 9223372036854775807 end= errno=34
+   end offset 20
+strtol 0b         0b101                  base=0 -> 0 end= errno=12345
+   end offset 1
+strtol 0b         0b101                  base=2 -> 0 end= errno=12345
+   end offset 1
+strtoul -1                       -> 18446744073709551615 end+2 errno=0
+strtoul -18446744073709551615    -> 1 end+21 errno=0
+strtoul -18446744073709551616    -> 18446744073709551615 end+21 errno=34
+strtoul 18446744073709551616     -> 18446744073709551615 end+20 errno=34
+atoi(99999999999999999999)=-1 errno=0
+atoi(4294967297)=1 errno=0
+strtod 1.5                        -> 0x1.8p+0 bits=3ff8000000000000 end+3 errno=12345
+strtod 1e-320                     -> 0x0.00000000007e8p-1022 bits=00000000000007e8 end+6 errno=34
+strtod 4.9406564584124654e-324    -> 0x0.0000000000001p-1022 bits=0000000000000001 end+23 errno=34
+strtod 0x1p-1074                  -> 0x0.0000000000001p-1022 bits=0000000000000001 end+9 errno=12345
+strtod 0x1.8p-1074                -> 0x0.0000000000002p-1022 bits=0000000000000002 end+11 errno=34
+strtod 0x1.4p-1073                -> 0x0.0000000000002p-1022 bits=0000000000000002 end+11 errno=34
+strtod 1e-400                     -> 0x0p+0 bits=0000000000000000 end+6 errno=34
+strtod 0x1p-1200                  -> 0x0p+0 bits=0000000000000000 end+9 errno=34
+strtod 1e400                      -> inf bits=7ff0000000000000 end+5 errno=34
+strtod -nan                       -> -nan bits=fff8000000000000 end+4 errno=12345
+strtod nan(123)                   -> nan bits=7ff800000000007b end+8 errno=12345
+strtod nan(0x7)                   -> nan bits=7ff8000000000007 end+8 errno=12345
+strtod nan(                       -> nan bits=7ff8000000000000 end+3 errno=12345
+strtod nan(12                     -> nan bits=7ff8000000000000 end+3 errno=12345
+strtod infinit                    -> inf bits=7ff0000000000000 end+3 errno=12345
+strtod -InFiNiTy                  -> -inf bits=fff0000000000000 end+9 errno=12345
+strtod 0x                         -> 0x0p+0 bits=0000000000000000 end+1 errno=12345
+strtod 0x.p1                      -> 0x0p+0 bits=0000000000000000 end+1 errno=12345
+strtod abc                        -> 0x0p+0 bits=0000000000000000 end+0 errno=12345
+strtod                            -> 0x0p+0 bits=0000000000000000 end+0 errno=12345
+strtod 1e                         -> 0x1p+0 bits=3ff0000000000000 end+1 errno=12345
+strtod 1e+                        -> 0x1p+0 bits=3ff0000000000000 end+1 errno=12345
+strerror(0)=[Success] strerror(-1)=[Unknown error -1] strerror(1000)=[Unknown error -1]
+same buffer for unknown: 1 [Unknown error 1001]
+toupper(200)=200 toupper(-1)=-1 isalpha(200)=0 isspace(11)=8192 isprint(127)=0
+toupper(-2)=254 toupper(1000)=1000 tolower(-128)=128
+memset(0x141)->41 memset(-1)->ff
+strcoll(abc,abe)=-2 strcoll(ab\x80,abc)=29
+strxfrm(abcdef,4)=6
+errno after string fns=777
+errno after ctype=777

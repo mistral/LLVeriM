@@ -1,0 +1,21 @@
+# Self-test card: an expected deadlock (LLVM2Lean/Tests/IR/Concurrency/threads/src/deadlock_join.c). llvm2lean-run's
+# `timeout` with detail `deadlock` must be judged against `deadlock` (ok), and a bounded model
+# checker's PASS must be informative, never a proof of termination.
+id: deadlock_join
+family: selftest
+title: main holds a mutex and joins a worker that waits for it
+aspects: [thread.deadlock, thread.mutex, thread.create_join]
+levels: [O0, O2]
+expected:
+  ir:
+    verdict: deadlock
+    reason: |
+      main locks m, then joins the worker, which blocks on m; main cannot unlock m before the join
+      returns, so on every schedule both threads wait forever.
+    cite:
+      - "[posix] pthread_mutex_lock blocks while another thread holds the mutex; pthread_join waits for the thread to end [recalled]"
+modes:
+  det: true
+  sched_seeds: [1, 2]
+timeout: 20
+oracles: [native, tsan, dartagnan]

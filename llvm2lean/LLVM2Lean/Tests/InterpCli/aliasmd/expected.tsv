@@ -1,0 +1,70 @@
+# Expected verdicts of the alias-metadata litmus files (data for `llvm2lean-run` and its
+# `--relaxed` run).
+# Columns (tab-separated):
+#   file     the module in this directory
+#   exact    verdict of the default run (exact) at its first stage: !tbaa judged; !tbaa.struct,
+#            scoped metadata of a module with both carriers, access groups some
+#            parallel_accesses lists, constant-flagged tags and tags on calls (atomicrmw, cmpxchg,
+#            calls other than memcpy/memmove/memset) answer unsupported at their execution.
+#            `ub`, `unsupported`, or `ret N` (main's return value)
+#   full     verdict once every kind is judged, `=` when the same
+#   relaxed  verdict of the relaxed run (--relaxed: alias metadata dropped): the base run, which
+#            llubi (alias metadata ignored) reproduces
+#   kind     tbaa, tbaa.struct, scoped, access.group, errno.tbaa
+#   tier     why: rreads-ub (a load reads a byte whose last write is a store with a noalias tag:
+#            UB under every reading), robject (a noalias pair of loads or stores on one object
+#            that no read links: UB, every pair of memory accesses, LangRef c46feed:7598-7600;
+#            LICM acts on two stores, corpus/llvm-readings/c78-tbaa-two-stores.ll), defined, call-tag, const-flag, unknown-tag, choice (the answer depends
+#            on the field taken at an equal offset), gaps, unjudged, vacuous (no pair can form),
+#            base-ub-first (the step's own UB is judged before its alias pairs), later-ub (UB
+#            after a pending ambiguity makes the run UB)
+#   tysan    a named difference of TypeSanitizer from the judgement, or `-`: interior (types an
+#            object at its first byte; writes-always mode only), memcpy (outlined leaves, inlined
+#            copies the destination's types), reset (lifetime markers, memset and malloc reset the
+#            shadow), notag (the conflict carries no TBAA tag TySan checks), pin-only (LLVM 23.1.3
+#            rejects the module), const-mem (the native run faults first), roots (TySan compares
+#            types across TBAA roots, which LangRef leaves unrelated), crash (23.1.3's TypeSanitizer
+#            pass crashes on a 2-operand scalar type node; the pin fixed it in
+#            TypeSanitizer.cpp generateBaseTypeDescriptor)
+#   cite     LangRef c46feed lines (refs/LangRef-c46feed.md of the effort), or the rule
+file	exact	full	relaxed	kind	tier	tysan	cite
+tbaa_rreads_ub.ll	ub	=	ret 7	tbaa	rreads-ub	-	7594-7600
+tbaa_char_reads_int.ll	ret 4	=	ret 4	tbaa	defined	-	7594-7600,7636-7642
+tbaa_char_store_int_load.ll	ret 5	=	ret 5	tbaa	defined	-	7594-7600
+tbaa_vtable_char_ub.ll	ub	=	ret 0	tbaa	rreads-ub	-	7594-7600; corpus cxx_classes.O1.ll
+tbaa_store_over_store.ll	ub	=	ret 64	tbaa	robject	-	R-object reading
+tbaa_two_loads.ll	ub	=	ret 0	tbaa	robject	-	R-object reading
+tbaa_dead_read.ll	ub	=	ret 0	tbaa	robject	reset	3828-3832
+tbaa_lifetime_between.ll	ub	=	ret 0	tbaa	robject	reset	24661-24672
+tbaa_untagged_memcpy_between.ll	ub	=	ret 9	tbaa	robject	memcpy	untagged writes end a last write
+tbaa_malloc_reuse.ll	ret 64	=	ret 64	tbaa	defined	reset	3801-3807 (blocks never reused)
+tbaa_tagged_memcpy_conflict.ll	unsupported	=	ret 5	tbaa	call-tag	memcpy	7564 (tags on calls)
+tbaa_tagged_memcpy_clean.ll	ret 5	=	ret 5	tbaa	defined	memcpy	7564 (tags on calls)
+tbaa_const_flag_unwritten.ll	unsupported	ret 5	ret 5	tbaa	const-flag	-	7671-7676 (constant flag)
+tbaa_const_flag_written.ll	unsupported	=	ret 6	tbaa	const-flag	-	7671-7676 (constant flag)
+scoped_vacuous.ll	ret 4	=	ret 4	scoped	vacuous	notag	7712-7720 (no scope carrier)
+scoped_ub.ll	unsupported	ub	ret 1	scoped	unjudged	notag	7720-7727 (23.1.3 domain format)
+scoped_disjoint_domain.ll	unsupported	ub	ret 1	scoped	unjudged	pin-only	7729-7737,7797-7821 (pin domain format)
+tbaa_struct_gaps.ll	unsupported	ret 2	ret 2	tbaa.struct	gaps	-	7680-7708
+tbaa_struct_gap_read.ll	unsupported	=	ret 0	tbaa.struct	gaps	notag	7680-7708
+tbaa_struct_nogaps.ll	unsupported	ret 2	ret 2	tbaa.struct	unjudged	-	7680-7708
+base_ub_first.ll	ub	=	ub	tbaa	base-ub-first	const-mem	verdict order
+pending_then_ub.ll	ub	=	ret 7	tbaa	later-ub	-	verdict order
+tbaa_struct_field_ub.ll	ub	=	ret 3	tbaa	rreads-ub	-	7582-7600
+tbaa_struct_vs_scalar.ll	ret 3	=	ret 3	tbaa	defined	-	7582-7600
+tbaa_different_roots.ll	ret 9	=	ret 9	tbaa	defined	roots	7541-7544
+tbaa_equal_offsets_choice.ll	unsupported	=	ret 2	tbaa	choice	-	7586-7592,7665-7666
+tbaa_scalar_format_ub.ll	ub	=	ret 7	tbaa	rreads-ub	crash	AutoUpgrade UpgradeTBAANode
+tbaa_scalar_format_same_name.ll	ub	=	ret 7	tbaa	rreads-ub	crash	AutoUpgrade UpgradeTBAANode
+tbaa_new_format.ll	unsupported	=	ret 7	tbaa	unknown-tag	-	7646-7678 (new format undocumented)
+tbaa_partial_overlap_ub.ll	ub	=	ret 17	tbaa	rreads-ub	-	7594-7600
+tbaa_interior_char.ll	ub	=	ret 1	tbaa	rreads-ub	interior	7594-7600
+tbaa_atomic_ub.ll	ub	=	ret 7	tbaa	rreads-ub	-	7564-7576
+tbaa_atomicrmw.ll	unsupported	=	ret 3	tbaa	call-tag	-	7564 (tags on calls)
+tbaa_untagged_store_between.ll	ub	=	ret 2	tbaa	robject	-	untagged writes end a last write
+tbaa_same_type.ll	ret 6	=	ret 6	tbaa	defined	-	7594-7600
+tbaa_war_loop.ll	ub	=	ret 10	tbaa	robject	-	R-object reading (LoopAccessAnalysis adjustLoc)
+access_group_inert.ll	ret 4	=	ret 4	access.group	vacuous	notag	access groups
+access_group_parallel.ll	unsupported	ub	ret 4	access.group	unjudged	notag	access groups
+errno_tbaa_inert.ll	ret 8	=	ret 8	errno.tbaa	defined	-	errno.tbaa
+tbaa_call_other.ll	unsupported	=	ret 3	tbaa	call-tag	notag	7564 (tags on calls)

@@ -1,0 +1,29 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: main_exits
+family: f7
+title: main returns while its child spins forever: the process ends with main's value (port)
+aspects: [thread.create_join, progress.divergence]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 3
+    stdout: "bye\n"
+    races: none
+    reason: |
+      main's return calls exit with 3, which ends the process and the spinning child. The child's
+      for(;;){} has a constant controlling expression, so C11 does not let it be assumed to end and
+      Clang gives it no mustprogress loop metadata (C mode, no mustprogress function attribute): its
+      silent divergence is defined, and it does not block the process's end.
+    cite: ["LangRef c46feed:2958-2973", "LangRef c46feed:8783-8789", "C17 6.8.5p6 [recalled]", "C17 5.1.2.2.3p1 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Port of LLVM2Lean/Tests/IR/Concurrency/threads/src/main_exits.c (only the include changed).
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 3; race rule O0,O0nfl,O1,O2,O2nv ret 3; native ret 3; tsan ret 3. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.

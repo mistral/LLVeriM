@@ -1,0 +1,32 @@
+# F5 probe card. `expected` written from LangRef and C17 before any run.
+id: c11_loop_assume
+family: f5
+title: "Probe: one C11 loop with llvm.loop.mustprogress and a while (1) wait in the same non-mustprogress function"
+aspects: [progress.mustprogress, progress.divergence, loop.counted, call.libc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "serve(argc + 2): n = 3 is opaque; the for loop prints, so it survives at -O2 with its metadata"}
+expected:
+  ir:
+    verdict: diverges
+    reason: |
+      serve is not mustprogress. Its for loop (llvm.loop.mustprogress) prints "abc" and terminates, so
+      it meets its own requirement; the while (1) loop carries no metadata, so nothing requires it to
+      progress: it spins silently forever, which is defined. The run prints "abc" and never ends.
+    cite: [LangRef c46feed:2960-2973, LangRef c46feed:8783-8789]
+  c:
+    verdict: diverges
+    reason: "The for loop terminates; while (1) has a constant controlling expression and may not be assumed to terminate."
+    cite: [C17 6.8.5p6 [recalled]]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: |
+  Probe of per-loop mustprogress (docs: termination and progress, "Loops that owe progress"): the
+  loop owes progress, not the function, so the while (1) wait, in no flagged loop, owes nothing. If
+  LLVM2Lean reports ub mustprogress here, it is an over-report LangRef does not have.
+  serve_no_mp_viol states ¬ MPViol ∧ ¬ LoopMPViol. The first holds as for spin_c (no frame owes
+  progress). The second needs the flagged for loop's measure: noLoopMPViol_of_measure, whose call
+  obligation holds because each putchar call emits an event, or a lasso at a fixed argc whose silent
+  suffix (the while (1) block) lies in no loop that owes progress.

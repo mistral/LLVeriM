@@ -1,0 +1,21 @@
+# F6 mutant card of newton_sqrt. `expected` written before any run.
+id: newton_sqrt_sign
+family: f6
+title: Mutant of newton_sqrt, x - a/x instead of x + a/x (F6)
+src: newton_sqrt_sign.c
+aspects: [fp.arith, loop.search, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: as newton_sqrt}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "3.53578 1074547015 3607488947\n0.651951 1071963336 1920516504\n-107695 3237628656 1038974940\n-0.636122 3219413788 2552394223\n"
+    reason: |
+      Plain IEEE double arithmetic as in newton_sqrt; the iteration no longer converges and stops at
+      64 steps, every value finite [run: Python, IEEE double]. main returns fptosi(-0.42...) = 0.
+    cite: [LangRef c46feed:4426-4441, LangRef c46feed:13380-13383]
+modes:
+  det: true
+oracles: [native, llubi, ubsan]
+notes: Mutant of newton_sqrt (newton_spec must fail on it). Output format changed after run 1 as in newton_sqrt.

@@ -1,0 +1,28 @@
+# The LLVM2Lean manual: a Verso "Manual" genre document, built as its own Lake package so that
+# LLVM2Lean never depends on Verso, as FVM's manual (`fvm/docs/`). Build from this directory:
+#   lake build && lake exe llvm2lean-manual
+name = "llvm2leandocs"
+defaultTargets = ["llvm2lean-manual"]
+
+# LLVM2Lean, this directory's parent. It brings FVM at the release its own lakefile requires, so
+# the manual is built against the FVM that LLVM2Lean pins.
+[[require]]
+name = "llvm2lean"
+path = ".."
+
+# Verso at the release FVM's manual uses (`fvm/docs/lakefile.toml`), for LLVM2Lean's Lean. Required
+# directly rather than through FVM's manual package, which would bring a second `fvm`, the
+# repository's own (`path = ".."` in its lakefile), beside the one LLVM2Lean requires.
+[[require]]
+name = "verso"
+git = "https://github.com/leanprover/verso"
+rev = "v4.35.0"
+
+# The manual's text: one module per chapter under `LLVM2LeanManual/`.
+[[lean_lib]]
+name = "LLVM2LeanManual"
+
+# Renders the manual to HTML under `_out/html-multi/`.
+[[lean_exe]]
+name = "llvm2lean-manual"
+root = "Main"

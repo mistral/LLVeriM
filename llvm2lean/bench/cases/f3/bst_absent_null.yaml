@@ -1,0 +1,62 @@
+# F3 mutant card of bst. `expected` written before any run.
+id: bst_absent_null
+family: f3
+title: Mutant of bst, lookup without a null check dereferences a null child for an absent key
+aspects: [heap.struct, heap.null, loop.search, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: contains is external and noinline; main asks for 65, 20, then the absent 55.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      contains(t, 55) walks 50 -> 70 -> 60 and then loads the key of 60's left child, null: a null
+      pointer is associated with no address, so the access is UB. A null malloc aborts before.
+    cite: [LangRef c46feed:3838-3850]
+  O1:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 143, stdout: "n=8 sorted=1 found=3 depth=4\n"}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      Fixed after the run, by the IR, not by LLVM2Lean's output: at -O1 and above Clang
+      deletes contains's loop (it has no side effect, and as a C11 loop with a non-constant
+      condition it may be assumed to terminate) and contains becomes `ret i32 1`
+      (ll/bst_absent_null.O1.ll:71-73). That IR is defined: contains(t, 55) returns 1, so found = 3
+      and main returns 143. Removing the source's UB this way is a legal refinement.
+    cite: [LangRef c46feed:8783-8789, C17 6.8.5p6 [recalled]]
+  O2:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 143, stdout: "n=8 sorted=1 found=3 depth=4\n"}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: As O1 (the same `ret i32 1` body).
+    cite: [LangRef c46feed:8783-8789]
+  O2nv:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 143, stdout: "n=8 sorted=1 found=3 depth=4\n"}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: As O1 (the same `ret i32 1` body).
+    cite: [LangRef c46feed:8783-8789]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: Indirection through a null pointer.
+    cite: [C17 6.5.3.2p4 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  Mutant bst_absent_null of card bst (src/bst_absent_null.c includes bst.c with MUTANT_NULL).
+  Run: O0 ours ub, llubi ub, native crash, UBSan null report; ASan (-O1) missed it,
+  since -O1 deleted the loop (ret 143). O1-O2nv: llubi and native ret 143, as the overrides
+  (added after the run, from the IR); ours unsupported at O1+ (captures(ret:) on @insert, finding
+  draft hole-captures-ret-provenance). So the mutant breaks contains_spec at O0 by UB and at O1 by
+  value (contains answers 1 for the absent 55).

@@ -1,0 +1,44 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: sb_sc
+family: f8
+title: Store buffering with seq_cst stores and loads; the (0,0) outcome is forbidden
+aspects: [thread.create_join, atomics.seqcst, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    forbidden: [{verdict: ret, value: 0}]
+    races: none
+    reason: |
+      Return r0 + 2*r1. All four accesses to x and y are seq_cst and perfectly overlapping, so they
+      lie in one global total order and each load sees the last preceding store in it. Whichever
+      store is first in that order precedes the other thread's load, so at least one load reads 1:
+      (0,0) is forbidden, the three others are allowed. No race: every shared access is atomic and
+      perfectly overlapping; r0, r1 are ordered before main's reads by the joins.
+    cite: [LangRef c46feed:4110-4118, LangRef c46feed:4138-4146, LangRef c46feed:4275-4284]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    races: none
+    reason: In every interleaving one store comes first, so the other thread's later load reads 1.
+    cite: [LangRef c46feed:4275-4284]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    reason: |
+      memory_order_seq_cst operations have a single total order S consistent with their effects;
+      RC11's SC axiom forbids (0,0). Same set as LangRef: RC11 and LangRef agree on this card.
+    cite: [C17 7.17.3p6 [recalled], C17 5.1.2.4 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Port of litmus eg/SB+sc and research34/SB+scs (model tables) as a C program.
+  CHECK (src/f8.h) asserts the RC11 set under -DNATIVE only: Dartagnan/GenMC verify outcomes are
+  a subset of `c`. No inputs: nothing for the optimiser to fold except the outcome itself.
+  Run: SC outcomes 1, 2, 3 all seen; 0 never; Dartagnan rc11 PASS (the CHECK forbidding (0,0) holds). The O2 IR keeps 4 atomic instructions (the behaviour under test survives).

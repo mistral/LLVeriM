@@ -1,0 +1,92 @@
+; ModuleID = 'src/newton_sqrt_sign.c'
+source_filename = "src/newton_sqrt_sign.c"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+@.str = private unnamed_addr constant [10 x i8] c"%g %u %u\0A\00", align 1
+
+; Function Attrs: nofree noinline norecurse nosync nounwind memory(none) uwtable
+define dso_local double @newton_sqrt(double noundef %a) local_unnamed_addr #0 {
+entry:
+  %cmp = fcmp ugt double %a, 0.000000e+00
+  br i1 %cmp, label %if.end, label %return
+
+if.end:                                           ; preds = %entry
+  %cmp1 = fcmp ogt double %a, 1.000000e+00
+  %cond = select i1 %cmp1, double %a, double 1.000000e+00
+  br label %for.body
+
+for.body:                                         ; preds = %for.body, %if.end
+  %i.018 = phi i32 [ 0, %if.end ], [ %inc, %for.body ]
+  %x.017 = phi double [ %cond, %if.end ], [ %mul.x.0, %for.body ]
+  %div = fdiv double %a, %x.017
+  %sub = fsub double %x.017, %div
+  %mul = fmul double %sub, 5.000000e-01
+  %cmp3 = fcmp oeq double %mul, %x.017
+  %mul.x.0 = select i1 %cmp3, double %x.017, double %mul
+  %inc = add nuw nsw i32 %i.018, 1
+  %exitcond.not = icmp eq i32 %inc, 64
+  %or.cond = select i1 %cmp3, i1 true, i1 %exitcond.not
+  br i1 %or.cond, label %return, label %for.body, !llvm.loop !9
+
+return:                                           ; preds = %for.body, %entry
+  %retval.0 = phi double [ 0.000000e+00, %entry ], [ %mul.x.0, %for.body ]
+  ret double %retval.0
+}
+
+; Function Attrs: nofree nounwind uwtable
+define dso_local i32 @main() local_unnamed_addr #1 {
+entry:
+  %call = tail call double @newton_sqrt(double noundef 2.000000e+00)
+  %call1 = tail call double @newton_sqrt(double noundef 9.000000e+00)
+  %call2 = tail call double @newton_sqrt(double noundef 1.000000e+10)
+  %call3 = tail call double @newton_sqrt(double noundef 2.500000e-01)
+  %0 = bitcast double %call to i64
+  %shr.i = lshr i64 %0, 32
+  %conv.i = trunc nuw i64 %shr.i to i32
+  %conv1.i = trunc i64 %0 to i32
+  %call.i = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str, double noundef %call, i32 noundef %conv.i, i32 noundef %conv1.i)
+  %1 = bitcast double %call1 to i64
+  %shr.i6 = lshr i64 %1, 32
+  %conv.i7 = trunc nuw i64 %shr.i6 to i32
+  %conv1.i8 = trunc i64 %1 to i32
+  %call.i9 = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str, double noundef %call1, i32 noundef %conv.i7, i32 noundef %conv1.i8)
+  %2 = bitcast double %call2 to i64
+  %shr.i10 = lshr i64 %2, 32
+  %conv.i11 = trunc nuw i64 %shr.i10 to i32
+  %conv1.i12 = trunc i64 %2 to i32
+  %call.i13 = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str, double noundef %call2, i32 noundef %conv.i11, i32 noundef %conv1.i12)
+  %3 = bitcast double %call3 to i64
+  %shr.i14 = lshr i64 %3, 32
+  %conv.i15 = trunc nuw i64 %shr.i14 to i32
+  %conv1.i16 = trunc i64 %3 to i32
+  %call.i17 = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @.str, double noundef %call3, i32 noundef %conv.i15, i32 noundef %conv1.i16)
+  %div = fdiv double %call2, 1.000000e+05
+  %add = fadd double %call1, %div
+  %conv = fptosi double %add to i32
+  ret i32 %conv
+}
+
+; Function Attrs: nofree nounwind
+declare noundef i32 @printf(ptr noundef readonly captures(none), ...) local_unnamed_addr #2
+
+attributes #0 = { nofree noinline norecurse nosync nounwind memory(none) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #1 = { nofree nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #2 = { nofree nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+
+!llvm.module.flags = !{!0, !1, !2}
+!llvm.ident = !{!3}
+!llvm.errno.tbaa = !{!4}
+
+!0 = !{i32 8, !"PIC Level", i32 2}
+!1 = !{i32 7, !"PIE Level", i32 2}
+!2 = !{i32 7, !"uwtable", i32 2}
+!3 = !{!"clang version 23.1.6 (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)"}
+!4 = !{!5, !6, i64 0}
+!5 = !{!"__libc_errno", !6, i64 0}
+!6 = !{!"int", !7, i64 0}
+!7 = !{!"omnipotent char", !8, i64 0}
+!8 = !{!"Simple C/C++ TBAA"}
+!9 = distinct !{!9, !10, !11}
+!10 = !{!"llvm.loop.mustprogress"}
+!11 = !{!"llvm.loop.unroll.disable"}

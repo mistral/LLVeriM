@@ -1,0 +1,38 @@
+# F9 card. `expected` written from LangRef and C17 before any run.
+id: race_before_join
+family: f9
+title: Mutant of race_after_join; main reads x before the join, racing with the child's store
+aspects: [thread.create_join, race.plain, race.rule]
+levels: [O0, O0nfl, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ub
+    ub_kind: noundef-attribute
+    races: some
+    reason: |
+      main's load before the join and the child's store are unordered, so the load may see the store
+      and races with it on every execution: undef, then printf's noundef argument: UB.
+    cite: ["LangRef c46feed:4123-4136", "LangRef c46feed:4138-4146", "LangRef c46feed:4157-4159", "LangRef c46feed:1727-1730"]
+  sc:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "2\n"}
+      - {verdict: ret, value: 0, stdout: "42\n"}
+    races: some
+    reason: main reads before or after the child's store.
+    cite: ["LangRef c46feed:4110-4117"]
+  c:
+    verdict: ub
+    reason: main's read and the child's write race.
+    cite: ["C17 5.1.2.4p35 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant race_before_join of card race_after_join (raj_racefree).
+  Run 1: the card first used the base source with cflags; Dartagnan ran without
+  them (the runner passed cflags to GenMC only) and judged the base program, a runner bug. The variant now has its own wrapper source (src/<id>.c).
+  O2 check (run 2): the race survives in the O2 .ll: --races reports it and --race-rule gives ub at O2.

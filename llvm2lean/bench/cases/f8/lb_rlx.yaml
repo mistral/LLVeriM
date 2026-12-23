@@ -1,0 +1,43 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: lb_rlx
+family: f8
+title: Load buffering, relaxed; (1,1) allowed by LangRef's model, forbidden by RC11 (probe)
+aspects: [thread.create_join, atomics.relaxed, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    races: none
+    reason: |
+      Return r0 + 2*r1. No happens-before edge crosses the threads (relaxed), so each load may see
+      the initializer or the other thread's later-in-program-order store; LangRef's axioms have no
+      po-union-rf acyclicity, so (1,1) is allowed. No race.
+    cite: [LangRef c46feed:4103-4106, LangRef c46feed:4123-4136, LangRef c46feed:4216-4246]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}]
+    forbidden: [{verdict: ret, value: 3}]
+    races: none
+    reason: In an interleaving each load precedes its thread's store, so not both loads can read 1.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}]
+    reason: |
+      RC11 (the model checkers' model) forbids (1,0)-style cycles in po union rf, so (1,1) is
+      excluded. ISO C itself allows (1,1) for relaxed accesses (C17 7.17.3 [recalled]): this card
+      is where RC11 and LangRef's model differ, by the outcome 3.
+    cite: [C17 7.17.3p10 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Probe. Port of eg/LB+*, research34/LB, dat3m/lb; the template is
+  LLVM2Lean/Tests/IR/Concurrency/Bind/CohDefault.lean (llvmDefault vs its RC11 variant). Native x86 never
+  shows (1,1) (TSO). llvm2lean-run (SC) must never show 3; the ir outcome 3 is expected unseen.
+  Run: SC: 0, 1, 2 (1 only at O1+), never 3. Dartagnan rc11 PASS; with c11.cat (no thin-air axiom) the CHECK !(1,1) FAILs (a control run): RC11 and LangRef's coherence-only reading differ exactly on 3. The O2 IR keeps 4 atomic instructions (the behaviour under test survives).

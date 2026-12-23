@@ -1,0 +1,31 @@
+# F5 card. `expected` written from LangRef and the C++ standard before any run.
+id: spin_cpp
+family: f5
+title: "for (;;) {} in C++: a trivial infinite loop; Clang drops mustprogress (P2809R3 as a DR)"
+aspects: [progress.divergence, progress.mustprogress, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "spin(argc) is external and noinline"}
+expected:
+  ir:
+    verdict: diverges
+    reason: |
+      Clang drops the mustprogress attribute from a C++ function containing a trivial infinite loop
+      (empty body, constant true condition) and gives the loop no llvm.loop.mustprogress, so the IR
+      owes no progress: spin prints '1' and loops silently forever, defined behaviour. If the IR
+      keeps mustprogress on spin, the entry is ub by LangRef 2960-2970 (to be checked in the IR).
+    cite: [LangRef c46feed:2960-2973, LangRef c46feed:8783-8789]
+  c:
+    verdict: diverges
+    reason: |
+      C++17 [intro.progress]p1 lets the implementation assume every thread eventually terminates or
+      makes observable progress, so the loop was UB; P2809R3 (C++26) excludes trivial infinite loops,
+      and Clang applies it to earlier modes (ll/spin_cpp.O0.ll: spin has no `mustprogress`).
+    cite: ["[intro.progress] C++17, and P2809R3 for C++26 [recalled]"]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: |
+  The first spin_cpp (UB) is split: this card is the literal for(;;){} (defined under P2809R3);
+  spin_cpp_nt is the non-trivial loop C++ still makes UB, and is this card's mutant.

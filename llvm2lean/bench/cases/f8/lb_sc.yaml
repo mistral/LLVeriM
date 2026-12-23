@@ -1,0 +1,39 @@
+# F8 mutant card. `expected` written from LangRef and C17 before any run.
+id: lb_sc
+family: f8
+title: Load buffering with seq_cst loads and stores; (1,1) forbidden (mutant of lb_rlx)
+aspects: [thread.create_join, atomics.seqcst, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}]
+    forbidden: [{verdict: ret, value: 3}]
+    races: none
+    reason: |
+      All four accesses seq_cst: one global order in which each load sees the last preceding store
+      and which contains each thread's load before its store (a seq_cst load and a later seq_cst
+      store of one thread are ordered by happens-before, which the order must respect for acquire
+      and release), so both loads cannot read the other thread's later store: (1,1) is forbidden.
+    cite: [LangRef c46feed:4275-4290]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}]
+    races: none
+    reason: No interleaving gives (1,1).
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}]
+    reason: seq_cst total order consistent with sequenced-before (C17 7.17.3p6 [recalled]).
+    cite: [C17 7.17.3p6 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant of lb_rlx: breaks lb_rlx_11_allowed_default (the outcome 3 is forbidden here).
+  Run: SC runs identical to lb_rlx (0, 1, 2; never 3), Dartagnan PASS. SC testing cannot tell the mutant from lb_rlx; only the weak-outcome proof can. The O2 IR keeps 4 atomic instructions.

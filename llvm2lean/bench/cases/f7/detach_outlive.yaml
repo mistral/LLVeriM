@@ -1,0 +1,30 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: detach_outlive
+family: f7
+title: main detaches its worker and waits for it through a condition variable
+aspects: [thread.create_join, thread.condvar]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 9
+    races: none
+    reason: |
+      POSIX: pthread_detach only makes the thread's resources go at its end; main waits under the
+      mutex until done, whose write (with value's) happens before main's read through the mutex, and
+      returns 9. LLVM2Lean: pthread_detach is not one of its 14 thread-library functions, and any other
+      pthread_* name is unsupported (LLVM2Lean/IR/Concurrency/ThreadLib.lean:73, Libc.lean:584,730): a hole.
+    cite: ["[posix] pthread_detach: the thread's storage is reclaimed when it terminates [recalled]", "[posix] pthread_detach and pthread_cond_wait [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  New program. Counts the hole.
+  Convention: expected.ir states LangRef's and the library's behaviour, never
+  LLVM2Lean's hole; the first run's card had ir: unsupported, changed before any judgement was used.
+  LLVM2Lean's unsupported shows as a hole mismatch whose agreement names the known gap.
+  Run: run.py agreement mismatch: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv unsupported; race rule O0,O0nfl,O1,O2,O2nv unsupported; native ret 9; tsan ret 9. module_conditions (textual, noForeignLimits noProgressDuties): O0 TF; O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): unsupported (UNKNOWN, loops not fully unrolled.

@@ -1,0 +1,34 @@
+# F1 card. `expected` written from LangRef and C17 after reading the compiled IR (compile-only job), before any llvm2lean-run.
+id: uninit_phi
+family: f1
+title: Uninitialised local on one of three paths, promoted by mem2reg into a phi
+aspects: [int.undef, int.poison, memory.uninit, call.libc, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main calls the external noinline masked with 1, 2, 0
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "1\n"
+    reason: |
+      As compiled: mem2reg simplified the inner phi [9, undef] on the c != 2 path to 9, so the
+      -O0 IR is `phi i32 [7, %if.then], [9, %if.end]` (ll/uninit_phi.O0.ll) and -O2 a select of 9
+      and 7: masked(1) = 7 & 1 = 1, masked(2) = 9 & 2 = 0, masked(0) = 9 & 0 = 0 (or 7 & 0 at -O2).
+      printf prints 1, main returns 0.
+    cite: [LangRef c46feed:12320-12322, LangRef c46feed:5376-5378]
+  c:
+    verdict: ub
+    reason: x has automatic storage, its address is never taken, and it is read uninitialised.
+    cite: [C17 6.3.2.1p2 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, ubsan, msan]
+notes: |
+  Second attempt at an SSA-level undef (after uninit_branch, uninit_mask): with two stores,
+  mem2reg still leaves no undef in the -O0 IR [run: compile only]. Shows that the
+  reading of undef as poison (docs: readings of LangRef, "undef read as poison") is not reached by
+  uninitialised scalars that mem2reg promotes, in these shapes; the escaped-address case is
+  uninit_outparam.

@@ -1,0 +1,39 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: int_ptr_roundtrip
+family: f2
+title: "Probe: ptrtoint then inttoptr of &x, then a load and store through the result"
+aspects: [memory.inttoptr, memory.provenance, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: argc, note: "x = 40 + argc; deref is noinline and external"}
+expected:
+  ir:
+    verdict: ret
+    value: 42
+    stdout: ""
+    reason: |
+      The pointer formed by inttoptr is based on every pointer that contributed to its value,
+      here &x (through ptrtoint), so the load and store through it are in x's range and
+      defined: x = 41 + 1 and deref returns 42.
+    cite: [LangRef c46feed:3869-3871, LangRef c46feed:3838-3840, LangRef c46feed:13520-13521]
+  c:
+    verdict: ret
+    value: 42
+    reason: A pointer converted to uintptr_t and back compares equal to the original.
+    cite: [C17 7.20.1.4p1 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Probe: when this card was written, LLVM2Lean made an access through a pointer without provenance
+  (inttoptr) UB (now `unsupported` unless the cast resolves; docs: readings of LangRef, "No
+  provenance from integers"), so ub is expected from LLVM2Lean wherever the inttoptr survives; the
+  card counts the levels where it does. roundtrip_safe only where the optimiser folds the round
+  trip. Run (clang/llubi 23.1.5): O0: ours ub 'memory access through a pointer without provenance
+  (inttoptr)', where llubi, native and the sanitizers give 42: the expected deviation. O1, O2, O2nv:
+  InstCombine folded inttoptr(ptrtoint %x) to %x (no inttoptr left in the IR), ours ret 42. Count
+  for the probe: the access through inttoptr survives at 1 of 4 levels (O0 only).
+  v0.3.0: O0 ours `unsupported`: the load through the cast resolves by exposure into `x`'s stack
+  block in a module whose definitions are not `optnone` (the O0 IR carries no `optnone`), where
+  LLVM's passes read the casts as pure and may move them across the exposure (ledger R36, cases
+  `c104`, `c108`; docs: pointers, "Resolving a pointer made from an integer").

@@ -1,0 +1,38 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: mp_na
+family: f8
+title: Message passing with plain data and a relaxed flag; the data accesses race
+aspects: [thread.create_join, atomics.relaxed, race.plain, race.rule, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: undef
+    races: some
+    reason: |
+      The plain data load and the data store are not related by happens-before (relaxed flag, no
+      synchronizes-with), touch the same bytes and one is not atomic: a data race. The load may see
+      the store, so the set of R and its visible writes contains a racing pair and the load returns
+      undef on every execution; main returns r0 + 2*undef (main has no noundef return): any value.
+    cite: [LangRef c46feed:4138-4146, LangRef c46feed:4155-4161]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    races: some
+    reason: Without the race rule the plain load reads the interleaving's last store; (1,0) is impossible.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: ub
+    reason: A data race on data (non-atomic, conflicting, unordered by happens-before) is UB in C.
+    cite: [C17 5.1.2.4p35 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Port of eg/MP+na+rlx. The race_rule run is expected to hit the known hole
+  race-rule-poison-exit-unsupported (poison exit reported unsupported): linked, not redrafted.
+  Run: --races reports the data pair on every schedule; race_rule poisons the read and the poison exit is reported unsupported (the known hole, linked). TSan and Dartagnan report the race. The O2 IR keeps 2 atomic instructions (the behaviour under test survives).

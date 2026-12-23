@@ -1,0 +1,30 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: barrier_pthread
+family: f7
+title: Two workers write their slot, meet at a pthread barrier, read the other's
+aspects: [thread.barrier, thread.create_join]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 21
+    races: none
+    reason: |
+      POSIX: pthread_barrier_wait synchronises memory, so each worker's slot write happens before
+      the other's read: seen = {2, 1}, main returns 21. LLVM2Lean: pthread_barrier_* are unsupported
+      (ThreadLib.lean:73): a hole.
+    cite: ["[posix] pthread_barrier_wait: memory synchronisation at the barrier [recalled]", "[posix] pthread_barrier_wait [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  New program. Counts the hole.
+  Convention: expected.ir states LangRef's and the library's behaviour, never
+  LLVM2Lean's hole; the first run's card had ir: unsupported, changed before any judgement was used.
+  LLVM2Lean's unsupported shows as a hole mismatch whose agreement names the known gap.
+  Run: run.py agreement mismatch: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv unsupported; race rule O0,O0nfl,O1,O2,O2nv unsupported; native ret 21; tsan ret 21. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): ub.
+  Dartagnan: Calling unknown function pthread_barrier_init, which run.py reads as ub (an oracle gap the runner misfiles as a mismatch).

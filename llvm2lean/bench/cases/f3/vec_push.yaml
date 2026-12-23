@@ -1,0 +1,37 @@
+# F3 card. `expected` written from LangRef and C17 before any run.
+id: vec_push
+family: f3
+title: Growable vector, capacity doubled by realloc from a null data pointer
+aspects: [heap.realloc, heap.malloc, heap.free, heap.null, heap.struct, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: vec_push and run are external and noinline; main calls run(10).
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 45, stdout: "301\n"}
+      - {verdict: ret, value: 255, stdout: "-1\n"}
+    reason: |
+      Pushes 0,1,4,...,81; realloc grows the capacity 1,2,4,8,16 and every access goes through the
+      newest result (realloc creates a new allocated object; the old pointer is invalidated). The
+      sum 285 plus the capacity 16 is 301, and 301 & 255 = 45. realloc may return null: run then
+      frees the old block, which stays valid, and returns -1 (printed, exit code 255).
+    cite: [LangRef c46feed:2135-2139, LangRef c46feed:3802-3807, LangRef c46feed:3819-3824]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 45, stdout: "301\n"}
+      - {verdict: ret, value: 255, stdout: "-1\n"}
+    reason: realloc(NULL, n) acts as malloc; on failure the old object is unchanged and still owned.
+    cite: [C17 7.22.3.5p2-4 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+  env_seeds: [1]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  New program: no C program in the corpus calls realloc; the IR rules are covered by
+  the pairs realloc_alloca, realloc_noprov, realloc_zero. llubi has no realloc: expect skip.
+  Run (clang/llubi 23.1.5): ours ret 45 at O0, O1, O2nv; O2 unsupported (run's sum loop vectorised, vector-int-arith-hole). llubi skip (no realloc: 'unrecognized instruction ... @realloc'); native ret 45; ASan, UBSan, MSan ret 45.

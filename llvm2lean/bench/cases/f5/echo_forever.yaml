@@ -1,0 +1,24 @@
+# F5 card. `expected` written from LangRef and C17 before any run.
+id: echo_forever
+family: f5
+title: "A loop without end that prints a dot every 2^20 iterations: an infinite trace, no UB"
+aspects: [progress.divergence, progress.mustprogress, call.libc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: diverges
+    reason: |
+      The loop never ends and calls putchar infinitely often, so the trace is infinite: whatever
+      progress obligation the function or loop has is met by I/O. main is not mustprogress (C) and
+      the for (;;) loop has no condition, hence no metadata.
+    cite: [LangRef c46feed:2960-2967, LangRef c46feed:8783-8789]
+  c:
+    verdict: diverges
+    reason: "The loop has no controlling expression and performs I/O: it may not be assumed to terminate."
+    cite: [C17 6.8.5p6 [recalled]]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: "The second half of echo_loop (the putchar loop without end). Within 2 * 10^6 steps llvm2lean-run prints at most '>.' and a few dots."

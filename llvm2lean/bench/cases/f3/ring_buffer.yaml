@@ -1,0 +1,30 @@
+# F3 card. `expected` written from LangRef and C17 before any run.
+id: ring_buffer
+family: f3
+title: Fixed-capacity FIFO of ints in a malloc block, full and empty checks, wrap-around
+aspects: [heap.malloc, heap.free, heap.struct, heap.null, memory.bounds, int.division, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: ring_new, ring_push, ring_pop and ring_free are external and noinline; main passes constants.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 110, stdout: "pushed=6 popped=6 s=110\n"}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      Capacity 4: pushes 1..4 succeed, 5 and 6 are refused; two pops give 1, 2 (s = 3); 7 and 8 go
+      to slots 0 and 1 (wrap), 9 is refused; four pops give 3, 4, 7, 8, so s = ((((3*2+3)*2+4)*2+7)*2+8)
+      = 110. Every index is (head + count) % 4 or head with count <= 4, inside the 16-byte block, and
+      every urem has divisor 4. A null malloc aborts first.
+    cite: [LangRef c46feed:2134, LangRef c46feed:3838-3850, LangRef c46feed:12997-13004]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+  env_seeds: [1]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  New program. ring_inv: count <= cap, head < cap, buf a live block of cap ints,
+  kept by push and pop; ring_fifo: the abstract queue (a list) is the slots head, head+1, ... mod cap.
+  Run (clang/llubi 23.1.5): ours ret 110 at every level and mode; native, llubi ret 110; ASan, UBSan, MSan ret 110. Agreement ok.

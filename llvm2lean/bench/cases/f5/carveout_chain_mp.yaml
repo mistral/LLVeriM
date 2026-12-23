@@ -1,0 +1,44 @@
+# F5 mutant card of carveout_chain. `expected` written before any run.
+id: carveout_chain_mp
+family: f5
+title: "Mutant of carveout_chain: g's loop is non-trivial, so g owes progress and spins silently"
+aspects: [progress.mustprogress, progress.divergence, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      g keeps mustprogress (its loop is not trivial) and spins silently: k += 2 from k = gk = 1 stays odd
+      and never reaches 0. g violates its mustprogress contract: UB after printing "a".
+    cite: [LangRef c46feed:2960-2970]
+  O1:
+    verdict: ret
+    value: 0
+    stdout: "ab"
+    reason: "The side-effect-free loop of a mustprogress function may be removed (LangRef 2966-2968); expected deleted, so g returns."
+    cite: [LangRef c46feed:2966-2968]
+  O2:
+    verdict: ret
+    value: 0
+    stdout: "ab"
+    reason: "As O1."
+    cite: [LangRef c46feed:2966-2968]
+  O2nv:
+    verdict: ret
+    value: 0
+    stdout: "ab"
+    reason: "As O1."
+    cite: [LangRef c46feed:2966-2968]
+  c:
+    verdict: ub
+    reason: "A non-trivial loop without I/O, volatile or atomic operations that never ends breaks [intro.progress]p1."
+    cite: ["[intro.progress] [recalled]"]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: |
+  Mutant of carveout_chain. g's loop state never repeats (k grows by 2), so the interpreter's
+  silent-cycle detector, which compares whole configurations, should not see it within its bound:
+  a timeout here is the detector's limit, not a disagreement (judged inconclusive).

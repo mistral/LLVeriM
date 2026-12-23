@@ -1,0 +1,32 @@
+# F6 card. `expected` written from LangRef and the inventory before any run.
+id: long_double
+family: f6
+title: long double as x86_fp80, 1 + 2^-60 exact in the x87 format (F6)
+aspects: [fp.x87, fp.convert, call.abi, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "add_ld is external noinline: the fadd x86_fp80 stays at -O2"}
+expected:
+  ir:
+    verdict: ret
+    value: 1
+    stdout: "8.67362e-19\n"
+    reason: |
+      long double is x86_fp80, the X87 80-bit format (64-bit significand), so 1 + 2^-60 is exact
+      and (r - 1) = 2^-60. LangRef's "Floating-Point Semantics" covers only the IEEE formats, so
+      the x87 rounding is the type's own. LLVM2Lean rejects x86_fp80 arithmetic (docs: floating
+      point, "Formats"): a hole, not LangRef.
+    cite: [LangRef c46feed:4821-4822, LangRef c46feed:4426-4430]
+  c:
+    verdict: ret
+    value: 1
+    stdout: "8.67362e-19\n"
+    reason: long double has a 64-bit significand on x86-64 SysV, so 1 + 2^-60 is exact and (r - 1) = 2^-60.
+    cite: [C17 6.2.5p10 [recalled], C17 5.2.4.2.2 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Counts the x86_fp80 hole. Changed after run 1: `ir` was `unsupported` (the semantics' hole),
+  which llubi's ret 1 contradicted at every level; by the card's own citation (LangRef defines the
+  type as the X87 format) it is now the x87 value, which llubi, native and the three sanitizers all
+  give. LLVM2Lean: "unsupported floating-point arithmetic on x86_fp80" (hole draft hole-x86-fp80).

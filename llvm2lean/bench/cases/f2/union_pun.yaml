@@ -1,0 +1,30 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: union_pun
+family: f2
+title: Type punning through unions, float and int bytes and -0.0 (ported)
+src: union_pun.c
+aspects: [memory.punning, fp.convert, call.libc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 72
+    stdout: "3f800000 0 63\n3.141593\n8000000000000000\n"
+    reason: |
+      Memory has no types: a load reinterprets the bytes a store of another type wrote. 1.0f is
+      0x3f800000 (little-endian bytes 00 00 80 3f); 0x40490fdb is the float 3.14159274;
+      -0.0 is 0x8000000000000000. main returns (0x40 + 8) & 0x7f = 72.
+    cite: [LangRef c46feed:3877-3880]
+  c:
+    verdict: ret
+    value: 72
+    reason: Reading a union member other than the last stored reinterprets the object representation.
+    cite: [C17 6.5.2.3p3 footnote 97 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Ported from corpus/stage2/src/union_pun.c (difftest, ret 72 at O0-O2), with
+  rt.h's printf declaration inlined.
+  Run (clang/llubi 23.1.5): ours ret
+  72 and the expected stdout at every level, as all oracles.

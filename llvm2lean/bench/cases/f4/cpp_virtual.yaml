@@ -1,0 +1,38 @@
+# F4 card, ported from corpus/stage2/src/cxx_classes.cpp. `expected` written before any run.
+id: cpp_virtual
+family: f4
+title: Virtual dispatch through an abstract base, constructors, destructors, new and delete
+aspects: [cxx.virtual, cxx.object, call.indirect, heap.malloc, heap.free, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 27
+    stdout: "rect 6\nsquare 16\nrect 5\nlive 3\nlive 0 total 27\n"
+    reason: |
+      area() dispatches through each object's vtable: 2*3, 4*4, 5*1 (total 27); name() picks
+      "rect", "square", "rect". Virtual destructors free the three objects with the matching
+      delete; live counts 3 inside the block and 0 after. Every indirect call matches its
+      callee's type.
+    cite: [LangRef c46feed:14340-14351, "[class.virtual]p2 [recalled]"]
+  c:
+    verdict: ret
+    value: 27
+    stdout: "rect 6\nsquare 16\nrect 5\nlive 3\nlive 0 total 27\n"
+    reason: As ir.
+    cite: ["[class.virtual]p2 [recalled]", "[expr.delete]p3 [recalled]"]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, asan, ubsan, msan]
+mutants:
+  - id: cpp_pure_virtual
+    change: "a call of the pure virtual during the base's construction (src/cpp_pure_virtual.cpp)"
+    effect: "a dispatch contract that assumes a complete object's vtable fails during construction; the run reaches __cxa_pure_virtual"
+notes: |
+  Port of cxx_classes.cpp (stored: ret 27 at O0-O2). At -O2 Clang may devirtualise (the objects'
+  dynamic types are known in main): see the O2 IR check in the notes after the run.
+  Run (clang 23.1.5): ours,
+  native, llubi ret 27 with the expected stdout at every level; sanitizers ret 27. O2 IR check: O2
+  is fully devirtualised (0 indirect calls; O0, O1, O2nv keep 4), so virtual dispatch is tested at
+  O0, O1 and O2nv only.

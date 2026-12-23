@@ -1,0 +1,31 @@
+# F6 card. `expected` written from LangRef before any run (it was card fastmath_nnan in run 1,
+# renamed when that program was split).
+id: fastmath_nofpclass
+family: f6
+title: A NaN passed to a parameter `noundef nofpclass(nan inf)` under -ffinite-math-only (F6)
+aspects: [fp.fastmath, fp.nan, call.attributes, memory.punning, opt.levels]
+levels: [O0, O1, O2, O2nv]
+cflags: [-ffinite-math-only]
+inputs: {mechanism: argc, note: "the NaN's bits are 0x7ff8000000000000 + (argc - 1), copied into a double by memcpy, so no flag or constant folding sees a NaN"}
+expected:
+  ir:
+    verdict: ub
+    ub_kind: noundef-attribute
+    reason: |
+      Clang marks scale's parameter `noundef nofpclass(nan inf)`, at the definition and at the call
+      (`call nnan ninf nofpclass(nan inf) double @scale(double noundef nofpclass(nan inf) %0)`,
+      ll/fastmath_nofpclass.O0.ll). A NaN argument is in the excluded class, so poison is passed,
+      and poison in a noundef parameter is immediate UB at the call.
+    cite: [LangRef c46feed:1736-1750, LangRef c46feed:1727-1731, LangRef c46feed:5562-5564]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, ubsan]
+notes: |
+  Run 1 (as card fastmath_nnan): llubi "The value poison violates noundef attribute." at every
+  level; LLVM2Lean "elaborate: function @main: block %entry: instruction %call: unsupported
+  fast-math flags on a call" at every level (the front end refuses fast-math flags on a call other
+  than `contract` alone; docs: floating point, "Fast math flags"); native ret 0 (informative); ubsan
+  nothing (missed, as expected for a non-ISO flag). Every C function returning a double
+  under -ffinite-math-only or
+  -ffast-math gets such a call, so the hole blocks most fast-math C programs.

@@ -1,0 +1,32 @@
+# F3 mutant card of ring_buffer. `expected` written before any run.
+id: ring_buffer_overflow
+family: f3
+title: Mutant of ring_buffer, push without a full check writes one int past the block
+aspects: [heap.malloc, memory.bounds, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: ring_push is external and noinline.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      The fifth push stores to buf[4], byte offset 16 of a 16-byte block: no address of the block
+      is associated with the store's range, so it is UB. A null malloc aborts first.
+    cite: [LangRef c46feed:3838-3850, LangRef c46feed:12545]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: A store one past the end of the array object.
+    cite: [C17 6.5.6p8 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan]
+notes: |
+  Mutant ring_buffer_overflow of card ring_buffer (src/ring_buffer_overflow.c includes ring_buffer.c with MUTANT_OVERFLOW).
+  Run (clang/llubi 23.1.5): ours ub at every level; llubi ub; native abort (glibc heap check at free, informative); ASan ub. Agreement ok.

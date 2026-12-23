@@ -1,0 +1,39 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: iriw_sc
+family: f8
+title: IRIW with seq_cst accesses; readers agree on the order of independent writes
+aspects: [thread.create_join, atomics.seqcst, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}, {verdict: ret, value: 4}, {verdict: ret, value: 6}, {verdict: ret, value: 7}, {verdict: ret, value: 8}, {verdict: ret, value: 9}, {verdict: ret, value: 10}, {verdict: ret, value: 11}, {verdict: ret, value: 12}, {verdict: ret, value: 13}, {verdict: ret, value: 14}, {verdict: ret, value: 15}]
+    forbidden: [{verdict: ret, value: 5}]
+    races: none
+    reason: |
+      Return r0 + 2*r1 + 4*r2 + 8*r3. All accesses seq_cst: one global order, each load reads the
+      last preceding store; (r0,r1,r2,r3) = (1,0,1,0) would need x=1 before y=1 and y=1 before x=1.
+      Every other combination has a witness order. No race.
+    cite: [LangRef c46feed:4275-4284]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}, {verdict: ret, value: 4}, {verdict: ret, value: 6}, {verdict: ret, value: 7}, {verdict: ret, value: 8}, {verdict: ret, value: 9}, {verdict: ret, value: 10}, {verdict: ret, value: 11}, {verdict: ret, value: 12}, {verdict: ret, value: 13}, {verdict: ret, value: 14}, {verdict: ret, value: 15}]
+    races: none
+    reason: As for ir: the interleaving is the global order.
+    cite: [LangRef c46feed:4275-4284]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}, {verdict: ret, value: 4}, {verdict: ret, value: 6}, {verdict: ret, value: 7}, {verdict: ret, value: 8}, {verdict: ret, value: 9}, {verdict: ret, value: 10}, {verdict: ret, value: 11}, {verdict: ret, value: 12}, {verdict: ret, value: 13}, {verdict: ret, value: 14}, {verdict: ret, value: 15}]
+    reason: The single total order S of seq_cst operations (C17 7.17.3p6 [recalled]). Same set as LangRef.
+    cite: [C17 7.17.3p6 [recalled]]
+modes:
+  det: true
+  outcomes: 256
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Port of eg/IRIW+sc, dat3m/iriw_sc. Five threads (main and four workers); 64 schedules may not
+  show all 15 outcomes (warnings, not mismatches).
+  Run: 256 schedules: outcomes 15, 13, 9, 14 at O0 and 15, 13, 11, 10, 9 at O1+; never 5. 97% of schedules give 15: the sampler rarely interleaves. The O2 IR keeps 6 atomic instructions (the behaviour under test survives).

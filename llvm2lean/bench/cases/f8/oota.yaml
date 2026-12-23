@@ -1,0 +1,42 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: oota
+family: f8
+title: Out-of-thin-air through control dependencies, relaxed; (42,42) allowed by LangRef's axioms, forbidden by RC11 (probe)
+aspects: [thread.create_join, atomics.relaxed, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 126}]
+    races: none
+    reason: |
+      Return r0 + 2*r1. x is written only by its initializer (0) and by t1's 42, y likewise by t0;
+      (42,0) and (0,42) need a store whose guard read the other value, so only (0,0) and (42,42)
+      are candidates. In (42,42) each load reads the store its own value justifies; LangRef's
+      axioms (each read may see any write not hidden by happens-before; coherence on HB-related
+      accesses) exclude neither, and no LangRef text forbids thin-air values: 126 allowed.
+    cite: [LangRef c46feed:4103-4106, LangRef c46feed:4123-4136, LangRef c46feed:4208-4246]
+  sc:
+    verdict: ret
+    value: 0
+    races: none
+    reason: In an interleaving no store of 42 can run first; both loads read 0.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: ret
+    value: 0
+    reason: |
+      RC11's po-union-rf acyclicity forbids (42,42); C++ says implementations should not produce
+      such values ([atomics.order]p8-9 [recalled]). RC11 and LangRef differ on outcome 126.
+    cite: ["[atomics.order] [recalled]"]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Probe. At -O1 and above the guards should survive as branches on the loaded value
+  (checked in the IR after the run). Native and SC runs can only give 0.
+  Run: SC: only 0 at every level. Dartagnan rc11 PASS; c11.cat FAILs the CHECK (42,42 reachable without RC11's porf axiom; a control run), the outcome LangRef's axioms do not exclude. O2 keeps both guards (icmp eq 42, br) and the four atomics. The O2 IR keeps 4 atomic instructions (the behaviour under test survives).

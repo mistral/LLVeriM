@@ -1,0 +1,47 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: peterson_ra
+family: f8
+title: Peterson with release stores and acquire loads; mutual exclusion fails only under weak memory (mutant of peterson_sc)
+aspects: [thread.create_join, atomics.relacq, race.plain, race.rule, progress.mustprogress, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 2}, {verdict: ret, value: undef}]
+    races: some
+    reason: |
+      Store-buffering shape: each thread stores its flag (release) and loads the other's (acquire);
+      with no seq_cst order both loads may read the initial 0 (as in sb_rlx), so both threads enter
+      and their plain count++ accesses are unordered by happens-before: a data race, the loads
+      return undef and main's read of count sees two racing writes: undef. In executions where
+      one entry reads the other's exit store, count = 2. The spin loop is a C11 loop with a non-constant condition, so Clang marks it
+      llvm.loop.mustprogress; the loop performs atomic loads (synchronization), which LangRef counts
+      as progress (LangRef c46feed:8785-8789), so no UB from it.
+    cite: [LangRef c46feed:4123-4136, LangRef c46feed:4138-4161, LangRef c46feed:4255-4269]
+  sc:
+    verdict: ret
+    value: 2
+    races: none
+    reason: |
+      In every interleaving the entering thread's acquire load reads the other's release store that
+      follows its critical section (or precedes its entry), so even with release/acquire the
+      critical sections are ordered by happens-before on SC schedules: no race seen by --races.
+    cite: [LangRef c46feed:4110-4118, LangRef c46feed:4255-4269]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 2}, {verdict: ub}]
+    reason: Under RC11 both threads may enter; the counter accesses then race (UB on those executions).
+    cite: [C17 5.1.2.4p35 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant of peterson_sc. The failure is weak-memory only: llvm2lean-run's SC schedules cannot reach
+  it, so the ir outcome undef and the race are expected unseen (warnings), Dartagnan must find
+  them. A proof of peterson_sc_mutex over SC schedules alone would survive this mutant: the P1
+  target must be stated over LangRef's model (the model library), not over SC runs.
+  Run: llvm2lean-run: ret 2, no race on every schedule at every level (the failure needs store buffering, outside SC); Dartagnan rc11 reports the race (ub). The weak-only bug is invisible to llvm2lean-run, as expected. The O2 IR keeps 10 atomic instructions (the behaviour under test survives).

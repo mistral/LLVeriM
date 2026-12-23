@@ -1,0 +1,40 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: ticket_lock
+family: f8
+title: Ticket lock (relaxed fetch_add ticket, acquire spin on serving, release hand-over) protecting a plain counter
+aspects: [thread.create_join, atomics.rmw, atomics.relacq, race.plain, progress.mustprogress, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 4
+    races: none
+    reason: |
+      fetch_add hands out distinct tickets (RMW atomicity in the modification order); a worker
+      enters when its acquire load reads serving == its ticket, written by the previous owner's
+      release store sequenced after its critical section, so the critical sections are ordered by
+      happens-before: count = 4. The spin loop is a C11 loop with a non-constant condition, so Clang marks it
+      llvm.loop.mustprogress; the loop performs atomic loads (synchronization), which LangRef counts
+      as progress (LangRef c46feed:8785-8789), so no UB from it.
+    cite: [LangRef c46feed:4216-4227, LangRef c46feed:4255-4269, LangRef c46feed:12811, LangRef c46feed:8785-8789]
+  sc:
+    verdict: ret
+    value: 4
+    races: none
+    reason: Mutual exclusion in every interleaving.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: ret
+    value: 4
+    reason: Correct C11 ticket lock; no data race.
+    cite: [C17 5.1.2.4p11 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  New C program. P2 target; spinlock_rlx's change (relaxed hand-over) would be its mutant.
+  Run: ret 4, no race, every schedule; Dartagnan PASS. The O2 IR keeps 8 atomic instructions (the behaviour under test survives).

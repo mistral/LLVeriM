@@ -1,0 +1,263 @@
+# clang	clang version 23.1.6 (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)
+# llubi	LLVM version 23.1.6
+# llvm2lean-run	sha256 abed6590316e7e9bb3abe389c2f7a9063ada2d28e538b41ce58f2dec411f15e1
+card	level	run	verdict	value	stdout_sha256	status	agreement
+selftest/create_join	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/create_join	O0	module:noForeignLimits	true			approximate	mismatch
+selftest/create_join	O0	module:noProgressDuties	true			approximate	mismatch
+selftest/create_join	O0	native	ret	42	73e864aee0	ok	mismatch
+selftest/create_join	O0	ours:det	ret	42	73e864aee0	ok	mismatch
+selftest/create_join	O0	ours:outcomes:4	ret	42	73e864aee0	ok	mismatch
+selftest/create_join	O0	ours:race_rule	ret	42	73e864aee0	ok	mismatch
+selftest/create_join	O0	ours:sched:1	ret	42	73e864aee0	ok	mismatch
+selftest/create_join	O0	ours:sched:2	ret	42	73e864aee0	ok	mismatch
+selftest/create_join	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/create_join	O1	module:noForeignLimits	true			approximate	mismatch
+selftest/create_join	O1	module:noProgressDuties	false			approximate	mismatch
+selftest/create_join	O1	native	ret	42	73e864aee0	ok	mismatch
+selftest/create_join	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O1	ours:outcomes:4	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O1	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O1	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/create_join	O2	module:noForeignLimits	true			approximate	mismatch
+selftest/create_join	O2	module:noProgressDuties	false			approximate	mismatch
+selftest/create_join	O2	native	ret	42	73e864aee0	ok	mismatch
+selftest/create_join	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O2	ours:outcomes:4	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O2	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O2	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/create_join	O2nv	module:noForeignLimits	true			approximate	mismatch
+selftest/create_join	O2nv	module:noProgressDuties	false			approximate	mismatch
+selftest/create_join	O2nv	native	ret	42	73e864aee0	ok	mismatch
+selftest/create_join	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O2nv	ours:outcomes:4	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O2nv	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	O2nv	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+selftest/create_join	src	dartagnan	safe		e3b0c44298	ok	mismatch
+selftest/create_join	src	genmc	skip			skip	mismatch
+selftest/create_join	src	tsan	ret	42	73e864aee0	ok	mismatch
+selftest/create_join_mc	O0	module:noForeignLimits	true			approximate	ok
+selftest/create_join_mc	O0	module:noProgressDuties	true			approximate	ok
+selftest/create_join_mc	O0	ours:det	ret	42	73e864aee0	ok	ok
+selftest/create_join_mc	src	dartagnan	safe		e3b0c44298	informative	ok
+selftest/deadlock_join	O0	module:noForeignLimits	true			approximate	mismatch
+selftest/deadlock_join	O0	module:noProgressDuties	true			approximate	mismatch
+selftest/deadlock_join	O0	native	timeout		e3b0c44298	informative	mismatch
+selftest/deadlock_join	O0	ours:det	timeout		e3b0c44298	ok	mismatch
+selftest/deadlock_join	O0	ours:sched:1	timeout		e3b0c44298	ok	mismatch
+selftest/deadlock_join	O0	ours:sched:2	timeout		e3b0c44298	ok	mismatch
+selftest/deadlock_join	O2	module:noForeignLimits	true			approximate	mismatch
+selftest/deadlock_join	O2	module:noProgressDuties	true			approximate	mismatch
+selftest/deadlock_join	O2	native	timeout		e3b0c44298	informative	mismatch
+selftest/deadlock_join	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/deadlock_join	O2	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+selftest/deadlock_join	O2	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+selftest/deadlock_join	src	dartagnan	safe		e3b0c44298	informative	mismatch
+selftest/deadlock_join	src	tsan	timeout		e3b0c44298	inconclusive	mismatch
+selftest/find	O0	llubi	ret	1	409cd033b3	ok	ok
+selftest/find	O0	module:noForeignLimits	true			approximate	ok
+selftest/find	O0	module:noProgressDuties	false			approximate	ok
+selftest/find	O0	native	ret	1	409cd033b3	ok	ok
+selftest/find	O0	ours:det	ret	1	409cd033b3	ok	ok
+selftest/find	O0	ours:eseed:1	ret	1	409cd033b3	ok	ok
+selftest/find	O0	ours:oseed:1	ret	1	409cd033b3	ok	ok
+selftest/find	O1	llubi	ret	1	409cd033b3	ok	ok
+selftest/find	O1	module:noForeignLimits	true			approximate	ok
+selftest/find	O1	module:noProgressDuties	false			approximate	ok
+selftest/find	O1	native	ret	1	409cd033b3	ok	ok
+selftest/find	O1	ours:det	ret	1	409cd033b3	ok	ok
+selftest/find	O1	ours:eseed:1	ret	1	409cd033b3	ok	ok
+selftest/find	O1	ours:oseed:1	ret	1	409cd033b3	ok	ok
+selftest/find	O2	llubi	ret	1	409cd033b3	ok	ok
+selftest/find	O2	module:noForeignLimits	true			approximate	ok
+selftest/find	O2	module:noProgressDuties	false			approximate	ok
+selftest/find	O2	native	ret	1	409cd033b3	ok	ok
+selftest/find	O2	ours:det	ret	1	409cd033b3	ok	ok
+selftest/find	O2	ours:eseed:1	ret	1	409cd033b3	ok	ok
+selftest/find	O2	ours:oseed:1	ret	1	409cd033b3	ok	ok
+selftest/find	O2nv	llubi	ret	1	409cd033b3	ok	ok
+selftest/find	O2nv	module:noForeignLimits	true			approximate	ok
+selftest/find	O2nv	module:noProgressDuties	false			approximate	ok
+selftest/find	O2nv	native	ret	1	409cd033b3	ok	ok
+selftest/find	O2nv	ours:det	ret	1	409cd033b3	ok	ok
+selftest/find	O2nv	ours:eseed:1	ret	1	409cd033b3	ok	ok
+selftest/find	O2nv	ours:oseed:1	ret	1	409cd033b3	ok	ok
+selftest/find	src	ubsan	ret	1	409cd033b3	ok	ok
+selftest/lock_order	O0	module:noForeignLimits	true			approximate	mismatch
+selftest/lock_order	O0	module:noProgressDuties	true			approximate	mismatch
+selftest/lock_order	O0	native	ret	2	8351844e81	ok	mismatch
+selftest/lock_order	O0	ours:det	ret	2	8351844e81	ok	mismatch
+selftest/lock_order	O0	ours:outcomes:4	ret	2	8351844e81	ok	mismatch
+selftest/lock_order	O2	module:noForeignLimits	true			approximate	mismatch
+selftest/lock_order	O2	module:noProgressDuties	true			approximate	mismatch
+selftest/lock_order	O2	native	ret	2	8351844e81	ok	mismatch
+selftest/lock_order	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/lock_order	O2	ours:outcomes:4	unsupported		e3b0c44298	mismatch	mismatch
+selftest/lock_order	src	dartagnan	safe		e3b0c44298	ok	mismatch
+selftest/lock_order	src	tsan	masked		8351844e81	informative	mismatch
+selftest/malloc_null	O0	llubi	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	module:noForeignLimits	true			approximate	ok
+selftest/malloc_null	O0	module:noProgressDuties	true			approximate	ok
+selftest/malloc_null	O0	native	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:det	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:olist:0	ret	1	38e0b9de81	ok	ok
+selftest/malloc_null	O0	ours:osweep:0	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:osweep:1	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:osweep:10	ret	1	38e0b9de81	ok	ok
+selftest/malloc_null	O0	ours:osweep:11	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:osweep:2	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:osweep:3	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:osweep:4	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:osweep:5	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:osweep:6	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:osweep:7	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:osweep:8	ret	0	da0f379e52	ok	ok
+selftest/malloc_null	O0	ours:osweep:9	ret	0	da0f379e52	ok	ok
+selftest/mp_nfl	O0nfl	module:noForeignLimits	true			approximate	ok
+selftest/mp_nfl	O0nfl	module:noProgressDuties	true			approximate	ok
+selftest/mp_nfl	O0nfl	native	ret	42	e3b0c44298	ok	ok
+selftest/mp_nfl	O0nfl	ours:det	ret	42	e3b0c44298	ok	ok
+selftest/mp_nfl	O0nfl	ours:race_rule	ret	42	e3b0c44298	ok	ok
+selftest/mp_nfl	O0nfl	ours:sched:1	ret	42	e3b0c44298	ok	ok
+selftest/mp_nfl	O0nfl	ours:sched:2	ret	42	e3b0c44298	ok	ok
+selftest/mp_nfl	O0nfl	ours:sched:3	ret	42	e3b0c44298	ok	ok
+selftest/mp_relacq	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/mp_relacq	O0	module:noForeignLimits	true			approximate	mismatch
+selftest/mp_relacq	O0	module:noProgressDuties	true			approximate	mismatch
+selftest/mp_relacq	O0	native	ret	0	749cff1203	ok	mismatch
+selftest/mp_relacq	O0	ours:det	ret	0	749cff1203	ok	mismatch
+selftest/mp_relacq	O0	ours:outcomes:16	ret	0	6fb39d42cf|749cff1203|945fb3c3a6	ok	mismatch
+selftest/mp_relacq	O0	ours:sched:1	ret	0	945fb3c3a6	ok	mismatch
+selftest/mp_relacq	O0	ours:sched:2	ret	0	945fb3c3a6	ok	mismatch
+selftest/mp_relacq	O0	ours:sched:3	ret	0	6fb39d42cf	ok	mismatch
+selftest/mp_relacq	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/mp_relacq	O1	module:noForeignLimits	true			approximate	mismatch
+selftest/mp_relacq	O1	module:noProgressDuties	false			approximate	mismatch
+selftest/mp_relacq	O1	native	ret	0	749cff1203	ok	mismatch
+selftest/mp_relacq	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O1	ours:outcomes:16	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O1	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O1	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O1	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/mp_relacq	O2	module:noForeignLimits	true			approximate	mismatch
+selftest/mp_relacq	O2	module:noProgressDuties	false			approximate	mismatch
+selftest/mp_relacq	O2	native	ret	0	749cff1203	ok	mismatch
+selftest/mp_relacq	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O2	ours:outcomes:16	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O2	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O2	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O2	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/mp_relacq	O2nv	module:noForeignLimits	true			approximate	mismatch
+selftest/mp_relacq	O2nv	module:noProgressDuties	false			approximate	mismatch
+selftest/mp_relacq	O2nv	native	ret	0	749cff1203	ok	mismatch
+selftest/mp_relacq	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O2nv	ours:outcomes:16	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O2nv	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O2nv	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	O2nv	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+selftest/mp_relacq	src	dartagnan	safe		e3b0c44298	ok	mismatch
+selftest/mp_relacq	src	genmc	skip			skip	mismatch
+selftest/mp_relacq	src	tsan	ret	0	6fb39d42cf	ok	mismatch
+selftest/race_counter	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/race_counter	O0	module:noForeignLimits	true			approximate	mismatch
+selftest/race_counter	O0	module:noProgressDuties	true			approximate	mismatch
+selftest/race_counter	O0	native	ret	2	53c234e5e8	informative	mismatch
+selftest/race_counter	O0	ours:det	ret	2	53c234e5e8	ok	mismatch
+selftest/race_counter	O0	ours:outcomes:8	ret	1|2	4355a46b19|53c234e5e8	ok	mismatch
+selftest/race_counter	O0	ours:race_rule	ub		e3b0c44298	ok	mismatch
+selftest/race_counter	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/race_counter	O1	module:noForeignLimits	true			approximate	mismatch
+selftest/race_counter	O1	module:noProgressDuties	false			approximate	mismatch
+selftest/race_counter	O1	native	ret	2	53c234e5e8	informative	mismatch
+selftest/race_counter	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/race_counter	O1	ours:outcomes:8	unsupported		e3b0c44298	mismatch	mismatch
+selftest/race_counter	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+selftest/race_counter	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/race_counter	O2	module:noForeignLimits	true			approximate	mismatch
+selftest/race_counter	O2	module:noProgressDuties	false			approximate	mismatch
+selftest/race_counter	O2	native	ret	2	53c234e5e8	informative	mismatch
+selftest/race_counter	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/race_counter	O2	ours:outcomes:8	unsupported		e3b0c44298	mismatch	mismatch
+selftest/race_counter	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+selftest/race_counter	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+selftest/race_counter	O2nv	module:noForeignLimits	true			approximate	mismatch
+selftest/race_counter	O2nv	module:noProgressDuties	false			approximate	mismatch
+selftest/race_counter	O2nv	native	ret	2	53c234e5e8	informative	mismatch
+selftest/race_counter	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/race_counter	O2nv	ours:outcomes:8	unsupported		e3b0c44298	mismatch	mismatch
+selftest/race_counter	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+selftest/race_counter	src	dartagnan	ub		e3b0c44298	ok	mismatch
+selftest/race_counter	src	genmc	skip			skip	mismatch
+selftest/race_counter	src	tsan	ub		4355a46b19	ok	mismatch
+selftest/race_macro	O0	module:noForeignLimits	true			approximate	ok
+selftest/race_macro	O0	module:noProgressDuties	true			approximate	ok
+selftest/race_macro	O0	native	ret	0	d117fa006b	ok	ok
+selftest/race_macro	O0	ours:det	ret	0	d117fa006b	ok	ok
+selftest/race_macro	O0	ours:outcomes:4	ret	0	d117fa006b	ok	ok
+selftest/race_macro	src	dartagnan	ub		e3b0c44298	ok	ok
+selftest/race_macro	src	tsan	ub		d117fa006b	ok	ok
+selftest/sum	O0	llubi	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O0	module:noForeignLimits	true			approximate	mismatch
+selftest/sum	O0	module:noProgressDuties	false			approximate	mismatch
+selftest/sum	O0	native	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O0	ours:det	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O0	ours:oseed:1	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O0	ours:oseed:2	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O1	llubi	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O1	module:noForeignLimits	true			approximate	mismatch
+selftest/sum	O1	module:noProgressDuties	false			approximate	mismatch
+selftest/sum	O1	native	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O1	ours:det	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O1	ours:oseed:1	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O1	ours:oseed:2	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O2	llubi	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O2	module:noForeignLimits	rejected			approximate	mismatch
+selftest/sum	O2	module:noProgressDuties	rejected			approximate	mismatch
+selftest/sum	O2	native	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+selftest/sum	O2	ours:oseed:1	unsupported		e3b0c44298	mismatch	mismatch
+selftest/sum	O2	ours:oseed:2	unsupported		e3b0c44298	mismatch	mismatch
+selftest/sum	O2nv	llubi	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O2nv	module:noForeignLimits	true			approximate	mismatch
+selftest/sum	O2nv	module:noProgressDuties	false			approximate	mismatch
+selftest/sum	O2nv	native	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O2nv	ours:det	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O2nv	ours:oseed:1	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	O2nv	ours:oseed:2	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	src	asan	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	src	msan	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum	src	ubsan	ret	15	cb4cb7ee16	ok	mismatch
+selftest/sum_nb	O0	llubi	unsupported		e3b0c44298	skip	ok
+selftest/sum_nb	O0	module:noForeignLimits	true			approximate	ok
+selftest/sum_nb	O0	module:noProgressDuties	false			approximate	ok
+selftest/sum_nb	O0	native	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_nb	O0	ours:det	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_nb	O0	ours:oseed:1	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_nb	O0	ours:oseed:2	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_nb	O1	llubi	unsupported		e3b0c44298	skip	ok
+selftest/sum_nb	O1	module:noForeignLimits	true			approximate	ok
+selftest/sum_nb	O1	module:noProgressDuties	false			approximate	ok
+selftest/sum_nb	O1	native	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_nb	O1	ours:det	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_nb	O1	ours:oseed:1	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_nb	O1	ours:oseed:2	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_nb	src	asan	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_nb	src	msan	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_nb	src	ubsan	ret	15	cb4cb7ee16	ok	ok
+selftest/sum_planted	O0	llubi	ret	15	cb4cb7ee16	mismatch	mismatch
+selftest/sum_planted	O0	module:noForeignLimits	true			approximate	mismatch
+selftest/sum_planted	O0	module:noProgressDuties	false			approximate	mismatch
+selftest/sum_planted	O0	native	ret	15	cb4cb7ee16	mismatch	mismatch
+selftest/sum_planted	O0	ours:det	ret	15	cb4cb7ee16	mismatch	mismatch
+selftest/sum_planted	O2	llubi	ret	15	cb4cb7ee16	mismatch	mismatch
+selftest/sum_planted	O2	module:noForeignLimits	rejected			approximate	mismatch
+selftest/sum_planted	O2	module:noProgressDuties	rejected			approximate	mismatch
+selftest/sum_planted	O2	native	ret	15	cb4cb7ee16	mismatch	mismatch
+selftest/sum_planted	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch

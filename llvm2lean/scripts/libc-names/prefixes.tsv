@@ -1,0 +1,71 @@
+_ZSt	runtime	C++ standard library: namespace std (Itanium abbreviation St)
+_ZNSt	runtime	C++ standard library: a member of a class or namespace in std
+_ZNKSt	runtime	C++ standard library: a const member in std
+_ZNSa	runtime	C++ standard library: std::allocator (Itanium abbreviation Sa)
+_ZNKSa	runtime	C++ standard library: a const member of std::allocator
+_ZNSb	runtime	C++ standard library: std::basic_string (Itanium abbreviation Sb)
+_ZNKSb	runtime	C++ standard library: a const member of std::basic_string
+_ZNSs	runtime	C++ standard library: std::string (Itanium abbreviation Ss)
+_ZNKSs	runtime	C++ standard library: a const member of std::string
+_ZNSi	runtime	C++ standard library: std::istream (Itanium abbreviation Si)
+_ZNKSi	runtime	C++ standard library: a const member of std::istream
+_ZNSo	runtime	C++ standard library: std::ostream (Itanium abbreviation So)
+_ZNKSo	runtime	C++ standard library: a const member of std::ostream
+_ZNSd	runtime	C++ standard library: std::iostream (Itanium abbreviation Sd)
+_ZNKSd	runtime	C++ standard library: a const member of std::iostream
+_Znw	runtime	C++ standard library: operator new, every overload
+_Zna	runtime	C++ standard library: operator new[], every overload
+_Zdl	runtime	C++ standard library: operator delete, every overload
+_Zda	runtime	C++ standard library: operator delete[], every overload
+_ZN9__gnu_cxx	runtime	libstdc++: its extension namespace __gnu_cxx
+_ZNK9__gnu_cxx	runtime	libstdc++: a const member in __gnu_cxx
+_ZGV	runtime	libmvec and the vector function ABI: vector variants of math functions
+__rust_	runtime	Rust runtime: the allocator and panic shims (__rust_alloc, __rust_dealloc, ...)
+__rdl_	runtime	Rust runtime: the default allocator behind the shims
+__rg_	runtime	Rust runtime: the global allocator behind the shims
+_ZN3std	runtime	Rust standard library, legacy mangling: crate std
+_ZN4core	runtime	Rust standard library, legacy mangling: crate core
+_ZN5alloc	runtime	Rust standard library, legacy mangling: crate alloc
+__atomic_	runtime	libatomic and compiler-rt: the generic and sized atomics Clang calls for objects no instruction covers
+__sync_	runtime	libgcc and compiler-rt: the legacy __sync builtins Clang calls where no instruction covers them
+__cxa_	runtime	the C++ ABI runtime (Itanium C++ ABI): exception, guard, vector and exit functions
+_ZN7__rustc	runtime	Rust runtime, legacy mangling: the allocator and panic shims of crate __rustc
+pthread_	c	POSIX reserves the prefix (XSH 2.2.2, <pthread.h>): threads
+sem_	c	POSIX reserves the prefix (XSH 2.2.2, <semaphore.h>): semaphores
+sched_	c	POSIX reserves the prefix (XSH 2.2.2, <sched.h>): scheduling
+posix_	c	POSIX reserves the prefix for every header (XSH 2.2.2)
+aio_	c	POSIX reserves the prefix (XSH 2.2.2, <aio.h>): asynchronous input and output
+lio_	c	POSIX reserves the prefix (XSH 2.2.2, <aio.h>): list input and output
+mq_	c	POSIX reserves the prefix (XSH 2.2.2, <mqueue.h>): message queues
+shm_	c	POSIX reserves the prefix (XSH 2.2.2, <sys/mman.h>): shared memory objects
+stdc_	c	C23 reserves the prefix (<stdbit.h> and future library directions)
+__isoc99_	c	glibc: the C99 forms of the scanf and strto families headers select
+__isoc23_	c	glibc: the C23 forms of the scanf and strto families headers select
+_IO_	c	glibc: the stdio implementation its headers reach (_IO_getc, _IO_putc)
+__libc_	c	glibc: internal entry points (__libc_start_main, __libc_malloc)
+__ctype_	c	glibc: the ctype tables and their accessors its headers reach
+__nss_	c	glibc: the name service switch
+__res_	c	glibc: the resolver
+__sched_	c	glibc: internal scheduling entry points
+obstack_	c	glibc: the obstack family
+_obstack_	c	glibc: the obstack family internals its macros call
+argz_	c	glibc: the argz family
+envz_	c	glibc: the envz family
+inotify_	c	Linux system-call wrappers in the C libraries: inotify
+timerfd_	c	Linux system-call wrappers in the C libraries: timerfd
+eventfd	c	Linux system-call wrappers in the C libraries: eventfd, eventfd_read, eventfd_write
+epoll_	c	Linux system-call wrappers in the C libraries: epoll
+__kmpc_	runtime	OpenMP: the LLVM OpenMP runtime (libomp) Clang calls for -fopenmp code
+__tgt_	runtime	OpenMP: the offloading runtime (libomptarget) Clang calls for target regions
+GOMP_	runtime	OpenMP: GCC's runtime (libgomp), which libomp also exports
+omp_	runtime	OpenMP: the API routines, a prefix the OpenMP specification reserves
+__asan_	runtime	compiler-rt: the AddressSanitizer runtime instrumented code calls
+__hwasan_	runtime	compiler-rt: the hardware-assisted AddressSanitizer runtime
+__msan_	runtime	compiler-rt: the MemorySanitizer runtime
+__tsan_	runtime	compiler-rt: the ThreadSanitizer runtime
+__ubsan_	runtime	compiler-rt: the UndefinedBehaviorSanitizer runtime
+__sanitizer_	runtime	compiler-rt: the sanitizers' common runtime
+__llvm_profile_	runtime	compiler-rt: the profile runtime (-fprofile-instr-generate)
+__gcov_	runtime	libgcov and compiler-rt: the gcov profile runtime (--coverage)
+llvm2lean.asm.	runtime	the declarations the front end gives recognised inline assembly (Frontend/Elab/Asm.lean): a jump primitive, run only by the jump wrapper
+tinygo_longjmp	runtime	TinyGo's runtime: its non-local jump, written in assembly; as an environment frame it would return or stop, never jump

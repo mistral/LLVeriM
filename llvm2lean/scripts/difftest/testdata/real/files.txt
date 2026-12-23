@@ -1,0 +1,4 @@
+corpus/stage0/fidelity/infloop.ll
+corpus/stage0/coverage/havoc_cap.ll
+corpus/stage0/fidelity/ret.ll
+corpus/stage0/fidelity/gcd.ll

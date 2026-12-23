@@ -1,0 +1,32 @@
+# F3 card. `expected` written from LangRef and C17 before any run.
+id: arena
+family: f3
+title: Bump allocator over one malloc block, alignment rounded by ptrtoint arithmetic
+aspects: [heap.malloc, heap.free, memory.align, memory.gep, memory.provenance, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: arena_alloc is external and noinline; main passes sizes and alignments 1, 8, 4, 8.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 65, stdout: "aligned=3 v=62 used=32\n"}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      ptrtoint gives the address; pad = -addr & (align - 1) rounds it up, and the result is derived
+      from base by getelementptr, so it keeps the block's provenance. malloc's block is aligned for
+      any fundamental type (16 on x86-64 Linux, a property of the C library LangRef does not state),
+      so the char lands at 0, the double at 8, the int at 16, the long long at 24: used = 32, all
+      three checks hold, each store's align is met, and v = 7 + 5 + 40 + 10. A null malloc aborts.
+    cite: [LangRef c46feed:13508-13518, LangRef c46feed:3838-3850, LangRef c46feed:12545, C17 7.22.3p1 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2, 3, 4]
+  env_seeds: [1]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  New program (LLVM2Lean/Tests/IR/Sem/Addr.lean guards ptrtoint and !align; no C program did).
+  The values do not depend on the block's address as long as it is 8-aligned; oracle_seeds vary
+  layout choices where LLVM2Lean lets them.
+  Run (clang/llubi 23.1.5): ours ret 65 at every level, oracle seeds 1-4 included (the malloc block's address is not varied by the seeds: built-in steps answer zero); native, llubi ret 65; ASan, UBSan, MSan ret 65. Agreement ok.

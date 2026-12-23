@@ -1,0 +1,26 @@
+# F5 card. `expected` written from LangRef and C17 before any run.
+id: echo_getchar
+family: f5
+title: "Echo through getchar until EOF: is getchar an environment call or unsupported?"
+aspects: [progress.termination, call.libc, loop.search]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: env_list, note: "getchar is not a built-in (IR/Sem/Libc.lean lists putchar only); --env-list 104,105,10,4294967295 tries the environment (the last answer is -1 as an i32)"}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 3, stdout: "hi\n"}
+      - {verdict: ret, value: 0, stdout: ""}
+    reason: |
+      getchar is an external function: its answers are the environment's. With the answers
+      104, 105, 10, -1 the program prints "hi\n" and returns 3; with an empty standard input (a native
+      run) getchar returns EOF at once and main returns 0. If the environment cannot answer -1 the run
+      may continue past the list with 0 answers, printing NUL bytes forever (that would be a mismatch
+      to explain, not a semantic fault).
+    cite: [LangRef c46feed:8783-8789, C17 7.21.7.6 [recalled]]
+modes:
+  env_lists: [[104, 105, 10, 4294967295]]
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: "A gap of the earlier tests: the card must find out whether getchar is an environment call or unsupported."

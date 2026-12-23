@@ -1,0 +1,38 @@
+# F3 card. `expected` written from LangRef and C17 before any run.
+id: list_ops
+family: f3
+title: Build, reverse, measure and free a 20-node linked list, then sum a calloc block
+aspects: [heap.malloc, heap.free, heap.struct, heap.null, loop.search, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: push, build, reverse, length, sum, free_all and calloc_sum are external noinline functions; main passes constants.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 118, stdout: "3 20 630 45\n"}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      Each malloc and calloc returns a fresh block or null (allockind "alloc"). When all succeed,
+      build makes 60,57,...,3, reverse makes 3,...,60, length 20 and sum 630; free_all reads each
+      node's next before freeing it, so no access touches a dead block; calloc's block is zeroed, so
+      the six stores 0,3,...,15 sum to 45; main returns 630 & 127 = 118 and printf runs last. When
+      any allocation returns null the program aborts before printing. Leaks are not UB.
+    cite: [LangRef c46feed:2134, LangRef c46feed:2145-2147, LangRef c46feed:3819-3824, LangRef c46feed:3838-3850, LangRef c46feed:8783-8789]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 118, stdout: "3 20 630 45\n"}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: malloc and calloc return a block or a null pointer; calloc zero-initialises; each node is freed once, after its last read.
+    cite: [C17 7.22.3.4p2 [recalled], C17 7.22.3.2p2 [recalled], C17 7.22.3.3p2 [recalled], C17 6.2.4p2 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+  env_seeds: [1]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Port of corpus/stage2/src/linked_list.c (same list, same calloc part, same exit code 118), split
+  into noinline functions so -O2 keeps each operation; length and sum added.
+  Run (clang/llubi 23.1.5): ours ret 118 at O0, O1, O2nv in every mode; O2 unsupported (calloc_sum vectorised: <4 x i32> add, vector-int-arith-hole). native, llubi ret 118 at every level; ASan, UBSan, MSan ret 118. The abort outcome is never drawn (malloc's failure is an internal choice the seeds answer zero in built-in steps). -O2 check: every operation stays a call to its noinline function. Probe ("everything allocated is freed"): statable in the semantics (Mem.blocks keeps every block with its kind and live state, so heap blocks made during the call can be required freed at return), not yet in the logic (no modifies clause covers a callee that frees a caller's block), and no run can check it: a leak is not UB (docs: library functions, "Allocations that may fail").

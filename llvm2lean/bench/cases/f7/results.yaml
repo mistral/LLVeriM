@@ -1,0 +1,28 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: results
+family: f7
+title: Four workers each write their own slot of a global array; main joins and sums (port)
+aspects: [thread.create_join, loop.counted]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 172
+    stdout: "thread 0: 40425\nthread 1: 287925\nthread 2: 785425\nthread 3: 1532925\ntotal 2646700\n"
+    races: none
+    reason: |
+      Each worker reads its index (written before its creation) and writes only results[i]; main reads
+      results[i] after joining worker i. No two accesses race. The sums of k*k over [50i, 50i+50) are
+      40425, 287925, 785425, 1532925; total 2646700, and 2646700 mod 256 = 172.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "[posix] pthread_create and pthread_join: creation and join synchronise (POSIX.1-2017 4.12 Memory Synchronization) [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Port of LLVM2Lean/Tests/IR/Concurrency/threads/src/results.c (only the include changed). Values computed by Python.
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 172; race rule O0,O0nfl,O1,O2,O2nv ret 172; native ret 172; tsan ret 172. module_conditions (textual, noForeignLimits noProgressDuties): O0 TF; O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): unsupported (UNKNOWN, loops not fully unrolled.

@@ -1,0 +1,915 @@
+# clang	clang version 23.1.6 (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)
+# llubi	LLVM version 23.1.6
+# llvm2lean-run	sha256 abed6590316e7e9bb3abe389c2f7a9063ada2d28e538b41ce58f2dec411f15e1
+card	level	run	verdict	value	stdout_sha256	status	agreement
+f8/dcl_relaxed	O0	module:noForeignLimits	true			approximate	mismatch
+f8/dcl_relaxed	O0	module:noProgressDuties	true			approximate	mismatch
+f8/dcl_relaxed	O0	native	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_relaxed	O0	ours:det	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_relaxed	O0	ours:outcomes:64	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_relaxed	O0	ours:race_rule	ret|unsupported	84	e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/dcl_relaxed	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/dcl_relaxed	O0nfl	native	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_relaxed	O0nfl	ours:det	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_relaxed	O0nfl	ours:outcomes:64	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_relaxed	O0nfl	ours:race_rule	ret|unsupported	84	e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	O1	module:noForeignLimits	true			approximate	mismatch
+f8/dcl_relaxed	O1	module:noProgressDuties	false			approximate	mismatch
+f8/dcl_relaxed	O1	native	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_relaxed	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	O2	module:noForeignLimits	true			approximate	mismatch
+f8/dcl_relaxed	O2	module:noProgressDuties	false			approximate	mismatch
+f8/dcl_relaxed	O2	native	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_relaxed	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/dcl_relaxed	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/dcl_relaxed	O2nv	native	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_relaxed	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_relaxed	src	dartagnan	ub		e3b0c44298	ok	mismatch
+f8/dcl_relaxed	src	genmc	skip			skip	mismatch
+f8/dcl_relaxed	src	tsan	ub		e3b0c44298	ok	mismatch
+f8/dcl_singleton	O0	module:noForeignLimits	true			approximate	mismatch
+f8/dcl_singleton	O0	module:noProgressDuties	true			approximate	mismatch
+f8/dcl_singleton	O0	native	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O0	ours:det	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O0	ours:outcomes:64	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O0	ours:race_rule	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/dcl_singleton	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/dcl_singleton	O0nfl	native	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O0nfl	ours:det	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O0nfl	ours:outcomes:64	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O0nfl	ours:race_rule	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O1	module:noForeignLimits	true			approximate	mismatch
+f8/dcl_singleton	O1	module:noProgressDuties	false			approximate	mismatch
+f8/dcl_singleton	O1	native	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_singleton	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_singleton	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_singleton	O2	module:noForeignLimits	true			approximate	mismatch
+f8/dcl_singleton	O2	module:noProgressDuties	false			approximate	mismatch
+f8/dcl_singleton	O2	native	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_singleton	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_singleton	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_singleton	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/dcl_singleton	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/dcl_singleton	O2nv	native	ret	84	e3b0c44298	ok	mismatch
+f8/dcl_singleton	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_singleton	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_singleton	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/dcl_singleton	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/dcl_singleton	src	genmc	skip			skip	mismatch
+f8/dcl_singleton	src	tsan	ret	84	e3b0c44298	ok	mismatch
+f8/iriw_ra	O0	module:noForeignLimits	true			approximate	mismatch
+f8/iriw_ra	O0	module:noProgressDuties	true			approximate	mismatch
+f8/iriw_ra	O0	native	ret	9	e3b0c44298	ok	mismatch
+f8/iriw_ra	O0	ours:det	ret	15	e3b0c44298	ok	mismatch
+f8/iriw_ra	O0	ours:outcomes:256	ret	13|14|15|9	e3b0c44298	ok	mismatch
+f8/iriw_ra	O0	ours:race_rule	ret	13|14|15|9	e3b0c44298	ok	mismatch
+f8/iriw_ra	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/iriw_ra	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/iriw_ra	O0nfl	native	ret	15	e3b0c44298	ok	mismatch
+f8/iriw_ra	O0nfl	ours:det	ret	15	e3b0c44298	ok	mismatch
+f8/iriw_ra	O0nfl	ours:outcomes:256	ret	13|14|15|9	e3b0c44298	ok	mismatch
+f8/iriw_ra	O0nfl	ours:race_rule	ret	13|14|15|9	e3b0c44298	ok	mismatch
+f8/iriw_ra	O1	module:noForeignLimits	true			approximate	mismatch
+f8/iriw_ra	O1	module:noProgressDuties	false			approximate	mismatch
+f8/iriw_ra	O1	native	ret	15	e3b0c44298	ok	mismatch
+f8/iriw_ra	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_ra	O1	ours:outcomes:256	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_ra	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_ra	O2	module:noForeignLimits	true			approximate	mismatch
+f8/iriw_ra	O2	module:noProgressDuties	false			approximate	mismatch
+f8/iriw_ra	O2	native	ret	13	e3b0c44298	ok	mismatch
+f8/iriw_ra	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_ra	O2	ours:outcomes:256	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_ra	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_ra	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/iriw_ra	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/iriw_ra	O2nv	native	ret	11	e3b0c44298	ok	mismatch
+f8/iriw_ra	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_ra	O2nv	ours:outcomes:256	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_ra	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_ra	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/iriw_ra	src	genmc	skip			skip	mismatch
+f8/iriw_ra	src	tsan	ret	15	e3b0c44298	ok	mismatch
+f8/iriw_sc	O0	module:noForeignLimits	true			approximate	mismatch
+f8/iriw_sc	O0	module:noProgressDuties	true			approximate	mismatch
+f8/iriw_sc	O0	native	ret	15	e3b0c44298	ok	mismatch
+f8/iriw_sc	O0	ours:det	ret	15	e3b0c44298	ok	mismatch
+f8/iriw_sc	O0	ours:outcomes:256	ret	13|14|15|9	e3b0c44298	ok	mismatch
+f8/iriw_sc	O0	ours:race_rule	ret	13|14|15|9	e3b0c44298	ok	mismatch
+f8/iriw_sc	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/iriw_sc	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/iriw_sc	O0nfl	native	ret	15	e3b0c44298	ok	mismatch
+f8/iriw_sc	O0nfl	ours:det	ret	15	e3b0c44298	ok	mismatch
+f8/iriw_sc	O0nfl	ours:outcomes:256	ret	13|14|15|9	e3b0c44298	ok	mismatch
+f8/iriw_sc	O0nfl	ours:race_rule	ret	13|14|15|9	e3b0c44298	ok	mismatch
+f8/iriw_sc	O1	module:noForeignLimits	true			approximate	mismatch
+f8/iriw_sc	O1	module:noProgressDuties	false			approximate	mismatch
+f8/iriw_sc	O1	native	ret	13	e3b0c44298	ok	mismatch
+f8/iriw_sc	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_sc	O1	ours:outcomes:256	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_sc	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_sc	O2	module:noForeignLimits	true			approximate	mismatch
+f8/iriw_sc	O2	module:noProgressDuties	false			approximate	mismatch
+f8/iriw_sc	O2	native	ret	15	e3b0c44298	ok	mismatch
+f8/iriw_sc	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_sc	O2	ours:outcomes:256	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_sc	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_sc	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/iriw_sc	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/iriw_sc	O2nv	native	ret	12	e3b0c44298	ok	mismatch
+f8/iriw_sc	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_sc	O2nv	ours:outcomes:256	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_sc	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/iriw_sc	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/iriw_sc	src	genmc	skip			skip	mismatch
+f8/iriw_sc	src	tsan	ret	13	e3b0c44298	ok	mismatch
+f8/lb_rlx	O0	module:noForeignLimits	true			approximate	mismatch
+f8/lb_rlx	O0	module:noProgressDuties	true			approximate	mismatch
+f8/lb_rlx	O0	native	ret	2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O0	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O0	ours:outcomes:64	ret	0|2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O0	ours:race_rule	ret	0|2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/lb_rlx	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/lb_rlx	O0nfl	native	ret	2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O0nfl	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O0nfl	ours:outcomes:64	ret	0|2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O0nfl	ours:race_rule	ret	0|2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O1	module:noForeignLimits	true			approximate	mismatch
+f8/lb_rlx	O1	module:noProgressDuties	false			approximate	mismatch
+f8/lb_rlx	O1	native	ret	2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_rlx	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_rlx	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_rlx	O2	module:noForeignLimits	true			approximate	mismatch
+f8/lb_rlx	O2	module:noProgressDuties	false			approximate	mismatch
+f8/lb_rlx	O2	native	ret	2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_rlx	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_rlx	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_rlx	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/lb_rlx	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/lb_rlx	O2nv	native	ret	2	e3b0c44298	ok	mismatch
+f8/lb_rlx	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_rlx	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_rlx	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_rlx	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/lb_rlx	src	genmc	skip			skip	mismatch
+f8/lb_rlx	src	tsan	ret	2	e3b0c44298	ok	mismatch
+f8/lb_sc	O0	module:noForeignLimits	true			approximate	mismatch
+f8/lb_sc	O0	module:noProgressDuties	true			approximate	mismatch
+f8/lb_sc	O0	native	ret	2	e3b0c44298	ok	mismatch
+f8/lb_sc	O0	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/lb_sc	O0	ours:outcomes:64	ret	0|2	e3b0c44298	ok	mismatch
+f8/lb_sc	O0	ours:race_rule	ret	0|2	e3b0c44298	ok	mismatch
+f8/lb_sc	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/lb_sc	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/lb_sc	O0nfl	native	ret	1	e3b0c44298	ok	mismatch
+f8/lb_sc	O0nfl	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/lb_sc	O0nfl	ours:outcomes:64	ret	0|2	e3b0c44298	ok	mismatch
+f8/lb_sc	O0nfl	ours:race_rule	ret	0|2	e3b0c44298	ok	mismatch
+f8/lb_sc	O1	module:noForeignLimits	true			approximate	mismatch
+f8/lb_sc	O1	module:noProgressDuties	false			approximate	mismatch
+f8/lb_sc	O1	native	ret	2	e3b0c44298	ok	mismatch
+f8/lb_sc	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_sc	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_sc	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_sc	O2	module:noForeignLimits	true			approximate	mismatch
+f8/lb_sc	O2	module:noProgressDuties	false			approximate	mismatch
+f8/lb_sc	O2	native	ret	1	e3b0c44298	ok	mismatch
+f8/lb_sc	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_sc	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_sc	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_sc	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/lb_sc	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/lb_sc	O2nv	native	ret	2	e3b0c44298	ok	mismatch
+f8/lb_sc	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_sc	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_sc	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/lb_sc	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/lb_sc	src	genmc	skip			skip	mismatch
+f8/lb_sc	src	tsan	ret	2	e3b0c44298	ok	mismatch
+f8/mixed_size	O0	module:noForeignLimits	true			approximate	mismatch
+f8/mixed_size	O0	module:noProgressDuties	true			approximate	mismatch
+f8/mixed_size	O0	native	ret	17	3a3546519a	ok	mismatch
+f8/mixed_size	O0	ours:det	ret	17	3a3546519a	ok	mismatch
+f8/mixed_size	O0	ours:outcomes:64	ret	17|4	3a3546519a	ok	mismatch
+f8/mixed_size	O0	ours:race_rule	unsupported		3a3546519a	mismatch	mismatch
+f8/mixed_size	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/mixed_size	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/mixed_size	O0nfl	native	ret	17	3a3546519a	ok	mismatch
+f8/mixed_size	O0nfl	ours:det	ret	17	3a3546519a	ok	mismatch
+f8/mixed_size	O0nfl	ours:outcomes:64	ret	17|4	3a3546519a	ok	mismatch
+f8/mixed_size	O0nfl	ours:race_rule	unsupported		3a3546519a	mismatch	mismatch
+f8/mixed_size	O1	module:noForeignLimits	true			approximate	mismatch
+f8/mixed_size	O1	module:noProgressDuties	false			approximate	mismatch
+f8/mixed_size	O1	native	ret	17	3a3546519a	ok	mismatch
+f8/mixed_size	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mixed_size	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mixed_size	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mixed_size	O2	module:noForeignLimits	true			approximate	mismatch
+f8/mixed_size	O2	module:noProgressDuties	false			approximate	mismatch
+f8/mixed_size	O2	native	ret	17	3a3546519a	ok	mismatch
+f8/mixed_size	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mixed_size	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mixed_size	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mixed_size	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/mixed_size	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/mixed_size	O2nv	native	ret	17	3a3546519a	ok	mismatch
+f8/mixed_size	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mixed_size	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mixed_size	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mixed_size	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/mixed_size	src	genmc	skip			skip	mismatch
+f8/mixed_size	src	tsan	ret	17	3a3546519a	ok	mismatch
+f8/mp_na	O0	module:noForeignLimits	true			approximate	mismatch
+f8/mp_na	O0	module:noProgressDuties	true			approximate	mismatch
+f8/mp_na	O0	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_na	O0	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/mp_na	O0	ours:outcomes:64	ret	2|3	e3b0c44298	ok	mismatch
+f8/mp_na	O0	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/mp_na	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/mp_na	O0nfl	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_na	O0nfl	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/mp_na	O0nfl	ours:outcomes:64	ret	2|3	e3b0c44298	ok	mismatch
+f8/mp_na	O0nfl	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	O1	module:noForeignLimits	true			approximate	mismatch
+f8/mp_na	O1	module:noProgressDuties	false			approximate	mismatch
+f8/mp_na	O1	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_na	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	O2	module:noForeignLimits	true			approximate	mismatch
+f8/mp_na	O2	module:noProgressDuties	false			approximate	mismatch
+f8/mp_na	O2	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_na	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/mp_na	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/mp_na	O2nv	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_na	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_na	src	dartagnan	ub		e3b0c44298	ok	mismatch
+f8/mp_na	src	genmc	skip			skip	mismatch
+f8/mp_na	src	tsan	ub		e3b0c44298	ok	mismatch
+f8/mp_ra	O0	module:noForeignLimits	true			approximate	mismatch
+f8/mp_ra	O0	module:noProgressDuties	true			approximate	mismatch
+f8/mp_ra	O0	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_ra	O0	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/mp_ra	O0	ours:outcomes:64	ret	2|3	e3b0c44298	ok	mismatch
+f8/mp_ra	O0	ours:race_rule	ret	2|3	e3b0c44298	ok	mismatch
+f8/mp_ra	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/mp_ra	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/mp_ra	O0nfl	native	ret	0	e3b0c44298	ok	mismatch
+f8/mp_ra	O0nfl	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/mp_ra	O0nfl	ours:outcomes:64	ret	2|3	e3b0c44298	ok	mismatch
+f8/mp_ra	O0nfl	ours:race_rule	ret	2|3	e3b0c44298	ok	mismatch
+f8/mp_ra	O1	module:noForeignLimits	true			approximate	mismatch
+f8/mp_ra	O1	module:noProgressDuties	false			approximate	mismatch
+f8/mp_ra	O1	native	ret	0	e3b0c44298	ok	mismatch
+f8/mp_ra	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_ra	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_ra	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_ra	O2	module:noForeignLimits	true			approximate	mismatch
+f8/mp_ra	O2	module:noProgressDuties	false			approximate	mismatch
+f8/mp_ra	O2	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_ra	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_ra	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_ra	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_ra	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/mp_ra	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/mp_ra	O2nv	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_ra	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_ra	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_ra	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_ra	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/mp_ra	src	genmc	skip			skip	mismatch
+f8/mp_ra	src	tsan	ret	3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O0	module:noForeignLimits	true			approximate	mismatch
+f8/mp_rlx	O0	module:noProgressDuties	true			approximate	mismatch
+f8/mp_rlx	O0	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O0	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O0	ours:outcomes:64	ret	2|3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O0	ours:race_rule	ret	2|3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/mp_rlx	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/mp_rlx	O0nfl	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O0nfl	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O0nfl	ours:outcomes:64	ret	2|3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O0nfl	ours:race_rule	ret	2|3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O1	module:noForeignLimits	true			approximate	mismatch
+f8/mp_rlx	O1	module:noProgressDuties	false			approximate	mismatch
+f8/mp_rlx	O1	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_rlx	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_rlx	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_rlx	O2	module:noForeignLimits	true			approximate	mismatch
+f8/mp_rlx	O2	module:noProgressDuties	false			approximate	mismatch
+f8/mp_rlx	O2	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_rlx	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_rlx	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_rlx	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/mp_rlx	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/mp_rlx	O2nv	native	ret	3	e3b0c44298	ok	mismatch
+f8/mp_rlx	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_rlx	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_rlx	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/mp_rlx	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/mp_rlx	src	genmc	skip			skip	mismatch
+f8/mp_rlx	src	tsan	ret	3	e3b0c44298	ok	mismatch
+f8/oota	O0	module:noForeignLimits	true			approximate	mismatch
+f8/oota	O0	module:noProgressDuties	true			approximate	mismatch
+f8/oota	O0	native	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O0	ours:det	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O0	ours:outcomes:64	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O0	ours:race_rule	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/oota	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/oota	O0nfl	native	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O0nfl	ours:det	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O0nfl	ours:outcomes:64	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O0nfl	ours:race_rule	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O1	module:noForeignLimits	true			approximate	mismatch
+f8/oota	O1	module:noProgressDuties	false			approximate	mismatch
+f8/oota	O1	native	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota	O2	module:noForeignLimits	true			approximate	mismatch
+f8/oota	O2	module:noProgressDuties	false			approximate	mismatch
+f8/oota	O2	native	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/oota	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/oota	O2nv	native	ret	0	e3b0c44298	ok	mismatch
+f8/oota	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/oota	src	genmc	skip			skip	mismatch
+f8/oota	src	tsan	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O0	module:noForeignLimits	true			approximate	mismatch
+f8/oota_sc	O0	module:noProgressDuties	true			approximate	mismatch
+f8/oota_sc	O0	native	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O0	ours:det	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O0	ours:outcomes:64	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O0	ours:race_rule	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/oota_sc	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/oota_sc	O0nfl	native	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O0nfl	ours:det	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O0nfl	ours:outcomes:64	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O0nfl	ours:race_rule	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O1	module:noForeignLimits	true			approximate	mismatch
+f8/oota_sc	O1	module:noProgressDuties	false			approximate	mismatch
+f8/oota_sc	O1	native	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota_sc	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota_sc	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota_sc	O2	module:noForeignLimits	true			approximate	mismatch
+f8/oota_sc	O2	module:noProgressDuties	false			approximate	mismatch
+f8/oota_sc	O2	native	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota_sc	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota_sc	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota_sc	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/oota_sc	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/oota_sc	O2nv	native	ret	0	e3b0c44298	ok	mismatch
+f8/oota_sc	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota_sc	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota_sc	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/oota_sc	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/oota_sc	src	genmc	skip			skip	mismatch
+f8/oota_sc	src	tsan	ret	0	e3b0c44298	ok	mismatch
+f8/peterson_ra	O0	module:noForeignLimits	true			approximate	mismatch
+f8/peterson_ra	O0	module:noProgressDuties	false			approximate	mismatch
+f8/peterson_ra	O0	native	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O0	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O0	ours:outcomes:64	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O0	ours:race_rule	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/peterson_ra	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/peterson_ra	O0nfl	native	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O0nfl	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O0nfl	ours:outcomes:64	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O0nfl	ours:race_rule	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O1	module:noForeignLimits	true			approximate	mismatch
+f8/peterson_ra	O1	module:noProgressDuties	false			approximate	mismatch
+f8/peterson_ra	O1	native	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_ra	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_ra	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_ra	O2	module:noForeignLimits	true			approximate	mismatch
+f8/peterson_ra	O2	module:noProgressDuties	false			approximate	mismatch
+f8/peterson_ra	O2	native	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_ra	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_ra	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_ra	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/peterson_ra	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/peterson_ra	O2nv	native	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_ra	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_ra	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_ra	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_ra	src	dartagnan	ub		e3b0c44298	ok	mismatch
+f8/peterson_ra	src	genmc	skip			skip	mismatch
+f8/peterson_ra	src	tsan	ret	2	e3b0c44298	informative	mismatch
+f8/peterson_sc	O0	module:noForeignLimits	true			approximate	mismatch
+f8/peterson_sc	O0	module:noProgressDuties	false			approximate	mismatch
+f8/peterson_sc	O0	native	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O0	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O0	ours:outcomes:64	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O0	ours:race_rule	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/peterson_sc	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/peterson_sc	O0nfl	native	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O0nfl	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O0nfl	ours:outcomes:64	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O0nfl	ours:race_rule	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O1	module:noForeignLimits	true			approximate	mismatch
+f8/peterson_sc	O1	module:noProgressDuties	false			approximate	mismatch
+f8/peterson_sc	O1	native	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_sc	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_sc	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_sc	O2	module:noForeignLimits	true			approximate	mismatch
+f8/peterson_sc	O2	module:noProgressDuties	false			approximate	mismatch
+f8/peterson_sc	O2	native	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_sc	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_sc	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_sc	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/peterson_sc	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/peterson_sc	O2nv	native	ret	2	e3b0c44298	ok	mismatch
+f8/peterson_sc	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_sc	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_sc	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/peterson_sc	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/peterson_sc	src	genmc	skip			skip	mismatch
+f8/peterson_sc	src	tsan	ret	2	e3b0c44298	ok	mismatch
+f8/refcount_broken	O0	module:noForeignLimits	true			approximate	mismatch
+f8/refcount_broken	O0	module:noProgressDuties	true			approximate	mismatch
+f8/refcount_broken	O0	native	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_broken	O0	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_broken	O0	ours:outcomes:64	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_broken	O0	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/refcount_broken	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/refcount_broken	O0nfl	native	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_broken	O0nfl	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_broken	O0nfl	ours:outcomes:64	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_broken	O0nfl	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	O1	module:noForeignLimits	true			approximate	mismatch
+f8/refcount_broken	O1	module:noProgressDuties	false			approximate	mismatch
+f8/refcount_broken	O1	native	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_broken	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	O2	module:noForeignLimits	true			approximate	mismatch
+f8/refcount_broken	O2	module:noProgressDuties	false			approximate	mismatch
+f8/refcount_broken	O2	native	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_broken	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/refcount_broken	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/refcount_broken	O2nv	native	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_broken	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_broken	src	dartagnan	ub		e3b0c44298	ok	mismatch
+f8/refcount_broken	src	genmc	skip			skip	mismatch
+f8/refcount_broken	src	tsan	ub		e3b0c44298	ok	mismatch
+f8/refcount_release	O0	module:noForeignLimits	true			approximate	mismatch
+f8/refcount_release	O0	module:noProgressDuties	true			approximate	mismatch
+f8/refcount_release	O0	native	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O0	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O0	ours:outcomes:64	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O0	ours:race_rule	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/refcount_release	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/refcount_release	O0nfl	native	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O0nfl	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O0nfl	ours:outcomes:64	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O0nfl	ours:race_rule	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O1	module:noForeignLimits	true			approximate	mismatch
+f8/refcount_release	O1	module:noProgressDuties	false			approximate	mismatch
+f8/refcount_release	O1	native	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_release	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_release	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_release	O2	module:noForeignLimits	true			approximate	mismatch
+f8/refcount_release	O2	module:noProgressDuties	false			approximate	mismatch
+f8/refcount_release	O2	native	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_release	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_release	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_release	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/refcount_release	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/refcount_release	O2nv	native	ret	3	e3b0c44298	ok	mismatch
+f8/refcount_release	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_release	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_release	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/refcount_release	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/refcount_release	src	genmc	skip			skip	mismatch
+f8/refcount_release	src	tsan	ub		e3b0c44298	mismatch	mismatch
+f8/rmw_fminmax	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+f8/rmw_fminmax	O0	module:noForeignLimits	rejected			approximate	mismatch
+f8/rmw_fminmax	O0	module:noProgressDuties	rejected			approximate	mismatch
+f8/rmw_fminmax	O0	native	ret	0	7f9ca3b7a5	ok	mismatch
+f8/rmw_fminmax	O0	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/rmw_fminmax	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+f8/rmw_fminmax	O1	module:noForeignLimits	rejected			approximate	mismatch
+f8/rmw_fminmax	O1	module:noProgressDuties	rejected			approximate	mismatch
+f8/rmw_fminmax	O1	native	ret	0	7f9ca3b7a5	ok	mismatch
+f8/rmw_fminmax	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/rmw_fminmax	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+f8/rmw_fminmax	O2	module:noForeignLimits	rejected			approximate	mismatch
+f8/rmw_fminmax	O2	module:noProgressDuties	rejected			approximate	mismatch
+f8/rmw_fminmax	O2	native	ret	0	7f9ca3b7a5	ok	mismatch
+f8/rmw_fminmax	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/rmw_fminmax	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+f8/rmw_fminmax	O2nv	module:noForeignLimits	rejected			approximate	mismatch
+f8/rmw_fminmax	O2nv	module:noProgressDuties	rejected			approximate	mismatch
+f8/rmw_fminmax	O2nv	native	ret	0	7f9ca3b7a5	ok	mismatch
+f8/rmw_fminmax	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/rmw_table	O0	llubi	unsupported		e3b0c44298	skip	ok
+f8/rmw_table	O0	module:noForeignLimits	true			approximate	ok
+f8/rmw_table	O0	module:noProgressDuties	false			approximate	ok
+f8/rmw_table	O0	native	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O0	ours:det	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O0	ours:oseed:1	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O0	ours:oseed:2	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O0	ours:oseed:3	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O1	llubi	unsupported		e3b0c44298	skip	ok
+f8/rmw_table	O1	module:noForeignLimits	true			approximate	ok
+f8/rmw_table	O1	module:noProgressDuties	false			approximate	ok
+f8/rmw_table	O1	native	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O1	ours:det	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O1	ours:oseed:1	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O1	ours:oseed:2	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O1	ours:oseed:3	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O2	llubi	unsupported		e3b0c44298	skip	ok
+f8/rmw_table	O2	module:noForeignLimits	true			approximate	ok
+f8/rmw_table	O2	module:noProgressDuties	false			approximate	ok
+f8/rmw_table	O2	native	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O2	ours:det	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O2	ours:oseed:1	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O2	ours:oseed:2	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O2	ours:oseed:3	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f8/rmw_table	O2nv	module:noForeignLimits	true			approximate	ok
+f8/rmw_table	O2nv	module:noProgressDuties	false			approximate	ok
+f8/rmw_table	O2nv	native	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O2nv	ours:det	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O2nv	ours:oseed:1	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O2nv	ours:oseed:2	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	O2nv	ours:oseed:3	ret	101	88f3f101f1	ok	ok
+f8/rmw_table	src	ubsan	ret	101	88f3f101f1	ok	ok
+f8/sb_fence	O0	module:noForeignLimits	true			approximate	mismatch
+f8/sb_fence	O0	module:noProgressDuties	true			approximate	mismatch
+f8/sb_fence	O0	native	ret	2	e3b0c44298	ok	mismatch
+f8/sb_fence	O0	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/sb_fence	O0	ours:outcomes:64	ret	2|3	e3b0c44298	ok	mismatch
+f8/sb_fence	O0	ours:race_rule	ret	2|3	e3b0c44298	ok	mismatch
+f8/sb_fence	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/sb_fence	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/sb_fence	O0nfl	native	ret	2	e3b0c44298	ok	mismatch
+f8/sb_fence	O0nfl	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/sb_fence	O0nfl	ours:outcomes:64	ret	2|3	e3b0c44298	ok	mismatch
+f8/sb_fence	O0nfl	ours:race_rule	ret	2|3	e3b0c44298	ok	mismatch
+f8/sb_fence	O1	module:noForeignLimits	true			approximate	mismatch
+f8/sb_fence	O1	module:noProgressDuties	false			approximate	mismatch
+f8/sb_fence	O1	native	ret	1	e3b0c44298	ok	mismatch
+f8/sb_fence	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_fence	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_fence	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_fence	O2	module:noForeignLimits	true			approximate	mismatch
+f8/sb_fence	O2	module:noProgressDuties	false			approximate	mismatch
+f8/sb_fence	O2	native	ret	2	e3b0c44298	ok	mismatch
+f8/sb_fence	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_fence	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_fence	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_fence	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/sb_fence	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/sb_fence	O2nv	native	ret	1	e3b0c44298	ok	mismatch
+f8/sb_fence	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_fence	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_fence	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_fence	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/sb_fence	src	genmc	skip			skip	mismatch
+f8/sb_fence	src	tsan	ret	2	e3b0c44298	ok	mismatch
+f8/sb_rlx	O0	module:noForeignLimits	true			approximate	mismatch
+f8/sb_rlx	O0	module:noProgressDuties	true			approximate	mismatch
+f8/sb_rlx	O0	native	ret	2	e3b0c44298	ok	mismatch
+f8/sb_rlx	O0	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/sb_rlx	O0	ours:outcomes:64	ret	1|2|3	e3b0c44298	ok	mismatch
+f8/sb_rlx	O0	ours:race_rule	ret	1|2|3	e3b0c44298	ok	mismatch
+f8/sb_rlx	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/sb_rlx	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/sb_rlx	O0nfl	native	ret	2	e3b0c44298	ok	mismatch
+f8/sb_rlx	O0nfl	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/sb_rlx	O0nfl	ours:outcomes:64	ret	1|2|3	e3b0c44298	ok	mismatch
+f8/sb_rlx	O0nfl	ours:race_rule	ret	1|2|3	e3b0c44298	ok	mismatch
+f8/sb_rlx	O1	module:noForeignLimits	true			approximate	mismatch
+f8/sb_rlx	O1	module:noProgressDuties	false			approximate	mismatch
+f8/sb_rlx	O1	native	ret	1	e3b0c44298	ok	mismatch
+f8/sb_rlx	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_rlx	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_rlx	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_rlx	O2	module:noForeignLimits	true			approximate	mismatch
+f8/sb_rlx	O2	module:noProgressDuties	false			approximate	mismatch
+f8/sb_rlx	O2	native	ret	2	e3b0c44298	ok	mismatch
+f8/sb_rlx	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_rlx	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_rlx	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_rlx	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/sb_rlx	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/sb_rlx	O2nv	native	ret	2	e3b0c44298	ok	mismatch
+f8/sb_rlx	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_rlx	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_rlx	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_rlx	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/sb_rlx	src	genmc	skip			skip	mismatch
+f8/sb_rlx	src	tsan	ret	2	e3b0c44298	ok	mismatch
+f8/sb_sc	O0	module:noForeignLimits	true			approximate	mismatch
+f8/sb_sc	O0	module:noProgressDuties	true			approximate	mismatch
+f8/sb_sc	O0	native	ret	2	e3b0c44298	ok	mismatch
+f8/sb_sc	O0	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/sb_sc	O0	ours:outcomes:64	ret	1|2|3	e3b0c44298	ok	mismatch
+f8/sb_sc	O0	ours:race_rule	ret	1|2|3	e3b0c44298	ok	mismatch
+f8/sb_sc	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/sb_sc	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/sb_sc	O0nfl	native	ret	1	e3b0c44298	ok	mismatch
+f8/sb_sc	O0nfl	ours:det	ret	2	e3b0c44298	ok	mismatch
+f8/sb_sc	O0nfl	ours:outcomes:64	ret	1|2|3	e3b0c44298	ok	mismatch
+f8/sb_sc	O0nfl	ours:race_rule	ret	1|2|3	e3b0c44298	ok	mismatch
+f8/sb_sc	O1	module:noForeignLimits	true			approximate	mismatch
+f8/sb_sc	O1	module:noProgressDuties	false			approximate	mismatch
+f8/sb_sc	O1	native	ret	2	e3b0c44298	ok	mismatch
+f8/sb_sc	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_sc	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_sc	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_sc	O2	module:noForeignLimits	true			approximate	mismatch
+f8/sb_sc	O2	module:noProgressDuties	false			approximate	mismatch
+f8/sb_sc	O2	native	ret	1	e3b0c44298	ok	mismatch
+f8/sb_sc	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_sc	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_sc	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_sc	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/sb_sc	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/sb_sc	O2nv	native	ret	2	e3b0c44298	ok	mismatch
+f8/sb_sc	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_sc	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_sc	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/sb_sc	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/sb_sc	src	genmc	skip			skip	mismatch
+f8/sb_sc	src	tsan	ret	2	e3b0c44298	ok	mismatch
+f8/seqlock	O0	module:noForeignLimits	true			approximate	mismatch
+f8/seqlock	O0	module:noProgressDuties	false			approximate	mismatch
+f8/seqlock	O0	native	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock	O0	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock	O0	ours:outcomes:64	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock	O0	ours:race_rule	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/seqlock	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/seqlock	O0nfl	native	ret	0	e3b0c44298	ok	mismatch
+f8/seqlock	O0nfl	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock	O0nfl	ours:outcomes:64	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock	O0nfl	ours:race_rule	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock	O1	module:noForeignLimits	true			approximate	mismatch
+f8/seqlock	O1	module:noProgressDuties	false			approximate	mismatch
+f8/seqlock	O1	native	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock	O2	module:noForeignLimits	true			approximate	mismatch
+f8/seqlock	O2	module:noProgressDuties	false			approximate	mismatch
+f8/seqlock	O2	native	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/seqlock	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/seqlock	O2nv	native	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/seqlock	src	genmc	skip			skip	mismatch
+f8/seqlock	src	tsan	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O0	module:noForeignLimits	true			approximate	mismatch
+f8/seqlock_racy	O0	module:noProgressDuties	false			approximate	mismatch
+f8/seqlock_racy	O0	native	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O0	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O0	ours:outcomes:64	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O0	ours:race_rule	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/seqlock_racy	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/seqlock_racy	O0nfl	native	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O0nfl	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O0nfl	ours:outcomes:64	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O0nfl	ours:race_rule	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O1	module:noForeignLimits	true			approximate	mismatch
+f8/seqlock_racy	O1	module:noProgressDuties	false			approximate	mismatch
+f8/seqlock_racy	O1	native	ret	0	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock_racy	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock_racy	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock_racy	O2	module:noForeignLimits	true			approximate	mismatch
+f8/seqlock_racy	O2	module:noProgressDuties	false			approximate	mismatch
+f8/seqlock_racy	O2	native	ret	0	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock_racy	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock_racy	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock_racy	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/seqlock_racy	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/seqlock_racy	O2nv	native	ret	3	e3b0c44298	ok	mismatch
+f8/seqlock_racy	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock_racy	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock_racy	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/seqlock_racy	src	dartagnan	ub		e3b0c44298	ok	mismatch
+f8/seqlock_racy	src	genmc	skip			skip	mismatch
+f8/seqlock_racy	src	tsan	ret	3	e3b0c44298	informative	mismatch
+f8/spinlock_rlx	O0	module:noForeignLimits	true			approximate	mismatch
+f8/spinlock_rlx	O0	module:noProgressDuties	false			approximate	mismatch
+f8/spinlock_rlx	O0	native	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_rlx	O0	ours:det	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_rlx	O0	ours:outcomes:64	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_rlx	O0	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/spinlock_rlx	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/spinlock_rlx	O0nfl	native	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_rlx	O0nfl	ours:det	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_rlx	O0nfl	ours:outcomes:64	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_rlx	O0nfl	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	O1	module:noForeignLimits	true			approximate	mismatch
+f8/spinlock_rlx	O1	module:noProgressDuties	false			approximate	mismatch
+f8/spinlock_rlx	O1	native	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_rlx	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	O2	module:noForeignLimits	true			approximate	mismatch
+f8/spinlock_rlx	O2	module:noProgressDuties	false			approximate	mismatch
+f8/spinlock_rlx	O2	native	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_rlx	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/spinlock_rlx	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/spinlock_rlx	O2nv	native	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_rlx	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_rlx	src	dartagnan	ub		e3b0c44298	ok	mismatch
+f8/spinlock_rlx	src	genmc	skip			skip	mismatch
+f8/spinlock_rlx	src	tsan	ub		e3b0c44298	ok	mismatch
+f8/spinlock_tas	O0	module:noForeignLimits	true			approximate	mismatch
+f8/spinlock_tas	O0	module:noProgressDuties	false			approximate	mismatch
+f8/spinlock_tas	O0	native	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O0	ours:det	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O0	ours:outcomes:64	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O0	ours:race_rule	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/spinlock_tas	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/spinlock_tas	O0nfl	native	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O0nfl	ours:det	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O0nfl	ours:outcomes:64	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O0nfl	ours:race_rule	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O1	module:noForeignLimits	true			approximate	mismatch
+f8/spinlock_tas	O1	module:noProgressDuties	false			approximate	mismatch
+f8/spinlock_tas	O1	native	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_tas	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_tas	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_tas	O2	module:noForeignLimits	true			approximate	mismatch
+f8/spinlock_tas	O2	module:noProgressDuties	false			approximate	mismatch
+f8/spinlock_tas	O2	native	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_tas	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_tas	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_tas	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/spinlock_tas	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/spinlock_tas	O2nv	native	ret	4	e3b0c44298	ok	mismatch
+f8/spinlock_tas	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_tas	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_tas	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/spinlock_tas	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/spinlock_tas	src	genmc	skip			skip	mismatch
+f8/spinlock_tas	src	tsan	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O0	module:noForeignLimits	true			approximate	mismatch
+f8/ticket_lock	O0	module:noProgressDuties	false			approximate	mismatch
+f8/ticket_lock	O0	native	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O0	ours:det	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O0	ours:outcomes:64	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O0	ours:race_rule	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/ticket_lock	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/ticket_lock	O0nfl	native	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O0nfl	ours:det	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O0nfl	ours:outcomes:64	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O0nfl	ours:race_rule	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O1	module:noForeignLimits	true			approximate	mismatch
+f8/ticket_lock	O1	module:noProgressDuties	false			approximate	mismatch
+f8/ticket_lock	O1	native	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/ticket_lock	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/ticket_lock	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/ticket_lock	O2	module:noForeignLimits	true			approximate	mismatch
+f8/ticket_lock	O2	module:noProgressDuties	false			approximate	mismatch
+f8/ticket_lock	O2	native	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/ticket_lock	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/ticket_lock	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/ticket_lock	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/ticket_lock	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/ticket_lock	O2nv	native	ret	4	e3b0c44298	ok	mismatch
+f8/ticket_lock	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/ticket_lock	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/ticket_lock	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/ticket_lock	src	dartagnan	safe		e3b0c44298	ok	mismatch
+f8/ticket_lock	src	genmc	skip			skip	mismatch
+f8/ticket_lock	src	tsan	ret	4	e3b0c44298	ok	mismatch
+f8/treiber_free	O0	module:noForeignLimits	true			approximate	mismatch
+f8/treiber_free	O0	module:noProgressDuties	false			approximate	mismatch
+f8/treiber_free	O0	native	ret	3	e3b0c44298	informative	mismatch
+f8/treiber_free	O0	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/treiber_free	O0	ours:outcomes:256	ret|ub	3	e3b0c44298	ok	mismatch
+f8/treiber_free	O0	ours:race_rule	ret|ub	3	e3b0c44298	ok	mismatch
+f8/treiber_free	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/treiber_free	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/treiber_free	O0nfl	native	ret	3	e3b0c44298	informative	mismatch
+f8/treiber_free	O0nfl	ours:det	ret	3	e3b0c44298	ok	mismatch
+f8/treiber_free	O0nfl	ours:outcomes:256	ret|ub	3	e3b0c44298	ok	mismatch
+f8/treiber_free	O0nfl	ours:race_rule	ret|ub	3	e3b0c44298	ok	mismatch
+f8/treiber_free	O1	module:noForeignLimits	true			approximate	mismatch
+f8/treiber_free	O1	module:noProgressDuties	false			approximate	mismatch
+f8/treiber_free	O1	native	ret	3	e3b0c44298	informative	mismatch
+f8/treiber_free	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_free	O1	ours:outcomes:256	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_free	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_free	O2	module:noForeignLimits	true			approximate	mismatch
+f8/treiber_free	O2	module:noProgressDuties	false			approximate	mismatch
+f8/treiber_free	O2	native	ret	3	e3b0c44298	informative	mismatch
+f8/treiber_free	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_free	O2	ours:outcomes:256	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_free	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_free	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/treiber_free	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/treiber_free	O2nv	native	ret	3	e3b0c44298	informative	mismatch
+f8/treiber_free	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_free	O2nv	ours:outcomes:256	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_free	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_free	src	dartagnan	unsupported		e3b0c44298	skip	mismatch
+f8/treiber_free	src	genmc	skip			skip	mismatch
+f8/treiber_free	src	tsan	ret	3	e3b0c44298	informative	mismatch
+f8/treiber_stack	O0	module:noForeignLimits	true			approximate	mismatch
+f8/treiber_stack	O0	module:noProgressDuties	false			approximate	mismatch
+f8/treiber_stack	O0	native	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O0	ours:det	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O0	ours:outcomes:64	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O0	ours:race_rule	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f8/treiber_stack	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f8/treiber_stack	O0nfl	native	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O0nfl	ours:det	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O0nfl	ours:outcomes:64	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O0nfl	ours:race_rule	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O1	module:noForeignLimits	true			approximate	mismatch
+f8/treiber_stack	O1	module:noProgressDuties	false			approximate	mismatch
+f8/treiber_stack	O1	native	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_stack	O1	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_stack	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_stack	O2	module:noForeignLimits	true			approximate	mismatch
+f8/treiber_stack	O2	module:noProgressDuties	false			approximate	mismatch
+f8/treiber_stack	O2	native	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_stack	O2	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_stack	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_stack	O2nv	module:noForeignLimits	true			approximate	mismatch
+f8/treiber_stack	O2nv	module:noProgressDuties	false			approximate	mismatch
+f8/treiber_stack	O2nv	native	ret	6	e3b0c44298	ok	mismatch
+f8/treiber_stack	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_stack	O2nv	ours:outcomes:64	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_stack	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+f8/treiber_stack	src	dartagnan	unsupported		e3b0c44298	skip	mismatch
+f8/treiber_stack	src	genmc	skip			skip	mismatch
+f8/treiber_stack	src	tsan	ret	6	e3b0c44298	ok	mismatch

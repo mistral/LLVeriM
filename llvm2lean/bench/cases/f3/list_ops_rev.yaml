@@ -1,0 +1,27 @@
+# F3 mutant card of list_ops. `expected` written before any run.
+id: list_ops_rev
+family: f3
+title: Mutant of list_ops, reverse stops one node early and leaks it
+aspects: [heap.malloc, heap.free, heap.struct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: reverse is external and noinline.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 115, stdout: "6 19 627 45\n"}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      reverse processes 60,...,6 and stops at node 3 (its next is null): the result is 6,9,...,60,
+      19 nodes summing 630 - 3 = 627; 627 & 127 = 115. Node 3 is never freed: a leak, not UB, so
+      the run is defined.
+    cite: [LangRef c46feed:2134, LangRef c46feed:3819-3824]
+modes:
+  det: true
+oracles: [native, llubi, asan]
+notes: |
+  Mutant list_ops_rev of card list_ops: breaks reverse_spec. LeakSanitizer (part of ASan on Linux)
+  may report the leaked node and exit nonzero [recalled]: that is the only oracle that sees it.
+  Run (clang/llubi 23.1.5): ours ret 115 at O0, O1, O2nv; O2 unsupported (vector-int-arith-hole); native and llubi ret 115; ASan ret 115 (no leak report reached the runner's verdict). The leak is invisible to every verdict, as expected.

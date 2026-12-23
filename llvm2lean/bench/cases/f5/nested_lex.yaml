@@ -1,0 +1,19 @@
+# F5 card. `expected` written from LangRef and C17 before any run.
+id: nested_lex
+family: f5
+title: "Nested loops whose termination needs the lexicographic measure (a, b)"
+aspects: [progress.termination, loop.nested, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "nested(argc + 2, argc + 3) = nested(3, 4)"}
+expected:
+  ir:
+    verdict: ret
+    value: 15
+    stdout: ""
+    reason: "Each of the a = 3 outer iterations runs b0 = 4 inner iterations plus one step: 3 * 5 = 15. Both loops terminate (mustprogress metadata owes nothing)."
+    cite: [LangRef c46feed:8783-8789]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: "Lexicographic measure (a, b): no nested-loop measure existed in the package. At O1 the inner loop may be closed-form, leaving a single loop."

@@ -1,0 +1,29 @@
+# Self-test card: a second card on sum.c with other cflags (the IR is named by card).
+id: sum_nb
+family: selftest
+title: B2's sum compiled with -fno-builtin, sharing sum.c with the sum card
+aspects: [loop.counted, memory.gep, int.overflow, call.direct]
+levels: [O0, O1]
+src: sum.c
+cflags: [-fno-builtin]
+expected:
+  ir:
+    verdict: ret
+    value: 15
+    stdout: "sum = 15\n"
+    reason: |
+      The partial sums 1..15 never overflow i32, so the `add nsw` results are not poison; every
+      `getelementptr inbounds` stays inside the five-element alloca; each load reads the value
+      stored by the initialiser; main returns 15 and printf prints it.
+    cite:
+      - LangRef c46feed:11198-11201
+      - LangRef c46feed:12998-13009
+      - LangRef c46feed:12471
+      - LangRef c46feed:10546-10552
+      - C17 6.5.6p8 [recalled]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+fuel: 10000000
+timeout: 120
+oracles: [native, llubi, asan, ubsan, msan]

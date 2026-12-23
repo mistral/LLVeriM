@@ -1,0 +1,34 @@
+# F6 card. `expected` written from LangRef before any run.
+id: nan_sign
+family: f6
+title: The nondeterministic sign and payload of NaN results, observed through the exit code (F6)
+aspects: [fp.nan, fp.arith, memory.punning, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: argc, note: "0/0 with the zero from argc in a noinline function; the payload NaN's bits from argc through memcpy; add_one and bits_of are noinline"}
+expected:
+  ir:
+    verdict: outcomes
+    observe_all: true
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "1 1\n"}
+      - {verdict: ret, value: 1, stdout: "1 1\n"}
+      - {verdict: ret, value: 2, stdout: "1 1\n"}
+      - {verdict: ret, value: 3, stdout: "1 1\n"}
+    reason: |
+      A NaN result has a nondeterministic sign; its quiet bit and payload are the preferred all-zero
+      payload or one copied from an input NaN, and x86 has no extra payloads. 0/0 has no NaN input:
+      quiet and preferred, sign s either way. NaN(0x1234) + 1.0: quiet, payload 0x1234 or 0
+      (kept), either sign. fneg flips only the sign bit, so s ^ t = 1, and kept + preferred = 1.
+      main returns 2s + kept: all four values are allowed, and an interpreter that covers the
+      module's behaviours must be able to show each.
+    cite: [LangRef c46feed:4359-4365, LangRef c46feed:4370-4391, LangRef c46feed:4357-4368]
+modes:
+  det: true
+  outcomes: 8
+  oracle_seeds: [1, 2, 3, 4, 5, 6]
+oracles: [native, llubi, ubsan]
+notes: |
+  A semantics that fixes the sign or payload of a NaN result drops allowed behaviours: a program
+  that branched on the sign into UB would then be judged safe, which is unsound. observe_all is
+  set for that reason. Native x86-64 [recalled]: 0/0 gives the default NaN with the sign set, and
+  addsd returns the quiet input NaN, so native should give 3.

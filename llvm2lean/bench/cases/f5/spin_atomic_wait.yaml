@@ -1,0 +1,54 @@
+# F5 probe card, shared with F8. `expected` written from LangRef and C++ before any run.
+id: spin_atomic_wait
+family: f5
+title: "Probe: main spins on an acquire load until a worker's release store; atomics count as progress"
+aspects: [progress.mustprogress, thread.create_join, atomics.relacq, race.free, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 42
+    stdout: ""
+    races: none
+    reason: |
+      The worker writes data = 42 then release-stores flag = 1; main leaves its loop only after an
+      acquire load reads 1, which synchronizes-with the store, so the data load happens after the
+      write and reads 42; no access races. The loop's acquire loads are synchronization, which the
+      mustprogress contract counts as interacting with the environment, so main (mustprogress, C++)
+      owes nothing while it waits; the other thread must eventually see the store.
+    cite: [LangRef c46feed:4110-4117, LangRef c46feed:4138-4168, LangRef c46feed:4249-4253, LangRef c46feed:2960-2964, LangRef c46feed:8785-8789]
+  sc:
+    verdict: ret
+    value: 42
+    races: none
+    reason: "In every SC interleaving in which the worker runs, main exits its loop after flag = 1, so after data = 42. An interleaving that never schedules the worker is unfair and has no end (main spins with atomic loads), not UB."
+    cite: [LangRef c46feed:4110-4117, LangRef c46feed:2960-2964]
+  c:
+    verdict: ret
+    value: 42
+    reason: "Release/acquire on flag orders data; the spin performs atomic operations, which [intro.progress] counts as progress."
+    cite: ["[intro.progress] [recalled]", "[intro.races] [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+fuel: 100000
+timeout: 40
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Runs (fuel 10^5): sched:1-8 ret 42 at every level, native ret 42, TSan clean.
+  det (main runs first and spins) ends by fuel at O0/O0nfl (timeout, no ub: no mustprogress
+  over-report observed) and by the 40 s wall-clock at O1/O2/O2nv; race_rule ends by wall-clock
+  (fuel 3*10^4 takes 0.88 s). run.py files a resource race_rule record as an interpreter
+  mismatch ("no behaviour recorded"); read as inconclusive. The silent-cycle
+  detector compares whole pool configurations, so it cannot fire here: even the plain-load spin of
+  the mutant is never reported. The probe stays open (saw_no_mp_viol).
+  Probe: atomic accesses are memory operations, not events (docs: readings of LangRef, "Atomic spins
+  are silent"), so the spin may count as silent. det runs the first-created ready thread: main,
+  which spins before the worker ever runs; whether llvm2lean-run then times out or reports ub
+  mustprogress is the measurement. A ub there is an over-report (LangRef counts synchronization as
+  progress). module_conditions states what saw_safe needs (noProgressDuties is expected false at O0,
+  O1, O2, O2nv: C++ main is mustprogress, and the wait loop carries llvm.loop.mustprogress; true at
+  O0nfl).

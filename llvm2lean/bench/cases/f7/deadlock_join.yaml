@@ -1,0 +1,26 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: deadlock_join
+family: f7
+title: main holds a mutex and joins a thread that takes it: a deadlock on every schedule (port)
+aspects: [thread.mutex, thread.deadlock, thread.create_join]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+timeout: 30
+expected:
+  ir:
+    verdict: diverges
+    races: none
+    reason: |
+      main locks m, then joins the worker, whose first action is lock(&m): the worker waits for main
+      and main for the worker, on every schedule. The program never ends.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "[posix] pthread_mutex_lock and pthread_join [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Port of LLVM2Lean/Tests/IR/Concurrency/threads/src/deadlock_join.c (only the include changed). Native hangs: its timeout is expected.
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv deadlock; race rule O0,O0nfl,O1,O2,O2nv deadlock; native timeout; tsan timeout. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.
+  Dartagnan PASS although every execution deadlocks: program_spec and cat_spec do not check termination; run.py judges a model checker's safe as ok against diverges.

@@ -1,0 +1,42 @@
+# F1 card. `expected` written from LangRef and C17 before any run.
+id: rotate
+family: f1
+title: Unmasked rotate-left idiom at n = 0, a poison shift at every level (no llvm.fshl in 23.1.5)
+aspects: [int.shift, int.poison, int.intrinsic, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes (0x12345678, 8) then (0x12345678, 0) to the external noinline rotl; check the -O1/-O2 IR for llvm.fshl
+expected:
+  ir:
+    verdict: ub
+    ub_kind: noundef-attribute
+    reason: |
+      Every level: rotl(x, 0) computes `lshr i32 x, 32`, poison (amount equal to the width);
+      `or` with it is poison; rotl returns it (C returns carry no noundef) and main passes it to
+      printf's noundef argument: immediate UB. rotl(x, 8) printed 34567812 first.
+    cite:
+      - LangRef c46feed:11746-11748
+      - LangRef c46feed:5543-5545
+      - LangRef c46feed:5550-5566
+  c:
+    verdict: ub
+    reason: A right shift by 32 of a 32-bit unsigned is UB (amount not below the width).
+    cite: [C17 6.5.7p3 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  Probe of the level comparison, which judges O0 against O2. The
+  O0 UB and the O2 value are both right: LangRef allows the optimiser to refine poison.
+  Changed after a run: the card first expected `ret 0` at O1/O2/O2nv,
+  predicting llvm.fshl. The 23.1.5 IR has no fshl at any level (ll/rotate.O1.ll, O2.ll: `shl`,
+  `sub i32 32, %n`, `lshr`, `or disjoint`), so LangRef c46feed:18900-18907 does not apply and the
+  poison shift (LangRef c46feed:11746-11748) reaches printf at every level; llubi agrees (UB).
+  Clang 23.1.5 forms the fshl only from the masked idiom: see rotate_masked, which carries the
+  O0-shift against O2-fshl comparison. The premise of this probe (an O2 fshl) is false for the
+  unmasked idiom [run].
+  O2 IR check [run]: see above (no fshl). Ours ub ("argument 1 violates noundef") after printing
+  34567812 at every level; llubi the same; ubsan "shift exponent 32"; native prints 12345678
+  (informative).

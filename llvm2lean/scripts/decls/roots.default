@@ -1,0 +1,37 @@
+# Default roots of the dead-code closure (scripts/decls/Closure.lean). Paths are relative to the
+# package root. Switch a kind off with --no-<kind> rather than editing this file.
+
+# The test suite: its declarations and every constant its .ilean files reference
+# (examples, #eval and #guard included). What only these reach is "tests-only".
+# (LLVM2Lean.Tests holds the kits' tests, LLVM2Lean.Tests.ProofKit and LLVM2Lean.Tests.Kit, and the
+# user proofs, which are also real consumers below.)
+tests LLVM2Lean.Tests
+tests LLVM2Lean.Validations
+
+# Real consumers.
+# The kits ProofKit (over the Core) and LLVMKit (over LLVM2Lean): libraries for user proofs, so what
+# they use is live, and so is their own API, whether a case study uses it yet or not.
+module LLVM2Lean.Tests.Bench
+module LLVM2Lean.Tests.CaseStudies
+module Interp
+module LLVM2Lean.ProofKit
+# The staged library FrameWrap: FVM code bound for FVM, so its whole API is live.
+module LLVM2Lean.FrameWrap
+module LLVM2Lean.Kit
+
+# Declarations used implicitly, by type class resolution or by tactics.
+instances
+attrs
+meta
+
+# Lemma families a tactic looks up by a computed name.
+family *_appends     # IR/Concurrency/Bind/LogShape.lean, appendsLemma?
+family *_tickRead    # IR/Concurrency/Bind/TicksSem.lean, tickLemma?
+
+# Names the manual cites.
+cites docs/LLVM2LeanManual
+
+# The executables' drivers, called only from their root modules (MainRoundTrip, MainElabRun), which
+# the closure does not load.
+name Tests.Frontend.RoundTrip.main
+name Tests.Frontend.Elab.Run.main

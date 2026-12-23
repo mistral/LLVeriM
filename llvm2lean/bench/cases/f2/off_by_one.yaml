@@ -1,0 +1,43 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: off_by_one
+family: f2
+title: A loop storing one past the end of a stack array; C-level UB against the verdict of each level's IR
+aspects: [memory.bounds, memory.gep, loop.counted, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ub
+    ub_kind: bounds
+    reason: |
+      The first loop stores a[4] through an inbounds GEP to the end of the 16-byte alloca: the
+      pointer is in bounds (one past the end) but the store is outside the object, UB. The
+      levels where the optimiser has removed that store get an override below, written from
+      the level's IR.
+    cite: [LangRef c46feed:3838-3840, LangRef c46feed:3786-3791, LangRef c46feed:12997-13010]
+  O2:
+    verdict: ret
+    value: 6
+    stdout: ""
+    reason: |
+      Written from ll/off_by_one.O2.ll before reading LLVM2Lean's verdict: main is `ret i32 6`;
+      the full unroller removed the loops and the store a[4] with them (the store's UB lets it).
+      O1 and O2nv (-fno-unroll-loops) keep a 5-iteration store loop, so ir (ub) judges them.
+    cite: [LangRef c46feed:3838-3840]
+  c:
+    verdict: ub
+    reason: a[4] = 4 writes one past the end of int a[4].
+    cite: [C17 6.5.6p8 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  The model: a card stating the C-level UB against IR-level verdicts per level
+  (corpus/stage2/src/ub_oob_write_heap.c at O2 is ret 3, the store deleted). The stack-array
+  variant is new.
+  Run (clang/llubi 23.1.5): O0, O1,
+  O2nv: ours ub out-of-bounds access, llubi out of bounds (0x20, object 0x10 size 16), the store
+  survives in a 5-iteration loop. O2: main is ret i32 6 (the O2 override, written from the IR
+  before the verdicts were read), ours and llubi ret 6. asan stack-buffer-overflow and ubsan
+  index 4 out of bounds judge the c entry; msan missed; native ret 6 at every level. The first
+  run judged O2 against ir before the override was added (mismatch, both ours and llubi); re-run
+  after.

@@ -1,0 +1,47 @@
+# F4 card, ported from LLVM2Lean/Tests/IR/Concurrency/threads/src/static_init.cpp. `expected` written before any run.
+id: cpp_static_local
+family: f4
+title: A function-local static initialised once, reached from two threads and main (__cxa_guard_*)
+aspects: [cxx.static_init, thread.create_join, thread.once, race.free]
+levels: [O0, O0nfl, O1, O2, O2nv]
+cflags: [-pthread]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "1 1\n"
+    races: none
+    reason: |
+      The guard (__cxa_guard_acquire/release) lets exactly one caller run compute and makes the
+      others wait for it: inits = 1 and every get returns the same v, so main prints "1 1" and
+      returns 0 on every interleaving. The accesses to inits and v are ordered by the guard, and
+      seen[i] are distinct locations joined before main reads them: no race.
+    cite: ["[stmt.dcl]p4 [recalled]", "[thread.thread.member]p5 [recalled]"]
+  sc:
+    verdict: ret
+    value: 0
+    stdout: "1 1\n"
+    reason: Same on every SC interleaving.
+    cite: ["[stmt.dcl]p4 [recalled]"]
+modes:
+  det: true
+  outcomes: 4
+  sched_seeds: [1, 2, 3]
+  races: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  module_conditions states what static_once (through Module.SafeThreads) needs; O0nfl added after
+  the first run showed noProgressDuties false at O0 (C++ functions are mustprogress).
+  Port of static_init.cpp verbatim (threads difftest). The single-threaded guard cases are
+  cpp_static_local_throw (abort and retry) and cpp_static_local_recursive (re-entry, UB).
+  Run (clang 23.1.5): ours
+  ret 0 with '1 1' at every level under det, outcomes 4 and sched seeds 1-3, no race reported;
+  native and tsan ret 0; genmc skip (tool missing), dartagnan cannot read C++ (skip).
+  module_conditions: noProgressDuties false at every level (C++ functions are mustprogress),
+  noForeignLimits false at O1/O2/O2nv.
+  Re-run with O0nfl (same binary): ours ret 0 with '1 1' at all five
+  levels; module_conditions both true at O0nfl only (O0: noProgressDuties false, every C++
+  function is mustprogress; O1/O2/O2nv: both false, e.g. printf readonly, worker nofree). The O0nfl
+  IR has no mustprogress at all, so -fno-finite-loops also drops C++'s function attribute: static_once
+  is stated at O0nfl. The runner's warnings at O0, O1, O2, O2nv are these expected differences.

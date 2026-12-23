@@ -1,0 +1,33 @@
+# F3 mutant card of arena. `expected` written before any run.
+id: arena_misaligned
+family: f3
+title: Mutant of arena, no padding, so a double is stored at offset 1 with align 8
+aspects: [heap.malloc, memory.align, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: arena_alloc is external and noinline.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      The double's pointer is base + 1 with base 16-aligned; Clang emits the store with align 8
+      (the type's alignment), which overestimates the address's alignment: UB.
+    cite: [LangRef c46feed:12545, C17 7.22.3p1 [recalled]]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: Converting to double * a pointer not correctly aligned for double, then storing through it.
+    cite: [C17 6.3.2.3p7 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant arena_misaligned of card arena (src/arena_misaligned.c includes arena.c with MUTANT_NOALIGN). Native is informative (x86-64 tolerates the access).
+  Run (clang/llubi 23.1.5): ours ub at every level, llubi ub, UBSan ub. native informative: ret 62 at O0, 65 at O1+ (the optimiser folds the (uintptr_t)d % 8 test from the store's align 8). Agreement ok.

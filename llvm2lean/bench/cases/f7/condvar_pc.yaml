@@ -1,0 +1,28 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: condvar_pc
+family: f7
+title: Producer and consumer through a one-slot buffer with two condition variables (port)
+aspects: [thread.condvar, thread.mutex, thread.create_join]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 209
+    stdout: "465 90317\n"
+    races: none
+    reason: |
+      The slot is accessed only under m; each wait loops on its condition, so spurious wake-ups and
+      broadcasts are harmless. The consumer receives 1..30 in order: sum 465, product mod 1000003 =
+      90317 (30! mod 1000003); main returns 465 mod 256 = 209.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "[posix] pthread_create and pthread_join: creation and join synchronise (POSIX.1-2017 4.12 Memory Synchronization) [recalled]", "[posix] pthread_cond_wait: spurious wake-ups may occur [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Port of LLVM2Lean/Tests/IR/Concurrency/threads/src/condvar_pc.c (only the include changed). 30! mod 1000003 computed by Python.
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 209; race rule O0,O0nfl,O1,O2,O2nv ret 209; native ret 209; tsan ret 209. module_conditions (textual, noForeignLimits noProgressDuties): O0 TF; O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): timeout after 150 s (--mc-timeout)).

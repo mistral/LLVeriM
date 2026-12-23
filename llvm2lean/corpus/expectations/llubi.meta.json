@@ -1,0 +1,14 @@
+{
+ "llubi": "LLVM (http://llvm.org/):; LLVM version 23.1.6; Optimized build.",
+ "release": "23.1.6",
+ "made": "2026-11-27",
+ "seeds": 3,
+ "max_steps": 10000000,
+ "max_stack_depth": 256,
+ "max_mem": 268435456,
+ "timeout": 60.0,
+ "max_rss_mb": 2048.0,
+ "jobs": 8,
+ "files": 545,
+ "records": 2180
+}

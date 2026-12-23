@@ -1,0 +1,29 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: misaligned
+family: f2
+title: An align 4 load from an int array plus one byte
+aspects: [memory.align, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: argc, note: "offset = argc = 1; rd is noinline and external"}
+expected:
+  ir:
+    verdict: ub
+    ub_kind: alignment
+    reason: |
+      arr is an i32 array alloca with align 4, so arr + 1 is 1 mod 4 on every layout; rd loads
+      i32 with align 4 from it, and overestimating the alignment is UB.
+    cite: [LangRef c46feed:12403-12405]
+  c:
+    verdict: ub
+    reason: Converting to int * a pointer not correctly aligned for int is UB.
+    cite: [C17 6.3.2.3p7 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  Native is informative: x86-64 loads unaligned, bytes 03 02 01 08 give 3. Replaces
+  corpus/stage2/src/ub_misaligned.c, blocked by volatile.
+  Run (clang/llubi 23.1.5): ours ub
+  'misaligned access' at every level, llubi 'Misaligned memory access. Required alignment: 4',
+  ubsan 'load of misaligned address'; asan missed (not its check); native ret 3. O2 IR: rd keeps
+  load i32 align 4.

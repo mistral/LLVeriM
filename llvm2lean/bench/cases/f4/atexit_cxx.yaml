@@ -1,0 +1,35 @@
+# F4 card. `expected` written from the C++ standard and the Itanium ABI before any run.
+id: atexit_cxx
+family: f4
+title: Function-local statics with destructors, registered by __cxa_atexit under their guards
+aspects: [call.exit, cxx.object, cxx.static_init, call.indirect]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "first and second are noinline and external"}
+expected:
+  ir:
+    verdict: ret
+    value: 5
+    stdout: "ctor 2\nctor 1\nmain 5\ndtor 1\ndtor 2\n"
+    reason: |
+      second() constructs b under its guard (__cxa_guard_acquire returns 1, then release) and
+      registers ~Noisy(b) with __cxa_atexit; first() does the same for a; the second call of
+      second() sees the guard set. main returns 5; exit then calls the registered destructors in
+      reverse order of registration: a, then b. LangRef does not cover the C++ runtime: the
+      Itanium C++ ABI (3.3.3 guards, 3.3.6 __cxa_atexit [recalled]) and the C++ rules apply to
+      the calls the IR makes.
+    cite: ["[stmt.dcl]p4 [recalled]", "[basic.start.term]p3 [recalled]"]
+  c:
+    verdict: ret
+    value: 5
+    stdout: "ctor 2\nctor 1\nmain 5\ndtor 1\ndtor 2\n"
+    reason: As ir.
+    cite: ["[basic.start.term]p3 [recalled]"]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  The supported handler-order form (atexit_order's C atexit is rejected). Exercises
+  __cxa_guard_* single-threaded (ThreadLib.lean:125-129) and __cxa_atexit (Eh.lean:374-388).
+  Run (clang 23.1.5): ours
+  ret 5 with the expected stdout at every level; native ret 5; llubi skip (unsupported); sanitizers
+  ret 5. O2 IR check: 2 __cxa_guard_acquire and 2 __cxa_atexit calls remain.

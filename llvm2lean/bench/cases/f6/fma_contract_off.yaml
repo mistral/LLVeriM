@@ -1,0 +1,20 @@
+# F6 mutant card of fma_contract. `expected` written before any run.
+id: fma_contract_off
+family: f6
+title: Mutant of fma_contract, -ffp-contract=off, separate fmul and fadd (F6)
+aspects: [fp.fma, fp.arith, opt.levels]
+levels: [O0, O1, O2, O2nv]
+cflags: [-ffp-contract=off]
+inputs: {mechanism: noinline, note: as fma_contract}
+expected:
+  ir:
+    verdict: ret
+    value: 1
+    stdout: "0\n"
+    reason: No contraction and no contract flag; fmul rounds 1 - 2^-60 to 1.0, then fadd gives 0.
+    cite: [LangRef c46feed:4426-4441, LangRef c46feed:4539-4544]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, ubsan]
+notes: Mutant of fma_contract.

@@ -1,0 +1,470 @@
+file	decl	key	row	case	mode
+LLVM2Lean/Frontend/Elab/AliasMd.lean	unsupportedNode	unsupported !tbaa type node that is not a metadata tuple	LR:7527	a type node that is not a tuple	
+LLVM2Lean/Frontend/Elab/AliasMd.lean	verifyTag	unsupported !tbaa attachment that is not a metadata tuple	LR:7527	an attachment that is not a tuple	
+LLVM2Lean/Frontend/Elab/AliasMd.lean	verifyScope	unsupported scope domain that is not a metadata tuple	LR:7710	a scope domain that is not a tuple	
+LLVM2Lean/Frontend/Elab/AliasMd.lean	verifyScopeList	unsupported !alias.scope or !noalias that is not a metadata 	LR:7710	an attachment that is not a tuple	
+LLVM2Lean/Frontend/Elab/AliasMd.lean	verifyAccessGroups	unsupported !llvm.access.group that is not a metadata tuple	LR:8667	an attachment that is not a tuple	
+LLVM2Lean/Frontend/Elab/AliasMd.lean	verifyScopeDecl	unsupported !id.scope.list that is not a metadata tuple	LR:26511	a scope list that is not a tuple	
+LLVM2Lean/Frontend/Elab/Asm.lean	rewriteCall	unsupported call of the inline-assembly template asm-templat	LR:14158	of a recognised inline-assembly template whose call does not match its row	
+LLVM2Lean/Frontend/Elab/Asm.lean	recognise	unsupported symbol @{}: the name of the declaration the fron	LR:14158	a module that already names the declaration a recognised template becomes	
+LLVM2Lean/Frontend/Elab/Asm.lean	recognise	unsupported symbol @{}: the front end's name of the intrinsi	LR:14158	a module with another symbol under the name of the intrinsic the syscall template becomes	
+LLVM2Lean/Frontend/Elab/Attrs.lean	rejectAttr	unsupported attribute {}	helper		
+LLVM2Lean/Frontend/Elab/Attrs.lean	guarantee	unsupported attribute {} on a definition or a call to one: a	helper		
+LLVM2Lean/Frontend/Elab/Attrs.lean	pendingAttr	unsupported attribute {} on a definition or a call to one: t	helper		
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyFnAttr	unsupported attribute convergent on a declaration or a call 	LR:2096/2205	on a declaration	
+LLVM2Lean/Frontend/Elab/Attrs.lean	elabCaptures	unsupported attribute captures(…, ret: …) whose return prove	LR:1288/1542	`ret:` components that differ from the address's	
+LLVM2Lean/Frontend/Elab/Attrs.lean	noFPClassFormat	unsupported {} on x86_fp80	LR:1288/1738,LR:7888	on `x86_fp80`	
+LLVM2Lean/Frontend/Elab/Attrs.lean	noFPClassFormat	unsupported {} on an aggregate	LR:1288/1738,LR:7888	on an aggregate	
+LLVM2Lean/Frontend/Elab/Attrs.lean	elabParamAttrs	unsupported pointer attribute on {}: only the pointers of ad	LR:1288	pointer attributes on pointers of a non-zero address space	
+LLVM2Lean/Frontend/Elab/Attrs.lean	elabValMd	unsupported !nonnull or !align on a load of {}: only the poi	LR:12358	`!nonnull` or `!align` on a pointer of a non-zero address space	
+LLVM2Lean/Frontend/Elab/Attrs.lean	checkMdKinds	unsupported metadata !{}	LR:6598	(table)	
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyFnAttr	guarantee n	LR:2096/3003	on a definition or a call to one	
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyFnAttr	rejectAttr n	LR:2096	(table)	
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyFnAttr	guarantee "allocsize"	LR:2096/2173	on a definition or a call to one	
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyFnAttr	guarantee "allockind"	LR:2096/2130	on a definition or a call to one	
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyFnAttr	rejectAttr "(not	LR:2096	(table)	
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyParamAttr	guarantee n	LR:1288/1810	on a definition or a call to one	
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyParamAttr	rejectAttr n	LR:1288	(table)	
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyParamAttr	rejectAttr s!"{n}(…)"	LR:1288	(table)	
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyParamAttr	rejectAttr "(not	LR:1288	(table)	
+LLVM2Lean/Frontend/Elab/Attrs.lean	applyParamAttr	unsupported attribute allocalign: the result is aligned to t	LR:1288/1802	(all)	
+LLVM2Lean/Frontend/Elab/Consts.lean	ModCtx.addr	unsupported address of {}, which has calling convention cc {	LR:312	the address of a function of another convention	
+LLVM2Lean/Frontend/Elab/Consts.lean	ModCtx.addr	unsupported address of {} in address space {}: code is in sp	LR:5339	a function's address in a non-zero address space	
+LLVM2Lean/Frontend/Elab/Consts.lean	addrSpaceZero	unsupported {} on {}: the addresses of address space {} are 	LR:5720	an address of a non-zero address space	
+LLVM2Lean/Frontend/Elab/Consts.lean	elabCastOp	unsupported floating-point conversion fptrunc	LR:5720	floating-point conversions	
+LLVM2Lean/Frontend/Elab/Consts.lean	elabCastOp	unsupported floating-point conversion fpext	LR:5720	floating-point conversions	
+LLVM2Lean/Frontend/Elab/Consts.lean	elabCastOp	unsupported floating-point conversion fptoui	LR:5720	floating-point conversions	
+LLVM2Lean/Frontend/Elab/Consts.lean	elabCastOp	unsupported floating-point conversion fptosi	LR:5720	floating-point conversions	
+LLVM2Lean/Frontend/Elab/Consts.lean	elabCastOp	unsupported floating-point conversion uitofp	LR:5720	floating-point conversions	
+LLVM2Lean/Frontend/Elab/Consts.lean	elabCastOp	unsupported floating-point conversion sitofp	LR:5720	floating-point conversions	
+LLVM2Lean/Frontend/Elab/Consts.lean	elabConst	unsupported binary constant expression of type {} (vector)	LR:5720	binary operations on vectors	
+LLVM2Lean/Frontend/Elab/Consts.lean	elabConst	unsupported vector getelementptr constant expression	LR:5720	`getelementptr` on vectors	
+LLVM2Lean/Frontend/Elab/Consts.lean	elabConst	unsupported constant: {}	LR:5634,LR:5670	(all)	
+LLVM2Lean/Frontend/Elab/Dead.lean	ErrKind.of	unsupported	helper		
+LLVM2Lean/Frontend/Elab/Dead.lean	checkDeadBlocks	unreachable block {}: unsupported undeclared intrinsic @{}: 	LR:14647	in unreachable code, an undeclared `llvm.*` name the front end does not know	
+LLVM2Lean/Frontend/Elab/Float.lean	bits	unsupported FP constant '{}' (a ppc_fp128 pattern): ppc_fp12	LR:5187	`ppc_fp128` constants	
+LLVM2Lean/Frontend/Elab/Float.lean	bits	unsupported NaN payload '{}': not hexadecimal digits, which 	LR:5187	a NaN payload that is not hexadecimal	
+LLVM2Lean/Frontend/Elab/Func.lean	parseExtents	unsupported attribute "{}"="{}": not extents x[,y[,z]]	X:gpu	launch bounds that are not one to three positive extents	GPU mode
+LLVM2Lean/Frontend/Elab/Func.lean	parseExtents	unsupported attribute "{}"="{}": not one to three positive e	X:gpu	launch bounds that are not one to three positive extents	GPU mode
+LLVM2Lean/Frontend/Elab/Func.lean	launchBounds	unsupported attribute "{}" on a function that is not a kerne	X:gpu	launch bounds on a function that is not a kernel	GPU mode
+LLVM2Lean/Frontend/Elab/Func.lean	launchBounds	unsupported attribute "{}": thread-block clusters and the ot	X:gpu	thread-block clusters	GPU mode
+LLVM2Lean/Frontend/Elab/Func.lean	callee	unsupported call to inline assembly	LR:14158	of inline assembly other than an empty barrier	
+LLVM2Lean/Frontend/Elab/Func.lean	checkNoopCallAttrs	unsupported noreturn on a no-op intrinsic or empty inline-as	LR:2096/2514	on a call of a no-op intrinsic or empty inline assembly	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported call in a non-zero address space	LR:14158	through a non-zero address space	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported forwarding of varargs (`...`) in a musttail call	LR:14158	`musttail` forwarding of variable arguments	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported operand bundle "{}": IR.Call has no field for bu	LR:3199,LR:3260,LR:3280,LR:3390,LR:3415,LR:3425,LR:3448,LR:3456,LR:3472,LR:3480	(all)	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported calling convention on an indirect call	LR:312	on an indirect call	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported attribute convergent on a call: a convergent cal	LR:2096/2205	on a call site, but a call to a definition or a GPU intrinsic in the GPU mode	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported metadata argument to {}	LR:14158	a metadata argument to a function that is not an intrinsic	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported noalias on a call argument: the semantics does n	LR:1288/1510	on a call argument	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported nest, swiftself or swiftasync on a variable argu	LR:1288/1620,LR:1288/1685,LR:1288/1692	on a variable argument	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported call of {} on x86_fp80 (its arithmetic is not mo	LR:17858,LR:20232	on `x86_fp80`	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported call of {} on vectors (vectors are out of scope)	LR:17858,LR:20232	on vectors	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported call of {} at the type of its old form, which LL	LR:14647	a call at an intrinsic's old type, which LLVM upgrades	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported convergent call at a type other than the callee'	LR:2096/2205	a call at another type than the callee's	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported calling convention cc {} on a call at a type oth	LR:312	a call at another type than the callee's	
+LLVM2Lean/Frontend/Elab/Func.lean	assumeBundleCalls	unsupported "{}" bundle on {} (llvm.assume's {} of a pointer	LR:27211	`align` or `nonnull` bundles on pointers of a non-zero address space	
+LLVM2Lean/Frontend/Elab/Func.lean	isConstantInst	unsupported llvm.is.constant: {}: whether LLVM folds it to i	LR:27884	a vector operation the front end cannot evaluate	
+LLVM2Lean/Frontend/Elab/Func.lean	noFmf	unsupported fast-math flags on {}	LR:4455	flags other than `contract` on `select` and calls	
+LLVM2Lean/Frontend/Elab/Func.lean	shuffleMask	unsupported shufflevector mask lane {}	LR:12128	a mask lane that is not a literal	
+LLVM2Lean/Frontend/Elab/Func.lean	shuffleMask	unsupported shufflevector mask {}	LR:12128	a mask that is not a literal	
+LLVM2Lean/Frontend/Elab/Func.lean	elabFmf	unsupported fast-math flag fast on {}	LR:4455/4465	(all)	
+LLVM2Lean/Frontend/Elab/Func.lean	elabFmf	unsupported fast-math flag {} on {}	LR:4494/4552,LR:4494/4531,LR:4494/4547	(all)	
+LLVM2Lean/Frontend/Elab/Func.lean	elabFcmpFmf	unsupported fast-math flag {} on fcmp	LR:13882	`fast` or `reassoc`	
+LLVM2Lean/Frontend/Elab/Func.lean	fpFormat	unsupported {} on x86_fp80	LR:11211,LR:11293,LR:11376,LR:11494,LR:11620,LR:13882	on `x86_fp80`	
+LLVM2Lean/Frontend/Elab/Func.lean	fpFormat	unsupported {} on {} (vectors are out of scope)	LR:11211,LR:11293,LR:11376,LR:11494,LR:11620,LR:13882	on vectors	
+LLVM2Lean/Frontend/Elab/Func.lean	elabFCast	unsupported fast-math flag contract on fptrunc (LLVM may dro	LR:13235	with `contract`	
+LLVM2Lean/Frontend/Elab/Func.lean	elabFCast	unsupported {} on vectors (vectors are out of scope)	LR:13235,LR:13280,LR:13321,LR:13358,LR:13397,LR:13448	on vectors	
+LLVM2Lean/Frontend/Elab/Func.lean	elabFCast	unsupported {} of x86_fp80 (its arithmetic is not modelled)	LR:13235,LR:13280,LR:13321,LR:13358,LR:13397,LR:13448	from or to `x86_fp80`	
+LLVM2Lean/Frontend/Elab/Func.lean	elabScope	unsupported syncscope("{}"): the synchronization scopes of n	LR:4186	a target `syncscope`, on every target	
+LLVM2Lean/Frontend/Elab/Func.lean	elabScope	unsupported syncscope("{}"): x86-64 defines no target synchr	LR:4186	a target `syncscope`, on every target	
+LLVM2Lean/Frontend/Elab/Func.lean	atomicTy	unsupported {} elementwise (elementwise atomics are out of s	LR:12358,LR:12498	atomic `elementwise`	
+LLVM2Lean/Frontend/Elab/Func.lean	atomicTy	unsupported {} of {} (vector atomics are out of scope)	LR:12358,LR:12498,LR:12649,LR:12736	atomic, on vectors	
+LLVM2Lean/Frontend/Elab/Func.lean	atomicTy	unsupported {} of {} (atomics in address spaces other than 0	LR:12358,LR:12498,LR:12649,LR:12736	atomic, through a non-zero address space	
+LLVM2Lean/Frontend/Elab/Func.lean	elabRmwOp	unsupported atomicrmw {} (the semantics models the llvm.maxn	LR:12736	the `fmax`/`fmin` family	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported fast-math flags on fneg of x86_fp80	LR:11119	fast-math flags on `x86_fp80`	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported fneg on {} (vectors are out of scope)	LR:11119	on vectors	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported alloca inalloca	LR:12280	`inalloca`	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported alloca swifterror	LR:12280	`swifterror`	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported alloca in a non-zero address space	LR:12280	in a non-zero address space	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported atomic load through {} (atomics in address space	LR:12358	atomic, through a non-zero address space	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported atomic store through {} (atomics in address spac	LR:12498	atomic, through a non-zero address space	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported cmpxchg through {} (atomics in address spaces ot	LR:12649	through a non-zero address space	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported atomicrmw through {} (atomics in address spaces 	LR:12736	through a non-zero address space	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported atomicrmw elementwise (elementwise atomics are o	LR:12736	`elementwise`	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported atomicrmw of {} (vector atomics are out of scope	LR:12736	on vectors	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported vector getelementptr	LR:12843	on vectors	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported vector getelementptr index	LR:12843	a vector index	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported bitextract to {} (vectors are out of scope)	LR:11944	on vectors	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported bitinsert of {} (vectors are out of scope)	LR:11992	on vectors	
+LLVM2Lean/Frontend/Elab/Func.lean	elabInst	unsupported va_arg instruction (Clang lowers va_arg to loads	LR:14381	(all)	
+LLVM2Lean/Frontend/Elab/Func.lean	elabTerm	unsupported indirectbr through {} (label addresses are of ad	LR:10667	through a non-zero address space	
+LLVM2Lean/Frontend/Elab/Func.lean	elabTerm	unsupported invoke of inline assembly	LR:10713	of inline assembly	
+LLVM2Lean/Frontend/Elab/Func.lean	elabTerm	unsupported callbr (asm goto)	LR:10807	(all)	
+LLVM2Lean/Frontend/Elab/Func.lean	elabLandingPad	unsupported landingpad type {}: only { ptr, i32 } (the Itani	LR:14425	a type other than `{ ptr, i32 }`	
+LLVM2Lean/Frontend/Elab/Func.lean	elabLandingPad	unsupported catch clause {}	LR:14425	a catch clause that is not a type-info global	
+LLVM2Lean/Frontend/Elab/Func.lean	elabLandingPad	unsupported landingpad filter clause	LR:14425	a filter clause	
+LLVM2Lean/Frontend/Elab/Func.lean	splitBlock	unsupported fast-math flags on a phi	LR:13987,LR:4455	flags other than `contract` on `phi`	
+LLVM2Lean/Frontend/Elab/Func.lean	elabDecl	unsupported function in a non-zero address space	LR:974	in a non-zero address space	
+LLVM2Lean/Frontend/Elab/Func.lean	elabDecl	unsupported garbage-collector strategy	LR:1964	(all)	
+LLVM2Lean/Frontend/Elab/Func.lean	elabDecl	unsupported prefix or prologue data	LR:1982,LR:2022	(all)	
+LLVM2Lean/Frontend/Elab/Func.lean	elabDecl	unsupported GPU kernel (calling convention cc {}): only a de	X:gpu	a kernel of another calling convention	GPU mode
+LLVM2Lean/Frontend/Elab/Func.lean	elabDecl	unsupported GPU kernel (calling convention cc {}): kernels n	X:gpu	a kernel of another calling convention	GPU mode
+LLVM2Lean/Frontend/Elab/Func.lean	elabDecl	unsupported GPU kernel with a result: a launch returns none	X:gpu	a kernel with a result	GPU mode
+LLVM2Lean/Frontend/Elab/Func.lean	elabDecl	unsupported parameter attribute "nvvm.grid_constant": a writ	X:gpu	`nvvm.grid_constant` parameters	GPU mode
+LLVM2Lean/Frontend/Elab/Func.lean	checkFpScope	unsupported denormal_fpenv({}) in a function with floating-p	LR:4338	a non-default `denormal_fpenv` on a function with floating-point arithmetic	
+LLVM2Lean/Frontend/Elab/Func.lean	checkFpScope	unsupported "{}"="{}" in a function with floating-point arit	LR:4338	a non-default environment attribute on a function with floating-point arithmetic	
+LLVM2Lean/Frontend/Elab/Func.lean	checkFpScope	unsupported strictfp in a function with floating-point arith	LR:2096/2869	on a function with floating-point arithmetic	
+LLVM2Lean/Frontend/Elab/Func.lean	checkFpHints	unsupported loop whose hints (llvm.loop.vectorize.enable or 	LR:6598	loop hints that allow reassociation (`llvm.loop.vectorize.enable` and others)	
+LLVM2Lean/Frontend/Elab/Func.lean	elabFuncAA	unsupported definition of a variadic function in the GPU mod	X:gpu	a variadic definition	GPU mode
+LLVM2Lean/Frontend/Elab/Func.lean	elabFuncAA	unsupported personality @{}: only @{}	LR:2060	a personality other than the C++ runtime's	
+LLVM2Lean/Frontend/Elab/Func.lean	elabFuncAA	unsupported personality {}	LR:2060	a personality other than the C++ runtime's	
+LLVM2Lean/Frontend/Elab/Func.lean	elabCall	unsupported operand bundle "{}" on a call of a no-op intrins	LR:3154	a bundle on a call of a no-op intrinsic, which is dropped	
+LLVM2Lean/Frontend/Elab/Intrinsics.lean	gpuIntrinsicOf?	unsupported intrinsic @{}: {}	X:gpu	old barrier names, other barriers, PTX fences, warp collectives	GPU mode
+LLVM2Lean/Frontend/Elab/Intrinsics.lean	intrinsicOf?	unsupported intrinsic @{}: {} is not overloaded, so LLVM doe	invalid		
+LLVM2Lean/Frontend/Elab/Intrinsics.lean	intrinsicOf?	unsupported intrinsic @{}	LR:14647	(table)	
+LLVM2Lean/Frontend/Elab/Intrinsics.lean	intrinsicOf?	unsupported intrinsic @{} on a pointer of an address space o	LR:14647	an intrinsic of the fragment on pointers of a non-zero address space	
+LLVM2Lean/Frontend/Elab/Intrinsics.lean	intrinsicOf?	unsupported intrinsic @{}: GPU intrinsics need the GPU mode 	X:gpu	NVPTX's intrinsics outside the GPU mode; AMDGPU's	
+LLVM2Lean/Frontend/Elab/Intrinsics.lean	checkIntrinsicCall	unsupported call of @{} at a type other than its declaration	LR:14647	a call at another type than the declaration's	
+LLVM2Lean/Frontend/Elab/Intrinsics.lean	checkIntrinsicCall	unsupported call of @{}: a declaration whose name is not its	LR:14647	a declaration under a name LLVM renames	
+LLVM2Lean/Frontend/Elab/Module.lean	checkSymbol	unsupported {} linkage of {}: the definition may be replaced	LR:211	(table)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkSymbol	unsupported thread_local {}	LR:598	(all)	
+LLVM2Lean/Frontend/Elab/Module.lean	buildSyms	unsupported {} {}	LR:1138	(all)	
+LLVM2Lean/Frontend/Elab/Module.lean	buildSyms	unsupported {} linkage of alias {}: the definition may be re	LR:1084	an interposable linkage	
+LLVM2Lean/Frontend/Elab/Module.lean	buildSyms	unsupported {} {} with unnamed_addr of {}, whose address is 	LR:1084	`unnamed_addr` on an alias of a function or global whose address is observable	
+LLVM2Lean/Frontend/Elab/Module.lean	checkDefinitionMd	unsupported !callback on a definition: the broker may not in	LR:7952	on a definition	
+LLVM2Lean/Frontend/Elab/Module.lean	staticInitOf	unsupported initialiser of a global in address space {}: {} 	LR:796	an initialiser in a non-zero address space	
+LLVM2Lean/Frontend/Elab/Module.lean	elabGlobal	unsupported thread_local global	LR:796	`thread_local`	
+LLVM2Lean/Frontend/Elab/Module.lean	elabGlobal	unsupported global in address space {}: only the address spa	LR:796	in an address space the target lacks	
+LLVM2Lean/Frontend/Elab/Module.lean	elabGlobal	unsupported external global in address space {}: its object 	LR:796	an external global in a non-zero address space	
+LLVM2Lean/Frontend/Elab/Module.lean	elabGlobal	unsupported externally_initialized global: its initial value	LR:796	`externally_initialized`	
+LLVM2Lean/Frontend/Elab/Module.lean	tripleError?	unsupported target triple {}: the semantics fixes x86-64 Lin	LR:3760	a target other than x86-64 Linux (or `nvptx64` in the GPU mode)	
+LLVM2Lean/Frontend/Elab/Module.lean	targetOf	unsupported target triple {}: the GPU target nvptx64 needs t	LR:3760	`nvptx64` outside the GPU mode	
+LLVM2Lean/Frontend/Elab/Module.lean	targetOf	unsupported target triple {}: AMDGPU's address spaces (32-bi	LR:3760	AMDGPU	
+LLVM2Lean/Frontend/Elab/Module.lean	checkProofMode	unsupported module without a target datalayout: LLVM would r	LR:3533	a module without one	`--require-target`
+LLVM2Lean/Frontend/Elab/Module.lean	checkProofMode	unsupported module without a target datalayout: a proof stat	LR:3533	a module without one	`--require-target`
+LLVM2Lean/Frontend/Elab/Module.lean	checkProofMode	unsupported module without a target triple (--require-target	LR:3760	a module without one	`--require-target`
+LLVM2Lean/Frontend/Elab/Module.lean	checkProofMode	unsupported target triple {}: proofs require x86-64 Linux GN	LR:3760	a target other than x86-64 Linux	`--require-target`
+LLVM2Lean/Frontend/Elab/Module.lean	checkProofMode	unsupported alias metadata ({}): the semantics drops it, so 	LR:7710,LR:7527,LR:9979	alias metadata	`--require-no-alias-md`
+LLVM2Lean/Frontend/Elab/Module.lean	checkThreadModel	unsupported GPU module (nvptx64) under the module flag "thre	LR:9714	`single` in a GPU module (`nvptx64`)	GPU mode
+LLVM2Lean/Frontend/Elab/Module.lean	checkThreadModel	unsupported declaration of pthread_create under the module f	C:pthread_create	a declaration under the module flag `thread-model` `single`	
+LLVM2Lean/Frontend/Elab/Module.lean	checkAbsoluteSymbol	unsupported !absolute_symbol on {}: it bounds the address th	LR:7915	(all)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkSingleThreadScope	unsupported syncscope("singlethread") access in a module tha	LR:4186	`syncscope("singlethread")` in a module that {ref "threads-the-machine-as-a-pool-program"}[may start a thread]	
+LLVM2Lean/Frontend/Elab/Module.lean	checkLibcDefinitions	unsupported {} at the prototype of a library function LLVM r	C:stdlib	a definition at a library function's prototype	
+LLVM2Lean/Frontend/Elab/Module.lean	checkZeroedVariants	unsupported "alloc-variant-zeroed"="{}": the module defines 	LR:2096/2168	when the module defines the variant it names	
+LLVM2Lean/Frontend/Elab/Module.lean	checkEmittedCalls	unsupported X1: the module defines @calloc at its prototype 	C:stdlib	a `calloc` definition and a call of `malloc` (`X1`)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkEmittedCalls	unsupported X2: the module defines @malloc at its prototype 	C:stdlib	a `malloc` definition and a recognised call of `realloc` (`X2`)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkEmittedCalls	unsupported X3: the module defines @strdup at its prototype 	C:stdlib	a `strdup` definition and a recognised call of `strndup` (`X3`)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkEmittedCalls	unsupported {}: the module defines @{}, a replaceable C++ {}	C:stdlib	a recognised call of a module-defined C++ new or delete (`X5`, `X9`)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkEmittedCalls	unsupported X6: the definition of @{} at the prototype of a 	C:stdlib	the address of a module-defined replaceable C++ allocation function (`X6`)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkEmittedCalls	unsupported X7: the local definition of @{} is at another pr	C:stdlib	a local definition under a C++ allocation name at another prototype (`X7`)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkEmittedCalls	unsupported X7: the local definition of @{}, under the name 	C:stdlib	a local definition under a C allocation name at a prototype a pass may make the library's (`X7`)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkEmittedCalls	unsupported X10: the alias {} has the name of a library func	C:stdlib	an alias under a library-table name other than the four C allocation names (`X10`)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkLibcEmitted	unsupported definition of @{} that the module calls, and tha	C:stdlib	a definition the middle end may call (`puts` for `printf`) that the module calls, aliases or takes the address of	
+LLVM2Lean/Frontend/Elab/Module.lean	checkLibcEmitted	unsupported definition of @{}, which LLVM's back end may cal	C:stdlib	a definition the back end calls at another prototype, or a runtime function's (`__udivti3`)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkLibcEmitted	unsupported definition of {}, which LLVM's back end may call	C:stdlib	an alias under a runtime function's name the back end calls	
+LLVM2Lean/Frontend/Elab/Module.lean	checkLibcEmitted	unsupported "modular-format" naming @{}, which the module de	C:stdlib	a `"modular-format"` attribute naming a definition	
+LLVM2Lean/Frontend/Elab/Module.lean	checkDefaultLayout	unsupported module without a target datalayout: {} lays out 	LR:3533	a module without one, where LLVM's default differs from the target's	
+LLVM2Lean/Frontend/Elab/Module.lean	checkVolatileThreads	unsupported volatile access in a module that may run more th	LR:4046	in a module that declares `pthread_create` or targets `nvptx64`	
+LLVM2Lean/Frontend/Elab/Module.lean	checkVaConv	unsupported {} of calling convention cc {}: the variable arg	LR:14713	in a function of another calling convention	
+LLVM2Lean/Frontend/Elab/Module.lean	checkVaThreads	unsupported llvm.va_start or llvm.va_copy in a module that m	LR:14713	in a module that declares `pthread_create`	
+LLVM2Lean/Frontend/Elab/Module.lean	elabModuleFull	unsupported module-level inline assembly	LR:3497	(all)	
+LLVM2Lean/Frontend/Elab/Module.lean	elabModuleFull	unsupported data layout "{}": the semantics fixes x86-64 Lin	LR:3533	a layout other than the target's	
+LLVM2Lean/Frontend/Elab/Module.lean	elabModuleFull	unsupported data layout "{}" for nvptx64: the semantics read	LR:3533	a layout other than the target's	GPU mode
+LLVM2Lean/Frontend/Elab/Module.lean	elabModuleFull	unsupported nvptx64 module without a target datalayout: LLVM	LR:3533	a module without one	GPU mode
+LLVM2Lean/Frontend/Elab/Module.lean	elabModuleFull	unsupported {}: code that runs before or after main	LR:10447,LR:10467	(all)	
+LLVM2Lean/Frontend/Elab/Module.lean	elabModuleFull	unsupported !nvvm.annotations: the legacy kernel and launch 	X:gpu	`!nvvm.annotations`	GPU mode
+LLVM2Lean/Frontend/Elab/Module.lean	checkSymbol	unsupported appending linkage of {}: the linker appends the 	LR:211/272	(all)	
+LLVM2Lean/Frontend/Elab/Module.lean	checkComdats	unsupported global {} in a comdat the linker may deduplicate	LR:1161	a definition in a comdat the linker may deduplicate, but for `linkonce_odr`, `weak_odr` and local linkage	
+LLVM2Lean/Frontend/Elab/Module.lean	checkComdats	unsupported function {} in a comdat the linker may deduplica	LR:1161	a definition in a comdat the linker may deduplicate, but for `linkonce_odr`, `weak_odr` and local linkage	
+LLVM2Lean/Frontend/Elab/Types.lean	ppcFp128Unsupported	unsupported type ppc_fp128: ppc_fp128 is PowerPC's; the sema	LR:4796	`ppc_fp128`	
+LLVM2Lean/Frontend/Elab/Types.lean	elabTyF	unsupported type i{} on nvptx64: its data layout (i256:256) 	LR:4720	wider than 128 bits	GPU mode
+LLVM2Lean/Frontend/Elab/Types.lean	elabTyF	unsupported type i{} under the data layout without i128:128 	LR:4720	`i128` under a layout without `i128:128`	
+LLVM2Lean/Frontend/Elab/Types.lean	elabTyF	unsupported type x86_fp80 on {}: it is x86's	LR:4796	`x86_fp80`	GPU mode
+LLVM2Lean/Frontend/Elab/Types.lean	elabTyF	unsupported type {}: only the address spaces of the target (	LR:4846	in an address space the target lacks	
+LLVM2Lean/Frontend/Elab/Types.lean	elabTyF	unsupported type {}: vectors of byte types are out of scope	LR:4939	of byte types	
+LLVM2Lean/Frontend/Elab/Types.lean	elabTyF	unsupported type {}: scalable vectors are out of scope	LR:4939	scalable	
+LLVM2Lean/Frontend/Elab/Types.lean	elabTyF	unsupported type {}: byte types whose width is not a multipl	LR:4747	a width that is not a multiple of 8	
+LLVM2Lean/Frontend/Elab/Types.lean	elabTyF	unsupported type x86_amx	LR:4828	(all)	
+LLVM2Lean/Frontend/Elab/Types.lean	elabTyF	unsupported type token	LR:5051	(all)	
+LLVM2Lean/Frontend/Elab/Types.lean	elabTyF	unsupported opaque type {}: it has no layout, which the sema	LR:4683	(all)	
+LLVM2Lean/Frontend/Elab/Verify.lean	checkLogicalPointer	unsupported getelementptr constant expression {}: LangRef ma	LR:9904	a `getelementptr` constant expression under `require-logical-pointer`	
+LLVM2Lean/Frontend/Lexer.lean	step	module summary entries ('^') are not supported	LR:10034	(all)	
+LLVM2Lean/Frontend/Parser/Basic.lean	parseAlignValue	huge alignments are not supported yet	LR:3533	an `align` over `2^32`	
+LLVM2Lean/Frontend/Parser/Function.lean	parseBlocks	uselistorder directives are not supported	LR:4559	(all)	
+LLVM2Lean/Frontend/Parser/Instructions.lean	parseCallConv	riscv_vls_cc is not supported	LR:312	`riscv_vls_cc`	
+LLVM2Lean/Frontend/Parser/Instructions.lean	parseOp	'{}' (Windows exception handling) is not supported	LR:11044,LR:11002,LR:10953,LR:14503,LR:14566	(all)	
+LLVM2Lean/Frontend/Parser/Module.lean	parseTop	uselistorder directives are not supported	LR:4559	(all)	
+LLVM2Lean/Frontend/Parser/Types.lean	parseBaseType	target extension types are not supported	LR:4894	(all)	
+LLVM2Lean/Frontend/Parser/Values.lean	parseKeywordValue	ptrauth constants are not supported	LR:5682	(all)	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	alloc	a thread's 2^64-th block over the guessing heap (its block i	limit		
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	alloc	a block whose size, alignment, address space or region index	limit		
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gOwn	a C string's read over the guessing heap	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gOwn	realloc over the guessing heap	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gOwn	the initializes poison writes over the guessing heap	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gOwn	the dead_on poison writes over the guessing heap	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gOwn	a parameter's poison writes over the guessing heap	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gOwn	a block's region set after its allocation over the guessing 	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gOwn	the live heap over the guessing heap (no block list is kept:	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gExit	nofree: a block that existed before the call is freed before	LR:2096/2435	with threads: a block freed before the call ends	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gAccess	a C string's read over the guessing heap	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gAccess	realloc over the guessing heap	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gAccess	the initializes poison writes over the guessing heap	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gAccess	the dead_on poison writes over the guessing heap	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	gAccess	a parameter's poison writes over the guessing heap	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	hiddenOtherMsg	load from another thread's stack frame torn down for a tail 	LR:14158	`tail`: a load from the caller's stack	
+LLVM2Lean/IR/Concurrency/Bind/Guess.lean	deadReadMsg	load from a dead stack object over the guessing heap: whethe	LR:4097	with threads, over the {ref "memory-model-the-heaps-the-semantics-runs-over"}[guessing heap]: a load from a dead stack object, `realloc`, C strings, poison writes of `initializes`, `dead_on_*` and parameters	
+LLVM2Lean/IR/Concurrency/Launch.lean	hostStart	a launch of a function that is not a kernel	X:gpu	a launch of a function that is not a kernel	GPU mode
+LLVM2Lean/IR/Concurrency/Launch.lean	hostStart	barrier: a function with irreducible control flow	X:gpu	a barrier in irreducible control flow	GPU mode
+LLVM2Lean/IR/Concurrency/Launch.lean	barArrive	barrier: the launch made no barrier	X:gpu	a barrier the launch did not make	GPU mode
+LLVM2Lean/IR/Concurrency/Launch.lean	barArrive	barrier: a barrier id other than 0	X:gpu	a barrier id other than 0	GPU mode
+LLVM2Lean/IR/Concurrency/LogHeap.lean	unorderedMsg	an unordered atomic access in a module that creates threads 	LR:4186	an `unordered` access in a module that {ref "threads-the-machine-as-a-pool-program"}[spawns]	
+LLVM2Lean/IR/Concurrency/MutexSpec.lean	ownerErr	a mutex taken by a thread whose id does not fit 32 bits	limit		
+LLVM2Lean/IR/Concurrency/Registry.lean	Act.pendWhy	nofree: another thread's free through a pointer based on a n	helper		
+LLVM2Lean/IR/Concurrency/Registry.lean	Act.pendWhy	nofree: another thread's free of memory older than a nofree 	helper		
+LLVM2Lean/IR/Concurrency/Registry.lean	unseen	{}, unless an environment step that may synchronise orders i	LR:4097	a race that an environment step may order	
+LLVM2Lean/IR/Concurrency/Registry.lean	enter	noalias: another thread's access before the call bears on a 	LR:1288/1510	with threads: another thread's access before the call	
+LLVM2Lean/IR/Concurrency/Registry.lean	exitWhy	{} (LangRef gives no consequence to breaking a function's no	LR:2096/2435	with threads: breaking it	
+LLVM2Lean/IR/Concurrency/Registry.lean	exitWhy	{}, if an environment step that may synchronise orders it so	LR:4097	a race that an environment step may order	
+LLVM2Lean/IR/Concurrency/Registry.lean	goneWhy	{}, unless an environment step that may synchronise orders i	LR:4097	a race that an environment step may order	
+LLVM2Lean/IR/Concurrency/Registry.lean	goneShadowWhy	noalias: another thread's access after the call's exit, unor	LR:4097	a race that an environment step may order	
+LLVM2Lean/IR/Concurrency/Registry.lean	capturesGoneWhy	captures: an access through the argument of another thread's	LR:1288/1542	with threads: an access through another thread's ended call's argument, unordered with its return	
+LLVM2Lean/IR/Concurrency/Registry.lean	locWhy	norecurse across threads: a read of a global's byte that thi	LR:2096/2520	with threads: a read of a global's byte that an activation wrote first, after another thread's activation of the same function wrote it	
+LLVM2Lean/IR/Concurrency/Registry.lean	goneFreeWhy	nofreeobj or noalias: an object freed after the exit of anot	LR:4097	a race that an environment step may order	
+LLVM2Lean/IR/Concurrency/Thread.lean	threadActNext	a step that roots several activations	limit		
+LLVM2Lean/IR/Concurrency/Thread.lean	mainStatus	the entry function returned poison: the exit status is unkno	LR:974	the entry function's result poison or not an integer	
+LLVM2Lean/IR/Concurrency/Thread.lean	mainStatus	the entry function's result is not an integer	LR:974	the entry function's result poison or not an integer	
+LLVM2Lean/IR/Concurrency/Thread.lean	machStep	exit handlers or exit processing in a thread other than the 	C:exit	in a thread other than the main one	
+LLVM2Lean/IR/Concurrency/Thread.lean	threadAround	exit handlers or exit processing in a thread other than the 	C:exit	in a thread other than the main one	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	threadId?	a thread whose id's code does not fit 64 bits	limit		
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	mutexTag	a mutex whose block or offset does not fit 32 bits, waited o	limit		
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	syncMutexKind	a mutex whose kind word is {}, of a type the semantics does 	C:pthread_mutex_init	a mutex kind other than the default	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	syncKindWhy	{}, initialised again: the semantics' pthread_mutex_init doe	C:pthread_mutex_init	a mutex kind other than the default	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	syncKindWhy	{}, of a type the semantics does not model	C:pthread_mutex_lock,C:pthread_mutex_trylock,C:pthread_mutex_unlock,C:pthread_cond_wait	a mutex kind other than the default and the error-checking one	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	syncNoAttr	{}: an attribute object	C:pthread_mutex_init,C:pthread_cond_init	an attribute object	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	createFailChecks	pthread_create: a thread attribute	C:pthread_create	a thread attribute	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	createFailChecks	memory(...): a failing @{} may write the thread library's st	C:pthread_create	under a `memory(…)` that excludes the library's state	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	createChecks	pthread_create: a thread attribute	C:pthread_create	a thread attribute	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	threadCall	poison argument to @{}: what the library does with it is not	C:pthread_create,C:pthread_join,C:pthread_exit,C:pthread_mutex_init,C:pthread_mutex_lock,C:pthread_mutex_unlock,C:pthread_cond_init,C:pthread_cond_wait,C:pthread_cond_signal	a poison argument	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	syncPoisonWhy	poison argument, or pointer without provenance, to @{}: what	C:pthread_mutex_init,C:pthread_cond_init,C:pthread_mutex_destroy,C:pthread_cond_destroy,C:pthread_mutex_lock,C:pthread_mutex_trylock,C:pthread_mutex_unlock,C:pthread_cond_wait,C:pthread_cond_signal,C:pthread_cond_broadcast,C:__cxa_guard_acquire,C:__cxa_guard_release,C:__cxa_guard_abort	a pointer without provenance	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	syncNosyncWhy	nosync: @{}, which may synchronize, under nosync, in a modul	LR:2096/2548	a mutex, condition or guard call that may synchronise, in a module that {ref "threads-the-machine-as-a-pool-program"}[may run another thread]	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	threadExitWhy	pthread_exit in the main thread	C:pthread_exit	in the main thread	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	threadExitWhy	nosync: @{} ends the thread, which synchronizes with a later	C:pthread_exit	under `nosync`	
+LLVM2Lean/IR/Concurrency/ThreadLib.lean	threadExitWhy	@{} with a frame suspended in an invoke: its landing pad wou	C:pthread_exit	with a frame suspended in an `invoke`	
+LLVM2Lean/IR/Gpu/Globals.lean	initLaunchModule	an initialiser takes the address of a shared global: one obj	X:gpu	an initialiser that takes a shared global's address	GPU mode
+LLVM2Lean/IR/Gpu/Globals.lean	initLaunchModule	a writable global of address space 0, the alloca space: Glob	LR:2096/2520	in a launch: a writable global of address space 0, which LLVM may make a local of a function the threads run at once	GPU mode
+LLVM2Lean/IR/Gpu/Region.lean	guardCheck	launch: a free by a launched thread (no registry judges it a	X:gpu	a `free` by a launched thread	GPU mode
+LLVM2Lean/IR/Gpu/Region.lean	guardCheck	launch: pthread_exit frees a launched thread's stack (no reg	X:gpu	`pthread_exit` by a launched thread whose stack holds a block	GPU mode
+LLVM2Lean/IR/Gpu/Region.lean	guardCheck	launch: a noalias parameter under the exact check in a launc	X:gpu	a `noalias` parameter under the exact check	GPU mode
+LLVM2Lean/IR/Memory/Mem.lean	endedRead	access in a GPU launch to a dead alloca outside the thread's	X:gpu	an access to a dead `alloca` of another thread	GPU mode
+LLVM2Lean/IR/Memory/Mem.lean	noprovAccess	memory access through a pointer without provenance (inttoptr	LR:3836	an access through a pointer without provenance (`inttoptr`)	
+LLVM2Lean/IR/Memory/Mem.lean	hiddenRead	load from a caller's stack during a tail call: LangRef state	LR:14158	`tail`: a load from the caller's stack	
+LLVM2Lean/IR/Memory/Mem.lean	reusedRead	load from a dead stack object whose addresses an alive block	LR:3817	a load from a dead stack object whose address a live one holds	
+LLVM2Lean/IR/Memory/Mem.lean	unspecRead	load of an unspecified byte (the tag llvm.va_end destroyed, 	LR:14793	a load of the bytes it destroyed	
+LLVM2Lean/IR/Memory/Mem.lean	addrRead	load of address bits the semantics does not give (an unnamed	LR:12358	of address bits the semantics does not give	
+LLVM2Lean/IR/Memory/Mem.lean	addrBarredRead	the address of a pointer based on a parameter whose captures	LR:1288/1542,LR:12358	an integer load of a pointer's bytes that reads an address `captures` keeps private	
+LLVM2Lean/IR/Memory/Mem.lean	load	load of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	loadU	load of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	loadUB	load of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	store	store of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	spaceCheck	access through the null pointer of address space {}, where a	LR:4846	an access through null of a non-zero address space	
+LLVM2Lean/IR/Memory/Mem.lean	spaceCheck	access through the address 0 of address space {}, where an o	LR:4846	an access through null of a non-zero address space	
+LLVM2Lean/IR/Memory/Mem.lean	restoreNotToken	stackrestore of a poison or provenance-less token	LR:15568	a poison token or one without provenance	
+LLVM2Lean/IR/Memory/Mem.lean	restoreNotLive	stackrestore of a token that is not live in the current fram	LR:15568	a token not live in the current memory frame	
+LLVM2Lean/IR/Memory/Mem.lean	noprovFree	free of a pointer without provenance (inttoptr): the block i	C:free	a pointer without provenance	
+LLVM2Lean/IR/Memory/Mem.lean	reallocZero	realloc to size 0: implementation-defined (C17 7.22.3p1)	C:realloc	(table)	
+LLVM2Lean/IR/Memory/Mem.lean	initGlobal	global of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	storeCk	store of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	spaceCheckIn	access through the null pointer of address space {}, where a	LR:4846	an access through null of a non-zero address space	
+LLVM2Lean/IR/Memory/Mem.lean	spaceCheckIn	access through the address 0 of address space {}, where an o	LR:4846	an access through null of a non-zero address space	
+LLVM2Lean/IR/Memory/Mem.lean	loadIn	load of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	loadUBIn	load of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	loadUIn	load of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	storeIn	store of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	initGlobalIn	global of a type without a memory layout	LR:4617	a type without a memory layout	
+LLVM2Lean/IR/Memory/Mem.lean	startRestored	lifetime.start of an alloca that an llvm.stackrestore popped	LR:24637	of an `alloca` that `llvm.stackrestore` popped	
+LLVM2Lean/IR/Memory/Mem.lean	zeroSizeAccess	zero-size access to a block a tail call hides, or zero-size 	LR:14158	`tail`: an access of no byte to the caller's stack; a store of no byte to a function, a label address or a read-only global outside space 0	
+LLVM2Lean/IR/Sem/Atomic.lean	ptrCmpxchgEq	cmpxchg: a comparison on the address of an unnamed_addr cons	LR:12649	comparing the address of an `unnamed_addr` constant or function	
+LLVM2Lean/IR/Sem/Atomic.lean	ptrCmpxchgEq	cmpxchg: a comparison of a pointer with an inrange window	LR:12649	comparing a pointer with an `inrange` window	
+LLVM2Lean/IR/Sem/Atomic.lean	ptrCmpxchgEq	cmpxchg: a comparison with a poison pointer	LR:12649	comparing a poison pointer or a pointer to a block with no record	
+LLVM2Lean/IR/Sem/Atomic.lean	recSpaceCheck	access through the null pointer of address space {}, where a	LR:4846	an access through null of a non-zero address space	
+LLVM2Lean/IR/Sem/Atomic.lean	recSpaceCheck	access through the address 0 of address space {}, where an o	LR:4846	an access through null of a non-zero address space	
+LLVM2Lean/IR/Sem/Atomic.lean	cmpxchgEq	cmpxchg: a comparison with a poison value	LR:12649	comparing a poison value	
+LLVM2Lean/IR/Sem/Callback.lean	envVal	external call returning a pointer (environment-owned memory 	unreached		
+LLVM2Lean/IR/Sem/Callback.lean	envVal	environment value of type {}	C:other	a result of a type the environment cannot give	
+LLVM2Lean/IR/Sem/Callback.lean	envWholeMemRefusal	call to external @{}: the heap is not the whole memory	C:other	when the {ref "memory-model-the-heaps-the-semantics-runs-over"}[heap] is not the whole memory	
+LLVM2Lean/IR/Sem/Callback.lean	envStepUnsupported?	an external call that may write only errno (errnomem: write)	LR:2096/2309	`errnomem: write` on an external function	
+LLVM2Lean/IR/Sem/Callback.lean	callbackRefused?	callback into @{}, whose declared attributes may exceed thos	C:other	a callback whose attributes the environment's may exceed	
+LLVM2Lean/IR/Sem/Callback.lean	callbackRefused?	callback into @{} during {}, whose pointer parameter restric	C:other	a callback whose attributes the environment's may exceed	
+LLVM2Lean/IR/Sem/Callback.lean	handlerRefusal	exit handler: a pointer without provenance (inttoptr): the f	C:__cxa_atexit	a handler without provenance	
+LLVM2Lean/IR/Sem/Callback.lean	handlerAttrRefusal?	exit handler: ABI attributes the runtime's call does not pas	C:__cxa_atexit	a handler with ABI attributes	
+LLVM2Lean/IR/Sem/Callback.lean	handlerAttrRefusal?	exit handler with a writable parameter	C:__cxa_atexit	a handler with a `writable` parameter	
+LLVM2Lean/IR/Sem/Callback.lean	exitStep	exit handler: a function whose type is not void (ptr) (targe	C:__cxa_atexit	a handler of another type	
+LLVM2Lean/IR/Sem/Callback.lean	exitStep	exit handler @{}, which may return twice (returns_twice): no	C:__cxa_atexit,LR:2096/2705	a handler that may return twice	
+LLVM2Lean/IR/Sem/Callback.lean	reallocRefused?	call to @{}: allockind("realloc"): its result keeps the cont	LR:2096/2130	`realloc` on an external function	
+LLVM2Lean/IR/Sem/Callback.lean	freeKindRefused?	call to @{}: allockind("free"): it frees the block of its al	LR:2096/2130	`free` on an external function	
+LLVM2Lean/IR/Sem/Callback.lean	noCreatePoisonRefused?	call to @{}: nocreateundeforpoison: a poison result from arg	LR:2096/3003	a poison result of an external function	
+LLVM2Lean/IR/Sem/Callback.lean	capturesRetRefused?	call to external @{}: parameter {} is captures(…, ret: …) wi	LR:1288/1542	`ret:` components on an external function's parameter	
+LLVM2Lean/IR/Sem/Callback.lean	siteSizeRefused?	call to external @{}: noalias at the call site without deref	LR:1288/1510	a non-null result at a call site's `noalias` on an external function, without `dereferenceable` or `allocsize`	
+LLVM2Lean/IR/Sem/Callback.lean	Decl.envRefusal?	call to @{}: {}	helper		
+LLVM2Lean/IR/Sem/Callback.lean	Decl.envRefusal?	call to @{}: a standard-library function without built-in se	C:stdlib	(all)	
+LLVM2Lean/IR/Sem/Callback.lean	EnvFrame.step	call to external @{}: unwinding environment	C:other	an external function that may unwind	
+LLVM2Lean/IR/Sem/Callback.lean	EnvFrame.step	callback into @{}, which takes a byval argument	C:other	a callback with a `byval` argument	
+LLVM2Lean/IR/Sem/Callback.lean	EnvFrame.resume	a callback's result into the environment: the heap is not th	C:other	when the {ref "memory-model-the-heaps-the-semantics-runs-over"}[heap] is not the whole memory	
+LLVM2Lean/IR/Sem/Callback.lean	EnvFrame.resume	an exception from a callback unwinding into the environment	C:other	an exception from a callback	
+LLVM2Lean/IR/Sem/Callback.lean	envModel	call to external @{}: unwinding environment	C:other	an external function that may unwind	
+LLVM2Lean/IR/Sem/Callback.lean	envModel	callback into @{}, which takes a byval argument	C:other	a callback with a `byval` argument	
+LLVM2Lean/IR/Sem/Callback.lean	envModel	an exception from a callback unwinding into the environment	C:other	an exception from a callback	
+LLVM2Lean/IR/Sem/Callback.lean	revokedWriteWhy	an external call writes block {}, which it reaches only thro	C:other	a write or free of the environment only a revoked `captures` copy allows	
+LLVM2Lean/IR/Sem/Effect.lean	envApproxMsg	an external call's access to block {} breaks a rule, or chan	C:other	an access judged only through a pointer the environment may or may not hold	
+LLVM2Lean/IR/Sem/Effect.lean	envApproxWhy?	initializes: an external call writes block {} through a poin	LR:1288/1867	an external call's write through a pointer that may or may not be based on the parameter	
+LLVM2Lean/IR/Sem/Eh.lean	beginCatch	__cxa_begin_catch: an exception caught twice (rethrow)	C:__cxa_begin_catch	an exception caught twice	
+LLVM2Lean/IR/Sem/Eh.lean	endCatch	__cxa_end_catch: destroying an exception with a non-trivial 	C:__cxa_end_catch	an exception with a destructor	
+LLVM2Lean/IR/Sem/Eh.lean	catches	catch: whether a handler for @{} catches @{} needs the class	LR:14425	a catch that needs the class hierarchy	
+LLVM2Lean/IR/Sem/Eh.lean	adjustedFor	catch of a pointer to member	LR:14425	a catch of a pointer to member	
+LLVM2Lean/IR/Sem/Eh.lean	adjustedFor	catch: a type-info global without an Itanium `_ZTI` name	LR:14425	a type-info global without an Itanium name	
+LLVM2Lean/IR/Sem/Eh.lean	exec	__cxa_rethrow	C:__cxa_rethrow	(all)	
+LLVM2Lean/IR/Sem/Env.lean	envStep	call to @{}: the module defines @{}, which its default form 	C:other	a function the module defines, which the library's default form calls	
+LLVM2Lean/IR/Sem/Float.lean	fbinVal	floating-point arithmetic on x86_fp80	LR:11211,LR:11293,LR:11376,LR:11494,LR:11620	on `x86_fp80`	
+LLVM2Lean/IR/Sem/Float.lean	fnegVal	fast-math flags on fneg of x86_fp80	LR:11119	fast-math flags on `x86_fp80`	
+LLVM2Lean/IR/Sem/Float.lean	fcmpVal	fcmp on x86_fp80	LR:13882	on `x86_fp80`	
+LLVM2Lean/IR/Sem/Float.lean	fcastVal	floating-point conversion of x86_fp80	LR:13235,LR:13280,LR:13321,LR:13358,LR:13397,LR:13448	from or to `x86_fp80`	
+LLVM2Lean/IR/Sem/Float.lean	fcastVal	floating-point conversion to x86_fp80	LR:13397,LR:13448	from or to `x86_fp80`	
+LLVM2Lean/IR/Sem/Float.lean	fmaVal	llvm.fma on x86_fp80	LR:17858	on `x86_fp80`	
+LLVM2Lean/IR/Sem/Float.lean	fmuladdVal	llvm.fmuladd on x86_fp80	LR:20232	on `x86_fp80`	
+LLVM2Lean/IR/Sem/Float.lean	FmaOpd.read	contraction through fpext from x86_fp80	LR:13280	from or to `x86_fp80`	
+LLVM2Lean/IR/Sem/Float.lean	fbinCVal	floating-point arithmetic on x86_fp80	LR:11211,LR:11293,LR:11376,LR:11494,LR:11620	on `x86_fp80`	
+LLVM2Lean/IR/Sem/Frame.lean	siteAddrRefusal?	argument {}: attribute captures (the address, at a call to a	LR:1288/1542	the address, at a call to a definition	
+LLVM2Lean/IR/Sem/Frame.lean	siteDeadRefusal?	argument {}: a call-site dead_on_return or dead_on_unwind be	LR:1288/1906,LR:1288/1920	a call-site extent beyond both the callee's own attribute and the call site's `writable` range (the bytes the call writes through the argument are recorded under the callee's attribute only)	
+LLVM2Lean/IR/Sem/Frame.lean	siteDeadRefusal?	argument {}: dead_on_return or dead_on_unwind on a built-in'	LR:1288/1906,LR:1288/1920	on a built-in's parameter (no activation records the bytes it writes through the argument)	
+LLVM2Lean/IR/Sem/Frame.lean	pushAct	function attribute {} not modelled	LR:2096	(table)	
+LLVM2Lean/IR/Sem/Frame.lean	checkAttrs	{}: attribute {} not modelled	LR:1288	(table)	
+LLVM2Lean/IR/Sem/Frame.lean	checkAttrsAll	{}: attribute {} not modelled	LR:1288	(table)	
+LLVM2Lean/IR/Sem/Frame.lean	init	call-site norecurse on a call to a function that is not nore	LR:2096/2520	on a call site of a function without it	
+LLVM2Lean/IR/Sem/Frame.lean	noprovDerefWhy	{}: {} on a pointer without provenance: the object it is bas	LR:1288/1650,LR:1288/1672	on a pointer without provenance	
+LLVM2Lean/IR/Sem/Frame.lean	abiMismatchWhy	ABI attributes differ between the call site and the callee (	LR:1288	ABI attributes that differ between a call and its callee	
+LLVM2Lean/IR/Sem/Frame.lean	byvalForbiddenWhy	{}: a byval copy of memory that the caller's memory(...) or 	LR:1288/1361	a copy that only the caller's `memory(…)` or a `readnone` parameter forbids reading	
+LLVM2Lean/IR/Sem/Frame.lean	vaInit	llvm.va_start in a variadic definition entered without a cal	LR:14765	a definition entered without a call	
+LLVM2Lean/IR/Sem/Frame.lean	exitAtWhy	initializes: an exit write that a limit forbids (memory(...)	LR:1288/1867	an exit write that the function's or a caller's `memory(...)`, `readonly` or `readnone` forbids	
+LLVM2Lean/IR/Sem/Gep.lean	gep	getelementptr inbounds off a pointer without provenance on i	LR:12843	`inbounds` off a pointer without provenance	
+LLVM2Lean/IR/Sem/Gep.lean	gep	getelementptr inbounds off a pointer without provenance: the	LR:12843	`inbounds` off a pointer without provenance	
+LLVM2Lean/IR/Sem/Gep.lean	gep	getelementptr inbounds off the null pointer of address space	LR:12843	`inbounds` off null of a non-zero address space	
+LLVM2Lean/IR/Sem/Gep.lean	gep	getelementptr nusw/nuw off its object in address space {}: t	LR:12843	`nusw`/`nuw` off its object in a non-zero address space	
+LLVM2Lean/IR/Sem/Havoc.lean	closeFrom	escape analysis ran out of fuel	limit		
+LLVM2Lean/IR/Sem/Havoc.lean	closeFrom	escape analysis: reachable memory too large for the interpre	limit		
+LLVM2Lean/IR/Sem/Havoc.lean	envGuard	environment havoc of {} bytes: too large for the interpreter	limit		
+LLVM2Lean/IR/Sem/Inst.lean	ptrIcmp	icmp on the address of an unnamed_addr constant or function	LR:13790	the address of an `unnamed_addr` constant or function	
+LLVM2Lean/IR/Sem/Inst.lean	bitextractVal	bitextract of pointer bits off byte boundaries into a byte t	LR:11944	pointer bits off byte boundaries	
+LLVM2Lean/IR/Sem/Inst.lean	bitextractVal	bitextract of pointer bits whose address the semantics does 	LR:11944	pointer bits whose address the semantics does not give	
+LLVM2Lean/IR/Sem/Inst.lean	bitinsertVal	bitinsert off byte boundaries into or of pointer bits	LR:11992	pointer bits off byte boundaries	
+LLVM2Lean/IR/Sem/Inst.lean	volatilePre	volatile {} of a type, width or alignment the semantics does	LR:4046	a type, width or alignment the target does not access as one	
+LLVM2Lean/IR/Sem/Inst.lean	volatilePre	volatile access under a memory(...) that excludes inaccessib	LR:4046	under a `memory(…)` that excludes inaccessible memory	
+LLVM2Lean/IR/Sem/Inst.lean	volatilePre	volatile access outside the module's memory: the target's se	LR:4046	outside the module's memory	
+LLVM2Lean/IR/Sem/Inst.lean	Inst.exec	cmpxchg of bytes it reads as poison (a memory(write) activat	LR:12649	of bytes a `memory(write)` activation has not written	
+LLVM2Lean/IR/Sem/Inst.lean	Inst.exec	atomicrmw of bytes a memory(write) activation has not writte	LR:12736	of bytes a `memory(write)` activation has not written	
+LLVM2Lean/IR/Sem/Inst.lean	cmpCaptureMsg	a comparison that reads the address (or whether it is null) 	LR:13790,LR:12649	a comparison that reads an address `captures` keeps private	
+LLVM2Lean/IR/Sem/Intrinsic.lean	volatileBulk	volatile llvm.memcpy, llvm.memmove or llvm.memset outside th	LR:16660,LR:16766,LR:16822	volatile, outside the module's memory	
+LLVM2Lean/IR/Sem/Intrinsic.lean	volatileBulk	volatile access under a memory(...) that excludes inaccessib	LR:16660,LR:16766,LR:16822	volatile, under a `memory(…)` that excludes inaccessible memory	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.memcpy/memmove of {} bytes: too large for the interpret	limit		
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.memset of {} bytes: too large for the interpreter	limit		
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.objectsize	LR:27109	(all)	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.assume "align" with a non-power-of-two alignment where 	LR:27211	an `align` bundle with an alignment that is not a power of two	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.assume "nonnull" on a pointer to a block with no record	LR:27211	a `nonnull` bundle on a pointer to a block with no record	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.sqrt or a round-to-integral intrinsic on x86_fp80	LR:16983,LR:18309,LR:18341,LR:18374,LR:18482,LR:18515,LR:18407,LR:18445	on `x86_fp80`	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.sqrt or a round-to-integral intrinsic on vectors (vecto	LR:16983,LR:18309,LR:18341,LR:18374,LR:18482,LR:18515,LR:18407,LR:18445	on vectors	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.minnum or its family on x86_fp80	LR:17970,LR:18030,LR:18090,LR:18133,LR:18176,LR:18224	on `x86_fp80`	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.minnum or its family on vectors (vectors are out of sco	LR:17970,LR:18030,LR:18090,LR:18133,LR:18176,LR:18224	on vectors	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.ptrmask of a pointer whose address the semantics does n	LR:27924	a pointer whose address the semantics does not give	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.ptrmask of a pointer into an unknown block	LR:27924	a pointer into an unknown block	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.load.relative at an address that is not 4-aligned: Lang	LR:27767	an address that is not 4-aligned	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.load.relative of a pointer with provenance: the result 	LR:27767	a result with provenance	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.returnaddress: the return address is a target-specific 	LR:15223	(all)	
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	{}: outside a GPU launch	X:gpu	outside a launch	GPU mode
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	{}: not answered by the launch's barrier	X:gpu	a barrier the launch does not answer	GPU mode
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	{}: the null pointer, an address without provenance, a point	X:gpu	`isspacep` of null, of an address without provenance, of a pointer outside its block, or of a pointer into no space	GPU mode
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	{}: a GPU intrinsic not modelled yet, or outside a launch	X:gpu	outside a launch	GPU mode
+LLVM2Lean/IR/Sem/Intrinsic.lean	Intrinsic.exec	llvm.ptrmask that sets an offset from the address of a point	LR:27924	`llvm.ptrmask` that reads an address `captures` keeps private	
+LLVM2Lean/IR/Sem/Libc/Base.lean	execErrno	__errno_location: errno outside a linked program (Start.link	C:__errno_location	errno of a module the start link has not seen, or of a thread of a GPU launch	
+LLVM2Lean/IR/Sem/Libc/Base.lean	bulkGuard	{} of {} bytes: too large for the interpreter	limit		
+LLVM2Lean/IR/Sem/Libc/Base.lean	prelude	@{} called from a function whose floating-point environment 	LR:4338	a C library call from a function with a non-default environment	
+LLVM2Lean/IR/Sem/Libc/Conv.lean	execConv	{}: a nonzero group argument (the locale's digit grouping)	C:__strtol_internal,C:__strtoll_internal,C:__strtoul_internal,C:__strtoull_internal	a nonzero `group` argument (the locale's digit grouping)	
+LLVM2Lean/IR/Sem/Libc/Ctype.lean	execCtype	{}: the module is not linked with the C library's ctype tabl	C:__ctype_b_loc,C:__ctype_tolower_loc,C:__ctype_toupper_loc	a module without the start link's ctype tables	
+LLVM2Lean/IR/Sem/Libc/Format.lean	parseSpec	printf: `*` field width	C:printf	a `*` field width	
+LLVM2Lean/IR/Sem/Libc/Format.lean	parseSpec	printf: `*` precision	C:printf	a `*` precision	
+LLVM2Lean/IR/Sem/Libc/Format.lean	deferredWhy?	printf: a field width or precision too large for the interpr	limit		
+LLVM2Lean/IR/Sem/Libc/Format.lean	deferredWhy?	printf: %p of a pointer with provenance (addresses not model	C:printf	`%p` of a pointer with provenance	
+LLVM2Lean/IR/Sem/Libc/Format.lean	deferredWhy?	printf: %l{}	C:printf	`%lc`, `%ls`	
+LLVM2Lean/IR/Sem/Libc/Format.lean	deferredWhy?	printf: long double (`L`)	C:printf	`L` (`long double`)	
+LLVM2Lean/IR/Sem/Libc/Format.lean	deferredWhy?	printf: %a	C:printf	`%a`, `%A`	
+LLVM2Lean/IR/Sem/Libc/Getenv.lean	execEnv	getenv: environ is set by the start link, which this module 	C:getenv,C:secure_getenv,C:__secure_getenv	a module the start link has not seen	
+LLVM2Lean/IR/Sem/Libc/Getenv.lean	execEnv	getenv: a name that contains '=' (glibc finds a string that 	C:getenv,C:secure_getenv,C:__secure_getenv	a name with `=` that glibc matches and musl does not	
+LLVM2Lean/IR/Sem/Libc/LibState.lean	execLibState	strtok: its saved pointer is the start link's, which this mo	C:strtok	a module the start link has not seen	
+LLVM2Lean/IR/Sem/Libc/LibState.lean	tokStep	strtok_r: a token a delimiter ends, whose NUL and *saveptr a	C:strtok_r,C:__strtok_r	a token a delimiter ends, over a launch's heap (its NUL and `*saveptr`, two stores in one step)	
+LLVM2Lean/IR/Sem/Libc/LibState.lean	execLibState	strerror: its last result is the start link's, which this mo	C:strerror	a module the start link has not seen	
+LLVM2Lean/IR/Sem/Libc/Math.lean	execMath	sqrt of a negative number: a domain error (an implementation	C:sqrt,C:sqrtf	of a negative number	
+LLVM2Lean/IR/Sem/Libc/Start.lean	startVec	a start vector beyond 2 MiB (Linux's default ARG_MAX)	limit		
+LLVM2Lean/IR/Sem/Libc/Start.lean	startVec	a start vector beyond 2 MiB (Linux's default ARG_MAX)	limit		
+LLVM2Lean/IR/Sem/Libc/Start.lean	execStart	a start vector beyond 2 MiB (Linux's default ARG_MAX)	limit		
+LLVM2Lean/IR/Sem/Libc/Stdio.lean	execStdio	printf: the heap is not the whole memory	C:printf	when the {ref "memory-model-the-heaps-the-semantics-runs-over"}[heap] is not the whole memory	
+LLVM2Lean/IR/Sem/Libc/Stdio.lean	execStdio	printf: more than INT_MAX bytes (POSIX EOVERFLOW: not modell	C:printf	more than `INT_MAX` bytes	
+LLVM2Lean/IR/Sem/Libc/Stdio.lean	execStdio	printf: a format with %n under memory(argmem: read)	C:printf	`%n` under `memory(argmem: read, inaccessiblemem: readwrite)`	
+LLVM2Lean/IR/Sem/Libc/Stdlib.lean	newAlloc	operator new failure (std::bad_alloc unwinding)	C:_Znwm,C:_Znam	a failure (`std::bad_alloc`)	
+LLVM2Lean/IR/Sem/Libc/Stdlib.lean	newAlloc	operator new of 2^63 bytes or more (std::bad_alloc)	C:_Znwm,C:_Znam	a failure (`std::bad_alloc`)	
+LLVM2Lean/IR/Sem/Operand.lean	PPtr.castR	addrspacecast whose result is the target's: a null pointer, 	LR:13726	a result that is the target's null	
+LLVM2Lean/IR/Sem/Operand.lean	Bytes.castR	pointer bits whose address the semantics does not give, read	LR:4747	pointer bits whose address the semantics does not give, read as an integer	
+LLVM2Lean/IR/Sem/Operand.lean	Bytes.castR	a value of a byte type read at a vector or aggregate type	LR:4747	a byte value read at a vector or aggregate type	
+LLVM2Lean/IR/Sem/Operand.lean	bitcastVal	bitcast between a byte type and a vector type	LR:13635	between a byte type and a vector type	
+LLVM2Lean/IR/Sem/Operand.lean	castVal	ptrtoint/ptrtoaddr of an unnamed_addr constant or function	LR:13488,LR:13531	of an `unnamed_addr` constant or function	
+LLVM2Lean/IR/Sem/Operand.lean	castVal	addrspacecast of the null pointer of address space {}, where	LR:13726	of null of a non-zero address space	
+LLVM2Lean/IR/Sem/Operand.lean	castVal	ptrtoint/ptrtoaddr of a label address: LangRef makes inspect	LR:13488,LR:13531	of a label address	
+LLVM2Lean/IR/Sem/Operand.lean	addrCaptureMsg	the address of a pointer based on a parameter whose captures	LR:1288/1542,LR:11944	the address, or bits of a stored pointer's, made an integer while the call runs	
+LLVM2Lean/IR/Sem/Run.lean	initModule	a module with a GPU kernel or a global the launch gives: ini	X:gpu	a module with a kernel, run outside a launch	GPU mode
+LLVM2Lean/IR/Sem/Run.lean	runProgram	the start link: {}	LR:796	a declared data symbol of the C library the start link does not model	
+LLVM2Lean/IR/Sem/State.lean	fnNofreeAgeWhy	nofree: a function frees a block another thread may have mad	LR:2096/2435	with threads: freeing a block another thread may have made	
+LLVM2Lean/IR/Sem/State.lean	exemptWhy	memory(...): an access to another thread's stack block, whic	LR:2096/2309	with threads: an access to another thread's stack block	
+LLVM2Lean/IR/Sem/State.lean	deadForeignWhy	dead_on_return/dead_on_unwind: another thread writes through	LR:1288/1906,LR:1288/1920	with threads: another thread's write based on the parameter of a live call (the call's record is its own thread's)	
+LLVM2Lean/IR/Sem/Step.lean	Call.intrinsicWriteRefusal?	call-site writable or byval on an intrinsic call	LR:1288/1843,LR:1288/1361	on an intrinsic call	
+LLVM2Lean/IR/Sem/Step.lean	Call.intrinsicRefusal?	call-site memory(...), nofree or speculatable on an intrinsi	LR:2096/2309,LR:2096/2435,LR:2096/2789	on an intrinsic call	
+LLVM2Lean/IR/Sem/Step.lean	Call.targetRefusal?	call to a built-in library function at another type (a K&R s	C:	a call of a built-in at another type	
+LLVM2Lean/IR/Sem/Step.lean	Call.targetRefusal?	call to @{}, which may return twice (returns_twice): non-loc	LR:2096/2705	entering a declaration so marked that is not a jump primitive	
+LLVM2Lean/IR/Sem/Step.lean	argsRefusal?	argument {}: attribute {} not modelled	LR:1288	(table)	
+LLVM2Lean/IR/Sem/Step.lean	argsRefusal?	argument {}: a call-site readnone on a byval argument	LR:1288/1817,LR:1288/1361	call-site `readnone` on a `byval` argument	
+LLVM2Lean/IR/Sem/Step.lean	argsRefusal?	argument {}: byval without align (a target-specific alignmen	LR:1288/1361	without `align`	
+LLVM2Lean/IR/Sem/Step.lean	makeCopies	a byval copy that a writable store-back of the same call ove	LR:1288/1361,LR:1288/1843	a `byval` copy that a `writable` store-back overlaps	
+LLVM2Lean/IR/Sem/Step.lean	beginCall	call-site byval on an intrinsic call	LR:1288/1361	on an intrinsic call	
+LLVM2Lean/IR/Sem/Step.lean	nosyncWhy	nosync: an atomic access or fence that may synchronize, in a	LR:2096/2548	an atomic access or fence that may synchronise, in a module that may run another thread	
+LLVM2Lean/IR/Sem/Step.lean	CalleeLate.why?	returned: the result is not the argument (no consequence in 	LR:1288/1625	a result that is not the argument, returned outside the module	
+LLVM2Lean/IR/Sem/Step.lean	CalleeLate.why?	noalias at a call site of a library function the semantics r	LR:1288/1510	a non-null result at a call site's `noalias` on a built-in that makes no new block	
+LLVM2Lean/IR/Sem/Step.lean	CalleeLate.why?	noalias on a defined function's result: a non-null result (n	LR:1288/1510	a non-null result at a call in the module	
+LLVM2Lean/IR/Sem/Step.lean	Func.outerWhy?	returned: the result is not the argument (no consequence in 	LR:1288/1625	a result that is not the argument, returned outside the module	
+LLVM2Lean/IR/Sem/Step.lean	Func.outerWhy?	noalias on a defined function's result: a non-null result (n	LR:1288/1510	a non-null result returned outside the module	
+LLVM2Lean/IR/Sem/Step.lean	fnStep	indirectbr on a pointer without provenance at the address of	LR:10667	a pointer without provenance at the address of two blocks of code	
+LLVM2Lean/IR/Sem/Step.lean	fnStep	indirectbr on a pointer without provenance where the state d	LR:10667	a pointer without provenance where the state does not see every block	
+LLVM2Lean/IR/Sem/Sys/Gate.lean	offMainMsg	a system call outside the main thread (the OS state is the m	unreached		
+LLVM2Lean/IR/Sem/Sys/Base.lean	blockedMsg	a system call that would wait for another thread (OS calls r	unreached		
+LLVM2Lean/IR/Sem/Sys/Base.lean	unmodelledMsg	a system call in a case the OS library does not model	unreached		
+LLVM2Lean/IR/Sem/Sys/Ops.lean	exec	system call {}: outside the kernel's table	unreached		
+LLVM2Lean/IR/Sem/Sys/Posix.lean	posixFinish	a POSIX entry that ends its thread alone	unreached		
+LLVM2Lean/IR/Sem/Sys/Posix.lean	syscallKindMsg	syscall({}): variable argument {} is {} where the kernel rea	C:syscall	a variable argument of another kind than its parameter (an `int` for a 64-bit integer or a pointer, a pointer for an integer, a floating-point value)	
+LLVM2Lean/IR/Sem/Sys/Posix.lean	syscallOutMsg	syscall({}): system call {}, or this form of it, is outside 	C:syscall	a number, or a form of a call, outside the kernel's table	
+LLVM2Lean/IR/Sem/Sys/Raw.lean	rawLongMsg	a system call whose sections do not fit one step of the raw 	unreached		
+LLVM2Lean/IR/Sem/Sys/Raw.lean	rawExitMsg	exit (60) through the raw entry: the end of one thread	unreached		
+LLVM2Lean/IR/Sem/Sys/Raw.lean	rawDecode	system call {}: outside the kernel's table	unreached		
+LLVM2Lean/IR/Sem/Sys/Raw.lean	rawCapMsg	a system call's copy of {} bytes: too large for the interpre	unreached		
+LLVM2Lean/IR/Sem/VaList.lean	vaPrep	llvm.va_start in a variadic definition entered with other ar	LR:14765	a definition entered with other arguments than its call noted	
+LLVM2Lean/IR/Sem/VaList.lean	vaPrep	llvm.va_start in a variadic definition with a vector, aggreg	LR:14765	a variadic definition with a vector, aggregate, byte-typed, wide-integer, `nest`, `swiftself` or `swiftasync` parameter	
+LLVM2Lean/IR/Sem/VaList.lean	vaPrep	llvm.va_start with a variable argument of a type this semant	LR:14765	a variable argument the semantics does not lay out	
+LLVM2Lean/IR/Sem/VaList.lean	vaPrep	llvm.va_start with a byval variable argument that is not a p	LR:14765	a `byval` variable argument that is not a pointer	
+LLVM2Lean/IR/Sem/VaList.lean	vaFill	llvm.va_start: an area of another size than its image	LR:14765	an area of another size than its image	
+LLVM2Lean/IR/Sem/VaList.lean	vaFill	llvm.va_start: an area that does not exist	LR:14765	an area that does not exist	
+LLVM2Lean/IR/Sem/VaList.lean	vaAreas	llvm.va_start after an llvm.stacksave of the function: a lat	LR:14765	after an `llvm.stacksave` of the function	
+LLVM2Lean/IR/Sem/VaList.lean	vaAreas	llvm.va_start in a function that is not a variadic definitio	LR:14765	in a function that is not variadic	
+LLVM2Lean/IR/Sem/VaList.lean	vaCopyExec	llvm.va_copy in a function that is not variadic: its matchin	LR:14826	in a function that is not variadic	
+LLVM2Lean/IR/Sjlj/Hooks.lean	markBody	setjmp with a byval argument: its second return would resume	LR:2096/2705	a `setjmp` call with a `byval` argument	
+LLVM2Lean/IR/Sjlj/Hooks.lean	markBody	setjmp: a buffer without provenance	LR:2096/2705	a `setjmp` buffer without provenance	
+LLVM2Lean/IR/Sjlj/Hooks.lean	passBody	longjmp through a call the environment made (a callback's ca	C:other	a `longjmp` through a call the environment made	
+LLVM2Lean/IR/Spec/Block.lean	enterFn	call-site norecurse on a call to a function that is not nore	LR:2096/2520	on a call site of a function without it	
+LLVM2Lean/IR/Spec/Block.lean	enterVa	llvm.va_start in a variadic definition entered without a cal	LR:14765	a definition entered without a call	
+LLVM2Lean/IR/Spec/Block.lean	termB	indirectbr on a pointer without provenance at the address of	LR:10667	a pointer without provenance at the address of two blocks of code	
+LLVM2Lean/IR/Spec/Block.lean	termB	indirectbr on a pointer without provenance where the state d	LR:10667	a pointer without provenance where the state does not see every block	
+LLVM2Lean/IR/Spec/MemModel/Init.lean	initModuleL	a module with a GPU kernel or a global the launch gives: ini	X:gpu	a module with a kernel, run outside a launch	GPU mode

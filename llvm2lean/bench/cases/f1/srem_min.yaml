@@ -1,0 +1,31 @@
+# F1 card. `expected` written from LangRef and C17 before any run.
+id: srem_min
+family: f1
+title: INT_MIN % -1 through an external noinline srem, immediate UB although the remainder is 0
+aspects: [int.division, int.overflow, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes (7, -2) then (INT_MIN, -1) to the external noinline rem; check at -O2 that rem keeps its srem
+expected:
+  ir:
+    verdict: ub
+    ub_kind: overflow
+    reason: |
+      rem(7, -2) = 1 is printed; rem(INT_MIN, -1) executes `srem i32 -2147483648, -1`: LangRef
+      makes the overflow of the implied division immediate UB for srem too.
+    cite: [LangRef c46feed:11603-11610]
+  c:
+    verdict: ub
+    reason: C11 and later make a % b undefined when a / b is not representable.
+    cite: [C17 6.5.5p6 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  New program (sdiv_min's twin for srem; 348 llubi-checked srem rows existed but no C
+  program). Native is informative: x86-64 idiv traps (SIGFPE) [recalled].
+  O2 IR check [run]: rem keeps `srem i32 %a, %b` (ll/srem_min.O2.ll; LLVM added range(i32
+  -2147483647, -2147483648) to its return). Ours ub ("srem: divisor may be zero, or INT_MIN %
+  -1") after printing 1; llubi "Signed division overflow"; ubsan reports it; native SIGFPE.

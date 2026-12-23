@@ -1,0 +1,43 @@
+# F9 card. `expected` written from LangRef and C17 before any run.
+id: race_counter
+family: f9
+title: Two unsynchronised plain increments; the racing reads are undef, printf's noundef makes it UB
+aspects: [thread.create_join, race.plain, race.rule, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "the shared value crosses the thread boundary through a global; the optimiser cannot fold it (O2 .ll checked after the run)"}
+expected:
+  ir:
+    verdict: ub
+    ub_kind: noundef-attribute
+    races: some
+    reason: |
+      main's load of counter before the join and the child's store are unordered (creation orders
+      only main's earlier accesses before the child), so each of the two loads may see the other
+      thread's store and races with it: both return undef on every execution, and both stores write
+      undef. The load after the join may see either store (they are unordered with each other) and
+      the two stores race, so it returns undef too; printf's argument is noundef: UB on every execution.
+    cite: ["LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4138-4146", "LangRef c46feed:4155-4159", "LangRef c46feed:1727-1730"]
+  sc:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 2, stdout: "2\n"}
+      - {verdict: ret, value: 1, stdout: "1\n"}
+    races: some
+    reason: Without the race rule an interleaving either orders the two read-increment-write pairs (2) or interleaves them and loses one (1).
+    cite: ["LangRef c46feed:4110-4117"]
+  c:
+    verdict: ub
+    reason: Conflicting non-atomic accesses to counter not ordered by happens-before are a data race.
+    cite: ["C17 5.1.2.4p35 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Ported from LLVM2Lean/Tests/IR/Concurrency/threads/src/race_counter.c (threads.py: exactly the SC outcomes
+  {1, 2}; LLVM2Lean/Tests/IR/Concurrency/Races.lean pins it under --race-rule). Duplicate kept as a card
+  (ported, never dropped); this card adds the IR-level reasoning (undef, then noundef).
+  No O0nfl level: no loop, and no proof here goes through Module.SafeThreads (README, Levels).
+  O2 check (run 2): the race survives in the O2 .ll: --races reports it and --race-rule gives ub at O2.

@@ -1,0 +1,27 @@
+# F3 card. `expected` written from LangRef and C17 before any run.
+id: free_stack
+family: f3
+title: free of the address of a local, through a noinline wrapper
+aspects: [heap.free, memory.stack, call.libc, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: release(p) is external and noinline, so -O2 keeps free on an unknown pointer; x is initialised from argc.
+expected:
+  ir:
+    verdict: ub
+    ub_kind: free
+    reason: |
+      free receives the address of an alloca, which no allocator of the malloc family returned: UB
+      of the library function. LangRef defines only that an allockind "free" function frees the
+      block of its allocptr argument; which blocks free accepts is the C library's contract.
+    cite: [LangRef c46feed:2140-2141, C17 7.22.3.3p2 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, asan]
+notes: |
+  New C program; the IR rule is already covered by stage1/expanded/lib_free_stack.ll (difftest,
+  `ub free of memory not allocated by this allocator family`). Native is informative
+  (glibc aborts with "free(): invalid pointer" [recalled]).
+  Run (clang/llubi 23.1.5): ours ub (free) at every level, llubi ub, native abort (glibc), ASan ub. Agreement ok.

@@ -1,0 +1,38 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: iriw_ra
+family: f8
+title: IRIW with release stores and acquire loads; readers may disagree (mutant of iriw_sc)
+aspects: [thread.create_join, atomics.relacq, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}, {verdict: ret, value: 4}, {verdict: ret, value: 5}, {verdict: ret, value: 6}, {verdict: ret, value: 7}, {verdict: ret, value: 8}, {verdict: ret, value: 9}, {verdict: ret, value: 10}, {verdict: ret, value: 11}, {verdict: ret, value: 12}, {verdict: ret, value: 13}, {verdict: ret, value: 14}, {verdict: ret, value: 15}]
+    races: none
+    reason: |
+      Release/acquire gives no global order: each reader's two loads are to different addresses,
+      so coherence relates nothing, and a reader that sees one write synchronizes only with that
+      writer. All 16 outcomes, including 5 = (1,0,1,0), are allowed. No race.
+    cite: [LangRef c46feed:4216-4269]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}, {verdict: ret, value: 4}, {verdict: ret, value: 6}, {verdict: ret, value: 7}, {verdict: ret, value: 8}, {verdict: ret, value: 9}, {verdict: ret, value: 10}, {verdict: ret, value: 11}, {verdict: ret, value: 12}, {verdict: ret, value: 13}, {verdict: ret, value: 14}, {verdict: ret, value: 15}]
+    forbidden: [{verdict: ret, value: 5}]
+    races: none
+    reason: An interleaving is a global order of the two writes; both readers see it.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 0}, {verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}, {verdict: ret, value: 4}, {verdict: ret, value: 5}, {verdict: ret, value: 6}, {verdict: ret, value: 7}, {verdict: ret, value: 8}, {verdict: ret, value: 9}, {verdict: ret, value: 10}, {verdict: ret, value: 11}, {verdict: ret, value: 12}, {verdict: ret, value: 13}, {verdict: ret, value: 14}, {verdict: ret, value: 15}]
+    reason: Release/acquire is not multi-copy atomic in C11; RC11 allows (1,0,1,0). Same set as LangRef.
+    cite: [C17 7.17.3 [recalled]]
+modes:
+  det: true
+  outcomes: 256
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant of iriw_sc. Port of eg/IRIW+rel+acq, cppmem_iriw_relacq.
+  Run: Same SC runs as iriw_sc (the IR differs only in orderings); 5 never, as SC requires. The O2 IR keeps 6 atomic instructions (the behaviour under test survives).

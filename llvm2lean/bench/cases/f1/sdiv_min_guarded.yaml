@@ -1,0 +1,36 @@
+# F1 mutant card of sdiv_min. `expected` written before any run.
+id: sdiv_min_guarded
+family: f1
+title: Mutant of sdiv_min, b == -1 handled by an unsigned negation
+aspects: [int.division, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes (7, -2) then (INT_MIN, -1) to the external noinline quot
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "-3\n-2147483648\n"
+    reason: |
+      For b = -1, quot computes `sub i32 0, a` without nsw (wraps: INT_MIN), and never executes the
+      sdiv; for (7, -2) the sdiv is defined and truncates toward zero.
+    cite:
+      - LangRef c46feed:11191-11193
+      - LangRef c46feed:11478-11481
+  c:
+    verdict: ret
+    value: 0
+    stdout: "-3\n-2147483648\n"
+    reason: |
+      0u - 2147483648u = 2147483648u; its conversion to int is implementation-defined, and Clang
+      wraps modulo 2^32 (INT_MIN).
+    cite: [C17 6.3.1.3p3 [recalled], C17 6.5.5p6 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant sdiv_min_guarded of card sdiv_min: it must break quot_ub_presence.
+  O2 IR check [run]: quot keeps the b == -1 branch, `sub i32 0, %a` and the sdiv
+  (ll/sdiv_min_guarded.O2.ll). Every run returns 0.

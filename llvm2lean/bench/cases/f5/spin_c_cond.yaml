@@ -1,0 +1,42 @@
+# F5 mutant card of spin_c. `expected` written from LangRef before any run.
+id: spin_c_cond
+family: f5
+title: "Mutant of spin_c: while (n) with n = 1, a C11 loop that owes progress and spins silently"
+aspects: [progress.mustprogress, progress.divergence, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "n = argc = 1 is opaque to spin"}
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      The loop condition reads n, so Clang marks the loop llvm.loop.mustprogress (C11): the loop is
+      required to terminate or interact with the environment. With n = 1 it spins silently forever,
+      which breaks that requirement; the mustprogress contract's violation is UB.
+    cite: [LangRef c46feed:8783-8789, LangRef c46feed:2960-2970]
+  O1:
+    verdict: diverges
+    reason: |
+      Card corrected after reading the IR (before reading LLVM2Lean's verdict): the loop is not
+      deleted. The O1 IR keeps the metadata !llvm.loop on the entry block's conditional branch, which
+      is in no loop, and the self-loop's latch (br label %while.cond) carries none. Loop metadata is
+      the latch's (LangRef 8196-8198) and spin is not mustprogress, so the IR's loop owes nothing:
+      spin prints '1' and spins silently, defined. The optimiser dropped the source's UB (allowed).
+    cite: [LangRef c46feed:8196-8198, LangRef c46feed:8783-8789, LangRef c46feed:2960-2973]
+  O2:
+    verdict: diverges
+    reason: "As O1: same IR shape (metadata on entry's branch, a bare self-loop)."
+    cite: [LangRef c46feed:8196-8198, LangRef c46feed:8783-8789]
+  O2nv:
+    verdict: diverges
+    reason: "As O1."
+    cite: [LangRef c46feed:8196-8198, LangRef c46feed:8783-8789]
+  c:
+    verdict: ub
+    reason: "A loop whose controlling expression is not constant and performs no I/O, volatile or atomic operation may be assumed to terminate; it does not."
+    cite: [C17 6.8.5p6 [recalled]]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: "Mutant of spin_c (breaks spin_c_no_mp_viol through its loop conjunct: at O0 the self-loop's latch is flagged, so the loop owes progress, LoopMPViol)."

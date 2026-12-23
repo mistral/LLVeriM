@@ -1,0 +1,38 @@
+# F1 card. `expected` written from LangRef and C17 before any run.
+id: midpoint
+family: f1
+title: Overflow-free midpoint (a & b) + ((a ^ b) >> 1), floor((a + b) / 2) for every pair
+aspects: [int.overflow, int.shift, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes four constant pairs to the external noinline mid; check at -O2 that mid keeps its and/xor/ashr/add
+expected:
+  ir:
+    verdict: ret
+    value: 15
+    stdout: "2147483646 -3 -2147483648\n"
+    reason: |
+      (a & b) + ((a ^ b) >> 1) equals floor((a + b) / 2), which lies between a and b, so the
+      `add nsw` never overflows; `ashr` by 1 is defined (amount below the width). mid(INT_MAX,
+      INT_MAX - 2) = 2147483646, mid(-7, 2) = -3, mid(INT_MIN, INT_MIN) = INT_MIN, mid(10, 20) = 15.
+    cite:
+      - LangRef c46feed:11198-11201
+      - LangRef c46feed:11788-11793
+  c:
+    verdict: ret
+    value: 15
+    stdout: "2147483646 -3 -2147483648\n"
+    reason: |
+      No signed overflow; the right shift of a negative int is implementation-defined, and Clang
+      shifts arithmetically, so C gives the same values.
+    cite: [C17 6.5.7p5 [recalled], C17 6.5p5 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  New program (nothing program-level before it; benchmark B1's buggy-versus-fixed pattern is the
+  proof model). mid_spec: for all i32 a b, mid returns floor((a + b) / 2) with no UB.
+  O2 IR check [run]: mid is and, xor, `ashr 1`, `add nsw` (ll/midpoint.O2.ll). Every run returns
+  15 with the expected output.

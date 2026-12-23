@@ -1,0 +1,20 @@
+# F6 card. `expected` written from LangRef before any run.
+id: libm_calls_noerrno
+family: f6
+title: libm_calls under -fno-math-errno, sqrt as llvm.sqrt (F6)
+aspects: [fp.libm, fp.arith, opt.levels]
+levels: [O0, O1, O2, O2nv]
+cflags: [-fno-math-errno]
+inputs: {mechanism: noinline, note: as libm_calls}
+expected:
+  ir:
+    verdict: ret
+    value: 9
+    stdout: "-4.5\n"
+    reason: |
+      Without errno Clang emits llvm.sqrt, llvm.fabs and llvm.floor [recalled; to check in the IR].
+      llvm.sqrt is IEEE sqrt, correctly rounded: sqrt(6.25) = 2.5; floor(-6.25) = -7; -4.5 * -2 = 9.
+    cite: [LangRef c46feed:16983-17010, LangRef c46feed:17892-17915, LangRef c46feed:18309-18340]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]

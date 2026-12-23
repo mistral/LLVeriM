@@ -1,0 +1,45 @@
+# F5 card. `expected` written from LangRef before any run.
+id: echo_loop
+family: f5
+title: "Echo the environment's answers until it answers 0: termination driven by input"
+aspects: [progress.termination, loop.search, call.libc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: env_list, note: "int input(void) is declared, not defined; each input() call reads three answers (action k % 6, 0 = ret; the value; a poison bit, odd = poison) and each putchar one (its write, even = success): 0,104,0 0 | 0,105,0 0 | 0,10,0 0, then zeros (input() returns 0)"}
+expected:
+  ir:
+    verdict: ret
+    value: 3
+    stdout: "hi\n"
+    reason: |
+      The external input() returns 104, 105, 10, then 0 (the environment's list, zero past its end);
+      each nonzero answer is printed by putchar and counted, so the loop ends at the fourth call: prints
+      "hi\n" and returns 3. The loop calls external functions, so its mustprogress metadata owes nothing.
+    cite: [LangRef c46feed:8783-8789]
+modes:
+  env_lists: [[0, 104, 0, 0, 0, 105, 0, 0, 0, 10, 0, 0]]
+oracles: [native, llubi]
+notes: |
+  Run 1 (--env-list 104,105,10): ret 105 with empty stdout at the four levels. Not a
+  semantic fault: an environment call reads an action answer first (EnvAct.ofAnswer, k % 6: 0 ret,
+  1 unwind, 2 exit, 3 abort, 4 spin, 5 callback; LLVM2Lean/IR/Sem/Callback.lean:289-296), then for an
+  int result a value and a poison answer (envVal, Callback.lean:242-249). 104 % 6 = 2 is exit, with
+  status 105. The card's list was wrong for the mechanism; the expected behaviour is unchanged and
+  the list now encodes the returns 104, 105, 10, 0. README's env_list row ("the environment's
+  answers in order") does not say this.
+  Run 2 (--env-list 0,104,0,0,105,0,0,10,0): ret abort, stdout "h" at the four levels:
+  the first call returned 104, but the second read 105 as its action (105 % 6 = 3, abort), so a call
+  after the first reads more than three answers (escape/havoc answers, Sem/Havoc.lean [inferred]).
+  Left pending: the answer layout per call is not documented; a list that encodes plain returns needs
+  it (or a run.py helper). Not a semantic fault: exit and abort are allowed environment behaviours.
+  Explained after run 2: the extra answer is putchar's, not a havoc answer: a built-in that writes output
+  reads one environment answer for its write, even = success (LLVM2Lean/IR/Sem/Libc.lean:56-64,
+  writeOrFail), and a successful putchar(c) returns (unsigned char)c with no further answer. With
+  input()'s three (action, LLVM2Lean/IR/Sem/Callback.lean:289-296; value and poison bit, envVal,
+  :242-249), an iteration reads four answers. Run 2's "h" then abort fits: putchar took the 0 at
+  position 3 and the second input() read 105 as its action. The list is now 0,104,0,0 0,105,0,0
+  0,10,0,0, then zeros: the fourth input() returns 0. The expected behaviour is unchanged.
+  Run 3: ret 3, stdout "hi\n" at O0, O1, O2, O2nv;
+  agreement ok (native and llubi skip).
+  Native and llubi cannot link the undefined input(): expected skip. echo_terminates is conditional on
+  the environment eventually answering 0 (the measure is the remaining list), the shape of an
+  input-driven termination proof.

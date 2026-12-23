@@ -1,0 +1,37 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: dcl_relaxed
+family: f8
+title: Double-checked locking with a relaxed fast path; the fast-path read of the object races (mutant of dcl_singleton)
+aspects: [thread.create_join, thread.mutex, atomics.relaxed, race.plain, race.rule, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 84}, {verdict: ret, value: undef}]
+    races: some
+    reason: |
+      A thread that reads the pointer on the relaxed fast path is not synchronized with the
+      creator, so its read of v races with v = 42 and returns undef; a thread that takes the mutex
+      is ordered after the creation (84).
+    cite: [LangRef c46feed:4138-4146, LangRef c46feed:4155-4161, LangRef c46feed:4216-4227]
+  sc:
+    verdict: ret
+    value: 84
+    races: some
+    reason: Without the race rule the read sees 42; --races reports v on schedules where the second thread takes the fast path.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 84}, {verdict: ub}]
+    reason: The fast-path read of v races with its initialisation on some executions.
+    cite: [C17 5.1.2.4p35 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant of dcl_singleton.
+  Run: --races reports v (the det schedule takes the fast path); race_rule meets the poison-exit draft. The O2 IR keeps 6 atomic instructions (the behaviour under test survives).

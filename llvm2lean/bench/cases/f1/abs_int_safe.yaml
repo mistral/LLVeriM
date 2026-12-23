@@ -1,0 +1,37 @@
+# F1 mutant card of abs_int. `expected` written before any run.
+id: abs_int_safe
+family: f1
+title: Mutant of abs_int, the magnitude in unsigned arithmetic, defined at INT_MIN
+aspects: [int.intrinsic, call.libc, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes -5 then INT_MIN to the external noinline show_abs
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "5\n2147483648\n"
+    reason: |
+      0u - (unsigned)x is `sub i32 0, x` without nsw (wraps), so INT_MIN gives 0x80000000; an
+      llvm.abs(x, false) at -O2 returns INT_MIN for INT_MIN. Either way printf receives a defined
+      i32 and %u prints 2147483648.
+    cite:
+      - LangRef c46feed:11191-11193
+      - LangRef c46feed:16495-16498
+  c:
+    verdict: ret
+    value: 0
+    stdout: "5\n2147483648\n"
+    reason: Unsigned arithmetic wraps modulo 2^32; the conversion of a negative int to unsigned is defined.
+    cite: [C17 6.2.5p9 [recalled], C17 6.3.1.3p2 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant abs_int_safe of card abs_int: show_abs(INT_MIN)'s run from the state initialisation
+  builds must end without UB. abs_ub_presence as stated (not safe from every state with nothing
+  active) need not break: show_abs reads @.str, which the empty start state lacks.
+  O2 IR check [run]: llvm.abs.i32(x, i1 false) (ll/abs_int_safe.O2.ll). Every run returns 0
+  printing 5 and 2147483648.

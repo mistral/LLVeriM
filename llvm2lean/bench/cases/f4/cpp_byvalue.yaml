@@ -1,0 +1,36 @@
+# F4 card, ported and extended from corpus/stage2/src/cxx_sret.cpp. `expected` written before any run.
+id: cpp_byvalue
+family: f4
+title: C++ objects by value - sret returns, a non-trivial copy constructor, moves, a byval POD
+aspects: [call.abi, cxx.object, call.attributes, heap.malloc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 28
+    stdout: "155 310 0 6 1 231\n"
+    reason: |
+      make(6) gives [100,1,4,9,16,25] (sum 155; returned by NRVO or the move constructor, neither
+      counts a copy); twice(a) copy-constructs its parameter (copies = 1), doubles it (sum 310) and
+      moves it out; m is moved from c (c.n = 0, m.n = 6); rotate({1,2,3}) = {2,3,1} through a
+      byval argument and an sret result (231). main returns (155 & 127) + 1. The sret and byval
+      pointers are valid and aligned for the callee; nothing overflows.
+    cite: [LangRef c46feed:1323-1325, LangRef c46feed:1373-1384, "[class.copy.elision]p1 [recalled]"]
+  c:
+    verdict: ret
+    value: 28
+    stdout: "155 310 0 6 1 231\n"
+    reason: As ir; NRVO is optional but make's return either elides or moves, never copies.
+    cite: ["[class.copy.elision]p3 [recalled]"]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Port of cxx_sret.cpp (stored: ret 27 at O0/O1, O2 unsupported llvm.vector.reduce.add.v4i32);
+  the copy counter adds 1. rotate_spec: the byval copy and the sret write, the ABI part of
+  the family (AbiCalls.lean is the closest existing proof).
+  Run (clang 23.1.5): ours
+  ret 28 with the expected stdout at O0, O1, O2nv; O2 unsupported intrinsic
+  llvm.vector.reduce.add.v4i32 (as the original cxx_sret.O2); native, llubi ret 28 at every level;
+  sanitizers ret 28.

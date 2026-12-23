@@ -1,0 +1,36 @@
+# F1 mutant card of rotate. `expected` written before any run.
+id: rotate_masked
+family: f1
+title: Mutant of rotate, both shift amounts masked by 31, defined at every level
+aspects: [int.shift, int.intrinsic, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes (0x12345678, 8) then (0x12345678, 0) to the external noinline rotl
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "34567812\n12345678\n"
+    reason: |
+      Every shift amount is below 32 (masked by 31), so no shift is poison; at n = 0 both shifts
+      are by 0 and x | x = x. An fshl at -O2 gives the same value.
+    cite:
+      - LangRef c46feed:11698-11700
+      - LangRef c46feed:11746-11748
+      - LangRef c46feed:18900-18907
+  c:
+    verdict: ret
+    value: 0
+    stdout: "34567812\n12345678\n"
+    reason: Every shift amount is in 0..31.
+    cite: [C17 6.5.7p3 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant rotate_masked of card rotate: it must break rotl_ub_presence_O0.
+  Level comparison (the rotate probe's point): -O0 computes two masked shifts and an or;
+  -O1/-O2/-O2nv compute llvm.fshl.i32(x, x, n) (ll/rotate_masked.O2.ll) [run]; every level and
+  oracle returns 0 with the same output.

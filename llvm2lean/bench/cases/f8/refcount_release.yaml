@@ -1,0 +1,39 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: refcount_release
+family: f8
+title: Reference count with release fetch_sub and an acquire fence before the last owner reads and frees
+aspects: [thread.create_join, atomics.rmw, atomics.fence, atomics.relacq, heap.free, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 3
+    races: none
+    reason: |
+      The first fetch_sub (release) heads a release sequence that the second fetch_sub (an RMW)
+      continues; the last owner's acquire fence after reading it synchronizes with the first
+      thread's release, so the other thread's plain field store happens before the last owner's
+      reads: result = 1 + 2. The object is freed once, after both stores.
+    cite: [LangRef c46feed:4260-4269, LangRef c46feed:12614-12625, LangRef c46feed:4224-4227]
+  sc:
+    verdict: ret
+    value: 3
+    races: none
+    reason: Same in every interleaving.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: ret
+    value: 3
+    reason: Release sequence plus acquire fence (C17 5.1.2.4p10, 7.17.4p2 [recalled]); no data race.
+    cite: [C17 7.17.4p2 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  New C program; precedents research34/MP+relrs+acq, dat3m/rseq_weak (litmus) and
+  LLVM2Lean/Tests/IR/Concurrency/Races/mixed_relseq.ll.
+  Run: llvm2lean-run ret 3, no race. TSan reports a race between free (refcount.h:15) and the other thread's fetch_sub: a TSan false positive, TSan does not model atomic_thread_fence [recalled]; Dartagnan PASS. Oracle disagreement; LLVM2Lean agrees with the card. The O2 IR keeps 4 atomic instructions (the behaviour under test survives).

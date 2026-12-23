@@ -1,0 +1,37 @@
+# F1 card. `expected` written from LangRef and C17 before any run.
+id: checked_mul
+family: f1
+title: __builtin_mul_overflow on int (llvm.smul.with.overflow.i32), flag and wrapped product
+aspects: [int.overflow, int.intrinsic, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes four constant pairs to the external noinline checked_mul; check at -O2 that it keeps llvm.smul.with.overflow
+expected:
+  ir:
+    verdict: ret
+    value: 6
+    stdout: "0 1000000 1 -2147479015 1 -2147483648 0 -2147441940\n"
+    reason: |
+      llvm.smul.with.overflow.i32 returns the product modulo 2^32 and a flag for signed overflow,
+      with no poison: 1000*1000 fits; 46341^2 = 2147488281 overflows (wraps to -2147479015);
+      INT_MIN * -1 overflows (wraps to INT_MIN); -46340 * 46341 = -2147441940 fits. main returns
+      0 + 2 + 4 + 0.
+    cite: [LangRef c46feed:19331-19335]
+  c:
+    verdict: ret
+    value: 6
+    stdout: "0 1000000 1 -2147479015 1 -2147483648 0 -2147441940\n"
+    reason: |
+      __builtin_mul_overflow computes in infinite precision, stores the result modulo 2^32 and
+      returns whether it fit (a Clang/GCC builtin, not ISO C).
+    cite: [LangRef c46feed:19331-19335, C17 6.3.1.3p3 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  New program (no BenchProofs or LLVM2Lean/Tests/IR/Logic file names a with.overflow intrinsic). checked_mul_spec: for all i32 a b, the flag is (a*b not in [-2^31, 2^31)) and *out
+  is a*b mod 2^32, with no UB (out is a valid 4-byte pointer).
+  O2 IR check [run]: checked_mul calls llvm.smul.with.overflow.i32 (ll/checked_mul.O2.ll). Every
+  run returns 6 with the expected output.

@@ -1,0 +1,37 @@
+# F6 card. `expected` written from LangRef and C17 before any run.
+id: newton_sqrt
+family: f6
+title: Newton's iteration for sqrt on double, a loop over floats to a fixed point (F6)
+aspects: [fp.arith, loop.search, progress.termination, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "main passes constants to the external noinline newton_sqrt; -O2 keeps the loop on an unknown argument"}
+expected:
+  ir:
+    verdict: ret
+    value: 4
+    stdout: "1.41421 1073127582 1719614412\n3 1074266112 0\n100000 1090021888 0\n0.5 1071644672 0\n"
+    reason: |
+      No fast-math flag and no multiply feeding an add (so no llvm.fmuladd): every fadd, fdiv, fmul
+      and fcmp returns the correctly rounded IEEE result, bit-identical at every level. a > 0 and
+      x > 0 throughout, so no NaN arises and the NaN rules play no part. The loop stops at a fixed
+      point or after 64 steps. Values computed by the same operations in IEEE double [run: Python,
+      IEEE double]. main returns fptosi(3.0 + 1e5/1e5) = 4, which fits in i32.
+    cite: [LangRef c46feed:4426-4441, LangRef c46feed:4338-4343, LangRef c46feed:13380-13383]
+  c:
+    verdict: ret
+    value: 4
+    stdout: "1.41421 1073127582 1719614412\n3 1074266112 0\n100000 1090021888 0\n0.5 1071644672 0\n"
+    reason: Same; Clang on x86-64 evaluates double in SSE2 double (FLT_EVAL_METHOD 0).
+    cite: [C17 5.2.4.2.2p9 [recalled], C17 6.3.1.4p1 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  newton_spec: newton_sqrt(2.0) returns the double 1.4142135623730949 (one ulp below the correctly
+  rounded sqrt(2), where Newton's iteration settles), total; a Lean proof can evaluate the 64-step
+  loop on concrete doubles. newton_total: for every a, at most 64 iterations.
+  Changed after a run: the program printed %.17g, which llubi rejects ("Unknown or
+  unsupported format specifier '.'"); it now prints %g and the two 32-bit halves of the bits, and
+  `stdout` follows (same values: 1.4142135623730949 is 0x3FF6A09E667F3BCC) [run: Python]. LLVM2Lean
+  and native already agreed with the old output at every level.

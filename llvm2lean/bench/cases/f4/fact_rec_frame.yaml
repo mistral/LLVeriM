@@ -1,0 +1,31 @@
+# F4 mutant card of fact_rec. `expected` written before any run.
+id: fact_rec_frame
+family: f4
+title: Mutant of fact_rec, a 64-byte live buffer per frame (breaks the stack bound, not the value)
+aspects: [call.recursion, memory.stack, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "as fact_rec; touch is noinline and external so the buffer stays"}
+expected:
+  ir:
+    verdict: ret
+    value: 122
+    stdout: ""
+    reason: |
+      touch writes buf[0] and buf[63] (in bounds of the 64-byte alloca) and returns 1, so fact
+      computes the same products as fact_rec. At depth 12 the frames hold 768 bytes of buffers,
+      which fit; LangRef's only stack rule is alloca's insufficient-stack UB.
+    cite: [LangRef c46feed:12320-12322, LangRef c46feed:11353]
+  c:
+    verdict: ret
+    value: 122
+    reason: As ir.
+    cite: [C17 6.2.5p9 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Mutant fact_rec_frame of card fact_rec: the run is unchanged; the proof fact_stack must fail
+  because each frame now owns a 64-byte alloca across the recursive call.
+  Run (clang 23.1.5): ours
+  ret 122 at O0, O1, O2nv; O2 unsupported (vectorised loop, as fact_rec); oracles ret 122. The O0
+  IR keeps the 64-byte alloca.

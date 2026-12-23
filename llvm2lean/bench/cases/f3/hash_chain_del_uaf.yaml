@@ -1,0 +1,30 @@
+# F3 mutant card of hash_chain. `expected` written before any run.
+id: hash_chain_del_uaf
+family: f3
+title: Mutant of hash_chain, delete reads the next link of the node it just freed
+aspects: [heap.free, heap.uaf, heap.struct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: map_del is external and noinline.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: del(4) frees the node holding 4 and then loads its next field, an access to a dead object.
+    cite: [LangRef c46feed:3819-3824, LangRef c46feed:2140-2141]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: e->next reads an object whose lifetime ended at free.
+    cite: [C17 6.2.4p2 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan]
+notes: |
+  Mutant hash_chain_del_uaf of card hash_chain (src/hash_chain_del_uaf.c includes hash_chain.c with MUTANT_UAF).
+  Run (clang/llubi 23.1.5): ours ub at every level; llubi ub; native crash (informative); ASan ub. Agreement ok.

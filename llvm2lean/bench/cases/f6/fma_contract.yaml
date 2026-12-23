@@ -1,0 +1,27 @@
+# F6 card. `expected` written from LangRef before any run.
+id: fma_contract
+family: f6
+title: a * b + c contracted to llvm.fmuladd under -ffp-contract=on, fused or not (F6)
+aspects: [fp.fma, fp.arith, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "muladd is external noinline: -O2 keeps llvm.fmuladd on unknown arguments"}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 1, stdout: "0\n"}
+      - {verdict: ret, value: 0, stdout: "-8.67362e-19\n"}
+    reason: |
+      llvm.fmuladd is a * b + c where it is unspecified whether the product is rounded first. With
+      a = 1 + 2^-30, b = 1 - 2^-30, c = -1: rounded first, 1 - 2^-60 -> 1.0 and the sum is 0;
+      fused, the sum is -2^-60 = -8.67362e-19 [run: Python, exact fma].
+    cite: [LangRef c46feed:20257-20266]
+modes:
+  det: true
+  outcomes: 4
+  oracle_seeds: [1, 2, 3, 4]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  muladd_either: muladd(a, b, c) returns round(round(a*b) + c) or fma(a, b, c), and for these
+  inputs both are reachable (two witnesses). Native on x86-64 (no FMA in the default target)
+  computes the unfused member [inferred]; llubi det runs --fuse-fmuladd=false (unfused).

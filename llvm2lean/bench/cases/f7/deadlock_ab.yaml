@@ -1,0 +1,29 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: deadlock_ab
+family: f7
+title: Two threads take two mutexes in opposite orders: a deadlock under some schedules
+aspects: [thread.mutex, thread.deadlock, thread.create_join]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+timeout: 30
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 2}
+      - {verdict: diverges}
+    races: none
+    reason: |
+      If t1 takes a and t2 takes b before either takes its second mutex, each waits for the other's
+      forever and main waits in its join: the program does not end. On the other schedules it returns 2.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "[posix] pthread_mutex_lock: blocks until the mutex is available [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Mutant of deadlock_ab_fixed (dl_free). Record which seeds deadlock.
+  Run: run.py agreement mismatch: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv deadlock/ret 2; race rule O0,O0nfl,O1,O2,O2nv ret 2; native ret 2; tsan ub. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.
+  Deadlocking seeds (of 1..24): O0 and O0nfl 1 2 3 7 8 12 13 14 17 22; O1, O2, O2nv 1 2 3 6 7 8 10 12 13 14 15 17 24; det never. run.py marks the deadlock runs inconclusive (a timeout against an outcomes entry that lists diverges) and TSan's lock-order-inversion report as ub (a mismatch): both runner classifications, not LLVM2Lean. Dartagnan PASS: its properties here (program_spec, cat_spec) do not check termination.

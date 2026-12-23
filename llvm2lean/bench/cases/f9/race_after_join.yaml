@@ -1,0 +1,45 @@
+# F9 card. `expected` written from LangRef and C17 before any run.
+id: race_after_join
+family: f9
+title: Accesses ordered by creation and join only; no race
+aspects: [thread.create_join, race.plain, race.rule, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "42\n"
+    races: none
+    reason: |
+      main's store of 2 precedes the create, which synchronizes with the child's start: the child's
+      load sees only 2 (the initializer write happens before it), and stores 42. The join orders
+      that store before main's load, which sees only 42. Every pair of accesses is ordered: no race.
+    cite: ["LangRef c46feed:4110-4117", "LangRef c46feed:4127-4136", "LangRef c46feed:4138-4146", "LangRef c46feed:4160-4161"]
+  sc:
+    verdict: ret
+    value: 0
+    stdout: "42\n"
+    races: none
+    reason: Every interleaving.
+    cite: ["LangRef c46feed:4110-4117"]
+  c:
+    verdict: ret
+    value: 0
+    stdout: "42\n"
+    reason: pthread_create and pthread_join synchronize (as thrd_create and thrd_join do in C17); no data race.
+    cite: ["C17 5.1.2.4p11 [recalled]", "C17 7.26.5.1p2 [recalled]", "C17 7.26.5.6p2 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  It duplicates threads/src/create_join.c and results.c (and f7/create_join);
+  kept as its own program because it also checks the create edge (main's write before the create,
+  read by the child), which create_join.c does not have.
+  module_conditions: both true at O0 and O0nfl by run.py's textual check; at O1, O2, O2nv both
+  false (inferred nofree/captures(none) on the thread functions' parameter; mustprogress inferred
+  with willreturn on functions and intrinsics), so its proofs target O0 or O0nfl.
+  O2 check (run 2): the accesses stay in the O2 .ll; --races finds none and the output is the O0 one.

@@ -1,0 +1,41 @@
+# F9 card. `expected` written from LangRef and C17 before any run.
+id: bitfield_race
+family: f9
+title: Two threads write different bitfields of one storage unit (one C memory location)
+aspects: [thread.create_join, race.plain, race.rule, memory.punning, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ub
+    ub_kind: noundef-attribute
+    races: some
+    reason: |
+      Clang lowers each bitfield store to a load, a mask and a store of the storage unit (to check in
+      the .ll after the run), so the two threads' unit loads each may see the other thread's unit
+      store and race with it, and main's loads after the joins may see either unit store, which race
+      with each other: undef, then printf's noundef: UB on every execution.
+    cite: ["LangRef c46feed:4123-4136", "LangRef c46feed:4138-4146", "LangRef c46feed:4157-4159", "LangRef c46feed:1727-1730"]
+  sc:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "1 2\n"}
+      - {verdict: ret, value: 0, stdout: "0 2\n"}
+      - {verdict: ret, value: 0, stdout: "1 0\n"}
+    races: some
+    reason: Under SC the two read-modify-write sequences of the unit may interleave and lose one field.
+    cite: ["LangRef c46feed:4110-4117"]
+  c:
+    verdict: ub
+    reason: Adjacent bitfields of non-zero width are one memory location, so the two writes conflict and race.
+    cite: ["C17 3.14p3 [recalled]", "C17 5.1.2.4p35 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant bitfield_race of card bitfield_chars (bfc_racefree). New program (mixed extents
+  were tested only on atomics, Races/mixed_atomic.ll). Compares C's memory location with the IR's access
+  widths: the width of each access is read off the .ll after the run.
+  O2 check (run 2): the race survives in the O2 .ll: --races reports it and --race-rule gives ub at O2.

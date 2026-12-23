@@ -1,0 +1,34 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: neg_offset
+family: f2
+title: Walking an array backwards from its end with negative indices (functional)
+aspects: [memory.gep, memory.bounds, loop.counted, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "sum_back is noinline and external; main passes a + 4 and n = 4"}
+expected:
+  ir:
+    verdict: ret
+    value: 52
+    stdout: ""
+    reason: |
+      end = a + 4 is in bounds (the end of a). end[-k] for k = 1..4 is an inbounds GEP with a
+      negative offset that lands inside a, so it is not poison and the load is in a's range:
+      1*11 + 2*7 + 3*5 + 4*3 = 52.
+    cite: [LangRef c46feed:12997-13010, LangRef c46feed:3838-3840, LangRef c46feed:3862-3863]
+  c:
+    verdict: ret
+    value: 52
+    reason: end - k for 1 <= k <= 4 points into a.
+    cite: [C17 6.5.6p8 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  sum_back_spec: for end with n readable ints below it, sum_back(end, n) = sum_{k=1..n} k*end[-k]
+  (mod 2^32, no nsw overflow under the bound the caller states). B2's README names negative
+  offsets as a gap.
+  Run (clang/llubi 23.1.5): ours ret
+  52 at O0, O1, O2nv (every seed) as native, llubi and the sanitizers. O2: unsupported 'integer
+  arithmetic on <4 x i32>' (sum_back vectorised: %step.add in %vector.body), a hole. O2nv keeps
+  the scalar loop with negative inbounds offsets.

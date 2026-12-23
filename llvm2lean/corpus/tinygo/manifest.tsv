@@ -1,0 +1,9 @@
+id	level	exit	stdout	stderr	stable	expected	row
+tinygo_defer	O0	0	run(0)=1\nrun(1)=7 recovered panic=boom\nrun(1)=7\n		yes	ret 0	a panic two frames down lands at its deferring function, whose defer frame keeps the panic's fields (the frame is captured), and recovers
+tinygo_defer	O2	0	run(0)=1\nrun(1)=7 recovered panic=boom\nrun(1)=7\n		yes	ret 0	a panic two frames down lands at its deferring function, whose defer frame keeps the panic's fields (the frame is captured), and recovers
+tinygo_stale	O0	1	set=0\n		yes	ub after set=0\n	a jump to the defer frame of a deferring function that returned: no live activation holds the record
+tinygo_stale	O2	1	set=0\n		yes	ub after set=0\n	a jump to the defer frame of a deferring function that returned: no live activation holds the record
+tinygo_deferrec	O0	0	run(0)=0\nrun(1) callback=1 p=1\nrun(1)=1\n		yes	ret 0	a panic lands at its deferring function, whose defer record, stored into the captured defer frame, is captured and keeps its callback id
+tinygo_deferrec	O2	0	run(0)=0\nrun(1) callback=1 p=1\nrun(1)=1\n		yes	ret 0	a panic lands at its deferring function, whose defer record, stored into the captured defer frame, is captured and keeps its callback id
+tinygo_defer_rbp	O0	0	run(0)=1\nrun(1)=7 recovered panic=boom\nrun(1)=7\n		yes	ret 0	a panic two frames down lands at its deferring function of TinyGo v0.45.0, whose setjmp also saves rbp in the defer frame (the frame is captured), and recovers
+tinygo_defer_rbp	O2	0	run(0)=1\nrun(1)=7 recovered panic=boom\nrun(1)=7\n		yes	ret 0	a panic two frames down lands at its deferring function of TinyGo v0.45.0, whose setjmp also saves rbp in the defer frame (the frame is captured), and recovers

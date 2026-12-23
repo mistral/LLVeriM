@@ -1,0 +1,34 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: bitfield_init
+family: f2
+title: A bitfield write into an uninitialised struct, read back
+aspects: [memory.uninit, memory.padding, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "setlo is noinline and external"}
+expected:
+  ir:
+    verdict: ret
+    value: 5
+    stdout: ""
+    reason: |
+      b.lo = v loads the storage unit (uninitialised: undef), keeps its other bits with an and,
+      ors in v & 7 and stores it; reading b.lo masks with 7. The bits of an undef operand that
+      an and with 0 clears are 0, so the read gives v & 7 = 5.
+    cite: [LangRef c46feed:12320-12322, LangRef c46feed:5389-5409]
+  c:
+    verdict: ret
+    value: 5
+    reason: b.lo was assigned 5 (it fits in 3 bits); the other members stay indeterminate and are not read.
+    cite: [C17 6.7.2.1p11 [recalled], C17 6.2.6.1p5 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Known unprovable: LLVM2Lean reads uninitialised memory as poison
+  (docs: readings of LangRef, "Uninitialised memory reads as poison"), and poison propagates through
+  and/or, so LLVM2Lean is expected to return poison where Clang has not folded the
+  read-modify-write. LLVM2Lean/Tests/IR/Sem/Byte.lean:127-140 (the b32 byte-type route) is the
+  candidate fix. Run (clang/llubi 23.1.5): O0: ours
+  ret poison, where llubi and native give 5; mem2reg turned the load of the uninitialised struct
+  into the constant undef (%bf.clear = and i8 undef, -8), which LLVM2Lean reads as poison
+  (docs: readings of LangRef, "undef read as poison"). O1, O2, O2nv: folded to v & 7, ours ret 5.

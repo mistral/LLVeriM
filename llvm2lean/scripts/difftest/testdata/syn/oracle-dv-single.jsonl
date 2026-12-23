@@ -1,0 +1,2 @@
+{"file": "a.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "detail": null}
+{"file": "scripts/difftest/testdata/syn/x.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "detail": null, "llubi_args": ["--deterministic", "-disable-verify"]}

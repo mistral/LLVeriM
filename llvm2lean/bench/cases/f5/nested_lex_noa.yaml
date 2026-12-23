@@ -1,0 +1,37 @@
+# F5 mutant card of nested_lex. `expected` written before any run.
+id: nested_lex_noa
+family: f5
+title: "Mutant of nested_lex: the outer loop never decrements a, a silent loop that owes progress"
+aspects: [progress.mustprogress, progress.divergence, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "nested(3, 4)"}
+expected:
+  ir:
+    verdict: ub
+    reason: "The outer C11 loop (llvm.loop.mustprogress) never ends and has no event: UB."
+    cite: [LangRef c46feed:8783-8789, LangRef c46feed:2960-2970]
+  O1:
+    verdict: ret
+    value: any
+    reason: "The optimiser may remove the side-effect-free mustprogress loop (LangRef 8788-8789); the O1 IR is expected to return."
+    cite: [LangRef c46feed:8786-8789]
+  O2:
+    verdict: ret
+    value: any
+    reason: "As O1."
+    cite: [LangRef c46feed:8786-8789]
+  O2nv:
+    verdict: ret
+    value: any
+    reason: "As O1."
+    cite: [LangRef c46feed:8786-8789]
+  c:
+    verdict: ub
+    reason: "Non-constant-condition loops without I/O, volatile or atomic operation may be assumed to terminate."
+    cite: [C17 6.8.5p6 [recalled]]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: "Mutant of nested_lex. steps grows, so the configurations never repeat: a timeout at O0 is the detector's limit."

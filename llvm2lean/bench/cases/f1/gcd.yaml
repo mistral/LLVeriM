@@ -1,0 +1,54 @@
+# F1 card, ported from bench/cases/pilot/gcd.yaml. `expected` written from LangRef and C17 before any run.
+id: gcd
+family: f1
+title: Euclid's gcd on unsigned with %, called by main on fixed inputs (F1)
+aspects: [int.division, loop.search, progress.termination, progress.mustprogress, call.direct, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 33
+    stdout: ""
+    reason: |
+      main returns gcd(1071,462) + gcd(0,5) + gcd(7,0) = 21 + 5 + 7. gcd's loop runs only while
+      b != 0, so every urem has a nonzero divisor: urem is UB only for a zero divisor and has no
+      poison-producing flag. The loop terminates (b strictly decreases since a % b < b), so the
+      llvm.loop.mustprogress clang puts on it owes nothing.
+    cite: [LangRef c46feed:11530-11557, LangRef c46feed:8783-8789]
+  c:
+    verdict: ret
+    value: 33
+    reason: |
+      Same as ir: % by a nonzero unsigned divisor is defined and unsigned arithmetic wraps; the
+      loop's controlling expression is not constant, so C11 lets the implementation assume it
+      terminates, which it does.
+    cite: [C17 6.5.5p5 [recalled], C17 6.2.5p9 [recalled], C17 6.8.5p6 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+proofs:
+  - {id: gcd_spec, kind: functional, level: O1, priority: P1, status: proved, file: LLVM2Lean/Tests/CaseStudies/Pilot/Gcd.lean}
+  - {id: main_safe, kind: ub-free, level: O1, priority: P1, status: proved, file: LLVM2Lean/Tests/CaseStudies/Pilot/Gcd.lean}
+mutants:
+  - id: gcd_div0
+    change: "a % b becomes b % a (src/gcd_div0.c; card gcd_div0)"
+    effect: "gcd_spec fails (the urem VC needs a != 0; a = 0 is allowed); the run reports UB (division) at gcd(0,5)"
+notes: |
+  gcd_spec is total correctness (ET: no UB, no unsupported, no divergence) of the call from any
+  caller state where gcd is not active and whose memory is well formed (Mem.Wf), against Nat.gcd;
+  termination by the measure b. main_safe is SafeCall of main from any state with no active
+  function and a well-formed memory, from main_spec (main returns 33, by gcd_spec at its three
+  calls); witness main_safe_empty (the empty state). The card's theorems are read back from the
+  proof over owned memory, LLVM2Lean/Tests/CaseStudies/Ported/Pilot/Gcd.lean.
+  Mutant gcd_div0: the same proof on gcd_div0.O1.ll fails at blk1's urem VC (x = 0 -> False, the
+  cut map knows only y != 0) [run, on the whole-state proof then in
+  LLVM2Lean/Tests/CaseStudies/Pilot/Gcd.lean; its loop block is now blk_while_body in
+  LLVM2Lean/Tests/CaseStudies/Ported/Pilot/Gcd.lean, where the mutant was not rerun]. Oracles (runner, clang
+  23.1.5): native and llubi ret 33 at the four levels, asan/ubsan/msan ret 33 at O0.
+  The O1 IR of gcd is the same under clang 23.1.3 and 23.1.5 (only ModuleID, source_filename and
+  llvm.ident differ): the proof needed no change.
+  F1 port: card and source copied unchanged from bench/cases/pilot/ (gcd.yaml,
+  src/gcd.c); the proofs named above are the pilot's (LLVM2Lean/Tests/CaseStudies/Pilot/Gcd.lean), stated on the
+  pilot's O1 IR, which is the same source compiled by the same clang.
+  F1 run [run]: every level and oracle returns 33, ours included.

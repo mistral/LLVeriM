@@ -1,0 +1,26 @@
+{
+ "why": "outputs mapping a descriptor to a number: a bad record",
+ "native": {
+  "status": 0,
+  "stdout": "",
+  "stderr": ""
+ },
+ "ours": {
+  "file": "corpus/os-ub/bad.O0.ll",
+  "mode": "det",
+  "verdict": "ret",
+  "value": 0,
+  "stdout": "",
+  "ub_message": null,
+  "detail": null,
+  "stage": "run",
+  "stderr": "",
+  "outputs": {
+   "3": 1
+  },
+  "inputs_used": {}
+ },
+ "status": "FAIL",
+ "notes": 0,
+ "problems": 1
+}

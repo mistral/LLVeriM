@@ -1,0 +1,23 @@
+# Self-test card: a defined sequential program with an early return (B2's find, with a main).
+id: find
+family: selftest
+title: Linear search of a present and an absent key through B2's find
+aspects: [loop.search, memory.gep, call.direct]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 1
+    stdout: "find 1 -> 1, find 9 -> -1\n"
+    reason: |
+      The first index holding 1 is 1; 9 is absent, so the loop runs to n and returns -1. Every
+      access is in bounds of the five-element alloca and every comparison is on defined values.
+    cite:
+      - LangRef c46feed:12998-13009
+      - LangRef c46feed:12471
+      - LangRef c46feed:10546-10552
+modes:
+  det: true
+  oracle_seeds: [1]
+  env_seeds: [1]
+oracles: [native, llubi, ubsan]

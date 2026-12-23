@@ -1,0 +1,24 @@
+{
+ "why": "stdout differs",
+ "native": {
+  "status": 0,
+  "stdout": "7\n",
+  "stderr": ""
+ },
+ "ours": {
+  "file": "corpus/os-ub/stdout_mismatch.O0.ll",
+  "mode": "det",
+  "verdict": "ret",
+  "value": 0,
+  "stdout": "8\n",
+  "ub_message": null,
+  "detail": null,
+  "stage": "run",
+  "stderr": "",
+  "outputs": {},
+  "inputs_used": {}
+ },
+ "status": "FAIL",
+ "notes": 0,
+ "problems": 1
+}

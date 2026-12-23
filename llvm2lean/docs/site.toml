@@ -1,0 +1,10 @@
+# LLVM2Lean's card on the landing page of the repository's documentation site, which
+# .github/scripts/site.py generates (fvm/CONTRIBUTING.md, "Language packages"). The manual is
+# published under /llvm2lean/, the default. The description is one line: TOML's line-ending
+# backslash joins the lines below.
+name = "LLVM2Lean"
+description = """\
+  A semantics of LLVM IR on FVM, undefined behaviour and poison included: a front end for \
+  textual modules, an interpreter validated against LLVM's own tools, and proofs about compiled \
+  functions."""
+kind = "language"

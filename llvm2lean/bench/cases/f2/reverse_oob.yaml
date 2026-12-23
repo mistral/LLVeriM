@@ -1,0 +1,29 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: reverse_oob
+family: f2
+title: Mutant of reverse_inplace, j starts one past the end (out-of-bounds read)
+aspects: [memory.bounds, memory.gep, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline}
+expected:
+  ir:
+    verdict: ub
+    ub_kind: bounds
+    reason: |
+      reverse(a, 5) starts with i = 0, j = 5 and loads a[5]: the address is one past the end of
+      main's 20-byte object. The GEP is in bounds (to the end, so not poison), but a load
+      through a pointer based on a only covers a's address range, so the access is UB.
+    cite: [LangRef c46feed:3838-3840, LangRef c46feed:3786-3791, LangRef c46feed:12997-13010]
+  c:
+    verdict: ub
+    reason: a[5] dereferences the one-past-the-end pointer of a 5-element array.
+    cite: [C17 6.5.6p8 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  Mutant reverse_oob of card reverse_inplace. Native is informative (UB).
+  Run (clang/llubi 23.1.5): ours ub
+  out-of-bounds access at every level; llubi out of bounds (address 0x64, object 0x50 size 20);
+  asan stack-buffer-overflow; ubsan missed (no bound on a pointer parameter); native ret 48
+  (informative).

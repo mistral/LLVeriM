@@ -1,0 +1,43 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: sb_fence
+family: f8
+title: Store buffering with relaxed accesses separated by fence seq_cst; (0,0) is forbidden
+aspects: [thread.create_join, atomics.relaxed, atomics.fence, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    forbidden: [{verdict: ret, value: 0}]
+    races: none
+    reason: |
+      The two seq_cst fences are in the global seq_cst order, which must be compatible with the
+      modification orders of the monotonic accesses before and after them; LangRef defers the
+      exact rule to C++ [atomics.order], under which the store before the earlier fence is visible
+      to the load after the later fence, so (0,0) is forbidden.
+    cite: [LangRef c46feed:12627-12634, LangRef c46feed:4275-4290]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    races: none
+    reason: Interleavings cannot produce (0,0).
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 1}, {verdict: ret, value: 2}, {verdict: ret, value: 3}]
+    reason: |
+      C11 seq_cst fences: if fence X precedes fence Y in S, a load sequenced after Y observes the
+      store sequenced before X or a later one (C17 7.17.3p6 [recalled]); RC11's psc forbids (0,0).
+    cite: [C17 7.17.3p6 [recalled], C17 7.17.4 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Port of litmus eg/SB+fences-sc. LangRef's own fence text is informal (it cites C++); the card
+  takes C++'s rule. A proof over LLVM2Lean's model library must say which binding gives fences
+  their seq_cst meaning. Mutant for P2: sb_rlx (fences dropped).
+  Run: At O0 64 schedules never showed 1 (sampling), O1+ showed 1, 2, 3; 0 never; Dartagnan PASS. The O2 IR keeps 6 atomic instructions (the behaviour under test survives).

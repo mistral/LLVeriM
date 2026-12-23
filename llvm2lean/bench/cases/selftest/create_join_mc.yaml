@@ -1,0 +1,31 @@
+# Self-test card: a model checker's "safe" against a `c` entry that allows UB on some outcome
+# without requiring it must be `informative`, not ok and not a mismatch. A runner fixture: the
+# `c` entry is wider than the C program needs (create_join has no UB), on purpose.
+id: create_join_mc
+family: selftest
+title: create_join judged by a model checker against an entry that allows but does not require UB
+src: create_join.c
+aspects: [thread.create_join]
+levels: [O0]
+expected:
+  ir:
+    verdict: ret
+    value: 42
+    stdout: "g = 42\n"
+    reason: As in create_join.yaml; the join orders the worker's store before main's load.
+    cite:
+      - LangRef c46feed:4110-4118
+      - LangRef c46feed:4123-4136
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 42, stdout: "g = 42\n"}
+      - {verdict: ub}
+    reason: |
+      Fixture: allows a UB outcome that the program never has, so that an exhaustive checker's
+      "no error" is informative (UB allowed, not required).
+    cite:
+      - C17 5.1.2.4p35 [recalled]
+modes:
+  det: true
+oracles: [dartagnan]

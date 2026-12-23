@@ -1,0 +1,29 @@
+# Self-test card: a defined sequential program (B2's sum, with a main).
+id: sum
+family: selftest
+title: Sum of a five-element int array through B2's sum
+aspects: [loop.counted, memory.gep, int.overflow, call.direct]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 15
+    stdout: "sum = 15\n"
+    reason: |
+      The partial sums 1..15 never overflow i32, so the `add nsw` results are not poison; every
+      `getelementptr inbounds` stays inside the five-element alloca; each load reads the value
+      stored by the initialiser; main returns 15 and printf prints it.
+    cite:
+      - LangRef c46feed:11198-11201
+      - LangRef c46feed:12998-13009
+      - LangRef c46feed:12471
+      - LangRef c46feed:10546-10552
+      - C17 6.5.6p8 [recalled]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+fuel: 10000000
+timeout: 120
+oracles: [native, llubi, asan, ubsan, msan]
+mutants:
+  - {id: sum-off-by-one, change: "i <= n in the loop", effect: "reads a[5]: ub (bounds) at every level"}

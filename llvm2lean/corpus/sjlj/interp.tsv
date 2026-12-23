@@ -1,0 +1,144 @@
+corpus	id	level	verdict	value	stdout	vs_c17	vs_native
+sjlj	rt	O0	ret	0	first\nsecond v=5\nthird v=1\n	allowed	same
+sjlj	rt	O1	ret	0	first\nsecond v=5\nthird v=1\n	allowed	same
+sjlj	rt	O2	ret	0	first\nsecond v=5\nthird v=1\n	allowed	same
+sjlj	two_frames	O0	ret	0	before\nback in main\n	allowed	same
+sjlj	two_frames	O1	ret	0	before\nback in main\n	allowed	same
+sjlj	two_frames	O2	ret	0	before\nback in main\n	allowed	same
+sjlj	retframe	O0	ub	-	set=0\n	ub	crash
+sjlj	retframe	O1	ub	-	set=0\n	ub	crash
+sjlj	retframe	O2	ub	-	set=0\n	ub	crash
+sjlj	unsetbuf	O0	ub	-	before\n	ub	crash
+sjlj	unsetbuf	O1	ub	-	before\n	ub	crash
+sjlj	unsetbuf	O2	ub	-	before\n	ub	crash
+sjlj	modlocal	O0	ub	-		allowed	differs
+sjlj	modlocal	O1	ret	0	i=0\n	allowed	same
+sjlj	modlocal	O2	ret	0	i=0\n	allowed	same
+sjlj	modlocal_vol	O0	ret	0	i=7\n	allowed	same
+sjlj	modlocal_vol	O1	ret	0	i=7\n	allowed	same
+sjlj	modlocal_vol	O2	ret	0	i=7\n	allowed	same
+sjlj	loopredef	O0	ub	-		allowed	differs
+sjlj	loopredef	O1	ret	0	i=0\n	allowed	same
+sjlj	loopredef	O2	ret	0	i=0\n	allowed	same
+sjlj	loopsj	O0	ret	0	count=3\n	allowed	same
+sjlj	loopsj	O1	ret	0	count=3\n	allowed	same
+sjlj	loopsj	O2	ret	0	count=3\n	allowed	same
+sjlj	sjlj	O0	ub	-		allowed	differs
+sjlj	sjlj	O1	ret	0	run=3\n	allowed	same
+sjlj	sjlj	O2	ret	0	run=3\n	allowed	same
+sjlj	ptrread	O0	ub	-		allowed	differs
+sjlj	ptrread	O1	ub	-		allowed	differs
+sjlj	ptrread	O2	ret	0	i=0\n	allowed	same
+sjlj	memcpyread	O0	ub	-		allowed	differs
+sjlj	memcpyread	O1	ret	0	a=0\n	allowed	same
+sjlj	memcpyread	O2	ret	0	a=0\n	allowed	same
+sjlj	memsetfix	O0	ret	0	i=0\n	allowed	same
+sjlj	memsetfix	O1	ret	0	i=0\n	allowed	same
+sjlj	memsetfix	O2	ret	0	i=0\n	allowed	same
+sjlj	vlascope	O0	unsupported	-	in scope 1\n	refused	differs
+sjlj	vlascope	O1	unsupported	-	in scope 1\n	refused	differs
+sjlj	vlascope	O2	unsupported	-	in scope 1\n	refused	differs
+sjlj	vlaloop	O0	ret	0	rounds=200000\n	allowed	same
+sjlj	vlaloop	O1	ret	0	rounds=200000\n	allowed	same
+sjlj	vlaloop	O2	ret	0	rounds=200000\n	allowed	same
+sjlj	bufcopy	O0	ub	-	first\n	ub	differs
+sjlj	bufcopy	O1	ub	-	first\n	ub	differs
+sjlj	bufcopy	O2	ub	-	first\n	ub	differs
+sjlj	bufover	O0	ub	-	first\n	ub	differs
+sjlj	bufover	O1	ub	-	first\n	ub	differs
+sjlj	bufover	O2	ub	-	first\n	ub	differs
+sjlj	bufrestore	O0	ub	-	first\n	allowed	differs
+sjlj	bufrestore	O1	ub	-	first\n	allowed	differs
+sjlj	bufrestore	O2	ub	-	first\n	allowed	differs
+sjlj	indirect	O0	unsupported	-		refused	differs
+sjlj	indirect	O1	ret	0	first\nlanded\n	missed	same
+sjlj	indirect	O2	ret	0	first\nlanded\n	missed	same
+sjlj	thread	O0	unsupported	-		refused	differs
+sjlj	thread	O1	unsupported	-		refused	differs
+sjlj	thread	O2	unsupported	-		refused	differs
+sjlj	P1	O0	ret	0	1\n	allowed	same
+sjlj	P1	O1	ub	-		differs	differs
+sjlj	P1	O2	ret	0	0\n	differs	same
+sjlj	P2	O0	unsupported	-		refused	differs
+sjlj	P2	O1	unsupported	-		refused	differs
+sjlj	P2	O2	unsupported	-		refused	differs
+sjlj	P5	O0	ret	0	4\n	allowed	same
+sjlj	P5	O1	ret	0	0\n	differs	same
+sjlj	P5	O2	ret	0	0\n	differs	same
+sjlj	P11	O0	ret	0	1\n	allowed	same
+sjlj	P11	O1	ub	-		differs	differs
+sjlj	P11	O2	ub	-		differs	differs
+sjlj	N1	O0	ret	0	1\n	allowed	same
+sjlj	N1	O1	ub	-		differs	differs
+sjlj	N1	O2	ret	0	0\n	differs	same
+sjlj	N2	O0	ret	0	1\n	allowed	same
+sjlj	N2	O1	ub	-		differs	differs
+sjlj	N2	O2	ub	-		differs	differs
+sjlj	N7	O0	ret	0	1\n	allowed	same
+sjlj	N7	O1	ub	-		differs	differs
+sjlj	N7	O2	ub	-		differs	differs
+sjlj	P3	O0	ret	0	1\n	allowed	same
+sjlj	P3	O1	ub	-		differs	differs
+sjlj	P3	O2	ub	-		differs	differs
+sjlj	P8	O0	ret	0	4\n	allowed	same
+sjlj	P8	O1	ub	-		differs	differs
+sjlj	P8	O2	ub	-		differs	differs
+sjlj	P10	O0	ret	0	1\n	allowed	same
+sjlj	P10	O1	ub	-		differs	differs
+sjlj	P10	O2	ret	0	0\n	differs	same
+sjlj	N9	O0	ret	0	1\n	allowed	same
+sjlj	N9	O1	ub	-		differs	differs
+sjlj	N9	O2	ub	-		differs	differs
+sjlj	P4	O0	ub	-		allowed	differs
+sjlj	P4	O1	ub	-		allowed	differs
+sjlj	P4	O2	ret	0	0\n	allowed	same
+sjlj	P10s	O0	ub	-		allowed	differs
+sjlj	P10s	O1	ub	-		allowed	differs
+sjlj	P10s	O2	ret	0	0\n	allowed	same
+sjlj	N6	O0	ub	-		allowed	differs
+sjlj	N6	O1	ub	-		allowed	differs
+sjlj	N6	O2	ub	-		allowed	differs
+sjlj	P9	O0	ub	-		allowed	differs
+sjlj	P9	O1	ub	-		allowed	differs
+sjlj	P9	O2	ub	-		allowed	differs
+sjlj	P9u	O0	ub	-		allowed	differs
+sjlj	P9u	O1	ub	-		allowed	differs
+sjlj	P9u	O2	ret	0	1\n	allowed	same
+sjlj	N8	O0	ub	-		allowed	differs
+sjlj	N8	O1	ub	-		allowed	differs
+sjlj	N8	O2	ub	-		allowed	differs
+sjlj	N3	O0	ub	-		allowed	differs
+sjlj	N3	O1	ub	-		allowed	differs
+sjlj	N3	O2	ret	0	0\n	allowed	same
+sjlj	N4	O0	ub	-		allowed	differs
+sjlj	N4	O1	ret	0	1\n	allowed	same
+sjlj	N4	O2	ret	0	1\n	allowed	same
+sjlj	N5	O0	ret	0	1\n	allowed	same
+sjlj	N5	O1	ret	0	1\n	allowed	same
+sjlj	N5	O2	ret	0	1\n	allowed	same
+sjlj	G1	O0	ret	0	1\n	allowed	same
+sjlj	G1	O1	ret	0	0\n	differs	same
+sjlj	G1	O2	ret	0	0\n	differs	same
+sjlj	P6	O0	ret	0	0\n	allowed	same
+sjlj	P6	O1	ub	-		differs	differs
+sjlj	P6	O2	ub	-		differs	differs
+sjlj	P6s	O0	ret	0	0\n	allowed	same
+sjlj	P6s	O1	ub	-		differs	differs
+sjlj	P6s	O2	ub	-		differs	differs
+sjlj	P7	O0	ret	0	12\n	allowed	same
+sjlj	P7	O1	ub	-		differs	differs
+sjlj	P7	O2	ret	0	12\n	allowed	same
+sjlj	P7b	O0	ret	0	12\n	allowed	same
+sjlj	P7b	O1	ub	-		differs	differs
+sjlj	P7b	O2	ret	0	12\n	allowed	same
+sjlj	N10	O0	ub	-		differs	differs
+sjlj	N10	O1	ret	0	1\n	allowed	same
+sjlj	N10	O2	ret	0	1\n	allowed	same
+tinygo	tinygo_defer	O0	ret	0	run(0)=1\nrun(1)=7 recovered panic=boom\nrun(1)=7\n	allowed	same
+tinygo	tinygo_defer	O2	ret	0	run(0)=1\nrun(1)=7 recovered panic=boom\nrun(1)=7\n	allowed	same
+tinygo	tinygo_stale	O0	ub	-	set=0\n	allowed	same
+tinygo	tinygo_stale	O2	ub	-	set=0\n	allowed	same
+tinygo	tinygo_deferrec	O0	ret	0	run(0)=0\nrun(1) callback=1 p=1\nrun(1)=1\n	allowed	same
+tinygo	tinygo_deferrec	O2	ret	0	run(0)=0\nrun(1) callback=1 p=1\nrun(1)=1\n	allowed	same
+tinygo	tinygo_defer_rbp	O0	ret	0	run(0)=1\nrun(1)=7 recovered panic=boom\nrun(1)=7\n	allowed	same
+tinygo	tinygo_defer_rbp	O2	ret	0	run(0)=1\nrun(1)=7 recovered panic=boom\nrun(1)=7\n	allowed	same

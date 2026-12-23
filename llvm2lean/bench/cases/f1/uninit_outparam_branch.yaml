@@ -1,0 +1,60 @@
+# F1 card. `expected` written from LangRef and C17 before any run.
+id: uninit_outparam_branch
+family: f1
+title: Branch on an unwritten out-parameter, UB in LangRef (undef) and in LLVM2Lean (poison) alike
+aspects: [int.undef, int.poison, memory.uninit, call.libc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main calls the external noinline pick with 1 then 0; pick passes &x to the external noinline maybe_set; check at -O2 that the load of x and the branch (or a select on it) stay
+expected:
+  ir:
+    verdict: ub
+    ub_kind: poison-branch
+    reason: |
+      maybe_set(&x, 0) writes nothing; the load of x after it produces an undefined value, and
+      `icmp sgt undef, 3` is undef: a `br` on it is immediate UB. If -O2 turns the branch into a
+      select, the select on an undef condition yields 1 or 2, and the sum printed is then 2 or 3
+      (to be read off the -O2 IR before judging that level).
+    cite:
+      - LangRef c46feed:12320-12322
+      - LangRef c46feed:10593-10594
+      - LangRef c46feed:5505
+  O1:
+    verdict: ub
+    ub_kind: noundef-attribute
+    reason: |
+      As compiled (ll/uninit_outparam_branch.O1.ll, O2.ll): pick's branch became `select i1 %cmp,
+      i32 1, i32 2` on `%cmp = icmp sgt i32 (load of x), 3`. On an undef condition the select is
+      an undef standing for the union of 1 and 2, so 1 + pick(0) has undefined bits, and printf's
+      noundef argument with undefined bits is immediate UB.
+    cite: [LangRef c46feed:14073, LangRef c46feed:1727-1730, LangRef c46feed:12320-12322]
+  O2:
+    verdict: ub
+    ub_kind: noundef-attribute
+    reason: As O1 (the same select).
+    cite: [LangRef c46feed:14073, LangRef c46feed:1727-1730]
+  O2nv:
+    verdict: ub
+    ub_kind: noundef-attribute
+    reason: As O1 (the same select).
+    cite: [LangRef c46feed:14073, LangRef c46feed:1727-1730]
+  c:
+    verdict: ub
+    reason: x is read while indeterminate (as in uninit_outparam).
+    cite: [C17 J.2 [recalled], C17 6.2.6.1p5 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, ubsan, msan]
+notes: |
+  Control of uninit_outparam: reading uninitialised memory as poison (docs: readings of LangRef,
+  "Uninitialised memory reads as poison") does not change a branch's verdict. llubi
+  --deterministic reads uninitialised memory as 0 (allowlist rule 1), so llubi is expected to
+  return 0 printing 3, against LangRef's UB [inferred]: an oracle gap, not a finding.
+  O1/O2/O2nv overrides added after a run, verdict unchanged (ub), ub_kind from
+  poison-branch to noundef-attribute: the -O1/-O2 IR selects instead of branching (cited above).
+  Run 3: ours ub at every level (O0 "br on poison", O1+ "argument 1 violates noundef"), agreeing;
+  llubi ret 0 printing 3 at every level (reads the uninitialised int as 0: allowlist rule 1),
+  disagreeing with LangRef: an oracle gap, not a finding. msan reports use-of-uninitialized-value;
+  ubsan misses it (informative).

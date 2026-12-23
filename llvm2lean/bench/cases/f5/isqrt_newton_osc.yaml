@@ -1,0 +1,25 @@
+# F5 mutant card of isqrt_newton. `expected` written before any run.
+id: isqrt_newton_osc
+family: f5
+title: "Mutant of isqrt_newton: while (y != x) oscillates for n = 3, a silent loop that owes progress"
+aspects: [progress.mustprogress, progress.divergence, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "the first call is isqrt(argc + 2) = isqrt(3)"}
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      For n = 3: x = 3, y = 2, then (x, y) alternates (2, 1), (1, 2) forever, with no event; the loop
+      carries llvm.loop.mustprogress (C11) and its exit value x is not computable, so the loop stays at
+      every level: the progress requirement fails, UB, before anything is printed.
+    cite: [LangRef c46feed:8783-8789, LangRef c46feed:2960-2970]
+  c:
+    verdict: ub
+    reason: "A non-constant-condition loop without I/O, volatile or atomic operation may be assumed to terminate; it does not."
+    cite: [C17 6.8.5p6 [recalled]]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: "Mutant of isqrt_newton. The state repeats with period 2, so the silent-cycle detector can see it."

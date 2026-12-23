@@ -1,0 +1,53 @@
+# F9 card. `expected` written from LangRef and C17 before any run.
+id: flag_poll
+family: f9
+title: A plain int flag used as a signal between threads (spin on a non-atomic load)
+aspects: [thread.create_join, race.plain, race.rule, progress.mustprogress, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "payload and flag cross the thread boundary through globals; whether the O2 reader keeps its flag load is read in the .ll after the run"}
+expected:
+  ir:
+    verdict: ub
+    races: some
+    reason: |
+      Every load of flag in the reader may see the writer's plain store (they are unordered: the two
+      threads are only ordered with main) and races with it, so it returns undef, and the loop's
+      branch on it is UB, already at the first iteration, on every execution. If the optimiser
+      hoists the load and drops the loop (it may assume a C11 loop terminates), the reader's
+      payload load races with the payload store instead: undef, then printf's noundef: UB again.
+    cite: ["LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4138-4146", "LangRef c46feed:4155-4159", "LangRef c46feed:5505", "LangRef c46feed:1727-1730"]
+  sc:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "42\n"}
+      - {verdict: ret, value: 0, stdout: "0\n"}
+      - {verdict: diverges}
+    races: some
+    reason: |
+      With the loop as written, the reader leaves it only after the flag store, which follows the
+      payload store: 42. "0" only where the optimiser removed the wait (expected at O2, prediction
+      before the run): the reader then copies the payload whenever it runs. diverges (added after
+      run 1, from the O1 .ll): O1 hoists the load into a bare self-loop whose latch carries no loop
+      metadata, in a function without mustprogress, so a reader that read 0 spins forever, defined.
+    cite: ["LangRef c46feed:4110-4117", "LangRef c46feed:8195-8197", "LangRef c46feed:8785-8789"]
+  c:
+    verdict: ub
+    reason: The flag and payload accesses are conflicting, non-atomic and not ordered by happens-before.
+    cite: ["C17 5.1.2.4p35 [recalled]", "C17 6.8.5p6 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  New program (Races/mixed_mp_spin.ll spins on a relaxed flag; litmus MP+na+rlx).
+  Twin of pilot/mp, whose flag is atomic (release/acquire) and race-free. O0nfl: the spin loop
+  loses llvm.loop.mustprogress there; the verdict should be O0's.
+  Run 1: O0, O0nfl, O2nv: 17 schedules print 42; O2 drops flag load and loop (reader copies
+  data at once): one schedule prints 0; O1: 15 print 42, 2 time out (the spin above). race_rule ub
+  br on poison (O0, the flag load poisoned) at every level. LLVM2Lean's front end makes the O1
+  reader mustprogress (Func.lean:1552-1554 reads llvm.loop on any terminator, here entry's
+  non-latch br), so in LLVM2Lean that defined spin is UB: the over-approximation the Func.lean
+  comment documents; the program is UB under the race rule anyway.
+  O2 check (run 2): the race survives in the O2 .ll: --races reports it and --race-rule gives ub at O2.

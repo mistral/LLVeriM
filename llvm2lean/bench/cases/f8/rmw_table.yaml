@@ -1,0 +1,34 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: rmw_table
+family: f8
+title: Every atomicrmw operation reachable from C, and cmpxchg, single-threaded, against llubi and native
+aspects: [atomics.rmw, atomics.cmpxchg, call.libc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 101
+    stdout: "xchg 5 7\nadd 7 10\nsub 10 6\nand 6 4\nor 4 7\nxor 7 2\nnand 2 -3\nmax -3 -1\nmin -1 -8\numax 4294967280 4294967280\numin 4294967280 5\ncas 1 -8 100\ncas 0 100 100\ncasw 100 101\nadd8 127 -128\nadd64 1 1099511627777\nfadd 100 250\nfsub 250 225\nxchgp 1 1\n"
+    reason: |
+      Each atomicrmw returns the old value and stores the operation's result (LangRef's table):
+      nand gives ~(2 & 7) = -3; max/min compare signed, umax/umin unsigned; an i8 add wraps 127 to
+      -128 (two's complement, no poison for atomicrmw); fadd/fsub are IEEE (exact here). A strong
+      cmpxchg that fails stores nothing and returns the current value (100) into e. The weak
+      cmpxchg loop ends after one or more attempts (spurious failures retry with e reloaded).
+      Single-threaded: no race.
+    cite: [LangRef c46feed:12810-12822, LangRef c46feed:12702-12711]
+  c:
+    verdict: ret
+    value: 101
+    reason: GCC/Clang __atomic builtins; signed atomic arithmetic wraps (C17 7.17.7.5p3 [recalled]).
+    cite: [C17 7.17.7.5p3 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2, 3]
+oracles: [native, llubi, ubsan]
+notes: |
+  Extends LLVM2Lean/Tests/IR/Sem/Atomic.lean (49 guards) and LLVM2Lean/Tests/IR/Own/Body/Atomic.lean with the llubi and
+  native oracles on the same table (a gap of the earlier tests). Not reachable from C here: uinc_wrap,
+  udec_wrap, usub_cond, usub_sat, fmaximum/fminimum(num) (LangRef c46feed:12769-12776): no C
+  builtin. fmax/fmin are in rmw_fminmax. oracle_seeds vary the weak cmpxchg's spurious failures.
+  Run: ret 101 with the expected stdout at every level, det and three oracle seeds; llubi and native agree; UBSan clean. The O2 IR keeps 20 atomic instructions (the behaviour under test survives).

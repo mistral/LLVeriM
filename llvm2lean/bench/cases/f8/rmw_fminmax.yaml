@@ -1,0 +1,20 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: rmw_fminmax
+family: f8
+title: atomicrmw fmax and fmin on a double (from __atomic_fetch_max/min), single-threaded
+aspects: [atomics.rmw, fp.arith, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "fmax 10 20\nfmin 20 5\n"
+    reason: fmax stores maxnum(1.0, 2.0) = 2.0 and returns 1.0; fmin stores minnum(2.0, 0.5) = 0.5 and returns 2.0.
+    cite: [LangRef c46feed:12767-12768, LangRef c46feed:12823-12824]
+modes:
+  det: true
+oracles: [native, llubi]
+notes: |
+  LLVM2Lean reads atomicrmw fmax/fmin as unsupported (Frontend/Elab/Func.lean:933): a hole
+  expected in LLVM2Lean, not in LangRef, so expected.ir stays LangRef's value.
+  Run: llvm2lean-run and llubi both reject atomicrmw fmax (unsupported / unrecognized); native gives the expected stdout. The O2 IR keeps 2 atomic instructions (the behaviour under test survives).

@@ -1,0 +1,31 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: restrict_alias
+family: f2
+title: "Probe: two restrict parameters called with the same pointer while the object is modified"
+aspects: [memory.alias, call.attributes, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "accum is noinline and external; main passes &x twice"}
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      Clang marks restrict parameters noalias. x is modified during accum through dst and also
+      read through src, which is not based on dst, so noalias is violated: UB. If a level's IR
+      lacks noalias, that level gets an override (ret 12) written from its IR.
+    cite: [LangRef c46feed:1511-1520]
+  c:
+    verdict: ub
+    reason: x is modified through dst and accessed through src, a restrict pointer not based on dst.
+    cite: [C17 6.7.3.1p4 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan]
+notes: |
+  When this card was written, LLVM2Lean left noalias on definitions unchecked (SemCfg.noaliasExact
+  off; now checked by default, docs: attributes and operand bundles, "noalias"), so LLVM2Lean is
+  expected to miss this UB. Native is informative: 12 without exploitation, 9 if *src is loaded
+  once. Run (clang/llubi 23.1.5): ours ret
+  12 at O0 and ret 9 at O1, O2, O2nv (InstCombine merged the two loads of *src, legal under
+  noalias), the same as llubi and native: no one reports the UB. Every level's accum carries
+  noalias on both parameters, so ir (ub) judges all four. LLVM2Lean misses it as expected
+  (noaliasExact off); llubi misses it too.

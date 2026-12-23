@@ -1,0 +1,82 @@
+# A stub package for scripts/difftest/faults.sh: check.sh's build stage runs the real Lake on
+# these libraries (the ones it builds in the package: the side libraries and their tests, ProofKit
+# and ProofKitTests, FrameWrap and FrameWrapTests among them, LLVM2Lean, Tests, Validations, Interp, BenchProofs, LLVMKit,
+# LLVMKitTests and CaseStudies, in the package's folders), and faults.sh plants a `sorry` or a type error in them. The
+# harness scripts are stubs (../checkall-stub.py, ../checkall-stub.sh), copied in by faults.sh.
+# check.sh's `lake check-test` needs a test driver: the stub executable.
+name = "checkall_stub"
+testDriver = "llvm2lean-run"
+
+[[lean_lib]]
+name = "IEEEFloat"
+
+[[lean_lib]]
+name = "IEEEFloatTests"
+
+[[lean_lib]]
+name = "FrontendKit"
+
+[[lean_lib]]
+name = "FrontendKitTests"
+
+[[lean_lib]]
+name = "SyncObjects"
+
+[[lean_lib]]
+name = "SyncObjectsTests"
+
+[[lean_lib]]
+name = "GpuKit"
+
+[[lean_lib]]
+name = "GpuKitTests"
+
+[[lean_lib]]
+name = "ProofKit"
+roots = ["LLVM2Lean.ProofKit"]
+
+[[lean_lib]]
+name = "ProofKitTests"
+roots = ["LLVM2Lean.Tests.ProofKit"]
+
+[[lean_lib]]
+name = "LLVM2Lean"
+
+[[lean_lib]]
+name = "FrameWrap"
+roots = ["LLVM2Lean.FrameWrap"]
+
+[[lean_lib]]
+name = "Tests"
+roots = ["LLVM2Lean.Tests"]
+
+[[lean_lib]]
+name = "FrameWrapTests"
+roots = ["LLVM2Lean.Tests.FrameWrap"]
+
+[[lean_lib]]
+name = "Validations"
+roots = ["LLVM2Lean.Validations"]
+
+[[lean_lib]]
+name = "Interp"
+
+[[lean_lib]]
+name = "BenchProofs"
+roots = ["LLVM2Lean.Tests.Bench"]
+
+[[lean_lib]]
+name = "LLVMKit"
+roots = ["LLVM2Lean.Kit"]
+
+[[lean_lib]]
+name = "LLVMKitTests"
+roots = ["LLVM2Lean.Tests.Kit"]
+
+[[lean_lib]]
+name = "CaseStudies"
+roots = ["LLVM2Lean.Tests.CaseStudies"]
+
+[[lean_exe]]
+name = "llvm2lean-run"
+root = "Interp"

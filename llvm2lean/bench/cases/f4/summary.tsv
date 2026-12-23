@@ -1,0 +1,561 @@
+# clang	clang version 23.1.6 (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)
+# llubi	LLVM version 23.1.6
+# llvm2lean-run	sha256 abed6590316e7e9bb3abe389c2f7a9063ada2d28e538b41ce58f2dec411f15e1
+card	level	run	verdict	value	stdout_sha256	status	agreement
+f4/ackermann	O0	llubi	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O0	module:noForeignLimits	true			approximate	ok
+f4/ackermann	O0	module:noProgressDuties	true			approximate	ok
+f4/ackermann	O0	native	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O0	ours:det	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O1	llubi	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O1	module:noForeignLimits	true			approximate	ok
+f4/ackermann	O1	module:noProgressDuties	true			approximate	ok
+f4/ackermann	O1	native	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O1	ours:det	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O2	llubi	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O2	module:noForeignLimits	true			approximate	ok
+f4/ackermann	O2	module:noProgressDuties	true			approximate	ok
+f4/ackermann	O2	native	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O2	ours:det	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O2nv	llubi	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O2nv	module:noForeignLimits	true			approximate	ok
+f4/ackermann	O2nv	module:noProgressDuties	true			approximate	ok
+f4/ackermann	O2nv	native	ret	70	e3b0c44298	ok	ok
+f4/ackermann	O2nv	ours:det	ret	70	e3b0c44298	ok	ok
+f4/ackermann	src	asan	ret	70	e3b0c44298	ok	ok
+f4/ackermann	src	msan	ret	70	e3b0c44298	ok	ok
+f4/ackermann	src	ubsan	ret	70	e3b0c44298	ok	ok
+f4/ackermann_noterm	O0	llubi	timeout		e3b0c44298	ok	ok
+f4/ackermann_noterm	O0	module:noForeignLimits	true			approximate	ok
+f4/ackermann_noterm	O0	module:noProgressDuties	true			approximate	ok
+f4/ackermann_noterm	O0	native	crash		e3b0c44298	informative	ok
+f4/ackermann_noterm	O0	ours:det	resource		e3b0c44298	ok	ok
+f4/ackermann_noterm	O1	llubi	timeout		e3b0c44298	ok	ok
+f4/ackermann_noterm	O1	module:noForeignLimits	true			approximate	ok
+f4/ackermann_noterm	O1	module:noProgressDuties	true			approximate	ok
+f4/ackermann_noterm	O1	native	crash		e3b0c44298	informative	ok
+f4/ackermann_noterm	O1	ours:det	resource		e3b0c44298	ok	ok
+f4/ackermann_noterm	O2	llubi	timeout		e3b0c44298	ok	ok
+f4/ackermann_noterm	O2	module:noForeignLimits	true			approximate	ok
+f4/ackermann_noterm	O2	module:noProgressDuties	true			approximate	ok
+f4/ackermann_noterm	O2	native	crash		e3b0c44298	informative	ok
+f4/ackermann_noterm	O2	ours:det	resource		e3b0c44298	ok	ok
+f4/ackermann_noterm	O2nv	llubi	timeout		e3b0c44298	ok	ok
+f4/ackermann_noterm	O2nv	module:noForeignLimits	true			approximate	ok
+f4/ackermann_noterm	O2nv	module:noProgressDuties	true			approximate	ok
+f4/ackermann_noterm	O2nv	native	crash		e3b0c44298	informative	ok
+f4/ackermann_noterm	O2nv	ours:det	resource		e3b0c44298	ok	ok
+f4/atexit_cxx	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/atexit_cxx	O0	module:noForeignLimits	true			approximate	mismatch
+f4/atexit_cxx	O0	module:noProgressDuties	false			approximate	mismatch
+f4/atexit_cxx	O0	native	ret	5	3b24dfad73	ok	mismatch
+f4/atexit_cxx	O0	ours:det	ret	5	3b24dfad73	ok	mismatch
+f4/atexit_cxx	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/atexit_cxx	O1	module:noForeignLimits	true			approximate	mismatch
+f4/atexit_cxx	O1	module:noProgressDuties	false			approximate	mismatch
+f4/atexit_cxx	O1	native	ret	5	3b24dfad73	ok	mismatch
+f4/atexit_cxx	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/atexit_cxx	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/atexit_cxx	O2	module:noForeignLimits	true			approximate	mismatch
+f4/atexit_cxx	O2	module:noProgressDuties	false			approximate	mismatch
+f4/atexit_cxx	O2	native	ret	5	3b24dfad73	ok	mismatch
+f4/atexit_cxx	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/atexit_cxx	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/atexit_cxx	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/atexit_cxx	O2nv	module:noProgressDuties	false			approximate	mismatch
+f4/atexit_cxx	O2nv	native	ret	5	3b24dfad73	ok	mismatch
+f4/atexit_cxx	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/atexit_cxx	src	asan	ret	5	3b24dfad73	ok	mismatch
+f4/atexit_cxx	src	msan	ret	5	3b24dfad73	ok	mismatch
+f4/atexit_cxx	src	ubsan	ret	5	3b24dfad73	ok	mismatch
+f4/atexit_order	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/atexit_order	O0	module:noForeignLimits	true			approximate	mismatch
+f4/atexit_order	O0	module:noProgressDuties	true			approximate	mismatch
+f4/atexit_order	O0	native	ret	5	8af2030500	ok	mismatch
+f4/atexit_order	O0	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/atexit_order	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/atexit_order	O1	module:noForeignLimits	true			approximate	mismatch
+f4/atexit_order	O1	module:noProgressDuties	true			approximate	mismatch
+f4/atexit_order	O1	native	ret	5	8af2030500	ok	mismatch
+f4/atexit_order	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/atexit_order	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/atexit_order	O2	module:noForeignLimits	true			approximate	mismatch
+f4/atexit_order	O2	module:noProgressDuties	true			approximate	mismatch
+f4/atexit_order	O2	native	ret	5	8af2030500	ok	mismatch
+f4/atexit_order	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/atexit_order	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/atexit_order	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/atexit_order	O2nv	module:noProgressDuties	true			approximate	mismatch
+f4/atexit_order	O2nv	native	ret	5	8af2030500	ok	mismatch
+f4/atexit_order	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/atexit_order	src	asan	ret	5	8af2030500	ok	mismatch
+f4/atexit_order	src	ubsan	ret	5	8af2030500	ok	mismatch
+f4/cpp_byvalue	O0	llubi	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O0	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_byvalue	O0	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_byvalue	O0	native	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O0	ours:det	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O0	ours:oseed:1	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O1	llubi	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O1	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_byvalue	O1	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_byvalue	O1	native	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O1	ours:det	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O1	ours:oseed:1	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O2	llubi	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O2	module:noForeignLimits	rejected			approximate	mismatch
+f4/cpp_byvalue	O2	module:noProgressDuties	rejected			approximate	mismatch
+f4/cpp_byvalue	O2	native	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_byvalue	O2	ours:oseed:1	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_byvalue	O2nv	llubi	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_byvalue	O2nv	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_byvalue	O2nv	native	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O2nv	ours:det	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	O2nv	ours:oseed:1	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	src	asan	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	src	msan	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_byvalue	src	ubsan	ret	28	fa2c3a42b8	ok	mismatch
+f4/cpp_exc_cleanup	O0	llubi	unsupported		e3b0c44298	skip	ok
+f4/cpp_exc_cleanup	O0	module:noForeignLimits	true			approximate	ok
+f4/cpp_exc_cleanup	O0	module:noProgressDuties	false			approximate	ok
+f4/cpp_exc_cleanup	O0	native	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_cleanup	O0	ours:det	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_cleanup	O1	llubi	unsupported		e3b0c44298	skip	ok
+f4/cpp_exc_cleanup	O1	module:noForeignLimits	true			approximate	ok
+f4/cpp_exc_cleanup	O1	module:noProgressDuties	false			approximate	ok
+f4/cpp_exc_cleanup	O1	native	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_cleanup	O1	ours:det	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_cleanup	O2	llubi	unsupported		e3b0c44298	skip	ok
+f4/cpp_exc_cleanup	O2	module:noForeignLimits	true			approximate	ok
+f4/cpp_exc_cleanup	O2	module:noProgressDuties	false			approximate	ok
+f4/cpp_exc_cleanup	O2	native	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_cleanup	O2	ours:det	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_cleanup	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f4/cpp_exc_cleanup	O2nv	module:noForeignLimits	true			approximate	ok
+f4/cpp_exc_cleanup	O2nv	module:noProgressDuties	false			approximate	ok
+f4/cpp_exc_cleanup	O2nv	native	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_cleanup	O2nv	ours:det	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_cleanup	src	asan	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_cleanup	src	msan	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_cleanup	src	ubsan	ret	53	7edc3a3ae2	ok	ok
+f4/cpp_exc_rethrow	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_exc_rethrow	O0	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_exc_rethrow	O0	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_exc_rethrow	O0	native	ret	10	f0b5c2c221	ok	mismatch
+f4/cpp_exc_rethrow	O0	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_exc_rethrow	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_exc_rethrow	O1	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_exc_rethrow	O1	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_exc_rethrow	O1	native	ret	10	f0b5c2c221	ok	mismatch
+f4/cpp_exc_rethrow	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_exc_rethrow	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_exc_rethrow	O2	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_exc_rethrow	O2	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_exc_rethrow	O2	native	ret	10	f0b5c2c221	ok	mismatch
+f4/cpp_exc_rethrow	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_exc_rethrow	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_exc_rethrow	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_exc_rethrow	O2nv	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_exc_rethrow	O2nv	native	ret	10	f0b5c2c221	ok	mismatch
+f4/cpp_exc_rethrow	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_exc_rethrow	src	asan	ret	10	f0b5c2c221	ok	mismatch
+f4/cpp_exc_rethrow	src	ubsan	ret	10	f0b5c2c221	ok	mismatch
+f4/cpp_exc_uncaught	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_exc_uncaught	O0	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_exc_uncaught	O0	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_exc_uncaught	O0	native	ret	abort	e3b0c44298	ok	mismatch
+f4/cpp_exc_uncaught	O0	ours:det	ret	abort	e3b0c44298	ok	mismatch
+f4/cpp_exc_uncaught	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_exc_uncaught	O1	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_exc_uncaught	O1	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_exc_uncaught	O1	native	ret	abort	e3b0c44298	ok	mismatch
+f4/cpp_exc_uncaught	O1	ours:det	ret	abort	e3b0c44298	ok	mismatch
+f4/cpp_exc_uncaught	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_exc_uncaught	O2	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_exc_uncaught	O2	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_exc_uncaught	O2	native	ret	abort	e3b0c44298	ok	mismatch
+f4/cpp_exc_uncaught	O2	ours:det	ret	abort	e3b0c44298	ok	mismatch
+f4/cpp_exc_uncaught	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_exc_uncaught	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_exc_uncaught	O2nv	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_exc_uncaught	O2nv	native	ret	abort	e3b0c44298	ok	mismatch
+f4/cpp_exc_uncaught	O2nv	ours:det	ret	abort	e3b0c44298	ok	mismatch
+f4/cpp_exc_uncaught	src	asan	ret	134	e3b0c44298	mismatch	mismatch
+f4/cpp_exc_uncaught	src	ubsan	ret	134	e3b0c44298	mismatch	mismatch
+f4/cpp_exceptions	O0	llubi	unsupported		e3b0c44298	skip	ok
+f4/cpp_exceptions	O0	module:noForeignLimits	true			approximate	ok
+f4/cpp_exceptions	O0	module:noProgressDuties	false			approximate	ok
+f4/cpp_exceptions	O0	native	ret	12	3b7fba3925	ok	ok
+f4/cpp_exceptions	O0	ours:det	ret	12	3b7fba3925	ok	ok
+f4/cpp_exceptions	O1	llubi	unsupported		e3b0c44298	skip	ok
+f4/cpp_exceptions	O1	module:noForeignLimits	true			approximate	ok
+f4/cpp_exceptions	O1	module:noProgressDuties	false			approximate	ok
+f4/cpp_exceptions	O1	native	ret	12	3b7fba3925	ok	ok
+f4/cpp_exceptions	O1	ours:det	ret	12	3b7fba3925	ok	ok
+f4/cpp_exceptions	O2	llubi	unsupported		e3b0c44298	skip	ok
+f4/cpp_exceptions	O2	module:noForeignLimits	true			approximate	ok
+f4/cpp_exceptions	O2	module:noProgressDuties	false			approximate	ok
+f4/cpp_exceptions	O2	native	ret	12	3b7fba3925	ok	ok
+f4/cpp_exceptions	O2	ours:det	ret	12	3b7fba3925	ok	ok
+f4/cpp_exceptions	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f4/cpp_exceptions	O2nv	module:noForeignLimits	true			approximate	ok
+f4/cpp_exceptions	O2nv	module:noProgressDuties	false			approximate	ok
+f4/cpp_exceptions	O2nv	native	ret	12	3b7fba3925	ok	ok
+f4/cpp_exceptions	O2nv	ours:det	ret	12	3b7fba3925	ok	ok
+f4/cpp_exceptions	src	asan	ret	12	3b7fba3925	ok	ok
+f4/cpp_exceptions	src	msan	ret	12	3b7fba3925	ok	ok
+f4/cpp_exceptions	src	ubsan	ret	12	3b7fba3925	ok	ok
+f4/cpp_pure_virtual	O0	llubi	ub		e3b0c44298	ok	mismatch
+f4/cpp_pure_virtual	O0	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_pure_virtual	O0	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_pure_virtual	O0	native	ret	abort	e3b0c44298	informative	mismatch
+f4/cpp_pure_virtual	O0	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_pure_virtual	O1	llubi	ub		e3b0c44298	ok	mismatch
+f4/cpp_pure_virtual	O1	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_pure_virtual	O1	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_pure_virtual	O1	native	ret	abort	e3b0c44298	informative	mismatch
+f4/cpp_pure_virtual	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_pure_virtual	O2	llubi	ub		e3b0c44298	ok	mismatch
+f4/cpp_pure_virtual	O2	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_pure_virtual	O2	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_pure_virtual	O2	native	ret	abort	e3b0c44298	informative	mismatch
+f4/cpp_pure_virtual	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_pure_virtual	O2nv	llubi	ub		e3b0c44298	ok	mismatch
+f4/cpp_pure_virtual	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_pure_virtual	O2nv	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_pure_virtual	O2nv	native	ret	abort	e3b0c44298	informative	mismatch
+f4/cpp_pure_virtual	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_pure_virtual	src	ubsan	ret	134	e3b0c44298	missed	mismatch
+f4/cpp_static_local	O0	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_static_local	O0	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local	O0	native	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0	ours:det	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0	ours:outcomes:4	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0	ours:sched:1	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0	ours:sched:2	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0	ours:sched:3	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0nfl	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_static_local	O0nfl	module:noProgressDuties	true			approximate	mismatch
+f4/cpp_static_local	O0nfl	native	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0nfl	ours:det	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0nfl	ours:outcomes:4	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0nfl	ours:sched:1	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0nfl	ours:sched:2	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O0nfl	ours:sched:3	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O1	module:noForeignLimits	false			approximate	mismatch
+f4/cpp_static_local	O1	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local	O1	native	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O1	ours:outcomes:4	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O1	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O1	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O1	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O2	module:noForeignLimits	false			approximate	mismatch
+f4/cpp_static_local	O2	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local	O2	native	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O2	ours:outcomes:4	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O2	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O2	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O2	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O2nv	module:noForeignLimits	false			approximate	mismatch
+f4/cpp_static_local	O2nv	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local	O2nv	native	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O2nv	ours:outcomes:4	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O2nv	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O2nv	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	O2nv	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local	src	dartagnan	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_static_local	src	genmc	skip			skip	mismatch
+f4/cpp_static_local	src	tsan	ret	0	3f11ad6bbc	ok	mismatch
+f4/cpp_static_local_recursive	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_static_local_recursive	O0	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_static_local_recursive	O0	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local_recursive	O0	native	ret	abort	e3b0c44298	informative	mismatch
+f4/cpp_static_local_recursive	O0	ours:det	ub		e3b0c44298	ok	mismatch
+f4/cpp_static_local_recursive	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_static_local_recursive	O1	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_static_local_recursive	O1	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local_recursive	O1	native	ret	abort	e3b0c44298	informative	mismatch
+f4/cpp_static_local_recursive	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local_recursive	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_static_local_recursive	O2	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_static_local_recursive	O2	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local_recursive	O2	native	ret	abort	e3b0c44298	informative	mismatch
+f4/cpp_static_local_recursive	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local_recursive	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_static_local_recursive	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_static_local_recursive	O2nv	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local_recursive	O2nv	native	ret	abort	e3b0c44298	informative	mismatch
+f4/cpp_static_local_recursive	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local_recursive	src	ubsan	ret	134	e3b0c44298	missed	mismatch
+f4/cpp_static_local_throw	O0	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_static_local_throw	O0	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_static_local_throw	O0	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local_throw	O0	native	ret	30	f59b05807e	ok	mismatch
+f4/cpp_static_local_throw	O0	ours:det	ret	30	f59b05807e	ok	mismatch
+f4/cpp_static_local_throw	O1	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_static_local_throw	O1	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_static_local_throw	O1	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local_throw	O1	native	ret	30	f59b05807e	ok	mismatch
+f4/cpp_static_local_throw	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local_throw	O2	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_static_local_throw	O2	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_static_local_throw	O2	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local_throw	O2	native	ret	30	f59b05807e	ok	mismatch
+f4/cpp_static_local_throw	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local_throw	O2nv	llubi	unsupported		e3b0c44298	skip	mismatch
+f4/cpp_static_local_throw	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/cpp_static_local_throw	O2nv	module:noProgressDuties	false			approximate	mismatch
+f4/cpp_static_local_throw	O2nv	native	ret	30	f59b05807e	ok	mismatch
+f4/cpp_static_local_throw	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/cpp_static_local_throw	src	asan	ret	30	f59b05807e	ok	mismatch
+f4/cpp_static_local_throw	src	msan	ret	30	f59b05807e	ok	mismatch
+f4/cpp_static_local_throw	src	ubsan	ret	30	f59b05807e	ok	mismatch
+f4/cpp_virtual	O0	llubi	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O0	module:noForeignLimits	true			approximate	ok
+f4/cpp_virtual	O0	module:noProgressDuties	false			approximate	ok
+f4/cpp_virtual	O0	native	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O0	ours:det	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O0	ours:oseed:1	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O1	llubi	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O1	module:noForeignLimits	true			approximate	ok
+f4/cpp_virtual	O1	module:noProgressDuties	false			approximate	ok
+f4/cpp_virtual	O1	native	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O1	ours:det	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O1	ours:oseed:1	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O2	llubi	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O2	module:noForeignLimits	true			approximate	ok
+f4/cpp_virtual	O2	module:noProgressDuties	false			approximate	ok
+f4/cpp_virtual	O2	native	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O2	ours:det	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O2	ours:oseed:1	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O2nv	llubi	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O2nv	module:noForeignLimits	true			approximate	ok
+f4/cpp_virtual	O2nv	module:noProgressDuties	false			approximate	ok
+f4/cpp_virtual	O2nv	native	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O2nv	ours:det	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	O2nv	ours:oseed:1	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	src	asan	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	src	msan	ret	27	2b96e4c8fc	ok	ok
+f4/cpp_virtual	src	ubsan	ret	27	2b96e4c8fc	ok	ok
+f4/fact_rec	O0	llubi	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O0	module:noForeignLimits	true			approximate	mismatch
+f4/fact_rec	O0	module:noProgressDuties	true			approximate	mismatch
+f4/fact_rec	O0	native	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O0	ours:det	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O0	ours:oseed:1	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O0	ours:oseed:2	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O1	llubi	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O1	module:noForeignLimits	true			approximate	mismatch
+f4/fact_rec	O1	module:noProgressDuties	true			approximate	mismatch
+f4/fact_rec	O1	native	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O1	ours:det	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O1	ours:oseed:1	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O1	ours:oseed:2	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O2	llubi	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O2	module:noForeignLimits	rejected			approximate	mismatch
+f4/fact_rec	O2	module:noProgressDuties	rejected			approximate	mismatch
+f4/fact_rec	O2	native	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/fact_rec	O2	ours:oseed:1	unsupported		e3b0c44298	mismatch	mismatch
+f4/fact_rec	O2	ours:oseed:2	unsupported		e3b0c44298	mismatch	mismatch
+f4/fact_rec	O2nv	llubi	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/fact_rec	O2nv	module:noProgressDuties	true			approximate	mismatch
+f4/fact_rec	O2nv	native	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O2nv	ours:det	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O2nv	ours:oseed:1	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	O2nv	ours:oseed:2	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	src	asan	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	src	msan	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec	src	ubsan	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O0	llubi	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O0	module:noForeignLimits	true			approximate	mismatch
+f4/fact_rec_frame	O0	module:noProgressDuties	true			approximate	mismatch
+f4/fact_rec_frame	O0	native	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O0	ours:det	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O1	llubi	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O1	module:noForeignLimits	true			approximate	mismatch
+f4/fact_rec_frame	O1	module:noProgressDuties	false			approximate	mismatch
+f4/fact_rec_frame	O1	native	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O1	ours:det	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O2	llubi	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O2	module:noForeignLimits	rejected			approximate	mismatch
+f4/fact_rec_frame	O2	module:noProgressDuties	rejected			approximate	mismatch
+f4/fact_rec_frame	O2	native	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/fact_rec_frame	O2nv	llubi	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/fact_rec_frame	O2nv	module:noProgressDuties	false			approximate	mismatch
+f4/fact_rec_frame	O2nv	native	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	O2nv	ours:det	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	src	asan	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	src	msan	ret	122	e3b0c44298	ok	mismatch
+f4/fact_rec_frame	src	ubsan	ret	122	e3b0c44298	ok	mismatch
+f4/fnptr_dispatch	O0	llubi	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O0	module:noForeignLimits	true			approximate	ok
+f4/fnptr_dispatch	O0	module:noProgressDuties	true			approximate	ok
+f4/fnptr_dispatch	O0	native	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O0	ours:det	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O0	ours:oseed:1	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O1	llubi	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O1	module:noForeignLimits	true			approximate	ok
+f4/fnptr_dispatch	O1	module:noProgressDuties	false			approximate	ok
+f4/fnptr_dispatch	O1	native	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O1	ours:det	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O1	ours:oseed:1	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O2	llubi	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O2	module:noForeignLimits	true			approximate	ok
+f4/fnptr_dispatch	O2	module:noProgressDuties	false			approximate	ok
+f4/fnptr_dispatch	O2	native	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O2	ours:det	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O2	ours:oseed:1	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O2nv	llubi	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O2nv	module:noForeignLimits	true			approximate	ok
+f4/fnptr_dispatch	O2nv	module:noProgressDuties	false			approximate	ok
+f4/fnptr_dispatch	O2nv	native	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O2nv	ours:det	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	O2nv	ours:oseed:1	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	src	asan	ret	44	e3b0c44298	ok	ok
+f4/fnptr_dispatch	src	ubsan	ret	44	e3b0c44298	ok	ok
+f4/fnptr_mismatch	O0	llubi	ub		e3b0c44298	mismatch	mismatch
+f4/fnptr_mismatch	O0	module:noForeignLimits	true			approximate	mismatch
+f4/fnptr_mismatch	O0	module:noProgressDuties	true			approximate	mismatch
+f4/fnptr_mismatch	O0	native	ret	9	e3b0c44298	ok	mismatch
+f4/fnptr_mismatch	O0	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/fnptr_mismatch	O1	llubi	ub		e3b0c44298	mismatch	mismatch
+f4/fnptr_mismatch	O1	module:noForeignLimits	true			approximate	mismatch
+f4/fnptr_mismatch	O1	module:noProgressDuties	false			approximate	mismatch
+f4/fnptr_mismatch	O1	native	ret	9	e3b0c44298	ok	mismatch
+f4/fnptr_mismatch	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/fnptr_mismatch	O2	llubi	ub		e3b0c44298	mismatch	mismatch
+f4/fnptr_mismatch	O2	module:noForeignLimits	true			approximate	mismatch
+f4/fnptr_mismatch	O2	module:noProgressDuties	false			approximate	mismatch
+f4/fnptr_mismatch	O2	native	ret	9	e3b0c44298	ok	mismatch
+f4/fnptr_mismatch	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/fnptr_mismatch	O2nv	llubi	ub		e3b0c44298	mismatch	mismatch
+f4/fnptr_mismatch	O2nv	module:noForeignLimits	true			approximate	mismatch
+f4/fnptr_mismatch	O2nv	module:noProgressDuties	false			approximate	mismatch
+f4/fnptr_mismatch	O2nv	native	ret	9	e3b0c44298	ok	mismatch
+f4/fnptr_mismatch	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/fnptr_mismatch	src	ubsan	ub		e3b0c44298	ok	mismatch
+f4/qsort_cb	O0	llubi	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O0	module:noForeignLimits	true			approximate	ok
+f4/qsort_cb	O0	module:noProgressDuties	false			approximate	ok
+f4/qsort_cb	O0	native	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O0	ours:det	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O1	llubi	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O1	module:noForeignLimits	true			approximate	ok
+f4/qsort_cb	O1	module:noProgressDuties	false			approximate	ok
+f4/qsort_cb	O1	native	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O1	ours:det	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O2	llubi	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O2	module:noForeignLimits	true			approximate	ok
+f4/qsort_cb	O2	module:noProgressDuties	false			approximate	ok
+f4/qsort_cb	O2	native	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O2	ours:det	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O2nv	llubi	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O2nv	module:noForeignLimits	true			approximate	ok
+f4/qsort_cb	O2nv	module:noProgressDuties	false			approximate	ok
+f4/qsort_cb	O2nv	native	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	O2nv	ours:det	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	src	asan	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	src	msan	ret	49	e3b0c44298	ok	ok
+f4/qsort_cb	src	ubsan	ret	49	e3b0c44298	ok	ok
+f4/qsort_cmp_ovf	O0	llubi	ub		e3b0c44298	ok	mismatch
+f4/qsort_cmp_ovf	O0	module:noForeignLimits	rejected			approximate	mismatch
+f4/qsort_cmp_ovf	O0	module:noProgressDuties	rejected			approximate	mismatch
+f4/qsort_cmp_ovf	O0	native	ret	0	e3b0c44298	informative	mismatch
+f4/qsort_cmp_ovf	O0	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_cmp_ovf	O1	llubi	ub		e3b0c44298	ok	mismatch
+f4/qsort_cmp_ovf	O1	module:noForeignLimits	rejected			approximate	mismatch
+f4/qsort_cmp_ovf	O1	module:noProgressDuties	rejected			approximate	mismatch
+f4/qsort_cmp_ovf	O1	native	ret	0	e3b0c44298	informative	mismatch
+f4/qsort_cmp_ovf	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_cmp_ovf	O2	llubi	ub		e3b0c44298	ok	mismatch
+f4/qsort_cmp_ovf	O2	module:noForeignLimits	rejected			approximate	mismatch
+f4/qsort_cmp_ovf	O2	module:noProgressDuties	rejected			approximate	mismatch
+f4/qsort_cmp_ovf	O2	native	ret	0	e3b0c44298	informative	mismatch
+f4/qsort_cmp_ovf	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_cmp_ovf	O2nv	llubi	ub		e3b0c44298	ok	mismatch
+f4/qsort_cmp_ovf	O2nv	module:noForeignLimits	rejected			approximate	mismatch
+f4/qsort_cmp_ovf	O2nv	module:noProgressDuties	rejected			approximate	mismatch
+f4/qsort_cmp_ovf	O2nv	native	ret	0	e3b0c44298	informative	mismatch
+f4/qsort_cmp_ovf	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_cmp_ovf	src	ubsan	ub		e3b0c44298	ok	mismatch
+f4/qsort_local	O0	llubi	ret	49	e3b0c44298	ok	mismatch
+f4/qsort_local	O0	module:noForeignLimits	rejected			approximate	mismatch
+f4/qsort_local	O0	module:noProgressDuties	rejected			approximate	mismatch
+f4/qsort_local	O0	native	ret	49	e3b0c44298	ok	mismatch
+f4/qsort_local	O0	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_local	O0	ours:oseed:1	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_local	O1	llubi	ret	49	e3b0c44298	ok	mismatch
+f4/qsort_local	O1	module:noForeignLimits	rejected			approximate	mismatch
+f4/qsort_local	O1	module:noProgressDuties	rejected			approximate	mismatch
+f4/qsort_local	O1	native	ret	49	e3b0c44298	ok	mismatch
+f4/qsort_local	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_local	O1	ours:oseed:1	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_local	O2	llubi	ret	49	e3b0c44298	ok	mismatch
+f4/qsort_local	O2	module:noForeignLimits	rejected			approximate	mismatch
+f4/qsort_local	O2	module:noProgressDuties	rejected			approximate	mismatch
+f4/qsort_local	O2	native	ret	49	e3b0c44298	ok	mismatch
+f4/qsort_local	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_local	O2	ours:oseed:1	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_local	O2nv	llubi	ret	49	e3b0c44298	ok	mismatch
+f4/qsort_local	O2nv	module:noForeignLimits	rejected			approximate	mismatch
+f4/qsort_local	O2nv	module:noProgressDuties	rejected			approximate	mismatch
+f4/qsort_local	O2nv	native	ret	49	e3b0c44298	ok	mismatch
+f4/qsort_local	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_local	O2nv	ours:oseed:1	unsupported		e3b0c44298	mismatch	mismatch
+f4/qsort_local	src	asan	ret	49	e3b0c44298	ok	mismatch
+f4/qsort_local	src	msan	ret	49	e3b0c44298	ok	mismatch
+f4/qsort_local	src	ubsan	ret	49	e3b0c44298	ok	mismatch
+f4/setjmp_longjmp	O0	llubi	unsupported		e3b0c44298	skip	ok
+f4/setjmp_longjmp	O0	module:noForeignLimits	true			approximate	ok
+f4/setjmp_longjmp	O0	module:noProgressDuties	true			approximate	ok
+f4/setjmp_longjmp	O0	native	ret	42	e3b0c44298	ok	ok
+f4/setjmp_longjmp	O0	ours:det	ret	42	e3b0c44298	ok	ok
+f4/setjmp_longjmp	O1	llubi	unsupported		e3b0c44298	skip	ok
+f4/setjmp_longjmp	O1	module:noForeignLimits	true			approximate	ok
+f4/setjmp_longjmp	O1	module:noProgressDuties	true			approximate	ok
+f4/setjmp_longjmp	O1	native	ret	42	e3b0c44298	ok	ok
+f4/setjmp_longjmp	O1	ours:det	ret	42	e3b0c44298	ok	ok
+f4/setjmp_longjmp	O2	llubi	unsupported		e3b0c44298	skip	ok
+f4/setjmp_longjmp	O2	module:noForeignLimits	true			approximate	ok
+f4/setjmp_longjmp	O2	module:noProgressDuties	true			approximate	ok
+f4/setjmp_longjmp	O2	native	ret	42	e3b0c44298	ok	ok
+f4/setjmp_longjmp	O2	ours:det	ret	42	e3b0c44298	ok	ok
+f4/setjmp_longjmp	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f4/setjmp_longjmp	O2nv	module:noForeignLimits	true			approximate	ok
+f4/setjmp_longjmp	O2nv	module:noProgressDuties	true			approximate	ok
+f4/setjmp_longjmp	O2nv	native	ret	42	e3b0c44298	ok	ok
+f4/setjmp_longjmp	O2nv	ours:det	ret	42	e3b0c44298	ok	ok
+f4/setjmp_longjmp	src	asan	ret	42	e3b0c44298	ok	ok
+f4/setjmp_longjmp	src	ubsan	ret	42	e3b0c44298	ok	ok
+f4/varargs_sum	O0	llubi	unsupported		e3b0c44298	skip	ok
+f4/varargs_sum	O0	module:noForeignLimits	true			approximate	ok
+f4/varargs_sum	O0	module:noProgressDuties	false			approximate	ok
+f4/varargs_sum	O0	native	ret	15	082cc09756	ok	ok
+f4/varargs_sum	O0	ours:det	ret	15	082cc09756	ok	ok
+f4/varargs_sum	O1	llubi	unsupported		e3b0c44298	skip	ok
+f4/varargs_sum	O1	module:noForeignLimits	true			approximate	ok
+f4/varargs_sum	O1	module:noProgressDuties	false			approximate	ok
+f4/varargs_sum	O1	native	ret	15	082cc09756	ok	ok
+f4/varargs_sum	O1	ours:det	ret	15	082cc09756	ok	ok
+f4/varargs_sum	O2	llubi	unsupported		e3b0c44298	skip	ok
+f4/varargs_sum	O2	module:noForeignLimits	true			approximate	ok
+f4/varargs_sum	O2	module:noProgressDuties	false			approximate	ok
+f4/varargs_sum	O2	native	ret	15	082cc09756	ok	ok
+f4/varargs_sum	O2	ours:det	ret	15	082cc09756	ok	ok
+f4/varargs_sum	O2nv	llubi	unsupported		e3b0c44298	skip	ok
+f4/varargs_sum	O2nv	module:noForeignLimits	true			approximate	ok
+f4/varargs_sum	O2nv	module:noProgressDuties	false			approximate	ok
+f4/varargs_sum	O2nv	native	ret	15	082cc09756	ok	ok
+f4/varargs_sum	O2nv	ours:det	ret	15	082cc09756	ok	ok
+f4/varargs_sum	src	asan	ret	15	082cc09756	ok	ok
+f4/varargs_sum	src	msan	ret	15	082cc09756	ok	ok
+f4/varargs_sum	src	ubsan	ret	15	082cc09756	ok	ok

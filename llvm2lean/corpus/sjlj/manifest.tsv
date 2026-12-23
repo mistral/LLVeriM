@@ -1,0 +1,136 @@
+id	group	level	exit	stdout	stderr	stable	c17	vs_c17	mark	jmd	vs_jmd	row
+rt	frame	O0	0	first\nsecond v=5\nthird v=1\n		yes	first\nsecond v=5\nthird v=1\n	same	-	-	-	docs: non-local jumps, "The primitives and where they take effect": both returns; longjmp(b, 0) arrives as 1
+rt	frame	O1	0	first\nsecond v=5\nthird v=1\n		yes	first\nsecond v=5\nthird v=1\n	same	-	-	-	docs: non-local jumps, "The primitives and where they take effect": both returns; longjmp(b, 0) arrives as 1
+rt	frame	O2	0	first\nsecond v=5\nthird v=1\n		yes	first\nsecond v=5\nthird v=1\n	same	-	-	-	docs: non-local jumps, "The primitives and where they take effect": both returns; longjmp(b, 0) arrives as 1
+two_frames	frame	O0	0	before\nback in main\n		yes	before\nback in main\n	same	-	-	-	docs: non-local jumps, "Frames the jump passes": a jump passes two frames
+two_frames	frame	O1	0	before\nback in main\n		yes	before\nback in main\n	same	-	-	-	docs: non-local jumps, "Frames the jump passes": a jump passes two frames
+two_frames	frame	O2	0	before\nback in main\n		yes	before\nback in main\n	same	-	-	-	docs: non-local jumps, "Frames the jump passes": a jump passes two frames
+retframe	frame	O0	139			yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": the recording activation has returned
+retframe	frame	O1	139			yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": the recording activation has returned
+retframe	frame	O2	139			yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": the recording activation has returned
+unsetbuf	frame	O0	139			yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": no setjmp on the buffer
+unsetbuf	frame	O1	139			yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": no setjmp on the buffer
+unsetbuf	frame	O2	139			yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": no setjmp on the buffer
+modlocal	frame	O0	0	i=7\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read
+modlocal	frame	O1	0	i=0\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read
+modlocal	frame	O2	0	i=0\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read
+modlocal_vol	frame	O0	0	i=7\n		yes	i=7\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a volatile local keeps its value
+modlocal_vol	frame	O1	0	i=7\n		yes	i=7\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a volatile local keeps its value
+modlocal_vol	frame	O2	0	i=7\n		yes	i=7\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a volatile local keeps its value
+loopredef	frame	O0	0	i=3\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": a level redefined since the record
+loopredef	frame	O1	0	i=0\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": a level redefined since the record
+loopredef	frame	O2	0	i=0\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": a level redefined since the record
+loopsj	frame	O0	0	count=3\n		yes	count=3\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": a setjmp in a loop, nothing read changed
+loopsj	frame	O1	0	count=3\n		yes	count=3\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": a setjmp in a loop, nothing read changed
+loopsj	frame	O2	0	count=3\n		yes	count=3\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": a setjmp in a loop, nothing read changed
+sjlj	frame	O0	0	run=303\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed and a volatile local
+sjlj	frame	O1	0	run=3\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed and a volatile local
+sjlj	frame	O2	0	run=3\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed and a volatile local
+ptrread	frame	O0	0	i=7\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read through a callee's pointer
+ptrread	frame	O1	0	i=7\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read through a callee's pointer
+ptrread	frame	O2	0	i=0\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read through a callee's pointer
+memcpyread	frame	O0	0	a=7\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read by memcpy
+memcpyread	frame	O1	0	a=0\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read by memcpy
+memcpyread	frame	O2	0	a=0\n		yes	indet.	-	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local read by memcpy
+memsetfix	frame	O0	0	i=0\n		yes	i=0\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local written before any read
+memsetfix	frame	O1	0	i=0\n		yes	i=0\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local written before any read
+memsetfix	frame	O2	0	i=0\n		yes	i=0\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": C check, a changed local written before any read
+vlascope	frame	O0	0	in scope 1\nback\n		yes	UB	-	-	-	-	docs: non-local jumps, "Memory at the landing": a variably modified scope left since the record (unsupported)
+vlascope	frame	O1	0	in scope 1\nback\n		yes	UB	-	-	-	-	docs: non-local jumps, "Memory at the landing": a variably modified scope left since the record (unsupported)
+vlascope	frame	O2	0	in scope 1\nback\n		yes	UB	-	-	-	-	docs: non-local jumps, "Memory at the landing": a variably modified scope left since the record (unsupported)
+vlaloop	frame	O0	0	rounds=200000\n		yes	rounds=200000\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": the stack restored at each landing
+vlaloop	frame	O1	0	rounds=200000\n		yes	rounds=200000\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": the stack restored at each landing
+vlaloop	frame	O2	0	rounds=200000\n		yes	rounds=200000\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": the stack restored at each landing
+bufcopy	frame	O0	0	first\nlanded\n		yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": a jump through a copied buffer
+bufcopy	frame	O1	0	first\nlanded\n		yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": a jump through a copied buffer
+bufcopy	frame	O2	0	first\nlanded\n		yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": a jump through a copied buffer
+bufover	frame	O0	0	first\nlanded\n		yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": an overwritten buffer
+bufover	frame	O1	0	first\nlanded\n		yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": an overwritten buffer
+bufover	frame	O2	0	first\nlanded\n		yes	UB	-	-	-	-	docs: non-local jumps, "The buffer and the record": an overwritten buffer
+bufrestore	frame	O0	0	first\nlanded\n		yes	unclear	-	-	-	-	docs: non-local jumps, "The buffer and the record": a buffer overwritten then restored (the watch drops the record)
+bufrestore	frame	O1	0	first\nlanded\n		yes	unclear	-	-	-	-	docs: non-local jumps, "The buffer and the record": a buffer overwritten then restored (the watch drops the record)
+bufrestore	frame	O2	0	first\nlanded\n		yes	unclear	-	-	-	-	docs: non-local jumps, "The buffer and the record": a buffer overwritten then restored (the watch drops the record)
+indirect	frame	O0	0	first\nlanded\n		yes	UB	-	-	-	-	docs: non-local jumps, "The primitives and where they take effect": setjmp through a pointer
+indirect	frame	O1	0	first\nlanded\n		yes	UB	-	-	-	-	docs: non-local jumps, "The primitives and where they take effect": setjmp through a pointer
+indirect	frame	O2	0	first\nlanded\n		yes	UB	-	-	-	-	docs: non-local jumps, "The primitives and where they take effect": setjmp through a pointer
+thread	frame	O0	0	landed=1\n		yes	landed=1\n	same	-	-	-	docs: non-local jumps, "Threads": a module that starts a thread (its primitives unsupported)
+thread	frame	O1	0	landed=1\n		yes	landed=1\n	same	-	-	-	docs: non-local jumps, "Threads": a module that starts a thread (its primitives unsupported)
+thread	frame	O2	0	landed=1\n		yes	landed=1\n	same	-	-	-	docs: non-local jumps, "Threads": a module that starts a thread (its primitives unsupported)
+P1	shape	O0	0	1\n		yes	1\n	same	D-1	1	same	docs: non-local jumps, "Memory at the landing": shape P1
+P1	shape	O1	0	1\n		yes	1\n	same	D-1	1	same	docs: non-local jumps, "Memory at the landing": shape P1
+P1	shape	O2	0	0\n		yes	1\n	differs	D-1	0	same	docs: non-local jumps, "Memory at the landing": shape P1
+P2	shape	O0	0	1\n		yes	1\n	same	D-1	1	same	docs: non-local jumps, "Memory at the landing": shape P2
+P2	shape	O1	0	1\n		yes	1\n	same	D-1	1	same	docs: non-local jumps, "Memory at the landing": shape P2
+P2	shape	O2	0	0\n		yes	1\n	differs	D-1	0	same	docs: non-local jumps, "Memory at the landing": shape P2
+P5	shape	O0	0	4\n		yes	4\n	same	D-1	4	same	docs: non-local jumps, "Memory at the landing": shape P5
+P5	shape	O1	0	0\n		yes	4\n	differs	D-1	0	same	docs: non-local jumps, "Memory at the landing": shape P5
+P5	shape	O2	0	0\n		yes	4\n	differs	D-1	0	same	docs: non-local jumps, "Memory at the landing": shape P5
+P11	shape	O0	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape P11
+P11	shape	O1	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape P11
+P11	shape	O2	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape P11
+N1	shape	O0	0	1\n		yes	1\n	same	D-1	1	same	docs: non-local jumps, "Memory at the landing": shape N1
+N1	shape	O1	0	1\n		yes	1\n	same	D-1	1	same	docs: non-local jumps, "Memory at the landing": shape N1
+N1	shape	O2	0	0\n		yes	1\n	differs	D-1	0	same	docs: non-local jumps, "Memory at the landing": shape N1
+N2	shape	O0	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape N2
+N2	shape	O1	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape N2
+N2	shape	O2	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape N2
+N7	shape	O0	0	1\n		yes	1\n	same	D-1	1	same	docs: non-local jumps, "Memory at the landing": shape N7
+N7	shape	O1	0	1\n		yes	1\n	same	D-1	1	same	docs: non-local jumps, "Memory at the landing": shape N7
+N7	shape	O2	0	2\n		yes	1\n	differs	D-1	2	same	docs: non-local jumps, "Memory at the landing": shape N7
+P3	shape	O0	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape P3
+P3	shape	O1	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape P3
+P3	shape	O2	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape P3
+P8	shape	O0	0	4\n		yes	4\n	same	-	4	same	docs: non-local jumps, "Memory at the landing": shape P8
+P8	shape	O1	0	4\n		yes	4\n	same	-	4	same	docs: non-local jumps, "Memory at the landing": shape P8
+P8	shape	O2	0	4\n		yes	4\n	same	-	4	same	docs: non-local jumps, "Memory at the landing": shape P8
+P10	shape	O0	0	1\n		yes	1\n	same	D-4	1	same	docs: non-local jumps, "Memory at the landing": shape P10
+P10	shape	O1	0	1\n		yes	1\n	same	D-4	1	same	docs: non-local jumps, "Memory at the landing": shape P10
+P10	shape	O2	0	0\n		yes	1\n	differs	D-4	0	same	docs: non-local jumps, "Memory at the landing": shape P10
+N9	shape	O0	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape N9
+N9	shape	O1	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape N9
+N9	shape	O2	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape N9
+P4	shape	O0	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape P4
+P4	shape	O1	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape P4
+P4	shape	O2	0	0\n		yes	indet.	-	-	0	same	docs: non-local jumps, "Memory at the landing": shape P4
+P10s	shape	O0	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape P10s
+P10s	shape	O1	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape P10s
+P10s	shape	O2	0	0\n		yes	indet.	-	-	0	same	docs: non-local jumps, "Memory at the landing": shape P10s
+N6	shape	O0	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape N6
+N6	shape	O1	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape N6
+N6	shape	O2	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape N6
+P9	shape	O0	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape P9
+P9	shape	O1	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape P9
+P9	shape	O2	0	2\n		yes	indet.	-	-	2	same	docs: non-local jumps, "Memory at the landing": shape P9
+P9u	shape	O0	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape P9u
+P9u	shape	O1	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape P9u
+P9u	shape	O2	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape P9u
+N8	shape	O0	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape N8
+N8	shape	O1	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape N8
+N8	shape	O2	0	2\n		yes	indet.	-	-	2	same	docs: non-local jumps, "Memory at the landing": shape N8
+N3	shape	O0	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape N3
+N3	shape	O1	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape N3
+N3	shape	O2	0	0\n		yes	indet.	-	-	0	same	docs: non-local jumps, "Memory at the landing": shape N3
+N4	shape	O0	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape N4
+N4	shape	O1	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape N4
+N4	shape	O2	0	1\n		yes	indet.	-	-	1	same	docs: non-local jumps, "Memory at the landing": shape N4
+N5	shape	O0	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape N5
+N5	shape	O1	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape N5
+N5	shape	O2	0	1\n		yes	1\n	same	-	1	same	docs: non-local jumps, "Memory at the landing": shape N5
+G1	shape	O0	0	1\n		yes	1\n	same	D-5	1	same	docs: non-local jumps, "Memory at the landing": shape G1
+G1	shape	O1	0	0\n		yes	1\n	differs	D-5	0	same	docs: non-local jumps, "Memory at the landing": shape G1
+G1	shape	O2	0	0\n		yes	1\n	differs	D-5	0	same	docs: non-local jumps, "Memory at the landing": shape G1
+P6	shape	O0	0	0\n		yes	0\n	same	D-2	0	same	docs: non-local jumps, "Memory at the landing": shape P6
+P6	shape	O1	0	5\n		yes	0\n	differs	D-2	5	same	docs: non-local jumps, "Memory at the landing": shape P6
+P6	shape	O2	0	5\n		yes	0\n	differs	D-2	5	same	docs: non-local jumps, "Memory at the landing": shape P6
+P6s	shape	O0	0	0\n		yes	0\n	same	D-2	0	same	docs: non-local jumps, "Memory at the landing": shape P6s
+P6s	shape	O1	0	5\n		yes	0\n	differs	D-2	5	same	docs: non-local jumps, "Memory at the landing": shape P6s
+P6s	shape	O2	0	5\n		yes	0\n	differs	D-2	5	same	docs: non-local jumps, "Memory at the landing": shape P6s
+P7	shape	O0	0	12\n		yes	12\n	same	-	12	same	docs: non-local jumps, "Memory at the landing": shape P7
+P7	shape	O1	0	12\n		yes	12\n	same	-	12	same	docs: non-local jumps, "Memory at the landing": shape P7
+P7	shape	O2	0	12\n		yes	12\n	same	-	12	same	docs: non-local jumps, "Memory at the landing": shape P7
+P7b	shape	O0	0	12\n		yes	12\n	same	D-3	12	same	docs: non-local jumps, "Memory at the landing": shape P7b
+P7b	shape	O1	0	17\n		yes	12\n	differs	D-3	17	same	docs: non-local jumps, "Memory at the landing": shape P7b
+P7b	shape	O2	0	12\n		yes	12\n	same	D-3	12	same	docs: non-local jumps, "Memory at the landing": shape P7b
+N10	shape	O0	0	1\n		yes	1\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": an alloca stored into a captured alloca is captured
+N10	shape	O1	0	1\n		yes	1\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": an alloca stored into a captured alloca is captured
+N10	shape	O2	0	1\n		yes	1\n	same	-	-	-	docs: non-local jumps, "Memory at the landing": an alloca stored into a captured alloca is captured

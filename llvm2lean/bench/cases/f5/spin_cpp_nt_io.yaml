@@ -1,0 +1,24 @@
+# F5 mutant card of spin_cpp_nt. `expected` written from LangRef before any run.
+id: spin_cpp_nt_io
+family: f5
+title: "Mutant of spin_cpp_nt: the infinite loop prints every 2^23 iterations, so it owes nothing"
+aspects: [progress.divergence, progress.mustprogress, call.libc]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "k = argc = 1"}
+expected:
+  ir:
+    verdict: diverges
+    reason: |
+      The loop calls putchar infinitely often (a counter i prints whenever i % 2^23 == 0), so it
+      interacts with the environment: the mustprogress contract holds and the run never ends.
+    cite: [LangRef c46feed:2960-2967]
+  c:
+    verdict: diverges
+    reason: "The loop performs I/O infinitely often, which [intro.progress] counts as progress."
+    cite: ["[intro.progress] [recalled]"]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: "Mutant of spin_cpp_nt. Within the fuel only the first '1' is printed (the first dot needs 2^23 iterations)."

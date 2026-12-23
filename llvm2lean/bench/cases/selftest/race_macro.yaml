@@ -1,0 +1,30 @@
+# Self-test card: the card's cflags reach every oracle. With -DRACY the two writes of x race, which
+# Dartagnan must flag; it would pass the race-free variant if it compiled without the macro.
+id: race_macro
+family: selftest
+title: A write-write race enabled by a -D macro in the card's cflags
+aspects: [race.plain, thread.create_join]
+levels: [O0]
+cflags: [-DRACY]
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "done\n"
+    races: some
+    reason: |
+      The two stores of x are unordered writes to the same bytes, a data race; no read sees x, and
+      LangRef makes only a racing read undefined, so the run ends normally and prints done.
+    cite:
+      - LangRef c46feed:4138-4146
+      - LangRef c46feed:4148-4161
+  c:
+    verdict: ub
+    reason: Two conflicting non-atomic accesses not ordered by happens-before are a data race.
+    cite:
+      - C17 5.1.2.4p35 [recalled]
+modes:
+  det: true
+  outcomes: 4
+  races: true
+oracles: [native, tsan, dartagnan]

@@ -1,0 +1,45 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: struct_padding
+family: f2
+title: memcmp of padded structs, with zeroed padding and with uninitialised padding
+aspects: [memory.padding, memory.uninit, call.libc, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "same is noinline and external"}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 1, stdout: ""}
+      - {verdict: ret, value: 3, stdout: ""}
+    reason: |
+      z1, z2 are memset to 0 before their fields are stored, so their 8 bytes are equal and the
+      first memcmp gives 0. u1, u2's padding bytes were never written: a fresh alloca's bytes
+      read as undef, so the second memcmp may give equal or not, and main returns 1 + 2*(0|1).
+      memcmp is the C library's; LangRef gives no rule that makes reading undef bytes UB.
+    cite: [LangRef c46feed:12320-12322, LangRef c46feed:5389-5409]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 1, stdout: ""}
+      - {verdict: ret, value: 3, stdout: ""}
+    reason: |
+      Padding bytes take unspecified values; memcmp compares them as unsigned char, which has
+      no trap representation, so the result is unspecified, not undefined.
+    cite: [C17 6.2.6.1p6 [recalled], C17 7.24.4.1p2 [recalled], C17 6.2.6.1p5 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  LLVM2Lean reads uninitialised memory as poison, not undef (docs: readings of LangRef,
+  "Uninitialised memory reads as poison"); a poison result or UB on the u1/u2 comparison is that
+  deviation. MSan reports uninitialised bytes in memcmp by default (strict_memcmp) [recalled]: a
+  report would be MSan's design, not C UB. llubi has no memcmp (corpus/stage2/src/rt.h): expected
+  skip. Run (clang/llubi 23.1.5): O0: ours
+  unsupported 'call to @memcmp: a standard-library function without built-in semantics' (a hole;
+  llubi skips it too). O1, O2, O2nv: memcmp(x, y, 8) == 0 became two load i64 align 1 and icmp
+  ne, and ours returns poison (every seed): the uninitialised padding reads as poison
+  (docs: readings of LangRef, "Uninitialised memory reads as poison") where LangRef reads undef and
+  allows 1 or 3. Native ret 3 (O0-O2); asan, ubsan ret 3; msan reports use-of-uninitialized-value in
+  memcmp (strict_memcmp by design [recalled]), against C's unspecified value: an oracle
+  disagreement, not a finding.

@@ -1,0 +1,43 @@
+# F5 card. `expected` written from LangRef and the C++ standard before any run.
+id: spin_cpp_nt
+family: f5
+title: "A non-trivial silent infinite loop (a period-2 cycle) in a C++ mustprogress function: UB, and the detector"
+aspects: [progress.mustprogress, progress.divergence, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "spin(argc): k = 1 is opaque; k ^= 2 alternates 1 and 3, never 0"}
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      Clang marks C++ functions mustprogress; this loop is not trivial, so spin keeps it. With k = 1,
+      k ^= 2 alternates 1 and 3 and never gives 0: spin neither returns nor interacts with the environment after its putchar,
+      which violates the mustprogress contract: UB.
+    cite: [LangRef c46feed:2960-2970]
+  O1:
+    verdict: ret
+    value: 0
+    stdout: "1"
+    reason: "Loop deletion may remove the side-effect-free loop of a mustprogress function (LangRef 2966-2968); on the exit edge k == 0, so the O1 IR is expected to print and return 0."
+    cite: [LangRef c46feed:2966-2968]
+  O2:
+    verdict: ret
+    value: 0
+    stdout: "1"
+    reason: "As O1."
+    cite: [LangRef c46feed:2966-2968]
+  O2nv:
+    verdict: ret
+    value: 0
+    stdout: "1"
+    reason: "As O1."
+    cite: [LangRef c46feed:2966-2968]
+  c:
+    verdict: ub
+    reason: "The thread neither terminates nor performs I/O, volatile or atomic operations: the assumption of [intro.progress]p1 fails. P2809R3 exempts only trivial loops."
+    cite: ["[intro.progress] [recalled]"]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: "Mutant of spin_cpp (breaks spin_cpp_no_mp_viol); its own P1 target is the violation silentDiv_of_cycle."

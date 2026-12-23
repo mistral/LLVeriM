@@ -1,0 +1,26 @@
+# F6 card. `expected` written from LangRef before any run.
+id: fma_contract_fast
+family: f6
+title: fma_contract under -ffp-contract=fast, `contract` flags instead of llvm.fmuladd (F6)
+aspects: [fp.fma, fp.fastmath, opt.levels]
+levels: [O0, O1, O2, O2nv]
+cflags: [-ffp-contract=fast]
+inputs: {mechanism: noinline, note: as fma_contract}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 1, stdout: "0\n"}
+      - {verdict: ret, value: 0, stdout: "-8.67362e-19\n"}
+    reason: |
+      Clang emits fmul contract and fadd contract [recalled; to check in the IR]; contract allows
+      fusing the pair into one fma, so the same two results are allowed.
+    cite: [LangRef c46feed:4539-4544, LangRef c46feed:4496-4505]
+modes:
+  det: true
+  outcomes: 4
+  oracle_seeds: [1, 2, 3, 4]
+oracles: [native, llubi, ubsan]
+notes: |
+  Variant of fma_contract. LLVM2Lean models `contract` as a per-instruction choice of its
+  contractions (docs: floating point, "Contractions"), unlike the other rewrite flags.

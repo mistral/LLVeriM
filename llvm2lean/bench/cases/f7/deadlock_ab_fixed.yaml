@@ -1,0 +1,27 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: deadlock_ab_fixed
+family: f7
+title: Two threads take two mutexes in the same order: no deadlock
+aspects: [thread.mutex, thread.deadlock, thread.create_join]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+timeout: 30
+expected:
+  ir:
+    verdict: ret
+    value: 2
+    races: none
+    reason: |
+      Both threads take a then b, so neither can hold b while waiting for a: every schedule ends. The
+      increments of x are under both mutexes; main reads x after both joins: 2.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "[posix] pthread_create and pthread_join: creation and join synchronise (POSIX.1-2017 4.12 Memory Synchronization) [recalled]", "[posix] pthread_mutex_lock [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  New program (deadlock_ab, the fixed version).
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 2; race rule O0,O0nfl,O1,O2,O2nv ret 2; native ret 2; tsan ret 2. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.

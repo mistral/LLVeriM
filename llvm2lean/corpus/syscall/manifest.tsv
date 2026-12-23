@@ -1,0 +1,13 @@
+id	level	exit	stdout	stderr	stable	expected	row
+sys_write	O0	6	hello\n		yes	ub	write through TinyGo's template without ~{memory}: the kernel reads a buffer the constraints do not declare
+sys_write	O2	6	hello\n		yes	ub	write through TinyGo's template without ~{memory}: the kernel reads a buffer the constraints do not declare
+sys_write_mem	O0	6	hello\n		yes	ret 6	write through TinyGo's template with ~{memory}: defined, 6 bytes written
+sys_write_mem	O2	6	hello\n		yes	ret 6	write through TinyGo's template with ~{memory}: defined, 6 bytes written
+sys_getpid	O0	0			yes	ret 0	getpid through TinyGo's six-argument template without ~{memory}: no buffer, defined, a positive pid
+sys_getpid	O2	0			yes	ret 0	getpid through TinyGo's six-argument template without ~{memory}: no buffer, defined, a positive pid
+sys_exit_group	O0	7			yes	exit 7	exit_group through TinyGo's six-argument template without ~{memory}: no buffer, defined, the process ends with 7
+sys_exit_group	O2	7			yes	exit 7	exit_group through TinyGo's six-argument template without ~{memory}: no buffer, defined, the process ends with 7
+sys_musl	O0	0	hello\n		yes	exit 0	the raw tier-1 calls through musl's template: write, write to a closed descriptor, clock_gettime, getrandom, getpid, getppid, exit_group
+sys_musl	O2	0	hello\n		yes	exit 0	the raw tier-1 calls through musl's template: write, write to a closed descriptor, clock_gettime, getrandom, getpid, getppid, exit_group
+sys_libc	O0	0	hello\n		yes	ret 0	the C library's syscall(): write from a stack buffer with an int descriptor and a size_t length, getpid, close of the int descriptor -1 (EBADF)
+sys_libc	O2	0	hello\n		yes	ret 0	the C library's syscall(): write from a stack buffer with an int descriptor and a size_t length, getpid, close of the int descriptor -1 (EBADF)

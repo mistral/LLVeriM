@@ -1,0 +1,28 @@
+# F4 mutant card of qsort_local. `expected` written before any run.
+id: qsort_cmp_ovf
+family: f4
+title: Mutant of qsort_local, comparator x - y overflowing on INT_MIN
+aspects: [call.indirect, int.overflow, int.poison]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "as qsort_local"}
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      The first call compares 3 and 1 (2 > 0, swap); i = 2 then compares 3 with INT_MIN:
+      3 - INT_MIN overflows, `sub nsw` gives poison, cmp_int returns it (C returns carry no
+      noundef), and qsort's loop branches on `poison > 0`, which is UB. Every level keeps
+      cmp_int's `sub nsw` (noinline) and the branch on its sign.
+    cite: [LangRef c46feed:11279-11281, LangRef c46feed:10593]
+  c:
+    verdict: ub
+    reason: Signed overflow in x - y.
+    cite: [C17 6.5p5 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant qsort_cmp_ovf of card qsort_local: must break qsort_sorted (the comparator contract).
+  Run (clang 23.1.5): ours ub
+  at every level, llubi ub at every level, ubsan reports the signed overflow; native ret 0
+  (informative). O2 IR check: cmp_int keeps its sub nsw.

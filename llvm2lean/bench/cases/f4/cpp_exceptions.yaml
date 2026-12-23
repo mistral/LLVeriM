@@ -1,0 +1,33 @@
+# F4 card, ported from corpus/stage2/src/cxx_exceptions.cpp. `expected` written before any run.
+id: cpp_exceptions
+family: f4
+title: throw and catch by const reference across a call (invoke, landingpad, __cxa_throw)
+aspects: [cxx.exceptions, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+cflags: [-fexceptions, -fcxx-exceptions]
+expected:
+  ir:
+    verdict: ret
+    value: 12
+    stdout: "bad 120\n10124\n"
+    reason: |
+      parse_digit('x') throws Err{120}; the invoke in main unwinds to its landingpad, whose catch
+      clause matches Err's type info; the handler prints "bad 120" and adds 1000. acc = 10124,
+      printed, and 10124 & 127 = 12.
+    cite: [LangRef c46feed:10729-10741, LangRef c46feed:14439-14466, "[except.handle]p3 [recalled]"]
+  c:
+    verdict: ret
+    value: 12
+    stdout: "bad 120\n10124\n"
+    reason: As ir.
+    cite: ["[except.throw]p2 [recalled]", "[except.handle]p3 [recalled]"]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Port of cxx_exceptions.cpp (stored: ours ret 12 at O0-O2, llubi cannot run it). llubi has no
+  unwinding: native is the only value oracle. main_ret states main's result and output through
+  the exceptional edge of the invoke (Eh.lean's runtime).
+  Run (clang 23.1.5): ours
+  ret 12 with the expected stdout at every level; native ret 12; llubi skip (no unwinding);
+  sanitizers ret 12. O2 IR check: one invoke, landingpad and resume remain.

@@ -1,0 +1,26 @@
+{
+ "why": "output to descriptor 3 is reported, not compared",
+ "native": {
+  "status": 0,
+  "stdout": "ok\n",
+  "stderr": ""
+ },
+ "ours": {
+  "file": "corpus/os-ub/fd3.O0.ll",
+  "mode": "det",
+  "verdict": "ret",
+  "value": 0,
+  "stdout": "ok\n",
+  "ub_message": null,
+  "detail": null,
+  "stage": "run",
+  "stderr": "",
+  "outputs": {
+   "3": "log\n"
+  },
+  "inputs_used": {}
+ },
+ "status": "ok",
+ "notes": 1,
+ "problems": 0
+}

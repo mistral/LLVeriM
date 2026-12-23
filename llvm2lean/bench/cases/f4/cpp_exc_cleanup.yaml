@@ -1,0 +1,32 @@
+# F4 card. `expected` written before any run.
+id: cpp_exc_cleanup
+family: f4
+title: Destructors run by cleanup landing pads while unwinding two frames; catch-all
+aspects: [cxx.exceptions, cxx.object, call.direct]
+levels: [O0, O1, O2, O2nv]
+cflags: [-fexceptions, -fcxx-exceptions]
+inputs: {mechanism: noinline, note: "inner and middle are noinline and external"}
+expected:
+  ir:
+    verdict: ret
+    value: 53
+    stdout: "53 1212\n"
+    reason: |
+      middle(1): no throw, ~g(1) then ~g(2) (log 12), r = 2. middle(5): inner throws Err{5}; the
+      cleanup landing pads run ~g(1) then ~g(2) and resume (log 1212); main's handler adds 50.
+      throw Err{3} is caught by catch (...): r = 53.
+    cite: [LangRef c46feed:10729-10741, LangRef c46feed:14439-14466, LangRef c46feed:10920-10940, "[except.ctor]p2 [recalled]"]
+  c:
+    verdict: ret
+    value: 53
+    stdout: "53 1212\n"
+    reason: Stack unwinding destroys the automatic objects in reverse order of construction.
+    cite: ["[except.ctor]p2 [recalled]", "[except.handle]p6 [recalled]"]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Extends cxx_exceptions.cpp with cleanup-only landing pads and resume (a gap of the earlier tests).
+  Run (clang 23.1.5): ours
+  ret 53 with the expected stdout at every level; native ret 53; llubi skip; sanitizers ret 53. O2
+  IR check: 5 invokes, 4 cleanup landing pads, 3 resumes remain.

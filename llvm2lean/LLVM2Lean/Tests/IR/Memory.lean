@@ -1,0 +1,9 @@
+import LLVM2Lean.Tests.IR.Memory.DataLayout
+import LLVM2Lean.Tests.IR.Memory.Encode
+import LLVM2Lean.Tests.IR.Memory.Mem
+import LLVM2Lean.Tests.IR.Memory.Laws
+import LLVM2Lean.Tests.IR.Memory.Addr
+import LLVM2Lean.Tests.IR.Memory.Room
+import LLVM2Lean.Tests.IR.Memory.Space
+import LLVM2Lean.Tests.IR.Memory.Unspec
+import LLVM2Lean.Tests.IR.Memory.ZeroSize

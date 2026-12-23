@@ -1,0 +1,47 @@
+# F1 card. `expected` written from LangRef and C17 before any run.
+id: uninit_outparam
+family: f1
+title: Unwritten out-parameter masked by zero, 0 in LangRef (undef & 0), poison in LLVM2Lean (docs: readings of LangRef, "undef read as poison")
+aspects: [int.undef, int.poison, memory.uninit, call.libc, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main calls the external noinline masked with 1 then 0; masked passes &x to the external noinline maybe_set; check at -O2 that the load of x and the and stay
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "1\n"
+    reason: |
+      x's address escapes to maybe_set, so x stays an alloca at every level and is loaded after
+      the call. maybe_set(&x, 0) writes nothing, and a load from uninitialised alloca memory
+      produces an undefined value; `and undef, 0` has every bit 0, so masked(0) = 0 and printf
+      receives a defined 1 + 0 at its noundef argument; main returns 0.
+    cite:
+      - LangRef c46feed:12320-12322
+      - LangRef c46feed:5402-5408
+      - LangRef c46feed:5550-5566
+  c:
+    verdict: ub
+    reason: |
+      x is read while indeterminate (Annex J.2 lists the use of an indeterminate automatic object
+      as UB). x's address is taken and int has no trap representation here, so a reading of
+      C17 6.2.6.1p5 with DR 451 gives an unspecified value instead; either way x & 0 is 0 on
+      hardware.
+    cite: [C17 J.2 [recalled], C17 6.2.6.1p5 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, ubsan, msan]
+notes: |
+  Probe of uninitialised memory read as poison (allowlist rule 1; docs: readings of LangRef,
+  "Uninitialised memory reads as poison"): the out-parameter that a callee may leave unwritten is a
+  common C shape. Expected over-report at every level: LLVM2Lean reads the uninitialised bytes as
+  poison, `and poison, 0` is poison, and printf's noundef argument makes it UB, where LangRef
+  prints 1. Listed deviation: severity low. masked_ub_presence_llvm2lean would prove the over-report
+  (UB under LLVM2Lean's semantics), a witness of the deviation, not of LangRef. Mutant: none (P2).
+  O2 IR check [run]: masked keeps the alloca, the call to maybe_set, the load of x and `and i32
+  %0, %c` (ll/uninit_outparam.O2.ll). Run 3: ours ub ("argument 1 violates noundef") at every
+  level and oracle seed; native and llubi ret 0 printing 1; ubsan and msan silent. Mismatch
+  explained: the listed deviation (docs: readings of LangRef, "Uninitialised memory reads as
+  poison"), known gap uninit-outparam-overreport.

@@ -1,0 +1,33 @@
+# F6 card, port of corpus/stage2/src/floats.c. `expected` written before any run.
+id: floats
+family: f6
+title: Port of stage 2's floats.c without volatile, the first C-level float program that runs (F6)
+aspects: [fp.arith, fp.convert, fp.nan, fp.fma, loop.counted, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: argc, note: "the zero is (double)(argc - 1), replacing the original `static volatile double zero`"}
+expected:
+  ir:
+    verdict: ret
+    value: 123
+    stdout: "-5.263672 0.333333 -7 3 1 1\n"
+    reason: |
+      horner's r * x + c[i] becomes llvm.fmuladd (-ffp-contract=on); every intermediate is a short
+      dyadic rational, so fused and unfused agree and s = -5.263671875 exactly [run: Python, both
+      members]. 1.0f/3.0f extends exactly to double; (int)-7.9 = -7 and (unsigned)3.99 = 3 fit;
+      1/0 = +inf in the default environment (no traps), 0/0 is a NaN and NaN != NaN is true.
+      main returns -5 & 0x7f = 123.
+    cite: [LangRef c46feed:4338-4343, LangRef c46feed:4426-4441, LangRef c46feed:20257-20266, LangRef c46feed:13925-13964, LangRef c46feed:13380-13383]
+  c:
+    verdict: ret
+    value: 123
+    stdout: "-5.263672 0.333333 -7 3 1 1\n"
+    reason: Same; division by zero gives inf under Annex F (Clang defines __STDC_IEC_559__ on x86-64 Linux [recalled]).
+    cite: [C17 F.3 [recalled], C17 6.3.1.4p1 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  Port of corpus/stage2/src/floats.c (its stored verdict is `unsupported volatile load` at
+  O0-O2). Only the volatile zero changed (now from argc) and rt.h became a printf
+  declaration. UBSan's -fsanitize=undefined does not include float-divide-by-zero [recalled].

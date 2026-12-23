@@ -1,0 +1,48 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: mixed_size
+family: f8
+title: A 64-bit atomic word accessed through 32-bit atomic halves and plain bytes; the concurrent mixed-size pair races
+aspects: [thread.create_join, atomics.mixed_size, atomics.relaxed, race.atomic_plain, race.rule, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: undef
+    stdout: "5060708 1020304 8\n"
+    races: some
+    reason: |
+      Single-threaded part: program order is happens-before, so the 32-bit atomic loads and the byte
+      load see main's 64-bit store (little-endian: low half 0x05060708, high 0x01020304, byte 0 is
+      8). Concurrent part: t0's 64-bit store and t1's 32-bit load overlap but do not access the
+      exact same set of bytes and are not ordered by happens-before: a data race even though both
+      are atomic, so t1's load returns undef and main returns undef & 0xff.
+    cite: [LangRef c46feed:4138-4146, LangRef c46feed:4155-4161, LangRef c46feed:4202-4206]
+  sc:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 4, stdout: "5060708 1020304 8\n"}, {verdict: ret, value: 17, stdout: "5060708 1020304 8\n"}]
+    races: some
+    reason: Without the race rule t1 reads the high half before (0x01020304) or after (0x11111111) t0's store; --races must report the mixed-size pair.
+    cite: [LangRef c46feed:4110-4117, LangRef c46feed:4138-4146]
+  c:
+    verdict: outcomes
+    outcomes: [{verdict: ret, value: 4, stdout: "5060708 1020304 8\n"}, {verdict: ret, value: 17, stdout: "5060708 1020304 8\n"}]
+    reason: |
+      C's data race needs at least one non-atomic action (C17 5.1.2.4p35 [recalled]); both accesses
+      are atomic, so by the letter there is no race. ISO C does not model mixed-size atomics; the
+      values are those of the two orders. This is where C (and Dartagnan) and LangRef differ: LangRef
+      makes non-identical overlapping atomics race (LangRef c46feed:4143-4144).
+    cite: [C17 5.1.2.4p35 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  c corrected after the first run: it read `ub`, which its own citation (C17
+  5.1.2.4p35, a non-atomic action is needed) does not support; Dartagnan's `safe` agrees.
+  New C program: the joint-source theory (LLVM2Lean/Tests/IR/Concurrency/Bind/NoTear.lean, WholeJ.lean) is
+  tested on graphs and hand-written IR (Races/mixed_atomic.ll), not on a compiled program. The
+  question is whether --races and --race-rule treat non-perfectly-overlapping atomics as racing.
+  Run: --races reports the monotonic 8-byte store against the monotonic 4-byte load at offset 4 (63 of 65 runs), as LangRef c46feed:4143-4144 requires; race_rule poisons that read, then meets the poison-exit draft. The O2 IR keeps 5 atomic instructions (the behaviour under test survives).

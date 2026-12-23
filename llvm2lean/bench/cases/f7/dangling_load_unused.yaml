@@ -1,0 +1,42 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: dangling_load_unused
+family: f7
+title: Probe: main loads through a worker's dangling stack pointer and never uses the value
+aspects: [thread.create_join, memory.stack]
+levels: [O0, O0nfl]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    races: none
+    reason: |
+      The worker's alloca is released when worker returns (LangRef c46feed:12320-12326); its lifetime,
+      from allocation to deallocation (c46feed:3819-3822), is over. LangRef's exception makes a load from
+      a stack object outside its lifetime not UB but poison (c46feed:3830-3831), with no restriction to
+      lifetime markers in the text. main's load is that load; its poison result is never used (no
+      branch, no noundef argument, no store), so main returns 0. This is the literal reading; a reading
+      that keeps the exception for objects ended by llvm.lifetime.end only would make the load UB.
+    cite: ["LangRef c46feed:12320-12326", "LangRef c46feed:3819-3831"]
+  c:
+    verdict: ub
+    reason: |
+      The pointer to the worker's ended local is indeterminate; reading through it is UB in C.
+    cite: ["C17 6.2.4p2 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, asan, tsan]
+notes: |
+  Probe added after the first run: dangling_retval and create_join_arg_dangling
+  show llvm2lean-run reporting use after free at the load through a popped alloca (O0), while loads
+  after lifetime.end but before the frame pop give poison (O1 create_join_arg_dangling: argument 1
+  violates noundef). When this probe was added, LLVM2Lean read the exception as the dead state of
+  lifetime markers only: a popped frame's block was freed, every access UB; it now makes a popped
+  frame's blocks dead, so such a load reads poison (docs: memory, "Lifetime"). Levels O0 and O0nfl
+  only: at O1 and above the unused load is deleted. The O0 .ll keeps it (checked after the run).
+  Run: run.py agreement mismatch: llvm2lean-run (det, sched) O0,O0nfl ub; race rule O0,O0nfl ub;
+  native ret 0; asan ret 0, tsan ret 0. module_conditions (textual, noForeignLimits
+  noProgressDuties): O0,O0nfl TT.

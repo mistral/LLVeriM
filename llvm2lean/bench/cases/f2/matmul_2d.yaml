@@ -1,0 +1,36 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: matmul_2d
+family: f2
+title: "Probe: a 2D matrix product, then a[0][3], UB in C but in bounds of the object in the IR"
+aspects: [memory.bounds, memory.gep, loop.nested, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "matmul and at are noinline and external; at(a, 0, 3) gets constant indices it cannot see"}
+expected:
+  ir:
+    verdict: ret
+    value: 128
+    stdout: ""
+    reason: |
+      at computes a[i][j] with inbounds GEPs over [3 x i32]; LangRef's inbounds asks only that
+      each step stays in bounds of the allocated object (main's 24-byte a), not of the row
+      type, so a[0][3] is offset 12, inside a, and loads a[1][0] = 4. c = {{4,5},{10,11}}, so
+      main returns 4 + 10 + 30 + 44 + 40 = 128.
+    cite: [LangRef c46feed:12997-13010, LangRef c46feed:12959-12963, LangRef c46feed:3838-3840]
+  c:
+    verdict: ub
+    reason: a[0][3] forms a pointer past the end of the row a[0] (an int[3]) and dereferences it.
+    cite: [C17 6.5.6p8 [recalled], C17 J.2 "an array subscript is out of range" [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  at_safe: at(a, i, j) is UB-free for every a pointing to 6 readable ints and 0 <= 3*i + j < 6
+  (the IR-level fact; C would demand j < 3). ubsan (-fsanitize=undefined includes array bounds)
+  should judge the c entry. O2 may vectorise matmul (the difftest corpus's matrix.O2 is
+  unsupported).
+  Run (clang/llubi 23.1.5): ours ret
+  128 at every level and seed, as llubi and native: LLVM2Lean follows the IR. ubsan reports 'index
+  3 out of bounds for type int[3]' (the c entry); asan, msan miss it (informative: inside the
+  object). O2 IR: at keeps getelementptr inbounds [12 x i8] then [4 x i8] with j = 3, the
+  behaviour under test; matmul is not vectorised at O2.

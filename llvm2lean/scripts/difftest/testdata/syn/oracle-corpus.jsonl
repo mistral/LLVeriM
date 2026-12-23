@@ -1,0 +1,2 @@
+{"file": "corpus/a.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "detail": null}
+{"file": "corpus/x.ll", "mode": "det", "verdict": "ret", "value": 0, "stdout": "", "ub_message": null, "detail": null}

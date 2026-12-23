@@ -1,0 +1,37 @@
+# F8 mutant card. `expected` written from LangRef and C17 before any run.
+id: oota_sc
+family: f8
+title: The oota program with seq_cst accesses; only (0,0) (mutant of oota)
+aspects: [thread.create_join, atomics.seqcst, atomics.litmus, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    races: none
+    reason: |
+      With seq_cst accesses the global order contains each load before its thread's guarded store;
+      the first load in the order can only see 0 (no 42 store precedes it), so its guard fails, no
+      42 is ever stored, and both loads read 0.
+    cite: [LangRef c46feed:4275-4290]
+  sc:
+    verdict: ret
+    value: 0
+    races: none
+    reason: In every interleaving both loads read 0.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: ret
+    value: 0
+    reason: seq_cst total order (C17 7.17.3p6 [recalled]).
+    cite: [C17 7.17.3p6 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant of oota: breaks oota_126_allowed_default.
+  Run: ret 0 on every schedule and level, as for oota; Dartagnan PASS. The O2 IR keeps 4 atomic instructions.

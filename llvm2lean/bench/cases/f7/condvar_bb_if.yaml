@@ -1,0 +1,39 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: condvar_bb_if
+family: f7
+title: Mutant of condvar_bb: consumers check the empty condition once
+aspects: [thread.condvar, thread.mutex, memory.bounds]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 42, stdout: "42\n"}
+      - {verdict: ub}
+    races: none
+    reason: |
+      A consumer that returns from pthread_cond_wait while count == 0 (a spurious wake-up, a signal that
+      woke both consumers, or another consumer taking the item first) decrements count to -1 and loads
+      buf[-1]: out of the global's bounds, UB (an inbounds GEP out of the object is poison, and a load
+      through it is UB). On the other schedules the run is condvar_bb's: 42.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "LangRef c46feed:3838-3841", "[posix] pthread_cond_wait: spurious wake-ups may occur [recalled]"]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 42, stdout: "42\n"}
+      - {verdict: ub}
+    reason: |
+      buf[-1] is outside the array: UB in C on the schedules that reach it.
+    cite: ["C17 6.5.6p8 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+  races: true
+  race_rule: true
+oracles: [native, asan, tsan, dartagnan, genmc]
+notes: |
+  Mutant of condvar_bb (bb_safe).
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 42/ub; race rule O0,O0nfl,O1,O2,O2nv ub; native ret 13/ret 24/ret 27/ret 42; asan ret 42, tsan ub. module_conditions (textual, noForeignLimits noProgressDuties): O0 TF; O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): ub.
+  Dartagnan FAIL on CHECK(total == 42) (user assertion, 1:48 min): it finds the lost or phantom item. llvm2lean-run reaches the UB on det and on 5 or 6 of 24 seeds per level without any spurious wake-up: SyncObjects' signal wakes every waiter (SyncObjects/Cond.lean:15-16). A one-consumer variant would be UB only through a spurious wake-up, which llvm2lean-run never sampled at the time (every thread read the zero oracle). Native runs printed 13, 24, 27: the bug shows natively too.
+  In later runs, det and sched_seeds keep the zero thread oracles, while oracle_seeds and outcomes give each thread its own seeded oracle, so spurious wake-ups happen in those runs (on the IR with create_thread: oseed:1..16 reaches the UB on 14 of 16 seeds at O0 and 11 at O2, sched:1..16 on 5 and 2), and fail_seeds makes pthread_create fail (create_thread then aborts). A one-consumer variant is reachable with oracle_seeds or outcomes.

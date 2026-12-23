@@ -1,0 +1,36 @@
+# F8 card. `expected` written from LangRef and C17 before any run.
+id: refcount_broken
+family: f8
+title: Reference count with relaxed fetch_sub and no fence; the last owner's reads race (mutant of refcount_release)
+aspects: [thread.create_join, atomics.rmw, atomics.relaxed, race.plain, race.rule, heap.free, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: undef
+    races: some
+    reason: |
+      Relaxed RMWs do not synchronize, so the other thread's field store and the last owner's load
+      of it are unordered by happens-before on every execution: a data race, the load returns
+      undef, result is undef.
+    cite: [LangRef c46feed:4138-4146, LangRef c46feed:4155-4161]
+  sc:
+    verdict: ret
+    value: 3
+    races: some
+    reason: Without the race rule the load reads the earlier store; --races reports the pair.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: ub
+    reason: The field accesses race on every execution.
+    cite: [C17 5.1.2.4p35 [recalled]]
+modes:
+  det: true
+  outcomes: 64
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Mutant of refcount_release. race_rule may meet race-rule-poison-exit-unsupported.
+  Run: --races reports the field pair on every schedule; race_rule meets the poison-exit draft. The O2 IR keeps 2 atomic instructions (the behaviour under test survives).

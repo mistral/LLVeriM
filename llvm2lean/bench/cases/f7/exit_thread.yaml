@@ -1,0 +1,26 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: exit_thread
+family: f7
+title: pthread_exit from a nested call ends the worker with its value (port)
+aspects: [thread.exit, thread.create_join]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 7
+    stdout: "7\n"
+    races: none
+    reason: |
+      pthread_exit(&value) in inner ends the worker; the join gives &value to main, which reads 7.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "[posix] pthread_exit: the value is made available to a joining thread [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Port of LLVM2Lean/Tests/IR/Concurrency/threads/src/exit_thread.c (only the include changed).
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 7; race rule O0,O0nfl,O1,O2,O2nv ret 7; native ret 7; tsan ret 7. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.

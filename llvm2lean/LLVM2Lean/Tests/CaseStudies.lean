@@ -1,0 +1,107 @@
+import LLVM2Lean.Tests.CaseStudies.F1.AbsInt
+import LLVM2Lean.Tests.CaseStudies.F1.Midpoint
+import LLVM2Lean.Tests.CaseStudies.F1.MidpointIR
+import LLVM2Lean.Tests.CaseStudies.F1.MidpointNaive
+import LLVM2Lean.Tests.CaseStudies.F1.SdivMin
+import LLVM2Lean.Tests.CaseStudies.F2.Matmul2dIR
+import LLVM2Lean.Tests.CaseStudies.F2.Matmul2d
+import LLVM2Lean.Tests.CaseStudies.F2.Memmove
+import LLVM2Lean.Tests.CaseStudies.F2.MemmoveOverlap
+import LLVM2Lean.Tests.CaseStudies.F2.ReverseInplace
+import LLVM2Lean.Tests.CaseStudies.F2.ReverseInplaceIR
+import LLVM2Lean.Tests.CaseStudies.F3.RingBufferIR
+import LLVM2Lean.Tests.CaseStudies.F3.RingBuffer
+import LLVM2Lean.Tests.CaseStudies.F4.Ackermann
+import LLVM2Lean.Tests.CaseStudies.F4.AckermannIR
+import LLVM2Lean.Tests.CaseStudies.F4.FactRec
+import LLVM2Lean.Tests.CaseStudies.F4.FactRecIR
+import LLVM2Lean.Tests.CaseStudies.F5.SpinAtomicWait
+import LLVM2Lean.Tests.CaseStudies.F5.SpinC
+import LLVM2Lean.Tests.CaseStudies.F5.SpinCppNt
+import LLVM2Lean.Tests.CaseStudies.F6.FastmathNnan
+import LLVM2Lean.Tests.CaseStudies.F6.FloatToInt
+import LLVM2Lean.Tests.CaseStudies.F6.FloatToIntIR
+import LLVM2Lean.Tests.CaseStudies.F6.NanCompare
+import LLVM2Lean.Tests.CaseStudies.F6.NanCompareIR
+import LLVM2Lean.Tests.CaseStudies.F6.NewtonSqrt
+import LLVM2Lean.Tests.CaseStudies.F6.NewtonSqrtIR
+import LLVM2Lean.Tests.CaseStudies.F7.CreateJoin
+import LLVM2Lean.Tests.CaseStudies.F7.DanglingRetval
+import LLVM2Lean.Tests.CaseStudies.F7.DeadlockAb
+import LLVM2Lean.Tests.CaseStudies.F7.MutexCounter
+import LLVM2Lean.Tests.CaseStudies.F8.Lb
+import LLVM2Lean.Tests.CaseStudies.F8.Mp
+import LLVM2Lean.Tests.CaseStudies.F8.Peterson
+import LLVM2Lean.Tests.CaseStudies.F8.Sb
+import LLVM2Lean.Tests.CaseStudies.F8.Spinlock
+import LLVM2Lean.Tests.CaseStudies.F9.AtomicVsAtomic
+import LLVM2Lean.Tests.CaseStudies.F9.BitfieldChars
+import LLVM2Lean.Tests.CaseStudies.F9.FreeAfterJoin
+import LLVM2Lean.Tests.CaseStudies.F9.RaceAfterJoin
+import LLVM2Lean.Tests.CaseStudies.F9.WriteOnlyRace
+import LLVM2Lean.Tests.CaseStudies.ThreadWalk.CreateJoin
+import LLVM2Lean.Tests.CaseStudies.ThreadWalk.CreateJoinLinked
+import LLVM2Lean.Tests.CaseStudies.ThreadWalk.Peterson
+import LLVM2Lean.Tests.CaseStudies.ThreadWalk.PetersonLinked
+import LLVM2Lean.Tests.CaseStudies.ThreadWalk.SpinlockArm
+import LLVM2Lean.Tests.CaseStudies.ThreadWalk.Spinlock
+import LLVM2Lean.Tests.CaseStudies.ThreadWalk.SpinlockLinked
+import LLVM2Lean.Tests.CaseStudies.ThreadWalk.WriteOnlyRace
+import LLVM2Lean.Tests.CaseStudies.ThreadWalk.WriteOnlyRaceLinked
+import LLVM2Lean.Tests.CaseStudies.Kit.Eval.Eval
+import LLVM2Lean.Tests.CaseStudies.Kit.Eval.UB
+import LLVM2Lean.Tests.CaseStudies.Kit.Progress.Common
+import LLVM2Lean.Tests.CaseStudies.Kit.FloatConv.Float
+import LLVM2Lean.Tests.CaseStudies.Kit.FloatConv.Spec
+import LLVM2Lean.Tests.CaseStudies.Kit.FloatConv.UB
+import LLVM2Lean.Tests.CaseStudies.Kit.Threads.Threads
+import LLVM2Lean.Tests.CaseStudies.Kit.Atomics.Atomics
+import LLVM2Lean.Tests.CaseStudies.Kit.Atomics.Litmus
+import LLVM2Lean.Tests.CaseStudies.Kit.Refute.Refute
+import LLVM2Lean.Tests.CaseStudies.Kit.LogOk
+import LLVM2Lean.Tests.CaseStudies.Pilot.Gcd
+import LLVM2Lean.Tests.CaseStudies.Pilot.GcdIR
+import LLVM2Lean.Tests.CaseStudies.Pilot.Mp
+import LLVM2Lean.Tests.CaseStudies.RedTeam.Mutants
+import LLVM2Lean.Tests.CaseStudies.RedTeam.RestrictAlias
+import LLVM2Lean.Tests.CaseStudies.RedTeam.Rows
+import LLVM2Lean.Tests.CaseStudies.Second.FloatToInt
+import LLVM2Lean.Tests.CaseStudies.Second.Midpoint
+import LLVM2Lean.Tests.CaseStudies.Eval.Memory
+import LLVM2Lean.Tests.CaseStudies.Control.NegOffsetKit
+import LLVM2Lean.Tests.CaseStudies.Control.NegOffsetPlain
+import LLVM2Lean.Tests.CaseStudies.Ported.F1.AbsInt
+import LLVM2Lean.Tests.CaseStudies.Ported.F1.CheckedMul
+import LLVM2Lean.Tests.CaseStudies.Ported.F1.Midpoint
+import LLVM2Lean.Tests.CaseStudies.Ported.F1.MidpointNaive
+import LLVM2Lean.Tests.CaseStudies.Ported.F1.SdivMin
+import LLVM2Lean.Tests.CaseStudies.Ported.F2.Matmul2d
+import LLVM2Lean.Tests.CaseStudies.Ported.F2.MemmoveOverlap
+import LLVM2Lean.Tests.CaseStudies.Ported.F2.ReverseInplace
+import LLVM2Lean.Tests.CaseStudies.Ported.F3.RingBuffer
+import LLVM2Lean.Tests.CaseStudies.Ported.F4.Ackermann
+import LLVM2Lean.Tests.CaseStudies.Ported.F4.FactRec
+import LLVM2Lean.Tests.CaseStudies.Ported.F5.SpinC
+import LLVM2Lean.Tests.CaseStudies.Ported.F5.SpinCppNt
+import LLVM2Lean.Tests.CaseStudies.Ported.F6.FastmathNnan
+import LLVM2Lean.Tests.CaseStudies.Ported.F6.FloatToInt
+import LLVM2Lean.Tests.CaseStudies.Ported.F6.NanCompare
+import LLVM2Lean.Tests.CaseStudies.Ported.F6.NewtonSqrt
+import LLVM2Lean.Tests.CaseStudies.Ported.Pilot.Gcd
+import LLVM2Lean.Tests.CaseStudies.Ported.Template
+import LLVM2Lean.Tests.CaseStudies.OwnTests.Matmul2d
+import LLVM2Lean.Tests.CaseStudies.OwnTests.RingBuffer
+import LLVM2Lean.Tests.CaseStudies.OwnTests.NegOffset
+import LLVM2Lean.Tests.CaseStudies.OwnTests.Initializes
+import LLVM2Lean.Tests.CaseStudies.OwnTests.NanCompare
+import LLVM2Lean.Tests.CaseStudies.OwnTests.WriteClose
+import LLVM2Lean.Tests.CaseStudies.OwnTests.RawHello
+
+/-!
+# Case studies
+
+Proofs about the programs of `bench/cases/`, one module per program under
+`LLVM2Lean/Tests/CaseStudies/<Family>/`, with shared helpers in `LLVM2Lean/Tests/CaseStudies/Kit/`. Each program's card
+(`bench/cases/<family>/<prog>.yaml`) lists the properties proved here, with a witness that their
+hypotheses can hold and a mutant of the program that breaks each proof.
+-/

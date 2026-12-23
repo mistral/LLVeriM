@@ -1,0 +1,19 @@
+# Self-test card: a planted wrong expectation (15 is right, 16 is planted). run.py must report a
+# mismatch for every run and every oracle that judges it.
+id: sum_planted
+family: selftest
+title: The sum card with a planted wrong value, to check that mismatches are caught
+src: sum.c
+planted: true
+aspects: [loop.counted]
+levels: [O0, O2]
+expected:
+  ir:
+    verdict: ret
+    value: 16
+    stdout: "sum = 16\n"
+    reason: Planted wrong on purpose; the right value is 15 (see sum.yaml).
+    cite: [LangRef c46feed:11198-11201]
+modes:
+  det: true
+oracles: [native, llubi]

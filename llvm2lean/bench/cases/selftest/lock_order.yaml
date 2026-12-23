@@ -1,0 +1,25 @@
+# Self-test card: TSan's lock-order-inversion warning is not UB. The two orders never overlap
+# (the join separates them), so the program ends with n = 2 on every schedule.
+id: lock_order
+family: selftest
+title: Two mutexes taken in both orders, separated by a join
+aspects: [thread.mutex, thread.create_join]
+levels: [O0, O2]
+expected:
+  ir:
+    verdict: ret
+    value: 2
+    stdout: "n = 2\n"
+    races: none
+    reason: |
+      The worker's critical section happens before the join returns, which happens before main's;
+      the mutexes order both increments, so nothing races and n ends at 2.
+    cite:
+      - LangRef c46feed:4110-4118
+      - LangRef c46feed:4123-4136
+      - LangRef c46feed:4138-4146
+modes:
+  det: true
+  outcomes: 4
+  races: true
+oracles: [native, tsan, dartagnan]

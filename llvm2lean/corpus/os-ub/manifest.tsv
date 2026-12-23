@@ -1,0 +1,87 @@
+id	kind	level	exit	stdout	stderr	stable
+read_freed	ub	O0	0			yes
+read_freed	ub	O2	0			yes
+read_reused	ub	O0	0			yes
+read_reused	ub	O2	0			yes
+read_null	ub	O0	1			yes
+read_null	ub	O2	1			yes
+read_short	ub	O0	0			yes
+read_short	ub	O2	0			yes
+read_heap_short	ub	O0	0			yes
+read_heap_short	ub	O2	0			yes
+read_const	ub	O0	1			yes
+read_const	ub	O2	1			yes
+read_literal	ub	O0	1			yes
+read_literal	ub	O2	1			yes
+read_dead_stack	ub	O0	0			yes
+read_dead_stack	ub	O2	0			yes
+read_past_end	ub	O0	0			yes
+read_past_end	ub	O2	0			yes
+write_freed	ub	O0	0	abc\n		yes
+write_freed	ub	O2	0			yes
+write_dead_stack	ub	O0	0	,		no
+write_dead_stack	ub	O2	0	ÅU		no
+write_null	ub	O0	0			yes
+write_null	ub	O2	0			yes
+write_short	ub	O0	0	ab\n		yes
+write_short	ub	O2	0	ab\n		yes
+write_past_end	ub	O0	0	\n\n		yes
+write_past_end	ub	O2	0	\n\n		yes
+fstat_small	ub	O0	0			yes
+fstat_small	ub	O2	0			yes
+fstat_null	ub	O0	0			yes
+fstat_null	ub	O2	0			yes
+fstat_freed	ub	O0	0			yes
+fstat_freed	ub	O2	0			yes
+clock_null	ub	O0	139		Segmentation fault\n	yes
+clock_null	ub	O2	139		Segmentation fault\n	yes
+clock_small	ub	O0	0			yes
+clock_small	ub	O2	0			yes
+clock_freed	ub	O0	0			yes
+clock_freed	ub	O2	0			yes
+random_short	ub	O0	0			yes
+random_short	ub	O2	0			yes
+random_freed	ub	O0	0			yes
+random_freed	ub	O2	0			yes
+random_null	ub	O0	0			yes
+random_null	ub	O2	0			yes
+read_live	defined	O0	0			yes
+read_live	defined	O2	0			yes
+read_reused_ok	defined	O0	0			yes
+read_reused_ok	defined	O2	0			yes
+read_null0	defined	O0	0			yes
+read_null0	defined	O2	0			yes
+read_exact	defined	O0	0			yes
+read_exact	defined	O2	0			yes
+read_mut	defined	O0	0			yes
+read_mut	defined	O2	0			yes
+write_live	defined	O0	0	abc\n		yes
+write_live	defined	O2	0	abc\n		yes
+write_null0	defined	O0	0			yes
+write_null0	defined	O2	0			yes
+write_exact	defined	O0	0	ab\n		yes
+write_exact	defined	O2	0	ab\n		yes
+fstat_ok	defined	O0	0			yes
+fstat_ok	defined	O2	0			yes
+clock_ok	defined	O0	0			yes
+clock_ok	defined	O2	0			yes
+random_ok	defined	O0	0			yes
+random_ok	defined	O2	0			yes
+close_write	defined	O0	7			yes
+close_write	defined	O2	7			yes
+close_puts	defined	O0	0			yes
+close_puts	defined	O2	0			yes
+write_badfd	defined	O0	7			yes
+write_badfd	defined	O2	7			yes
+lseek_pipe	defined	O0	5			yes
+lseek_pipe	defined	O2	5			yes
+exit_skips	defined	O0	3			yes
+exit_skips	defined	O2	3			yes
+exit_upper	defined	O0	4			yes
+exit_upper	defined	O2	4			yes
+pids	defined	O0	0			yes
+pids	defined	O2	0			yes
+read_stdin	defined	O0	0	abc\n		yes
+read_stdin	defined	O2	0	abc\n		yes
+thread_write	unsupported	O0	0	t\n		yes
+thread_write	unsupported	O2	0	t\n		yes

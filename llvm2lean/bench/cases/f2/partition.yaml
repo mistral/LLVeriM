@@ -1,0 +1,31 @@
+# F2 card. `expected` written from LangRef c46feed and C17 before any run.
+id: partition
+family: f2
+title: In-place partition of an int array around a pivot (functional)
+aspects: [memory.bounds, memory.gep, loop.counted, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "partition is noinline and external"}
+expected:
+  ir:
+    verdict: ret
+    value: 143
+    stdout: ""
+    reason: |
+      Lomuto partition with k <= i < n keeps every access inside a's 7 ints; a ends as
+      {2,4,1,3,7,8,9} with k = 4, the property check gives 1, and main returns 100+40+3.
+    cite: [LangRef c46feed:3838-3840, LangRef c46feed:12997-13010]
+  c:
+    verdict: ret
+    value: 143
+    reason: All subscripts are within a; no overflow.
+    cite: [C17 6.5.6p8 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  part_spec: the result is a permutation of the input, elements below k are < pivot and the
+  rest >= pivot. Template: rev_spec's permutation (card reverse_inplace).
+  Run (clang/llubi 23.1.5): ours ret
+  143 at O0, O1, O2nv (every seed), as all oracles; O2 unsupported 'integer arithmetic on <4 x
+  i1>' in main (the property check vectorised), a hole.

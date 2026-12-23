@@ -1,0 +1,36 @@
+# F4 mutant card of cpp_virtual. `expected` written before any run.
+id: cpp_pure_virtual
+family: f4
+title: A pure virtual called from the base's constructor, through the vtable slot __cxa_pure_virtual
+aspects: [cxx.virtual, call.indirect, call.abi]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: abort}
+    reason: |
+      In Base() the vptr is Base's vtable; init() loads its id slot, @__cxa_pure_virtual, declared
+      void(), and calls it as i32(ptr): a function-type mismatch, target-specific in LangRef and
+      `unsupported` in LLVM2Lean (docs: calls, "Calls at another type"). The Itanium ABI leaves
+      __cxa_pure_virtual unspecified and expects it to terminate [recalled]: abort. Either is
+      allowed; a run that returns from it and prints "init" is not.
+    cite: [LangRef c46feed:14346-14354, 'docs: calls, "Calls at another type"', "[class.abstract]p6 [recalled]"]
+  c:
+    verdict: ub
+    reason: A virtual call to a pure virtual function from a constructor is UB.
+    cite: ["[class.abstract]p6 [recalled]"]
+modes:
+  det: true
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant cpp_pure_virtual of card cpp_virtual. __cxa_pure_virtual is not in Eh.lean's runtime
+  (inferred by grep); a third behaviour, an environment frame that returns, would be a
+  wrong value. Native: libstdc++ prints "pure virtual method called" and aborts [recalled].
+  Run (clang 23.1.5): ours ub
+  'call through a mismatched function type' at every level (the slot's __cxa_pure_virtual is void()
+  called as i32(ptr)); llubi ub (mismatched signature); native abort (informative); ubsan exit 134
+  (the abort through san-run). The listed outcome abort is never seen by ours (warning):
+  LLVM2Lean stops at the call's type check, before any runtime behaviour, so whether
+  __cxa_pure_virtual would run as an environment frame is not observed.

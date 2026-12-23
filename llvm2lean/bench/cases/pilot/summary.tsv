@@ -1,0 +1,166 @@
+# clang	clang version 23.1.6 (https://github.com/llvm/llvm-project 5b10d2d74929eae78912771222c9855af97496f4)
+# llubi	LLVM version 23.1.6
+# llvm2lean-run	sha256 abed6590316e7e9bb3abe389c2f7a9063ada2d28e538b41ce58f2dec411f15e1
+card	level	run	verdict	value	stdout_sha256	status	agreement
+pilot/gcd	O0	llubi	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O0	module:noForeignLimits	true			approximate	ok
+pilot/gcd	O0	module:noProgressDuties	false			approximate	ok
+pilot/gcd	O0	native	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O0	ours:det	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O0	ours:oseed:1	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O0	ours:oseed:2	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O1	llubi	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O1	module:noForeignLimits	true			approximate	ok
+pilot/gcd	O1	module:noProgressDuties	false			approximate	ok
+pilot/gcd	O1	native	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O1	ours:det	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O1	ours:oseed:1	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O1	ours:oseed:2	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O2	llubi	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O2	module:noForeignLimits	true			approximate	ok
+pilot/gcd	O2	module:noProgressDuties	false			approximate	ok
+pilot/gcd	O2	native	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O2	ours:det	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O2	ours:oseed:1	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O2	ours:oseed:2	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O2nv	llubi	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O2nv	module:noForeignLimits	true			approximate	ok
+pilot/gcd	O2nv	module:noProgressDuties	false			approximate	ok
+pilot/gcd	O2nv	native	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O2nv	ours:det	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O2nv	ours:oseed:1	ret	33	e3b0c44298	ok	ok
+pilot/gcd	O2nv	ours:oseed:2	ret	33	e3b0c44298	ok	ok
+pilot/gcd	src	asan	ret	33	e3b0c44298	ok	ok
+pilot/gcd	src	msan	ret	33	e3b0c44298	ok	ok
+pilot/gcd	src	ubsan	ret	33	e3b0c44298	ok	ok
+pilot/gcd_div0	O0	llubi	ub		e3b0c44298	ok	ok
+pilot/gcd_div0	O0	module:noForeignLimits	true			approximate	ok
+pilot/gcd_div0	O0	module:noProgressDuties	false			approximate	ok
+pilot/gcd_div0	O0	native	crash		e3b0c44298	informative	ok
+pilot/gcd_div0	O0	ours:det	ub		e3b0c44298	ok	ok
+pilot/gcd_div0	O1	llubi	ub		e3b0c44298	ok	ok
+pilot/gcd_div0	O1	module:noForeignLimits	true			approximate	ok
+pilot/gcd_div0	O1	module:noProgressDuties	false			approximate	ok
+pilot/gcd_div0	O1	native	crash		e3b0c44298	informative	ok
+pilot/gcd_div0	O1	ours:det	ub		e3b0c44298	ok	ok
+pilot/gcd_div0	O2	llubi	ub		e3b0c44298	ok	ok
+pilot/gcd_div0	O2	module:noForeignLimits	true			approximate	ok
+pilot/gcd_div0	O2	module:noProgressDuties	false			approximate	ok
+pilot/gcd_div0	O2	native	crash		e3b0c44298	informative	ok
+pilot/gcd_div0	O2	ours:det	ub		e3b0c44298	ok	ok
+pilot/gcd_div0	O2nv	llubi	ub		e3b0c44298	ok	ok
+pilot/gcd_div0	O2nv	module:noForeignLimits	true			approximate	ok
+pilot/gcd_div0	O2nv	module:noProgressDuties	false			approximate	ok
+pilot/gcd_div0	O2nv	native	crash		e3b0c44298	informative	ok
+pilot/gcd_div0	O2nv	ours:det	ub		e3b0c44298	ok	ok
+pilot/gcd_div0	src	ubsan	ub		e3b0c44298	ok	ok
+pilot/mp	O0	module:noForeignLimits	true			approximate	mismatch
+pilot/mp	O0	module:noProgressDuties	false			approximate	mismatch
+pilot/mp	O0	native	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O0	ours:det	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O0	ours:race_rule	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O0	ours:sched:1	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O0	ours:sched:2	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O0	ours:sched:3	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O0	ours:sched:4	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O0	ours:sched:5	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O0	ours:sched:6	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O0	ours:sched:7	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O0	ours:sched:8	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O1	module:noForeignLimits	true			approximate	mismatch
+pilot/mp	O1	module:noProgressDuties	false			approximate	mismatch
+pilot/mp	O1	native	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O1	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O1	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O1	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O1	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O1	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O1	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O1	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O1	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2	module:noForeignLimits	true			approximate	mismatch
+pilot/mp	O2	module:noProgressDuties	false			approximate	mismatch
+pilot/mp	O2	native	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2nv	module:noForeignLimits	true			approximate	mismatch
+pilot/mp	O2nv	module:noProgressDuties	false			approximate	mismatch
+pilot/mp	O2nv	native	ret	42	e3b0c44298	ok	mismatch
+pilot/mp	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2nv	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2nv	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2nv	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2nv	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2nv	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2nv	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2nv	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	O2nv	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp	src	dartagnan	safe		e3b0c44298	ok	mismatch
+pilot/mp	src	genmc	skip			skip	mismatch
+pilot/mp	src	tsan	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O0	module:noForeignLimits	true			approximate	mismatch
+pilot/mp_rlx	O0	module:noProgressDuties	false			approximate	mismatch
+pilot/mp_rlx	O0	native	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O0	ours:det	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O0	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O0	ours:sched:1	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O0	ours:sched:2	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O0	ours:sched:3	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O0	ours:sched:4	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O0	ours:sched:5	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O0	ours:sched:6	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O0	ours:sched:7	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O0	ours:sched:8	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O1	module:noForeignLimits	true			approximate	mismatch
+pilot/mp_rlx	O1	module:noProgressDuties	false			approximate	mismatch
+pilot/mp_rlx	O1	native	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O1	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O1	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O1	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O1	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O1	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O1	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O1	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O1	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O1	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O1	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2	module:noForeignLimits	true			approximate	mismatch
+pilot/mp_rlx	O2	module:noProgressDuties	false			approximate	mismatch
+pilot/mp_rlx	O2	native	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O2	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2nv	module:noForeignLimits	true			approximate	mismatch
+pilot/mp_rlx	O2nv	module:noProgressDuties	false			approximate	mismatch
+pilot/mp_rlx	O2nv	native	ret	42	e3b0c44298	ok	mismatch
+pilot/mp_rlx	O2nv	ours:det	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2nv	ours:race_rule	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2nv	ours:sched:1	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2nv	ours:sched:2	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2nv	ours:sched:3	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2nv	ours:sched:4	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2nv	ours:sched:5	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2nv	ours:sched:6	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2nv	ours:sched:7	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	O2nv	ours:sched:8	unsupported		e3b0c44298	mismatch	mismatch
+pilot/mp_rlx	src	dartagnan	ub		e3b0c44298	ok	mismatch
+pilot/mp_rlx	src	genmc	skip			skip	mismatch
+pilot/mp_rlx	src	tsan	ub		e3b0c44298	ok	mismatch

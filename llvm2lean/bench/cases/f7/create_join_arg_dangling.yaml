@@ -1,0 +1,39 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: create_join_arg_dangling
+family: f7
+title: Mutant of create_join_arg: the worker's pointer is to a local of a helper that has returned
+aspects: [thread.create_join, memory.stack]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 21, stdout: "21\n"}
+      - {verdict: ub}
+    races: none
+    reason: |
+      spawn's local base is released when spawn returns (alloca memory is released at the return). If
+      the worker loads it before that, it reads 21 (written before pthread_create) and main prints 21.
+      If after, the load is of a dead object: UB, or poison under LangRef's stack exception (a load
+      from a stack object outside its lifetime); the poison is stored to seen and main passes it to
+      printf's noundef argument: UB. Either reading gives UB on those schedules.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "LangRef c46feed:12320-12326", "LangRef c46feed:3819-3831", "LangRef c46feed:1727-1731"]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 21, stdout: "21\n"}
+      - {verdict: ub}
+    reason: |
+      Reading base after spawn returned refers to an object outside its lifetime: UB in C.
+    cite: ["C17 6.2.4p2 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  races: true
+  race_rule: true
+oracles: [native, asan, tsan, dartagnan, genmc]
+notes: |
+  Mutant of create_join_arg (cja_safe). spawn is noinline and external so that O2 keeps the frame.
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 21/ub; race rule O0,O0nfl,O1,O2,O2nv ub; native ret 112/ret 163/ret 21/ret 43/ret 5; asan ub, tsan ret 21. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.
+  UB on 5 of 16 seeds at O0 (use after free) and 5 of 16 at O1-O2nv (4 by poison reaching printf's noundef after llvm.lifetime.end, 1 use after free). ASan: stack-use-after-return.

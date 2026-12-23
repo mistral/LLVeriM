@@ -1,0 +1,28 @@
+# F5 card. `expected` written from LangRef and C17 before any run.
+id: spin_c
+family: f5
+title: "while (1); in C: silent divergence without UB (no mustprogress anywhere)"
+aspects: [progress.divergence, progress.mustprogress, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "spin(argc) is external and noinline; its loop condition is the constant 1"}
+expected:
+  ir:
+    verdict: diverges
+    reason: |
+      spin prints '1' and then loops forever with no event. The function is not mustprogress and the
+      loop has no llvm.loop.mustprogress (C, constant condition), so nothing requires progress: a
+      silent infinite loop is defined behaviour and the run never ends.
+    cite: [LangRef c46feed:2960-2973, LangRef c46feed:8783-8789]
+  c:
+    verdict: diverges
+    reason: "An iteration statement whose controlling expression is a constant expression may not be assumed to terminate."
+    cite: [C17 6.8.5p6 [recalled]]
+modes:
+  det: true
+fuel: 1000000
+timeout: 30
+oracles: [native, llubi]
+notes: |
+  Proof kinds: spin_c_diverges is Diverges by silent divergence of the main activation; the no-UB half
+  is ¬ MPViol ∧ ¬ LoopMPViol: noMPViol_of_not_mp (no frame owes progress) and noLoopMPViol_of_noLoops
+  (no latch is flagged). The O2 target checks the optimiser keeps the loop.

@@ -1,0 +1,21 @@
+{
+ "why": "a record without the fields against a native run that wrote fd 2",
+ "native": {
+  "status": 0,
+  "stdout": "hi\n",
+  "stderr": "warning\n"
+ },
+ "ours": {
+  "file": "corpus/os-ub/older.O0.ll",
+  "mode": "det",
+  "verdict": "ret",
+  "value": 0,
+  "stdout": "hi\n",
+  "ub_message": null,
+  "detail": null,
+  "stage": "run"
+ },
+ "status": "FAIL",
+ "notes": 0,
+ "problems": 1
+}

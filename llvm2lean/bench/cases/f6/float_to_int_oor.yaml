@@ -1,0 +1,27 @@
+# F6 mutant card of float_to_int. `expected` written before any run.
+id: float_to_int_oor
+family: f6
+title: Mutant of float_to_int, fptosi of 2^31 to i32, poison in IR and UB in C (F6)
+src: float_to_int_oor.c
+aspects: [fp.convert, int.poison, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: as float_to_int}
+expected:
+  ir:
+    verdict: ub
+    ub_kind: noundef-attribute
+    reason: |
+      fptosi double 2147483648.0 to i32 is poison (2^31 does not fit). to_i32's return has no
+      noundef in C (ll/float_to_int_oor.O2.ll:9), so the poison reaches printf, whose arguments
+      are noundef (:39): immediate UB at that call.
+    cite: [LangRef c46feed:13380-13383, LangRef c46feed:5565-5566, LangRef c46feed:1727-1731]
+  c:
+    verdict: ub
+    reason: The integral part 2^31 is not representable in int.
+    cite: [C17 6.3.1.4p1 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant of float_to_int. Native is informative (UB): cvttsd2si gives 0x80000000 [recalled]. UBSan's
+  float-cast-overflow (in -fsanitize=undefined) should report it.

@@ -1,0 +1,23 @@
+# F5 card. `expected` written from LangRef and C17 before any run.
+id: isqrt_newton
+family: f5
+title: "Integer Newton square root: a non-linear measure (x strictly decreases while y < x)"
+aspects: [progress.termination, loop.search, int.division, call.direct, call.libc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs: {mechanism: noinline, note: "isqrt is called on argc + 2, argc + 99 and argc * 999999 (3, 100, 999999)"}
+expected:
+  ir:
+    verdict: ret
+    value: 242
+    stdout: "1 10 999\n"
+    reason: |
+      isqrt returns floor(sqrt(n)): 1, 10, 999 (computed independently, Python math.isqrt). The
+      division n / x has x >= 1 (x starts at n >= 2 and the iterates stay >= floor(sqrt(n)) >= 1),
+      the sums stay below 2^32, and the loop ends because x strictly decreases. main returns
+      (1 + 10 + 999) mod 256 = 242.
+    cite: [LangRef c46feed:11435-11436, LangRef c46feed:8783-8789]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: "Total correctness with a non-linear measure: no precedent in the package."

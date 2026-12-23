@@ -1,0 +1,15 @@
+import LLVM2Lean.Tests.IR.Progress.Rule2
+import LLVM2Lean.Tests.IR.Progress.Programs
+import LLVM2Lean.Tests.IR.Progress.Generic
+import LLVM2Lean.Tests.IR.Progress.Violation
+import LLVM2Lean.Tests.IR.Progress.Puts
+import LLVM2Lean.Tests.IR.Progress.Chain
+import LLVM2Lean.Tests.IR.Progress.Modular
+import LLVM2Lean.Tests.IR.Progress.CfgEq
+import LLVM2Lean.Tests.IR.Progress.Detect
+import LLVM2Lean.Tests.IR.Progress.Loop
+import LLVM2Lean.Tests.IR.Progress.Budget
+import LLVM2Lean.Tests.IR.Progress.Undecided
+import LLVM2Lean.Tests.IR.Progress.ThreadLib
+import LLVM2Lean.Tests.IR.Progress.SyncBuiltins
+import LLVM2Lean.Tests.IR.Progress.WillReturnInfer

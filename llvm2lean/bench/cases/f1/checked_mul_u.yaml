@@ -1,0 +1,32 @@
+# F1 mutant card of checked_mul. `expected` written before any run.
+id: checked_mul_u
+family: f1
+title: Mutant of checked_mul, the overflow check done on unsigned operands
+aspects: [int.overflow, int.intrinsic, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes four constant pairs to the external noinline checked_mul
+expected:
+  ir:
+    verdict: ret
+    value: 12
+    stdout: "0 1000000 0 -2147479015 1 -2147483648 1 -2147441940\n"
+    reason: |
+      llvm.umul.with.overflow.i32 flags unsigned overflow: 46341^2 < 2^32 (flag 0); 2^31 *
+      (2^32 - 1) and (2^32 - 46340) * 46341 exceed 2^32 (flag 1); the products modulo 2^32 are as
+      in checked_mul. main returns 0 + 0 + 4 + 8.
+    cite: [LangRef c46feed:19376-19380]
+  c:
+    verdict: ret
+    value: 12
+    stdout: "0 1000000 0 -2147479015 1 -2147483648 1 -2147441940\n"
+    reason: Unsigned arithmetic wraps; converting the out-of-range unsigned to int is implementation-defined (Clang wraps).
+    cite: [C17 6.3.1.3p3 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant checked_mul_u of card checked_mul: it must break checked_mul_spec.
+  O2 IR check [run]: llvm.umul.with.overflow.i32 (ll/checked_mul_u.O2.ll). Every run returns 12.

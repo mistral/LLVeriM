@@ -1,0 +1,31 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: create_join_arg
+family: f7
+title: A pointer to main's stack passed to a worker; the result comes back through pthread_join (port of retval.c)
+aspects: [thread.create_join, memory.stack, heap.malloc, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 63
+    stdout: "21 42\n"
+    races: none
+    reason: |
+      The worker reads main's local base (written before pthread_create, so it happens before the read;
+      main's frame is live until main returns, after the join), allocates a pair, fills it and returns
+      it; pthread_join stores the result for main, whose reads of the pair happen after the worker's
+      writes (the thread's end synchronises with the join). Prints 21 42, frees, returns 63.
+    cite: ["LangRef c46feed:4097-4102", "LangRef c46feed:4110-4117", "LangRef c46feed:4123-4136", "LangRef c46feed:4148-4161", "[posix] pthread_create and pthread_join: creation and join synchronise (POSIX.1-2017 4.12 Memory Synchronization) [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  Port of LLVM2Lean/Tests/IR/Concurrency/threads/src/retval.c (only the include changed), as the run of
+  create_join_arg. Also the fix of dangling_retval (whose UB-presence
+  proof must fail here).
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ret 63; race rule O0,O0nfl,O1,O2,O2nv ret 63; native ret 63; tsan ret 63. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.

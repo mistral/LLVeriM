@@ -1,0 +1,25 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: dangling_retval
+family: f7
+title: A worker returns a pointer to its own local; main reads through it after the join
+aspects: [thread.create_join, memory.stack]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ub
+    reason: |
+      The worker's alloca is released when worker returns. main's load through the returned pointer is
+      an access to a dead object (UB), or, under LangRef's stack exception, a load that returns poison;
+      main then passes the value to printf's noundef argument: UB on every execution either way.
+    cite: ["LangRef c46feed:12320-12326", "LangRef c46feed:3819-3831", "LangRef c46feed:1727-1731"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, asan, tsan, dartagnan, genmc]
+notes: |
+  New program.
+  Run: run.py agreement ok: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv ub; race rule O0,O0nfl,O1,O2,O2nv ub; native ret 196/ret 203/ret 252/ret 253/ret 255; asan ub, tsan ret 99. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): safe.
+  Dartagnan PASS (a mismatch the runner files as card-or-oracle): it does not judge accesses to a returned frame's locals. ASan reports a SEGV, TSan nothing.

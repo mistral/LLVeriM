@@ -1,0 +1,26 @@
+# F3 card. `expected` written from LangRef and C17 before any run.
+id: free_interior
+family: f3
+title: free of a pointer one int past the start of a malloc block
+aspects: [heap.malloc, heap.free, heap.null, call.libc, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: release(p) is external and noinline; main passes q + 1.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: 1, stdout: ""}
+    reason: |
+      When malloc succeeds, free receives q + 1, not a pointer malloc returned: UB of the library
+      function. A null malloc returns 1.
+    cite: [LangRef c46feed:2134, LangRef c46feed:2140-2141, C17 7.22.3.3p2 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan]
+notes: |
+  src/free_interior.c includes free_stack.c with INTERIOR defined. IR coverage exists: stage1/expanded/lib_free_out_of_bound.ll
+  (`ub free of a pointer that is not the start of its block`).
+  Run (clang/llubi 23.1.5): ours ub at every level, llubi ub, native abort, ASan ub. Agreement ok.

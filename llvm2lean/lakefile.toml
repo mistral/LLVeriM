@@ -1,0 +1,142 @@
+name = "llvm2lean"
+version = "0.4.1"
+# The repository holds several packages, each tagging its versions with its name.
+versionTags = { startsWith = "llvm2lean-v" }
+defaultTargets = ["LLVM2Lean", "Tests", "Validations", "BenchProofs", "ProofKit", "ProofKitTests",
+  "FrameWrap", "FrameWrapTests", "LLVMKit", "LLVMKitTests", "CaseStudies"]
+# `lake test`: the recorded checks that `lake build` does not run (the executable below).
+testDriver = "llvm2lean_test"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# FVM, the generic core and libraries LLVM2Lean is an instance of: the package `fvm`, in the
+# directory `fvm/` of this repository, at a version tag. How to move to a newer one:
+# CONTRIBUTING.md, "The `fvm` dependency".
+[[require]]
+name = "fvm"
+git = "https://github.com/mistral/LLVeriM.git"
+rev = "fvm-v0.6.0"
+subDir = "fvm"
+
+# The package mirrors FVM's layout (FVM's CONTRIBUTING, "Language packages"): every library is a
+# folder of `LLVM2Lean/`, the code in `LLVM2Lean/IR/` and `LLVM2Lean/Frontend/`, the kits in
+# `LLVM2Lean/ProofKit/` and `LLVM2Lean/Kit/`, the tests in `LLVM2Lean/Tests/` (the kits' tests, the
+# bench proofs and the case studies in folders of it), the validations in `LLVM2Lean/Validations/`.
+# Each library names its root module (`roots`); its modules are those under the root's folder. A
+# root is also the prefix of the libraries in its folder, and Lake gives a module to the last
+# library listed whose root is a prefix of its name, so a library is listed after the one whose
+# folder holds it (its options, such as the kits' linter, are then the module's).
+[[lean_lib]]
+name = "LLVM2Lean"
+
+# The tests: `LLVM2Lean/Tests/X` tests `LLVM2Lean/X`. They read only the semantics: no test
+# imports a validation (`scripts/layers.py`).
+[[lean_lib]]
+name = "Tests"
+roots = ["LLVM2Lean.Tests"]
+
+# The validations, the comparisons with an outside reference (llubi, LLVM's APFloat), whose
+# results are recorded and checked: the generated tables of `LLVM2Lean/Validations/Value/` and
+# their generators, and the vector rows run as instructions.
+[[lean_lib]]
+name = "Validations"
+roots = ["LLVM2Lean.Validations"]
+
+# The interpreter's module is also a library, so that tests importing it get its dependencies
+# scheduled by Lake (importing an executable root from a library raced with its dependencies).
+[[lean_lib]]
+name = "Interp"
+
+# The proof kit's generic half, a side library over FVM's core: tactics, commands and lemmas
+# that make sequential verification cheaper and need no LLVM notion (goal names for a VC generator,
+# kernel evaluation and its diagnosis, proof profiling, recursion rules, bit-vector facts). It
+# imports `Init`, `Std` and `FVM.Core`, and its meta modules `Lean`; neither the code nor its tests
+# import it (`scripts/layers.py`). It is meant to move to FVM as a library, so it holds no LLVM
+# notion; its namespace stays `ProofKit`. Every public definition, structure and inductive has a
+# docstring (core's `linter.missingDocs`).
+[[lean_lib]]
+name = "ProofKit"
+roots = ["LLVM2Lean.ProofKit"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `ProofKit`, one folder per area (`LLVM2Lean/ProofKit/X/` is tested in
+# `LLVM2Lean/Tests/ProofKit/X/`).
+[[lean_lib]]
+name = "ProofKitTests"
+roots = ["LLVM2Lean.Tests.ProofKit"]
+
+# The wrappers of a frame semantics, a staged library (CONTRIBUTING.md, "Side libraries sit beside
+# the layers"): FVM code in FVM's terms, the non-local jump (`withJump`) with its records layer,
+# that the LLVM instance imports; FVM can take it in as the library `FrameWrap`. It imports `Init`,
+# `Std` and `FVM.Core`, and holds no LLVM or C word
+# (`scripts/vocab.py`); its namespace is `FrameWrap`. Every public definition, structure and
+# inductive has a docstring, as in FVM's libraries.
+[[lean_lib]]
+name = "FrameWrap"
+roots = ["LLVM2Lean.FrameWrap"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `FrameWrap`, on a toy frame semantics of their own (FVM's tests are not API); no other
+# module imports them, since they move to FVM's tests with the library (`scripts/layers.py`).
+[[lean_lib]]
+name = "FrameWrapTests"
+roots = ["LLVM2Lean.Tests.FrameWrap"]
+
+# The LLVM proof kit, a top-layer library: LLVM-specific tactics and lemmas for user proofs (named
+# verification conditions over `llvm_lvcgen`, evaluation of modules, lemmas on memory intrinsics,
+# the overflow intrinsics, conversions, stack bounds and the forms of `ProofKit`'s recursion rules
+# at `Module.call`). It imports `LLVM2Lean` and
+# `ProofKit`; `CaseStudies` imports it, the code never does. Its namespace stays `LLVMKit`. Every
+# public definition, structure and inductive has a docstring (core's `linter.missingDocs`).
+[[lean_lib]]
+name = "LLVMKit"
+roots = ["LLVM2Lean.Kit"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `LLVMKit`, one folder per area (`LLVM2Lean/Kit/X/` is tested in
+# `LLVM2Lean/Tests/Kit/X/`).
+[[lean_lib]]
+name = "LLVMKitTests"
+roots = ["LLVM2Lean.Tests.Kit"]
+
+# User-level proofs of the benchmark programs in `bench/`: outside the `LLVM2Lean` namespace (theirs
+# is `BenchProofs`), so they may use `bv_decide` (docs: limits, "Compiler-trusting tactics and the axiom gate"); the axiom gate accepts its certificates here only.
+# (Its folder is not beside `bench/`: on a case-insensitive file system `Bench/` is `bench/`.)
+[[lean_lib]]
+name = "BenchProofs"
+roots = ["LLVM2Lean.Tests.Bench"]
+
+# The validation campaign's proofs of the programs in `bench/cases/` (families of small C and C++
+# programs, each with a card of expected behaviour): user-level proofs like `BenchProofs`, outside
+# the `LLVM2Lean` namespace, so they may use `bv_decide`. Their helpers live in
+# `LLVM2Lean/Tests/CaseStudies/Kit/`.
+[[lean_lib]]
+name = "CaseStudies"
+roots = ["LLVM2Lean.Tests.CaseStudies"]
+
+# The roots of the drivers are package-root modules outside the libraries: a root defines `main`,
+# and the axiom gate loads every library module into one environment, which holds one `main`
+# (`Interp`'s). Each root only calls a library function; `scripts/axioms.sh` checks that it stays
+# so.
+[[lean_exe]]
+name = "ll-roundtrip"
+root = "MainRoundTrip"
+
+[[lean_exe]]
+name = "ll-elab"
+root = "MainElabRun"
+
+[[lean_exe]]
+name = "llvm2lean-run"
+root = "Interp"
+
+# The driver of `lake test`: `sh scripts/check.sh --only difftest,neg`, `llvm2lean-run` on the
+# differential test's corpus against llubi's recorded results and on the negative corpus (no LLVM
+# tool runs; scripts/check.sh's header). `needs` builds the interpreter it runs first. Its name
+# is an identifier, without a hyphen: Lake reads `testDriver` as one.
+[[lean_exe]]
+name = "llvm2lean_test"
+root = "MainTest"
+needs = ["llvm2lean-run"]

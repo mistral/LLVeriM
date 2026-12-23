@@ -1,0 +1,31 @@
+# Self-test card: a litmus program (MP with release/acquire), nondeterministic outcome set.
+id: mp_relacq
+family: selftest
+title: Message passing with a release flag store and an acquire flag load
+aspects: [atomics.relacq, atomics.relaxed, atomics.litmus, thread.create_join]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "r0=0 r1=0\n"}
+      - {verdict: ret, value: 0, stdout: "r0=0 r1=1\n"}
+      - {verdict: ret, value: 0, stdout: "r0=1 r1=1\n"}
+    forbidden:
+      - {verdict: ret, value: 0, stdout: "r0=1 r1=0\n"}
+    races: none
+    reason: |
+      When the acquire load reads the release store's 1 they synchronize, so the relaxed store
+      of data happens before the relaxed load, which cannot then see the initializer: r0=1
+      forces r1=1. Every access is atomic and of the same bytes, so nothing races; the other
+      three combinations are allowed.
+    cite:
+      - LangRef c46feed:4255-4269
+      - LangRef c46feed:4123-4136
+      - LangRef c46feed:4138-4146
+modes:
+  det: true
+  outcomes: 16
+  sched_seeds: [1, 2, 3]
+  races: true
+oracles: [native, llubi, tsan, genmc, dartagnan]

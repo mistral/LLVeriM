@@ -1,0 +1,1175 @@
+id	level	title	first	last	chapter	status	note
+LR:8	2	Abstract	8	16	semantics	not about semantics	
+LR:17	2	Introduction	17	39	semantics	not about semantics	
+LR:42	3	Well-Formedness	42	59	front-end		
+LR:60	2	Syntax	60	61	front-end		
+LR:64	3	Identifiers	64	140	front-end		
+LR:143	3	String constants	143	167	front-end		
+LR:168	2	High Level Structure	168	169	modules		
+LR:170	3	Module Structure	170	208	modules		
+LR:211	3	Linkage Types	211	215	modules		
+LR:211/216	term	`private`	216	223			
+LR:211/224	term	`internal`	224	228			
+LR:211/229	term	`available_externally`	229	239			
+LR:211/240	term	`linkonce`	240	253			
+LR:211/254	term	`weak`	254	259			
+LR:211/260	term	`common`	260	269			
+LR:211/272	term	`appending`	272	283			dropped on `@llvm.used` and `@llvm.compiler.used`
+LR:211/284	term	`extern_weak`	284	288			
+LR:211/289	term	`linkonce_odr`, `weak_odr`	289	301			
+LR:211/302	term	`external`	302	309			
+LR:312	3	Calling Conventions	312	320	modules		
+LR:312/321	term	"`ccc`" - The C calling convention	321	327			
+LR:312/328	term	"`fastcc`" - The fast calling convention	328	341			
+LR:312/342	term	"`coldcc`" - The cold calling convention	342	351			
+LR:312/352	term	"`ghccc`" - GHC convention	352	376			
+LR:312/377	term	"`cc 11`" - The HiPE calling convention	377	391			
+LR:312/392	term	"`anyregcc`" - Dynamic calling convention for code patching	392	399			
+LR:312/400	term	"`preserve_mostcc`" - The `PreserveMost` calling convention	400	439			
+LR:312/440	term	"`preserve_allcc`" - The `PreserveAll` calling convention	440	465			
+LR:312/466	term	"`preserve_nonecc`" - The `PreserveNone` calling convention	466	473			
+LR:312/474	term	"`cxx_fast_tlscc`" - The `CXX_FAST_TLS` calling convention for access functions	474	494			
+LR:312/495	term	"`tailcc`" - Tail callable calling convention	495	503			
+LR:312/504	term	"`swiftcc`" - This calling convention is used for Swift language.	504	508			
+LR:312/509	term	"`swifttailcc`"	509	513			
+LR:312/514	term	"`cfguard_checkcc`" - Windows Control Flow Guard (Check mechanism)	514	525			
+LR:312/526	term	"`cc <n>`" - Numbered convention	526	534			
+LR:537	3	Visibility Styles	537	541	modules		
+LR:537/542	term	"`default`" - Default style	542	552			
+LR:537/553	term	"`hidden`" - Hidden style	553	559			
+LR:537/560	term	"`protected`" - Protected style	560	568			
+LR:571	3	DLL Storage Classes	571	575	modules		
+LR:571/576	term	`dllimport`	576	581			
+LR:571/582	term	`dllexport`	582	595			
+LR:598	3	Thread Local Storage Models	598	604	modules		
+LR:598/605	term	`localdynamic`	605	607			
+LR:598/608	term	`initialexec`	608	610			
+LR:598/611	term	`localexec`	611	627			
+LR:630	3	Runtime Preemption Specifiers	630	635	modules		
+LR:630/636	term	`dso_preemptable`	636	639			
+LR:630/640	term	`dso_local`	640	644			
+LR:647	3	Structure Types	647	661	modules		
+LR:664	3	Non-Integral Pointer Type	664	687	modules		
+LR:688	4	Pointers with non-address bits	688	703			
+LR:704	4	Unstable pointer representation	704	743			
+LR:744	4	Pointers with external state	744	793			
+LR:796	3	Global Variables	796	971	modules		
+LR:974	3	Functions	974	1081	modules		
+LR:1084	3	Aliases	1084	1135	modules		an aliasee that is not a global the module defines is refused
+LR:1138	3	IFuncs	1138	1158	modules		
+LR:1161	3	Comdats	1161	1262	modules		
+LR:1265	3	Named Metadata	1265	1285	metadata		
+LR:1288	3	Parameter Attributes	1288	1334	attributes		
+LR:1288/1335	term	`zeroext`	1335	1339			
+LR:1288/1340	term	`signext`	1340	1345			
+LR:1288/1346	term	`noext`	1346	1352			
+LR:1288/1353	term	`inreg`	1353	1360			
+LR:1288/1361	term	`byval(<ty>)`	1361	1385			
+LR:1288/1388	term	`byref(<ty>)`	1388	1408			
+LR:1288/1411	term	`preallocated(<ty>)`	1411	1432			
+LR:1288/1435	term	`inalloca(<ty>)`	1435	1462			
+LR:1288/1463	term	`sret(<ty>)`	1463	1474			
+LR:1288/1477	term	`elementtype(<ty>)`	1477	1492			
+LR:1288/1495	term	`align <n>` or `align(<n>)`	1495	1507			
+LR:1288/1510	term	`noalias`	1510	1539			
+LR:1288/1542	term	`captures(...)`	1542	1577			
+LR:1288/1578	term	`nofree`	1578	1593			
+LR:1288/1594	term	`nofreeobj`	1594	1617			
+LR:1288/1620	term	`nest`	1620	1624			
+LR:1288/1625	term	`returned`	1625	1634			
+LR:1288/1637	term	`nonnull`	1637	1647			
+LR:1288/1650	term	`dereferenceable(<n>)`	1650	1669			
+LR:1288/1672	term	`dereferenceable_or_null(<n>)`	1672	1684			
+LR:1288/1685	term	`swiftself`	1685	1689			
+LR:1288/1692	term	`swiftasync`	1692	1697			
+LR:1288/1698	term	`swifterror`	1698	1717			
+LR:1288/1718	term	`immarg`	1718	1724			
+LR:1288/1727	term	`noundef`	1727	1735			
+LR:1288/1738	term	`nofpclass(<test mask>)`	1738	1792			
+LR:1288/1793	term	`alignstack(<n>)`	1793	1801			
+LR:1288/1802	term	`allocalign`	1802	1809			
+LR:1288/1810	term	`allocptr`	1810	1816			
+LR:1288/1817	term	`readnone`	1817	1824			
+LR:1288/1825	term	`readonly`	1825	1832			
+LR:1288/1833	term	`writeonly`	1833	1842			
+LR:1288/1843	term	`writable`	1843	1866			
+LR:1288/1867	term	`initializes((Lo1, Hi1), ...)`	1867	1905			
+LR:1288/1906	term	`dead_on_unwind`	1906	1919			
+LR:1288/1920	term	`dead_on_return` or `dead_on_return(<n>)`	1920	1942			
+LR:1288/1945	term	`range(<ty> <a>, <b>)`	1945	1961			
+LR:1964	3	Garbage Collector Strategy Names	1964	1979	modules		
+LR:1982	3	Prefix Data	1982	2019	modules		
+LR:2022	3	Prologue Data	2022	2057	modules		
+LR:2060	3	Personality Function	2060	2064	calls		
+LR:2067	3	Attribute Groups	2067	2093	attributes		
+LR:2096	3	Function Attributes	2096	2114	attributes		
+LR:2096/2115	term	`alignstack(<n>)`	2115	2120			
+LR:2096/2121	term	`"alloc-family"="FAMILY"`	2121	2129			
+LR:2096/2130	term	`allockind("KIND")`	2130	2167			
+LR:2096/2168	term	`"alloc-variant-zeroed"="FUNCTION"`	2168	2172			
+LR:2096/2173	term	`allocsize(<EltSizeParam>[, <NumEltsParam>])`	2173	2182			
+LR:2096/2183	term	`alwaysinline`	2183	2187			
+LR:2096/2188	term	`builtin`	2188	2194			
+LR:2096/2197	term	`cold`	2197	2202			
+LR:2096/2205	term	`convergent`	2205	2218		dropped	kept on a definition, and on a call to a definition or a GPU intrinsic, in the GPU mode
+LR:2096/2219	term	`disable_sanitizer_instrumentation`	2219	2231			
+LR:2096/2232	term	`"dontcall-error"`	2232	2238			
+LR:2096/2239	term	`"dontcall-warn"`	2239	2245			
+LR:2096/2246	term	`fn_ret_thunk_extern`	2246	2250			
+LR:2096/2251	term	`"frame-pointer"`	2251	2265			
+LR:2096/2266	term	`hot`	2266	2275			
+LR:2096/2276	term	`hybrid_patchable`	2276	2284			
+LR:2096/2285	term	`inlinehint`	2285	2290			
+LR:2096/2291	term	`jumptable`	2291	2299			
+LR:2096/2300	term	`likely_module_local`	2300	2308			
+LR:2096/2309	term	`memory(...)`	2309	2375			
+LR:2096/2376	term	`minsize`	2376	2383			
+LR:2096/2384	term	`naked`	2384	2388			
+LR:2096/2389	term	`"no-inline-line-tables"`	2389	2396			
+LR:2096/2397	term	`"no-jump-tables"`	2397	2400			
+LR:2096/2401	term	`nobuiltin`	2401	2407			
+LR:2096/2408	term	`nocallback`	2408	2415			
+LR:2096/2416	term	`nodivergencesource`	2416	2422			
+LR:2096/2423	term	`noduplicate`	2423	2434			
+LR:2096/2435	term	`nofree`	2435	2452			
+LR:2096/2453	term	`noimplicitfloat`	2453	2464			
+LR:2096/2465	term	`noinline`	2465	2469			
+LR:2096/2470	term	`noipa`	2470	2478			
+LR:2096/2479	term	`nomerge`	2479	2487			
+LR:2096/2488	term	`nonlazybind`	2488	2492			
+LR:2096/2493	term	`noprofile`	2493	2498			
+LR:2096/2499	term	`skipprofile`	2499	2504			
+LR:2096/2505	term	`noredzone`	2505	2508			
+LR:2096/2509	term	`"indirect-tls-seg-refs"`	2509	2513			
+LR:2096/2514	term	`noreturn`	2514	2519			
+LR:2096/2520	term	`norecurse`	2520	2531			
+LR:2096/2534	term	`willreturn`	2534	2547			
+LR:2096/2548	term	`nosync`	2548	2563			
+LR:2096/2564	term	`nounwind`	2564	2571			
+LR:2096/2572	term	`nosanitize_bounds`	2572	2575			
+LR:2096/2576	term	`nosanitize_coverage`	2576	2579			
+LR:2096/2580	term	`null_pointer_is_valid`	2580	2588			
+LR:2096/2589	term	`optdebug`	2589	2595			
+LR:2096/2596	term	`optforfuzzing`	2596	2599			
+LR:2096/2600	term	`optnone`	2600	2614			
+LR:2096/2615	term	`optsize`	2615	2622			
+LR:2096/2623	term	`"patchable-function"`	2623	2648			
+LR:2096/2649	term	`"patchable-function-prefix"`	2649	2652			
+LR:2096/2653	term	`"patchable-function-entry"`	2653	2657			
+LR:2096/2658	term	`"patchable-function-entry-section"`	2658	2662			
+LR:2096/2663	term	`"tail-pad-to-size"`	2663	2667			
+LR:2096/2668	term	`"tail-pad-value"`	2668	2671			
+LR:2096/2672	term	`"probe-stack"`	2672	2685			
+LR:2096/2686	term	`"stack-probe-size"`	2686	2701			
+LR:2096/2702	term	`"no-stack-arg-probe"`	2702	2704			
+LR:2096/2705	term	`returns_twice`	2705	2710			
+LR:2096/2711	term	`safestack`	2711	2720			
+LR:2096/2721	term	`sanitize_address`	2721	2724			
+LR:2096/2725	term	`sanitize_memory`	2725	2728			
+LR:2096/2729	term	`sanitize_thread`	2729	2732			
+LR:2096/2733	term	`sanitize_concurrency`	2733	2736			
+LR:2096/2737	term	`sanitize_hwaddress`	2737	2741			
+LR:2096/2742	term	`sanitize_memtag`	2742	2746			
+LR:2096/2747	term	`sanitize_realtime`	2747	2751			
+LR:2096/2752	term	`sanitize_realtime_blocking`	2752	2757			
+LR:2096/2758	term	`sanitize_alloc_token`	2758	2761			
+LR:2096/2764	term	`"oracle-function"`	2764	2769			
+LR:2096/2770	term	`speculative_load_hardening`	2770	2788			
+LR:2096/2789	term	`speculatable`	2789	2799			
+LR:2096/2800	term	`ssp`	2800	2818			
+LR:2096/2819	term	`sspstrong`	2819	2846			
+LR:2096/2847	term	`sspreq`	2847	2866			
+LR:2096/2869	term	`strictfp`	2869	2876			
+LR:2096/2879	term	`denormal_fpenv`	2879	2928			
+LR:2096/2929	term	`"thunk"`	2929	2934			
+LR:2096/2935	term	`uwtable[(sync|async)]`	2935	2944			
+LR:2096/2945	term	`nocf_check`	2945	2951			
+LR:2096/2952	term	`shadowcallstack`	2952	2957			
+LR:2096/2960	term	`mustprogress`	2960	2974			
+LR:2096/2975	term	`"warn-stack-size"="<threshold>"`	2975	2981			
+LR:2096/2982	term	`"unsafe-stack-size"="<size>"`	2982	2990			
+LR:2096/2991	term	`vscale_range(<min>[, <max>])`	2991	2998			
+LR:2096/2999	term	`nooutline`	2999	3002			
+LR:2096/3003	term	`nocreateundeforpoison`	3003	3008			
+LR:2096/3009	term	`"modular-format"="<type>,<string_idx>,<first_arg_idx>,<modular_impl_fn>,<impl_name>,<aspects...>"`	3009	3030			
+LR:3031	3	Call Site Attributes	3031	3035	attributes		
+LR:3031/3036	term	`vector-function-abi-variant`	3036	3103			
+LR:3031/3104	term	`preallocated(<ty>)`	3104	3109			
+LR:3112	3	Global Attributes	3112	3117	attributes	dropped	
+LR:3112/3118	term	`no_sanitize_address`	3118	3124			
+LR:3112/3125	term	`no_sanitize_hwaddress`	3125	3131			
+LR:3112/3132	term	`sanitize_memtag`	3132	3145			
+LR:3112/3146	term	`sanitize_address_dyninit`	3146	3151			
+LR:3154	3	Operand Bundles	3154	3196	attributes		
+LR:3199	4	Deoptimization Operand Bundles	3199	3257			
+LR:3260	4	Funclet Operand Bundles	3260	3279			
+LR:3280	4	GC Transition Operand Bundles	3280	3296			
+LR:3299	4	Assume Operand Bundles	3299	3387			
+LR:3390	4	Preallocated Operand Bundles	3390	3412			
+LR:3415	4	GC Live Operand Bundles	3415	3424			
+LR:3425	4	ObjC ARC Attached Call Operand Bundles	3425	3445			
+LR:3448	4	Pointer Authentication Operand Bundles	3448	3453			
+LR:3456	4	KCFI Operand Bundles	3456	3469			
+LR:3472	4	Convergence Control Operand Bundles	3472	3477			
+LR:3480	4	Deactivation Symbol Operand Bundles	3480	3494			
+LR:3497	3	Module-Level Inline Assembly	3497	3530	modules		
+LR:3533	3	Data Layout	3533	3573	modules		
+LR:3760	3	Target Triple	3760	3781	modules		
+LR:3784	3	Allocated Objects	3784	3814	memory		
+LR:3817	3	Object Lifetime	3817	3833	memory		
+LR:3836	3	Pointer Aliasing Rules	3836	3888	pointers		
+LR:3891	3	Pointer Capture	3891	3906	pointers		
+LR:3907	4	Provenance capture	3907	3953			
+LR:3954	4	Address capture	3954	3991			
+LR:3992	4	Location specific capture	3992	4023			
+LR:4024	4	Inference	4024	4043		not about semantics	
+LR:4046	3	Volatile Memory Accesses	4046	4094	memory		
+LR:4097	3	Memory Model for Concurrent Operations	4097	4183	memory-model		
+LR:4186	3	Atomic Memory Ordering Constraints	4186	4207	memory-model		
+LR:4186/4208	term	`unordered`	4208	4215			
+LR:4186/4216	term	`monotonic`	4216	4254			
+LR:4186/4255	term	`acquire`	4255	4259			
+LR:4186/4260	term	`release`	4260	4270			
+LR:4186/4271	term	`acq_rel` (acquire+release)	4271	4274			
+LR:4186/4275	term	`seq_cst` (sequentially consistent)	4275	4291			
+LR:4314	3	Elementwise Atomic Operations	4314	4335	memory-model	refused	
+LR:4338	3	Floating-Point Environment	4338	4352	floating-point		
+LR:4355	3	Behavior of Floating-Point NaN values	4355	4419	floating-point		
+LR:4422	3	Floating-Point Semantics	4422	4452	floating-point		
+LR:4455	3	Fast-Math Flags	4455	4464	floating-point		
+LR:4455/4465	term	`fast`	4465	4468			
+LR:4455/4469	term	`nnan`	4469	4473			
+LR:4455/4474	term	`ninf`	4474	4478			
+LR:4455/4479	term	`nsz`	4479	4487			
+LR:4494	4	Rewrite-based flags	4494	4530			
+LR:4494/4531	term	`arcp`	4531	4538			
+LR:4494/4539	term	`contract`	4539	4544			
+LR:4494/4547	term	`afn`	4547	4551			
+LR:4494/4552	term	`reassoc`	4552	4556			
+LR:4559	3	Use-list Order Directives	4559	4595	front-end		
+LR:4598	3	Source Filename	4598	4614	front-end	dropped	
+LR:4617	2	Type System	4617	4626	types-and-values		
+LR:4629	3	Void Type	4629	4642	types-and-values		
+LR:4645	3	Function Type	4645	4680	types-and-values		
+LR:4683	3	Opaque Structure Types	4683	4703	types-and-values		
+LR:4706	3	First Class Types	4706	4711	types-and-values		
+LR:4714	4	Single Value Types	4714	4717			
+LR:4720	5	Integer Type	4720	4744			
+LR:4747	5	Byte Type	4747	4793			
+LR:4796	5	Floating-Point Types	4796	4827			
+LR:4828	5	X86_amx Type	4828	4843			
+LR:4846	5	Pointer Type	4846	4891			
+LR:4894	5	Target Extension Type	4894	4936			
+LR:4939	5	Vector Type	4939	5034			
+LR:5037	4	Label Type	5037	5048			
+LR:5051	4	Token Type	5051	5065			
+LR:5068	4	Metadata Type	5068	5080			
+LR:5083	4	Aggregate Types	5083	5089			
+LR:5092	5	Array Type	5092	5131			
+LR:5134	5	Structure Type	5134	5179			
+LR:5182	2	Constants	5182	5186	types-and-values		
+LR:5187	3	Simple Constants	5187	5284	types-and-values		
+LR:5287	3	Complex Constants	5287	5338	types-and-values		
+LR:5339	3	Global Variable and Function Addresses	5339	5353	types-and-values		
+LR:5356	3	Undefined Values	5356	5529	types-and-values		
+LR:5532	3	Poison Values	5532	5590	types-and-values		
+LR:5593	3	Well-Defined Values	5593	5605	types-and-values		
+LR:5608	3	Addresses of Basic Blocks	5608	5631	types-and-values		
+LR:5634	3	DSO Local Equivalent	5634	5667	types-and-values		
+LR:5670	3	No CFI	5670	5679	types-and-values		
+LR:5682	3	Pointer Authentication Constants	5682	5717	types-and-values		
+LR:5720	3	Constant Expressions	5720	5779	types-and-values		
+LR:5780	2	Other Values	5780	5781	types-and-values		
+LR:5784	3	Inline Assembler Expressions	5784	5896	types-and-values	refused	an empty barrier (`asm sideeffect ""` with clobbers only) is dropped
+LR:5897	4	Inline Asm Constraint String	5897	5924			
+LR:5925	5	Output constraints	5925	5942			
+LR:5943	5	Input constraints	5943	5990			
+LR:5991	5	Indirect inputs and outputs	5991	6016			
+LR:6017	5	Clobber constraints	6017	6032			
+LR:6033	5	Label constraints	6033	6043			
+LR:6044	5	Constraint Codes	6044	6087			
+LR:6088	5	Supported Constraint Code List	6088	6404			
+LR:6407	4	Asm template argument modifiers	6407	6574			
+LR:6575	4	Inline Asm Metadata	6575	6595			
+LR:6598	2	Metadata	6598	6666	metadata		
+LR:6669	3	Metadata Strings (`MDString`)	6669	6680	metadata		
+LR:6683	3	Metadata Nodes (`MDNode`)	6683	6759	metadata		
+LR:6762	4	Specialized Metadata Nodes	6762	6770		dropped	
+LR:6773	5	DICompileUnit	6773	6814			
+LR:6817	5	DIFile	6817	6833			
+LR:6836	5	DIBasicType	6836	6859			
+LR:6862	5	DIFixedPointType	6862	6887			
+LR:6890	5	DISubroutineType	6890	6902			
+LR:6905	5	DIDerivedType	6905	6933			
+LR:6956	5	DICompositeType	6956	7036			
+LR:7039	5	DISubrange	7039	7067			
+LR:7070	5	DISubrangeType	7070	7110			
+LR:7113	5	DIEnumerator	7113	7123			
+LR:7124	5	DITemplateTypeParameter	7124	7133			
+LR:7134	5	DITemplateValueParameter	7134	7145			
+LR:7146	5	DINamespace	7146	7153			
+LR:7156	5	DIGlobalVariable	7156	7167			
+LR:7168	5	DIGlobalVariableExpression	7168	7190			
+LR:7193	5	DISubprogram	7193	7202			
+LR:7230	5	DILexicalBlock	7230	7243			
+LR:7246	5	DILexicalBlockFile	7246	7258			
+LR:7261	5	DILocation	7261	7282			
+LR:7285	5	DILayerLoc	7285	7299			
+LR:7302	5	DILayerLocList	7302	7321			
+LR:7324	5	DILocalVariable	7324	7338			
+LR:7339	5	DIExpression	7339	7364			
+LR:7365	5	DIAssignID	7365	7377			
+LR:7378	5	DIArgList	7378	7394			
+LR:7395	5	DIFlags	7395	7403			
+LR:7404	5	DIObjCProperty	7404	7412			
+LR:7413	5	DIProperty	7413	7425			
+LR:7426	5	DIImportedEntity	7426	7439			
+LR:7440	5	DIMacro	7440	7452			
+LR:7453	5	DIMacroFile	7453	7463			
+LR:7466	5	DILabel	7466	7487			
+LR:7488	5	DICommonBlock	7488	7494			
+LR:7495	5	DIModule	7495	7502			
+LR:7503	5	DIStringType	7503	7526			
+LR:7527	4	'`tbaa`' Metadata	7527	7545		modelled	kept beside the module and judged by the alias judgement: UB for two loads or stores on a common byte whose tags are `noalias`; `unsupported`: a `noalias` pair with a memory intrinsic's tag, another violation the interpreter cannot show undefined under every interpretation; `unsupported`: another violation, which the interpreter cannot show undefined under every interpretation; an access tag with the constant flag; a tag on a call, `atomicrmw`, `cmpxchg` or `invoke` other than `llvm.memcpy`, `llvm.memcpy.inline`, `llvm.memmove` or `llvm.memset`; in a module that declares a thread-library function, or in a GPU launch
+LR:7644	5	Representation	7644	7679		modelled	kept beside the module and judged by the alias judgement: UB for a load of a byte whose last write is a store whose tag is `noalias` with the load's; `unsupported`: another violation, which the interpreter cannot show undefined under every interpretation; an access tag with the constant flag; a tag on a call, `atomicrmw`, `cmpxchg` or `invoke` other than `llvm.memcpy`, `llvm.memcpy.inline`, `llvm.memmove` or `llvm.memset`; in a module that declares a thread-library function, or in a GPU launch
+LR:7680	4	'`tbaa.struct`' Metadata	7680	7709		unsupported	kept beside the module and not judged: a run that executes a statement carrying it is `unsupported` under the alias judgement, unless a later step is UB
+LR:7710	4	'`noalias`' and '`alias.scope`' Metadata	7710	7822		unsupported	kept beside the module and not judged: in a module that carries both kinds, a run that executes a statement carrying either is `unsupported` under the alias judgement; with one kind alone no pair forms, and it has no effect
+LR:7825	4	'`fpmath`' Metadata	7825	7845			
+LR:7848	4	'`range`' Metadata	7848	7885			
+LR:7888	4	'`nofpclass`' Metadata	7888	7914			
+LR:7915	4	'`absolute_symbol`' Metadata	7915	7935			
+LR:7936	4	'`callees`' Metadata	7936	7951			
+LR:7952	4	'`callback`' Metadata	7952	8017		dropped	
+LR:8018	4	'`exclude`' Metadata	8018	8035		dropped	
+LR:8036	4	'`metadata_section_kind`' Metadata	8036	8056		dropped	
+LR:8057	4	'`unpredictable`' Metadata	8057	8065			
+LR:8068	4	'`dereferenceable`' Metadata	8068	8079			
+LR:8082	4	'`dereferenceable_or_null`' Metadata	8082	8091			
+LR:8092	4	'`captures`' Metadata	8092	8117			
+LR:8118	4	'`mem.cache_hint`' Metadata	8118	8191			
+LR:8194	4	'`llvm.loop`'	8194	8226			
+LR:8227	4	'`llvm.loop.disable_nonforced`'	8227	8245			
+LR:8246	4	'`llvm.loop.vectorize`' and '`llvm.loop.interleave`'	8246	8257			
+LR:8258	4	'`llvm.loop.interleave.count`' Metadata	8258	8272			
+LR:8273	4	'`llvm.loop.vectorize.enable`' Metadata	8273	8282			
+LR:8283	4	'`llvm.loop.vectorize.predicate.enable`' and '`llvm.loop.vectorize.predicate.disable`' Metadata	8283	8295			
+LR:8296	4	'`llvm.loop.vectorize.scalable.enable`' and '`llvm.loop.vectorize.scalable.disable`' Metadata	8296	8306			
+LR:8307	4	'`llvm.loop.vectorize.width`' Metadata	8307	8321			
+LR:8322	4	'`llvm.loop.vectorize.followup_vectorized`' Metadata	8322	8326			
+LR:8327	4	'`llvm.loop.vectorize.followup_epilogue`' Metadata	8327	8335			
+LR:8336	4	'`llvm.loop.vectorize.followup_all`' Metadata	8336	8341			
+LR:8342	4	'`llvm.loop.vectorize.body`' Metadata	8342	8356			
+LR:8357	4	'`llvm.loop.vectorize.epilogue`' Metadata	8357	8381			
+LR:8382	4	'`llvm.loop.unroll`'	8382	8390			
+LR:8391	4	'`llvm.loop.unroll.count`' Metadata	8391	8404			
+LR:8405	4	'`llvm.loop.unroll.disable`' Metadata	8405	8413			
+LR:8414	4	'`llvm.loop.unroll.runtime.disable`' Metadata	8414	8422			
+LR:8423	4	'`llvm.loop.unroll.enable`' Metadata	8423	8433			
+LR:8434	4	'`llvm.loop.unroll.full`' Metadata	8434	8443			
+LR:8444	4	'`llvm.loop.unroll.followup`' Metadata	8444	8448			
+LR:8449	4	'`llvm.loop.unroll.followup_remainder`' Metadata	8449	8454			
+LR:8455	4	'`llvm.loop.unroll_and_jam`'	8455	8469			
+LR:8470	4	'`llvm.loop.unroll_and_jam.count`' Metadata	8470	8483			
+LR:8484	4	'`llvm.loop.unroll_and_jam.disable`' Metadata	8484	8492			
+LR:8493	4	'`llvm.loop.unroll_and_jam.enable`' Metadata	8493	8503			
+LR:8504	4	'`llvm.loop.unroll_and_jam.followup_outer`' Metadata	8504	8509			
+LR:8510	4	'`llvm.loop.unroll_and_jam.followup_inner`' Metadata	8510	8515			
+LR:8516	4	'`llvm.loop.unroll_and_jam.followup_remainder_outer`' Metadata	8516	8522			
+LR:8523	4	'`llvm.loop.unroll_and_jam.followup_remainder_inner`' Metadata	8523	8529			
+LR:8530	4	'`llvm.loop.unroll_and_jam.followup_all`' Metadata	8530	8535			
+LR:8536	4	'`llvm.loop.licm_versioning.disable`' Metadata	8536	8545			
+LR:8546	4	'`llvm.loop.distribute.enable`' Metadata	8546	8563			
+LR:8564	4	'`llvm.loop.distribute.followup_coincident`' Metadata	8564	8569			
+LR:8570	4	'`llvm.loop.distribute.followup_sequential`' Metadata	8570	8575			
+LR:8576	4	'`llvm.loop.distribute.followup_fallback`' Metadata	8576	8581			
+LR:8582	4	'`llvm.loop.distribute.followup_all`' Metadata	8582	8587			
+LR:8588	4	'`llvm.loop.isdistributed`' Metadata	8588	8593			
+LR:8594	4	'`llvm.loop.estimated_trip_count`' Metadata	8594	8604			
+LR:8605	5	Purpose	8605	8615			
+LR:8616	5	Initialization and Maintenance	8616	8638			
+LR:8639	5	Zero	8639	8653			
+LR:8654	4	'`llvm.licm.disable`' Metadata	8654	8666		dropped	
+LR:8667	4	'`llvm.access.group`' Metadata	8667	8699		unsupported	kept beside the module and not judged: a run that executes an access in a group that a `llvm.loop.parallel_accesses` lists is `unsupported` under the alias judgement; a group no loop lists has no effect
+LR:8700	4	'`llvm.loop.parallel_accesses`' Metadata	8700	8780			
+LR:8783	4	'`llvm.loop.mustprogress`' Metadata	8783	8790		modelled	
+LR:8791	4	'`llvm.loop.align`' Metadata	8791	8805			
+LR:8806	4	'`irr_loop`' Metadata	8806	8827			
+LR:8830	4	'`invariant.load`' Metadata	8830	8856			
+LR:8859	4	'`invariant.group`' Metadata	8859	8916			
+LR:8919	4	'`atomic.ignore.denormal.mode`' Metadata	8919	8943			
+LR:8944	4	'`type`' Metadata	8944	8947		dropped	
+LR:8950	4	'`callee_type`' Metadata	8950	8966			
+LR:8969	5	Type identifier	8969	8985			
+LR:8988	4	'`callgraph`' Metadata	8988	9007		dropped	a function's attachment, which the front end drops with the others; on an instruction, refused
+LR:9008	5	Relation to Control Flow Integrity (CFI)	9008	9023		dropped	
+LR:9024	4	'`associated`' Metadata	9024	9060		dropped	
+LR:9061	4	'`prof`' Metadata	9061	9069			
+LR:9072	5	branch_weights	9072	9077			
+LR:9080	5	function_entry_count	9080	9086			
+LR:9089	5	VP	9089	9124			
+LR:9127	4	'`annotation`' Metadata	9127	9148			
+LR:9149	4	'`func_sanitize`' Metadata	9149	9167			
+LR:9170	4	'`kcfi_type`' Metadata	9170	9188			
+LR:9189	4	'`pcsections`' Metadata	9189	9194			
+LR:9197	4	'`memprof`' Metadata	9197	9233			
+LR:9236	4	'`callsite`' Metadata	9236	9260			
+LR:9261	4	'`noalias.addrspace`' Metadata	9261	9293			
+LR:9294	4	'`mmra`' Metadata	9294	9324			
+LR:9325	4	'`nofree`' Metadata	9325	9329			
+LR:9330	4	'`alloc_token`' Metadata	9330	9348			
+LR:9349	4	'`stack-protector`' Metadata	9349	9364			
+LR:9365	4	'`implicit.ref`' Metadata	9365	9392		dropped	
+LR:9393	4	'`inline_history`' Metadata	9393	9411			
+LR:9412	4	'`elf_section_properties`' Metadata	9412	9429		dropped	
+LR:9432	2	Module Flags Metadata	9432	9556	metadata		
+LR:9557	3	Microsoft Hotpatch Module Flag	9557	9573	-	not about semantics	
+LR:9574	3	Synthesized Functions Module Flags Metadata	9574	9593	-	not about semantics	
+LR:9594	3	Objective-C Garbage Collection Module Flags Metadata	9594	9644	-	not about semantics	
+LR:9645	3	C type width Module Flags Metadata	9645	9680	-	not about semantics	
+LR:9681	3	Float ABI Module Flags Metadata	9681	9713	-	not about semantics	
+LR:9714	3	Thread Model Module Flags Metadata	9714	9743	metadata		
+LR:9744	3	Target ABI Module Flags Metadata	9744	9764	-	not about semantics	
+LR:9765	3	Exception Model Module Flags Metadata	9765	9808	-	not about semantics	
+LR:9809	3	Debugger Tuning Module Flags Metadata	9809	9823	-	not about semantics	
+LR:9824	3	Long Double Type Module Flags Metadata	9824	9859	-	not about semantics	
+LR:9860	3	Stack Alignment Metadata	9860	9874	-	not about semantics	
+LR:9875	3	Windows Control Flow Guard Metadata	9875	9903	-	not about semantics	
+LR:9904	3	Other Module Flags	9904	9912	metadata	dropped	accepted and not read, but for `require-logical-pointer`
+LR:9913	2	Embedded Objects Names Metadata	9913	9925	-	not about semantics	
+LR:9926	2	Automatic Linker Flags Named Metadata	9926	9956	-	not about semantics	
+LR:9957	2	Dependent Libs Named Metadata	9957	9978	-	not about semantics	
+LR:9979	2	'`llvm.errno.tbaa`' Named Metadata	9979	10000	metadata	dropped	
+LR:10001	2	'`llvm.raw.sections`' Named Metadata	10001	10031	-	not about semantics	
+LR:10034	2	ThinLTO Summary	10034	10059	-		
+LR:10062	3	Module Path Summary Entry	10062	10078	-		
+LR:10081	3	Global Value Summary Entry	10081	10100	-		
+LR:10103	4	Function Summary	10103	10120			
+LR:10123	4	Global Variable Summary	10123	10133			
+LR:10136	4	Alias Summary	10136	10147			
+LR:10150	4	Function Flags	10150	10160			
+LR:10163	4	Calls	10163	10182			
+LR:10185	4	Params	10185	10252			
+LR:10255	4	Refs	10255	10265			
+LR:10268	4	TypeIdInfo	10268	10279			
+LR:10280	5	TypeTests	10280	10288			
+LR:10289	5	TypeTestAssumeVCalls	10289	10303			
+LR:10304	5	TypeCheckedLoadVCalls	10304	10311			
+LR:10312	5	TypeTestAssumeConstVCalls	10312	10326			
+LR:10327	5	TypeCheckedLoadConstVCalls	10327	10335			
+LR:10338	3	Type ID Summary Entry	10338	10389	-		
+LR:10392	2	Intrinsic Global Variables	10392	10399	modules		
+LR:10402	3	The '`llvm.used`' Global Variable	10402	10431	modules		
+LR:10434	3	The '`llvm.compiler.used`' Global Variable	10434	10444	modules		
+LR:10447	3	The '`llvm.global_ctors`' Global Variable	10447	10464	modules		
+LR:10467	3	The '`llvm.global_dtors`' Global Variable	10467	10484	modules		
+LR:10485	2	Instruction Reference	10485	10492	instructions		
+LR:10495	3	Terminator Instructions	10495	10512	operations		
+LR:10515	4	'`ret`' Instruction	10515	10562			
+LR:10565	4	'`br`' Instruction	10565	10607			
+LR:10610	4	'`switch`' Instruction	10610	10641			
+LR:10642	5	Implementation:	10642	10664			
+LR:10667	4	'`indirectbr`' Instruction	10667	10700			
+LR:10701	5	Implementation:	10701	10710			
+LR:10713	4	'`invoke`' Instruction	10713	10804			
+LR:10807	4	'`callbr`' Instruction	10807	10917			
+LR:10920	4	'`resume`' Instruction	10920	10950			
+LR:10953	4	'`catchswitch`' Instruction	10953	10999			
+LR:11002	4	'`catchret`' Instruction	11002	11041			
+LR:11044	4	'`cleanupret`' Instruction	11044	11086			
+LR:11089	4	'`unreachable`' Instruction	11089	11107			
+LR:11110	3	Unary Operations	11110	11116	operations		
+LR:11119	4	'`fneg`' Instruction	11119	11151			
+LR:11154	3	Binary Operations	11154	11163	operations		
+LR:11166	4	'`add`' Instruction	11166	11208			
+LR:11211	4	'`fadd`' Instruction	11211	11241			
+LR:11244	4	'`sub`' Instruction	11244	11290			
+LR:11293	4	'`fsub`' Instruction	11293	11324			
+LR:11327	4	'`mul`' Instruction	11327	11373			
+LR:11376	4	'`fmul`' Instruction	11376	11406			
+LR:11409	4	'`udiv`' Instruction	11409	11448			
+LR:11451	4	'`sdiv`' Instruction	11451	11491			
+LR:11494	4	'`fdiv`' Instruction	11494	11524			
+LR:11527	4	'`urem`' Instruction	11527	11564			
+LR:11567	4	'`srem`' Instruction	11567	11617			
+LR:11620	4	'`frem`' Instruction	11620	11660			
+LR:11663	3	Bitwise Binary Operations	11663	11670	operations		
+LR:11673	4	'`shl`' Instruction	11673	11718			
+LR:11722	4	'`lshr`' Instruction	11722	11763			
+LR:11766	4	'`ashr`' Instruction	11766	11808			
+LR:11811	4	'`and`' Instruction	11811	11848			
+LR:11851	4	'`or`' Instruction	11851	11895			
+LR:11898	4	'`xor`' Instruction	11898	11937			
+LR:11938	3	Byte Operations	11938	11941	operations		
+LR:11944	4	'`bitextract`' Instruction	11944	11989			
+LR:11992	4	'`bitinsert`' Instruction	11992	12038			
+LR:12039	3	Vector Operations	12039	12047	operations		
+LR:12050	4	'`extractelement`' Instruction	12050	12085			
+LR:12088	4	'`insertelement`' Instruction	12088	12125			
+LR:12128	4	'`shufflevector`' Instruction	12128	12184			
+LR:12185	3	Aggregate Operations	12185	12189	operations		
+LR:12192	4	'`extractvalue`' Instruction	12192	12229			
+LR:12232	4	'`insertvalue`' Instruction	12232	12268			
+LR:12271	3	Memory Access and Addressing Operations	12271	12277	memory-access		
+LR:12280	4	'`alloca`' Instruction	12280	12355			
+LR:12358	4	'`load`' Instruction	12358	12495			more cases under Object Lifetime, Pointer Aliasing Rules, Volatile Memory Accesses, Memory Model for Concurrent Operations, `call`, `memory(...)` and `llvm.va_end`
+LR:12498	4	'`store`' Instruction	12498	12590			more cases under Pointer Aliasing Rules, Volatile Memory Accesses, Memory Model for Concurrent Operations and `memory(...)`
+LR:12593	4	'`fence`' Instruction	12593	12646			
+LR:12649	4	'`cmpxchg`' Instruction	12649	12733			
+LR:12736	4	'`atomicrmw`' Instruction	12736	12840			
+LR:12843	4	'`getelementptr`' Instruction	12843	13042			
+LR:13043	5	Vector of pointers:	13043	13097			
+LR:13098	3	Conversion Operations	13098	13103	conversions		
+LR:13106	4	'`trunc .. to`' Instruction	13106	13149			
+LR:13152	4	'`zext .. to`' Instruction	13152	13195			
+LR:13198	4	'`sext .. to`' Instruction	13198	13232			
+LR:13235	4	'`fptrunc .. to`' Instruction	13235	13277			
+LR:13280	4	'`fpext .. to`' Instruction	13280	13320			
+LR:13321	4	'`fptoui .. to`' Instruction	13321	13357			
+LR:13358	4	'`fptosi .. to`' Instruction	13358	13394			
+LR:13397	4	'`uitofp .. to`' Instruction	13397	13445			
+LR:13448	4	'`sitofp .. to`' Instruction	13448	13485			
+LR:13488	4	'`ptrtoint .. to`' Instruction	13488	13528			
+LR:13531	4	'`ptrtoaddr .. to`' Instruction	13531	13574			
+LR:13577	4	'`inttoptr .. to`' Instruction	13577	13632			
+LR:13635	4	'`bitcast .. to`' Instruction	13635	13723			
+LR:13726	4	'`addrspacecast .. to`' Instruction	13726	13780			
+LR:13783	3	Other Operations	13783	13787	conversions		
+LR:13790	4	'`icmp`' Instruction	13790	13810			
+LR:13882	4	'`fcmp`' Instruction	13882	13984			
+LR:13987	4	'`phi`' Instruction	13987	14037			
+LR:14040	4	'`select`' Instruction	14040	14088			
+LR:14091	4	'`freeze`' Instruction	14091	14155			
+LR:14158	4	'`call`' Instruction	14158	14378			
+LR:14381	4	'`va_arg`' Instruction	14381	14422			
+LR:14425	4	'`landingpad`' Instruction	14425	14500			
+LR:14503	4	'`catchpad`' Instruction	14503	14563			
+LR:14566	4	'`cleanuppad`' Instruction	14566	14623			
+LR:14626	3	Debug Records	14626	14644	front-end	dropped	
+LR:14647	2	Intrinsic Functions	14647	14710	intrinsics		
+LR:14713	3	Variable Argument Handling Intrinsics	14713	14762	calls		
+LR:14765	4	'`llvm.va_start`' Intrinsic	14765	14792			
+LR:14793	4	'`llvm.va_end`' Intrinsic	14793	14823			
+LR:14826	4	'`llvm.va_copy`' Intrinsic	14826	14857			
+LR:14858	3	Accurate Garbage Collection Intrinsics	14858	14877	intrinsics		
+LR:14880	4	'`llvm.gcroot`' Intrinsic	14880	14907			
+LR:14910	4	'`llvm.gcread`' Intrinsic	14910	14937			
+LR:14940	4	'`llvm.gcwrite`' Intrinsic	14940	14968			
+LR:14971	4	'`llvm.experimental.gc.statepoint`' Intrinsic	14971	14988			
+LR:14989	5	Operands:	14989	15057			
+LR:15058	4	'`llvm.experimental.gc.result`' Intrinsic	15058	15074			
+LR:15075	5	Operands:	15075	15092			
+LR:15093	4	'`llvm.experimental.gc.relocate`' Intrinsic	15093	15108			
+LR:15109	5	Operands:	15109	15145			
+LR:15148	4	'`llvm.experimental.gc.get.pointer.base`' Intrinsic	15148	15162			
+LR:15163	5	Operands:	15163	15180			
+LR:15181	4	'`llvm.experimental.gc.get.pointer.offset`' Intrinsic	15181	15196			
+LR:15197	5	Operands:	15197	15217			
+LR:15218	3	Code Generator Intrinsics	15218	15222	intrinsics		
+LR:15223	4	'`llvm.returnaddress`' Intrinsic	15223	15255			
+LR:15256	4	'`llvm.addressofreturnaddress`' Intrinsic	15256	15277			
+LR:15278	4	'`llvm.sponentry`' Intrinsic	15278	15294			
+LR:15295	4	'`llvm.stackaddress`' Intrinsic	15295	15321			
+LR:15322	4	'`llvm.frameaddress`' Intrinsic	15322	15353			
+LR:15354	4	'`llvm.swift.async.context.addr`' Intrinsic	15354	15372			
+LR:15373	4	'`llvm.localescape`' and '`llvm.localrecover`' Intrinsics	15373	15417			
+LR:15418	4	'`llvm.seh.try.begin`' and '`llvm.seh.try.end`' Intrinsics	15418	15439			
+LR:15440	4	'`llvm.seh.scope.begin`' and '`llvm.seh.scope.end`' Intrinsics	15440	15471			
+LR:15477	4	'`llvm.read_register`', '`llvm.read_volatile_register`', '`llvm.write_register`', and '`llvm.write_volatile_register`' Intrinsics	15477	15534			
+LR:15537	4	'`llvm.stacksave`' Intrinsic	15537	15565			
+LR:15568	4	'`llvm.stackrestore`' Intrinsic	15568	15589			
+LR:15592	4	'`llvm.structured.gep`' Intrinsic	15592	15671			
+LR:15672	5	Aliasing rules:	15672	15752			
+LR:15755	4	'`llvm.structured.alloca`' Intrinsic	15755	15825			
+LR:15828	4	'`llvm.get.dynamic.area.offset`' Intrinsic	15828	15863			
+LR:15866	4	'`llvm.prefetch`' Intrinsic	15866	15897			
+LR:15898	4	'`llvm.pcmarker`' Intrinsic	15898	15925			
+LR:15926	4	'`llvm.readcyclecounter`' Intrinsic	15926	15952			
+LR:15953	4	'`llvm.readsteadycounter`' Intrinsic	15953	15975			
+LR:15976	4	'`llvm.clear_cache`' Intrinsic	15976	16004			
+LR:16005	4	'`llvm.instrprof.increment`' Intrinsic	16005	16062			
+LR:16063	4	'`llvm.instrprof.increment.step`' Intrinsic	16063	16087			
+LR:16088	4	'`llvm.instrprof.callsite`' Intrinsic	16088	16136			
+LR:16137	4	'`llvm.instrprof.timestamp`' Intrinsic	16137	16158			
+LR:16159	4	'`llvm.instrprof.cover`' Intrinsic	16159	16181			
+LR:16182	4	'`llvm.instrprof.value.profile`' Intrinsic	16182	16225			
+LR:16226	4	'`llvm.instrprof.mcdc.parameters`' Intrinsic	16226	16259			
+LR:16260	4	'`llvm.instrprof.mcdc.tvbitmap.update`' Intrinsic	16260	16302			
+LR:16303	4	'`llvm.thread.pointer`' Intrinsic	16303	16326			
+LR:16327	4	'`llvm.call.preallocated.setup`' Intrinsic	16327	16367			
+LR:16370	4	'`llvm.call.preallocated.arg`' Intrinsic	16370	16402			
+LR:16405	4	'`llvm.call.preallocated.teardown`' Intrinsic	16405	16455			
+LR:16456	3	Standard C/C++ Library Intrinsics	16456	16462	intrinsics		
+LR:16465	4	'`llvm.abs.*`' Intrinsic	16465	16500			
+LR:16503	4	'`llvm.smax.*`' Intrinsic	16503	16527			
+LR:16530	4	'`llvm.smin.*`' Intrinsic	16530	16554			
+LR:16557	4	'`llvm.umax.*`' Intrinsic	16557	16581			
+LR:16584	4	'`llvm.umin.*`' Intrinsic	16584	16607			
+LR:16610	4	'`llvm.scmp.*`' Intrinsic	16610	16632			
+LR:16635	4	'`llvm.ucmp.*`' Intrinsic	16635	16657			
+LR:16660	4	'`llvm.memcpy`' Intrinsic	16660	16711			
+LR:16714	4	'`llvm.memcpy.inline`' Intrinsic	16714	16763			
+LR:16766	4	'`llvm.memmove`' Intrinsic	16766	16819			
+LR:16822	4	'`llvm.memset.*`' Intrinsics	16822	16872			
+LR:16875	4	'`llvm.memset.inline`' Intrinsic	16875	16929			
+LR:16932	4	'`llvm.experimental.memset.pattern`' Intrinsic	16932	16980			
+LR:16983	4	'`llvm.sqrt.*`' Intrinsic	16983	17015			
+LR:17016	4	'`llvm.powi.*`' Intrinsic	17016	17058			
+LR:17061	4	'`llvm.sin.*`' Intrinsic	17061	17092			
+LR:17095	4	'`llvm.cos.*`' Intrinsic	17095	17126			
+LR:17127	4	'`llvm.tan.*`' Intrinsic	17127	17158			
+LR:17159	4	'`llvm.asin.*`' Intrinsic	17159	17190			
+LR:17191	4	'`llvm.acos.*`' Intrinsic	17191	17222			
+LR:17223	4	'`llvm.atan.*`' Intrinsic	17223	17254			
+LR:17255	4	'`llvm.atan2.*`' Intrinsic	17255	17287			
+LR:17288	4	'`llvm.sinh.*`' Intrinsic	17288	17319			
+LR:17320	4	'`llvm.cosh.*`' Intrinsic	17320	17351			
+LR:17352	4	'`llvm.tanh.*`' Intrinsic	17352	17384			
+LR:17385	4	'`llvm.sincos.*`' Intrinsic	17385	17422			
+LR:17423	4	'`llvm.sincospi.*`' Intrinsic	17423	17463			
+LR:17464	4	'`llvm.modf.*`' Intrinsic	17464	17517			
+LR:17518	4	'`llvm.pow.*`' Intrinsic	17518	17557			
+LR:17560	4	'`llvm.exp.*`' Intrinsic	17560	17592			
+LR:17595	4	'`llvm.exp2.*`' Intrinsic	17595	17627			
+LR:17630	4	'`llvm.exp10.*`' Intrinsic	17630	17663			
+LR:17664	4	'`llvm.ldexp.*`' Intrinsic	17664	17698			
+LR:17701	4	'`llvm.frexp.*`' Intrinsic	17701	17749			
+LR:17752	4	'`llvm.log.*`' Intrinsic	17752	17784			
+LR:17787	4	'`llvm.log10.*`' Intrinsic	17787	17820			
+LR:17823	4	'`llvm.log2.*`' Intrinsic	17823	17855			
+LR:17858	4	'`llvm.fma.*`' Intrinsic	17858	17889			
+LR:17892	4	'`llvm.fabs.*`' Intrinsic	17892	17925			
+LR:17928	4	Floating-point min/max intrinsics comparison	17928	17967			
+LR:17970	4	'`llvm.minnum.*`' Intrinsic	17970	18027			
+LR:18030	4	'`llvm.maxnum.*`' Intrinsic	18030	18087			
+LR:18090	4	'`llvm.minimum.*`' Intrinsic	18090	18130			
+LR:18133	4	'`llvm.maximum.*`' Intrinsic	18133	18173			
+LR:18176	4	'`llvm.minimumnum.*`' Intrinsic	18176	18221			
+LR:18224	4	'`llvm.maximumnum.*`' Intrinsic	18224	18270			
+LR:18273	4	'`llvm.copysign.*`' Intrinsic	18273	18306			
+LR:18309	4	'`llvm.floor.*`' Intrinsic	18309	18338			
+LR:18341	4	'`llvm.ceil.*`' Intrinsic	18341	18371			
+LR:18374	4	'`llvm.trunc.*`' Intrinsic	18374	18404			
+LR:18407	4	'`llvm.rint.*`' Intrinsic	18407	18442			
+LR:18445	4	'`llvm.nearbyint.*`' Intrinsic	18445	18479			
+LR:18482	4	'`llvm.round.*`' Intrinsic	18482	18512			
+LR:18515	4	'`llvm.roundeven.*`' Intrinsic	18515	18547			
+LR:18548	4	'`llvm.lround.*`' Intrinsic	18548	18587			
+LR:18588	4	'`llvm.llround.*`' Intrinsic	18588	18619			
+LR:18622	4	'`llvm.lrint.*`' Intrinsic	18622	18661			
+LR:18664	4	'`llvm.llrint.*`' Intrinsic	18664	18696			
+LR:18697	3	Bit Manipulation Intrinsics	18697	18701	intrinsics		
+LR:18704	4	'`llvm.bitreverse.*`' Intrinsics	18704	18730			
+LR:18733	4	'`llvm.bswap.*`' Intrinsics	18733	18764			
+LR:18767	4	'`llvm.ctpop.*`' Intrinsic	18767	18799			
+LR:18802	4	'`llvm.ctlz.*`' Intrinsic	18802	18840			
+LR:18843	4	'`llvm.cttz.*`' Intrinsic	18843	18881			
+LR:18884	4	'`llvm.fshl.*`' Intrinsic	18884	18924			
+LR:18927	4	'`llvm.fshr.*`' Intrinsic	18927	18967			
+LR:18970	4	'`llvm.clmul.*`' Intrinsic	18970	19010			
+LR:19013	4	'`llvm.pext.*`' Intrinsic	19013	19052			
+LR:19055	4	'`llvm.pdep.*`' Intrinsic	19055	19096			
+LR:19099	3	Arithmetic with Overflow Intrinsics	19099	19121	intrinsics		
+LR:19122	4	'`llvm.sadd.with.overflow.*`' Intrinsics	19122	19166			
+LR:19167	4	'`llvm.uadd.with.overflow.*`' Intrinsics	19167	19210			
+LR:19211	4	'`llvm.ssub.with.overflow.*`' Intrinsics	19211	19255			
+LR:19256	4	'`llvm.usub.with.overflow.*`' Intrinsics	19256	19300			
+LR:19301	4	'`llvm.smul.with.overflow.*`' Intrinsics	19301	19345			
+LR:19346	4	'`llvm.umul.with.overflow.*`' Intrinsics	19346	19390			
+LR:19391	3	Saturation Arithmetic Intrinsics	19391	19398	intrinsics		
+LR:19401	4	'`llvm.sadd.sat.*`' Intrinsics	19401	19441			
+LR:19444	4	'`llvm.uadd.sat.*`' Intrinsics	19444	19483			
+LR:19486	4	'`llvm.ssub.sat.*`' Intrinsics	19486	19526			
+LR:19529	4	'`llvm.usub.sat.*`' Intrinsics	19529	19568			
+LR:19569	4	'`llvm.sshl.sat.*`' Intrinsics	19569	19614			
+LR:19615	4	'`llvm.ushl.sat.*`' Intrinsics	19615	19656			
+LR:19657	3	Fixed Point Arithmetic Intrinsics	19657	19709	intrinsics		
+LR:19710	4	'`llvm.smul.fix.*`' Intrinsics	19710	19762			
+LR:19763	4	'`llvm.umul.fix.*`' Intrinsics	19763	19814			
+LR:19815	4	'`llvm.smul.fix.sat.*`' Intrinsics	19815	19877			
+LR:19878	4	'`llvm.umul.fix.sat.*`' Intrinsics	19878	19937			
+LR:19938	4	'`llvm.sdiv.fix.*`' Intrinsics	19938	19990			
+LR:19991	4	'`llvm.udiv.fix.*`' Intrinsics	19991	20043			
+LR:20044	4	'`llvm.sdiv.fix.sat.*`' Intrinsics	20044	20103			
+LR:20104	4	'`llvm.udiv.fix.sat.*`' Intrinsics	20104	20159			
+LR:20160	3	Specialized Arithmetic Intrinsics	20160	20161	intrinsics		
+LR:20164	4	'`llvm.canonicalize.*`' Intrinsic	20164	20229			
+LR:20232	4	'`llvm.fmuladd.*`' Intrinsic	20232	20274			
+LR:20277	4	'`llvm.smulh.*`' Intrinsic	20277	20313			
+LR:20316	4	'`llvm.umulh.*`' Intrinsic	20316	20352			
+LR:20353	3	Hardware-Loop Intrinsics	20353	20364	intrinsics		
+LR:20365	4	'`llvm.set.loop.iterations.*`' Intrinsic	20365	20395			
+LR:20396	4	'`llvm.start.loop.iterations.*`' Intrinsic	20396	20428			
+LR:20429	4	'`llvm.test.set.loop.iterations.*`' Intrinsic	20429	20461			
+LR:20462	4	'`llvm.test.start.loop.iterations.*`' Intrinsic	20462	20495			
+LR:20496	4	'`llvm.loop.decrement.reg.*`' Intrinsic	20496	20530			
+LR:20531	4	'`llvm.loop.decrement.*`' Intrinsic	20531	20564			
+LR:20565	3	Vector Reduction Intrinsics	20565	20571	intrinsics		
+LR:20574	4	'`llvm.vector.reduce.add.*`' Intrinsic	20574	20591			
+LR:20594	4	'`llvm.vector.reduce.fadd.*`' Intrinsic	20594	20638			
+LR:20641	4	'`llvm.vector.reduce.mul.*`' Intrinsic	20641	20658			
+LR:20661	4	'`llvm.vector.reduce.fmul.*`' Intrinsic	20661	20705			
+LR:20708	4	'`llvm.vector.reduce.and.*`' Intrinsic	20708	20724			
+LR:20727	4	'`llvm.vector.reduce.or.*`' Intrinsic	20727	20743			
+LR:20746	4	'`llvm.vector.reduce.xor.*`' Intrinsic	20746	20762			
+LR:20765	4	'`llvm.vector.reduce.smax.*`' Intrinsic	20765	20781			
+LR:20784	4	'`llvm.vector.reduce.smin.*`' Intrinsic	20784	20800			
+LR:20803	4	'`llvm.vector.reduce.umax.*`' Intrinsic	20803	20819			
+LR:20822	4	'`llvm.vector.reduce.umin.*`' Intrinsic	20822	20838			
+LR:20841	4	'`llvm.vector.reduce.fmax.*`' Intrinsic	20841	20868			
+LR:20871	4	'`llvm.vector.reduce.fmin.*`' Intrinsic	20871	20899			
+LR:20902	4	'`llvm.vector.reduce.fmaximum.*`' Intrinsic	20902	20924			
+LR:20927	4	'`llvm.vector.reduce.fminimum.*`' Intrinsic	20927	20949			
+LR:20952	4	'`llvm.vector.reduce.fmaximumnum.*`' Intrinsic	20952	20973			
+LR:20976	4	'`llvm.vector.reduce.fminimumnum.*`' Intrinsic	20976	20997			
+LR:20998	3	Vector Partial Reduction Intrinsics	20998	21016	intrinsics		
+LR:21017	4	'`llvm.vector.partial.reduce.add.*`' Intrinsic	21017	21035			
+LR:21036	4	'`llvm.vector.partial.reduce.fadd.*`' Intrinsic	21036	21060			
+LR:21061	3	Vector Manipulation Intrinsics	21061	21062	intrinsics		
+LR:21063	4	'`llvm.vector.insert`' Intrinsic	21063	21104			
+LR:21105	4	'`llvm.vector.extract`' Intrinsic	21105	21145			
+LR:21146	4	'`llvm.vector.repeat`' Intrinsic	21146	21167			
+LR:21168	4	'`llvm.vector.reverse`' Intrinsic	21168	21191			
+LR:21192	4	'`llvm.vector.deinterleave2/3/4/5/6/7/8`' Intrinsic	21192	21228			
+LR:21229	4	'`llvm.vector.interleave2/3/4/5/6/7/8`' Intrinsic	21229	21263			
+LR:21264	4	'`llvm.vector.splice.left`' Intrinsic	21264	21301			
+LR:21302	4	'`llvm.vector.splice.right`' Intrinsic	21302	21339			
+LR:21340	4	'`llvm.stepvector`' Intrinsic	21340	21366			
+LR:21367	3	Vector Mask Intrinsics	21367	21368	intrinsics		
+LR:21371	4	'`llvm.get.active.lane.mask.*`' Intrinsics	21371	21435			
+LR:21438	4	'`llvm.loop.dependence.war.mask.*`' Intrinsics	21438	21519			
+LR:21522	4	'`llvm.loop.dependence.raw.mask.*`' Intrinsics	21522	21608			
+LR:21609	4	'`llvm.mask.beforefirst.*`' Intrinsic	21609	21642			
+LR:21643	3	Experimental Vector Intrinsics	21643	21644	intrinsics		
+LR:21645	4	'`llvm.experimental.cttz.elts`' Intrinsic	21645	21680			
+LR:21681	4	'`llvm.experimental.get.vector.length`' Intrinsic	21681	21733			
+LR:21734	4	'`llvm.experimental.vector.histogram.*`' Intrinsic	21734	21787			
+LR:21788	4	'`llvm.experimental.vector.extract.last.active`' Intrinsic	21788	21812			
+LR:21815	4	'`llvm.experimental.vector.compress.*`' Intrinsics	21815	21892			
+LR:21895	4	'`llvm.vector.shuffle.*`' Intrinsic	21895	21929			
+LR:21930	4	'`llvm.experimental.vector.match.*`' Intrinsic	21930	21962			
+LR:21963	3	Matrix Intrinsics	21963	21973	intrinsics		
+LR:21974	4	'`llvm.matrix.transpose.*`' Intrinsic	21974	21995			
+LR:21996	4	'`llvm.matrix.multiply.*`' Intrinsic	21996	22021			
+LR:22022	4	'`llvm.matrix.column.major.load.*`' Intrinsic	22022	22061			
+LR:22062	4	'`llvm.matrix.column.major.store.*`' Intrinsic	22062	22103			
+LR:22104	3	Saturating floating-point to integer conversions	22104	22111	floating-point		
+LR:22112	4	'`llvm.fptoui.sat.*`' Intrinsic	22112	22157			
+LR:22158	4	'`llvm.fptosi.sat.*`' Intrinsic	22158	22204			
+LR:22205	3	Floating-Point Conversion Intrinsics	22205	22210	floating-point		
+LR:22211	4	'`llvm.fptrunc.round`' Intrinsic	22211	22242			
+LR:22243	4	'`llvm.convert.to.arbitrary.fp`' Intrinsic	22243	22344			
+LR:22345	4	'`llvm.convert.from.arbitrary.fp`' Intrinsic	22345	22401			
+LR:22402	3	Convergence Intrinsics	22402	22407	threads	refused	refused where called; a declaration alone is accepted
+LR:22410	3	Debugger Intrinsics	22410	22415	intrinsics	dropped	calls of `llvm.dbg.*`, described outside LangRef
+LR:22416	3	Exception Handling Intrinsics	22416	22421	calls		`llvm.eh.typeid.for` (described outside LangRef) is modelled; the other `llvm.eh.*` are refused
+LR:22422	3	Pointer Authentication Intrinsics	22422	22426	intrinsics	refused	calls of `llvm.ptrauth.*`, described outside LangRef
+LR:22429	3	Trampoline Intrinsics	22429	22452	intrinsics		
+LR:22455	4	'`llvm.init.trampoline`' Intrinsic	22455	22497			
+LR:22500	4	'`llvm.adjust.trampoline`' Intrinsic	22500	22527			
+LR:22530	3	Vector Predication Intrinsics	22530	22568	intrinsics		
+LR:22569	4	Optimization Hint	22569	22575			
+LR:22578	4	'`llvm.vp.merge.*`' Intrinsics	22578	22628			
+LR:22631	4	'`llvm.vp.sdiv.*`' Intrinsics	22631	22669			
+LR:22672	4	'`llvm.vp.udiv.*`' Intrinsics	22672	22711			
+LR:22714	4	'`llvm.vp.srem.*`' Intrinsics	22714	22753			
+LR:22756	4	'`llvm.vp.urem.*`' Intrinsics	22756	22795			
+LR:22798	4	'`llvm.vp.reduce.add.*`' Intrinsics	22798	22844			
+LR:22847	4	'`llvm.vp.reduce.fadd.*`' Intrinsics	22847	22895			
+LR:22898	4	'`llvm.vp.reduce.mul.*`' Intrinsics	22898	22945			
+LR:22948	4	'`llvm.vp.reduce.fmul.*`' Intrinsics	22948	22997			
+LR:23000	4	'`llvm.vp.reduce.and.*`' Intrinsics	23000	23047			
+LR:23050	4	'`llvm.vp.reduce.or.*`' Intrinsics	23050	23097			
+LR:23100	4	'`llvm.vp.reduce.xor.*`' Intrinsics	23100	23147			
+LR:23150	4	'`llvm.vp.reduce.smax.*`' Intrinsics	23150	23197			
+LR:23200	4	'`llvm.vp.reduce.smin.*`' Intrinsics	23200	23247			
+LR:23250	4	'`llvm.vp.reduce.umax.*`' Intrinsics	23250	23297			
+LR:23300	4	'`llvm.vp.reduce.umin.*`' Intrinsics	23300	23347			
+LR:23350	4	'`llvm.vp.reduce.fmax.*`' Intrinsics	23350	23407			
+LR:23410	4	'`llvm.vp.reduce.fmin.*`' Intrinsics	23410	23467			
+LR:23470	4	'`llvm.vp.reduce.fmaximum.*`' Intrinsics	23470	23530			
+LR:23533	4	'`llvm.vp.reduce.fminimum.*`' Intrinsics	23533	23593			
+LR:23596	4	'`llvm.experimental.vp.splice`' Intrinsic	23596	23644			
+LR:23648	4	'`llvm.experimental.vp.reverse`' Intrinsic	23648	23675			
+LR:23678	4	'`llvm.vp.load`' Intrinsic	23678	23724			
+LR:23727	4	'`llvm.vp.load.ff`' Intrinsic	23727	23804			
+LR:23807	4	'`llvm.vp.store`' Intrinsic	23807	23853			
+LR:23856	4	'`llvm.experimental.vp.strided.load`' Intrinsic	23856	23906			
+LR:23909	4	'`llvm.experimental.vp.strided.store`' Intrinsic	23909	23961			
+LR:23964	4	'`llvm.vp.gather`' Intrinsic	23964	24011			
+LR:24014	4	'`llvm.vp.scatter`' Intrinsic	24014	24061			
+LR:24064	4	'`llvm.vp.cttz.elts.*`' Intrinsics	24064	24105			
+LR:24108	3	Masked Vector Load and Store Intrinsics	24108	24111	intrinsics		
+LR:24114	4	'`llvm.masked.load.*`' Intrinsics	24114	24153			
+LR:24156	4	'`llvm.masked.store.*`' Intrinsics	24156	24194			
+LR:24195	3	Masked Vector Gather and Scatter Intrinsics	24195	24198	intrinsics		
+LR:24201	4	'`llvm.masked.gather.*`' Intrinsics	24201	24248			
+LR:24251	4	'`llvm.masked.scatter.*`' Intrinsics	24251	24295			
+LR:24296	3	Masked Vector Expanding Load and Compressing Store Intrinsics	24296	24299	intrinsics		
+LR:24302	4	'`llvm.masked.expandload.*`' Intrinsics	24302	24353			
+LR:24356	4	'`llvm.masked.compressstore.*`' Intrinsics	24356	24404			
+LR:24405	3	Masked Vector Arithmetic Intrinsics	24405	24406	intrinsics		
+LR:24407	4	'`llvm.masked.udiv.*`' Intrinsics	24407	24428			
+LR:24429	4	'`llvm.masked.sdiv.*`' Intrinsics	24429	24450			
+LR:24451	4	'`llvm.masked.urem.*`' Intrinsics	24451	24472			
+LR:24473	4	'`llvm.masked.srem.*`' Intrinsics	24473	24494			
+LR:24495	3	Speculative Load Intrinsics	24495	24501	intrinsics		
+LR:24504	4	'`llvm.speculative.load`' Intrinsic	24504	24574			
+LR:24577	4	'`llvm.can.load.speculatively`' Intrinsic	24577	24628			
+LR:24629	3	Memory Use Markers	24629	24634	memory		
+LR:24637	4	'`llvm.lifetime.start`' Intrinsic	24637	24673			
+LR:24676	4	'`llvm.lifetime.end`' Intrinsic	24676	24704			
+LR:24705	4	'`llvm.invariant.start`' Intrinsic	24705	24731			
+LR:24732	4	'`llvm.invariant.end`' Intrinsic	24732	24757			
+LR:24758	4	'`llvm.launder.invariant.group`' Intrinsic	24758	24790			
+LR:24793	3	Constrained Floating-Point Intrinsics	24793	24896	floating-point		
+LR:24897	4	'`llvm.experimental.constrained.fadd`' Intrinsic	24897	24928			
+LR:24929	4	'`llvm.experimental.constrained.fsub`' Intrinsic	24929	24960			
+LR:24961	4	'`llvm.experimental.constrained.fmul`' Intrinsic	24961	24992			
+LR:24993	4	'`llvm.experimental.constrained.fdiv`' Intrinsic	24993	25024			
+LR:25025	4	'`llvm.experimental.constrained.frem`' Intrinsic	25025	25058			
+LR:25059	4	'`llvm.experimental.constrained.fma`' Intrinsic	25059	25088			
+LR:25089	4	'`llvm.experimental.constrained.fptoui`' Intrinsic	25089	25115			
+LR:25116	4	'`llvm.experimental.constrained.fptosi`' Intrinsic	25116	25142			
+LR:25143	4	'`llvm.experimental.constrained.uitofp`' Intrinsic	25143	25172			
+LR:25173	4	'`llvm.experimental.constrained.sitofp`' Intrinsic	25173	25202			
+LR:25203	4	'`llvm.experimental.constrained.fptrunc`' Intrinsic	25203	25232			
+LR:25233	4	'`llvm.experimental.constrained.fpext`' Intrinsic	25233	25261			
+LR:25262	4	'`llvm.experimental.constrained.fcmp`' and '`llvm.experimental.constrained.fcmps`' Intrinsics	25262	25303			
+LR:25372	4	'`llvm.experimental.constrained.fmuladd`' Intrinsic	25372	25429			
+LR:25430	3	Constrained libm-equivalent Intrinsics	25430	25442	floating-point		
+LR:25443	4	'`llvm.experimental.constrained.sqrt`' Intrinsic	25443	25474			
+LR:25475	4	'`llvm.experimental.constrained.pow`' Intrinsic	25475	25506			
+LR:25507	4	'`llvm.experimental.constrained.powi`' Intrinsic	25507	25540			
+LR:25541	4	'`llvm.experimental.constrained.ldexp`' Intrinsic	25541	25575			
+LR:25576	4	'`llvm.experimental.constrained.sin`' Intrinsic	25576	25606			
+LR:25607	4	'`llvm.experimental.constrained.cos`' Intrinsic	25607	25637			
+LR:25638	4	'`llvm.experimental.constrained.tan`' Intrinsic	25638	25667			
+LR:25668	4	'`llvm.experimental.constrained.asin`' Intrinsic	25668	25698			
+LR:25699	4	'`llvm.experimental.constrained.acos`' Intrinsic	25699	25729			
+LR:25730	4	'`llvm.experimental.constrained.atan`' Intrinsic	25730	25759			
+LR:25760	4	'`llvm.experimental.constrained.atan2`' Intrinsic	25760	25790			
+LR:25791	4	'`llvm.experimental.constrained.sinh`' Intrinsic	25791	25821			
+LR:25822	4	'`llvm.experimental.constrained.cosh`' Intrinsic	25822	25852			
+LR:25853	4	'`llvm.experimental.constrained.tanh`' Intrinsic	25853	25882			
+LR:25883	4	'`llvm.experimental.constrained.exp`' Intrinsic	25883	25912			
+LR:25913	4	'`llvm.experimental.constrained.exp2`' Intrinsic	25913	25943			
+LR:25944	4	'`llvm.experimental.constrained.log`' Intrinsic	25944	25974			
+LR:25975	4	'`llvm.experimental.constrained.log10`' Intrinsic	25975	26004			
+LR:26005	4	'`llvm.experimental.constrained.log2`' Intrinsic	26005	26034			
+LR:26035	4	'`llvm.experimental.constrained.rint`' Intrinsic	26035	26068			
+LR:26069	4	'`llvm.experimental.constrained.lrint`' Intrinsic	26069	26111			
+LR:26112	4	'`llvm.experimental.constrained.llrint`' Intrinsic	26112	26154			
+LR:26155	4	'`llvm.experimental.constrained.nearbyint`' Intrinsic	26155	26189			
+LR:26190	4	'`llvm.experimental.constrained.maxnum`' Intrinsic	26190	26216			
+LR:26217	4	'`llvm.experimental.constrained.minnum`' Intrinsic	26217	26243			
+LR:26244	4	'`llvm.experimental.constrained.maximum`' Intrinsic	26244	26270			
+LR:26271	4	'`llvm.experimental.constrained.minimum`' Intrinsic	26271	26297			
+LR:26298	4	'`llvm.experimental.constrained.ceil`' Intrinsic	26298	26325			
+LR:26326	4	'`llvm.experimental.constrained.floor`' Intrinsic	26326	26353			
+LR:26354	4	'`llvm.experimental.constrained.round`' Intrinsic	26354	26381			
+LR:26382	4	'`llvm.experimental.constrained.roundeven`' Intrinsic	26382	26412			
+LR:26413	4	'`llvm.experimental.constrained.lround`' Intrinsic	26413	26446			
+LR:26447	4	'`llvm.experimental.constrained.llround`' Intrinsic	26447	26480			
+LR:26481	4	'`llvm.experimental.constrained.trunc`' Intrinsic	26481	26508			
+LR:26511	4	'`llvm.experimental.noalias.scope.decl`' Intrinsic	26511	26580	intrinsics		
+LR:26581	3	Floating Point Environment Manipulation intrinsics	26581	26586	floating-point		
+LR:26589	4	'`llvm.get.rounding`' Intrinsic	26589	26617			
+LR:26620	4	'`llvm.set.rounding`' Intrinsic	26620	26643			
+LR:26646	4	'`llvm.get.fpenv`' Intrinsic	26646	26663			
+LR:26666	4	'`llvm.set.fpenv`' Intrinsic	26666	26689			
+LR:26690	4	'`llvm.reset.fpenv`' Intrinsic	26690	26707			
+LR:26710	4	'`llvm.get.fpmode`' Intrinsic	26710	26737			
+LR:26738	4	'`llvm.set.fpmode`' Intrinsic	26738	26765			
+LR:26766	4	'`llvm.reset.fpmode`' Intrinsic	26766	26789			
+LR:26790	3	Floating-Point Test Intrinsics	26790	26794	floating-point		
+LR:26797	4	'`llvm.is.fpclass`' Intrinsic	26797	26856			
+LR:26857	3	General Intrinsics	26857	26861	intrinsics		
+LR:26862	4	'`llvm.var.annotation`' Intrinsic	26862	26886			
+LR:26887	4	'`llvm.ptr.annotation.*`' Intrinsic	26887	26920			
+LR:26921	4	'`llvm.annotation.*`' Intrinsic	26921	26955			
+LR:26956	4	'`llvm.codeview.annotation`' Intrinsic	26956	26973			
+LR:26976	4	'`llvm.trap`' Intrinsic	26976	26997			
+LR:27000	4	'`llvm.debugtrap`' Intrinsic	27000	27021			
+LR:27024	4	'`llvm.ubsantrap`' Intrinsic	27024	27047			
+LR:27048	4	'`llvm.stackprotector`' Intrinsic	27048	27078			
+LR:27079	4	'`llvm.stackguard`' Intrinsic	27079	27108			
+LR:27109	4	'`llvm.objectsize`' Intrinsic	27109	27152			
+LR:27153	4	'`llvm.expect`' Intrinsic	27153	27179			
+LR:27180	4	'`llvm.expect.with.probability`' Intrinsic	27180	27208			
+LR:27211	4	'`llvm.assume`' Intrinsic	27211	27249			
+LR:27252	4	'`llvm.ssa.copy`' Intrinsic	27252	27272			
+LR:27275	4	'`llvm.type.test`' Intrinsic	27275	27292			
+LR:27295	4	'`llvm.type.checked.load`' Intrinsic	27295	27341			
+LR:27344	4	'`llvm.type.checked.load.relative`' Intrinsic	27344	27362			
+LR:27363	4	'`llvm.arithmetic.fence`' Intrinsic	27363	27393			
+LR:27394	4	'`llvm.donothing`' Intrinsic	27394	27417			
+LR:27418	4	'`llvm.experimental.deoptimize`' Intrinsic	27418	27473			
+LR:27476	5	Lowering:	27476	27484			
+LR:27485	4	'`llvm.experimental.guard`' Intrinsic	27485	27532			
+LR:27533	4	'`llvm.experimental.widenable.condition`' Intrinsic	27533	27626			
+LR:27627	5	Guard widening:	27627	27655			
+LR:27656	5	Lowering:	27656	27663			
+LR:27664	4	'`llvm.allow.ubsan.check`' Intrinsic	27664	27715			
+LR:27716	4	'`llvm.allow.runtime.check`' Intrinsic	27716	27766			
+LR:27767	4	'`llvm.load.relative`' Intrinsic	27767	27788			
+LR:27791	4	'`llvm.sideeffect`' Intrinsic	27791	27815			
+LR:27818	4	'`llvm.pseudoprobe`' Intrinsic	27818	27883			
+LR:27884	4	'`llvm.is.constant.*`' Intrinsic	27884	27921		modelled	rewritten into a `freeze`
+LR:27924	4	'`llvm.ptrmask`' Intrinsic	27924	27966			
+LR:27969	4	'`llvm.threadlocal.address`' Intrinsic	27969	27987			
+LR:27990	4	'`llvm.vscale`' Intrinsic	27990	28010			
+LR:28013	4	'`llvm.fake.use`' Intrinsic	28013	28041			
+LR:28044	4	'`llvm.reloc.none`' Intrinsic	28044	28068			
+LR:28069	3	Stack Map Intrinsics	28069	28074	intrinsics	refused	calls of the stack map intrinsics, described outside LangRef
+LR:28075	3	Element Wise Atomic Memory Intrinsics	28075	28079	memory-model		
+LR:28082	4	'`llvm.memcpy.element.unordered.atomic`' Intrinsic	28082	28139			
+LR:28140	5	Lowering:	28140	28148			
+LR:28149	4	'`llvm.memmove.element.unordered.atomic`' Intrinsic	28149	28210			
+LR:28211	5	Lowering:	28211	28220			
+LR:28223	4	'`llvm.memset.element.unordered.atomic`' Intrinsic	28223	28278			
+LR:28279	5	Lowering:	28279	28286			
+LR:28287	3	Objective-C ARC Runtime Intrinsics	28287	28292	intrinsics		
+LR:28293	4	'`llvm.objc.autorelease`' Intrinsic	28293	28299			
+LR:28300	5	Lowering:	28300	28303			
+LR:28304	4	'`llvm.objc.autoreleasePoolPop`' Intrinsic	28304	28310			
+LR:28311	5	Lowering:	28311	28314			
+LR:28315	4	'`llvm.objc.autoreleasePoolPush`' Intrinsic	28315	28321			
+LR:28322	5	Lowering:	28322	28325			
+LR:28326	4	'`llvm.objc.autoreleaseReturnValue`' Intrinsic	28326	28332			
+LR:28333	5	Lowering:	28333	28336			
+LR:28337	4	'`llvm.objc.copyWeak`' Intrinsic	28337	28343			
+LR:28344	5	Lowering:	28344	28347			
+LR:28348	4	'`llvm.objc.destroyWeak`' Intrinsic	28348	28354			
+LR:28355	5	Lowering:	28355	28358			
+LR:28359	4	'`llvm.objc.initWeak`' Intrinsic	28359	28365			
+LR:28366	5	Lowering:	28366	28369			
+LR:28370	4	'`llvm.objc.loadWeak`' Intrinsic	28370	28376			
+LR:28377	5	Lowering:	28377	28380			
+LR:28381	4	'`llvm.objc.loadWeakRetained`' Intrinsic	28381	28387			
+LR:28388	5	Lowering:	28388	28391			
+LR:28392	4	'`llvm.objc.moveWeak`' Intrinsic	28392	28398			
+LR:28399	5	Lowering:	28399	28402			
+LR:28403	4	'`llvm.objc.release`' Intrinsic	28403	28409			
+LR:28410	5	Lowering:	28410	28413			
+LR:28414	4	'`llvm.objc.retain`' Intrinsic	28414	28420			
+LR:28421	5	Lowering:	28421	28424			
+LR:28425	4	'`llvm.objc.retainAutorelease`' Intrinsic	28425	28431			
+LR:28432	5	Lowering:	28432	28435			
+LR:28436	4	'`llvm.objc.retainAutoreleaseReturnValue`' Intrinsic	28436	28442			
+LR:28443	5	Lowering:	28443	28446			
+LR:28447	4	'`llvm.objc.retainAutoreleasedReturnValue`' Intrinsic	28447	28453			
+LR:28454	5	Lowering:	28454	28457			
+LR:28458	4	'`llvm.objc.retainBlock`' Intrinsic	28458	28464			
+LR:28465	5	Lowering:	28465	28468			
+LR:28469	4	'`llvm.objc.storeStrong`' Intrinsic	28469	28475			
+LR:28476	5	Lowering:	28476	28479			
+LR:28480	4	'`llvm.objc.storeWeak`' Intrinsic	28480	28486			
+LR:28487	5	Lowering:	28487	28490			
+LR:28491	3	Preserving Debug Information Intrinsics	28491	28499	intrinsics		
+LR:28500	4	'`llvm.preserve.array.access.index`' Intrinsic	28500	28535			
+LR:28536	4	'`llvm.preserve.union.access.index`' Intrinsic	28536	28561			
+LR:28562	4	'`llvm.preserve.struct.access.index`' Intrinsic	28562	28593			
+LR:28594	4	'`llvm.protected.field.ptr`' Intrinsic	28594	28640			
+LR:28641	4	'`llvm.cond.loop`' Intrinsic	28641	28683			
+LR:28684	4	'`llvm.looptrap`' Intrinsic	28684	28701			
+X:gpu	3	NVPTX's kernels and intrinsics (not in LangRef)	0	0	threads	modelled	only in the GPU mode (`nvptx64`)
+UB:3	2	Abstract	3	8	semantics	not about semantics	
+UB:9	2	Introduction	9	25	semantics	not about semantics	
+UB:26	2	Immediate UB	26	77	semantics		
+UB:78	3	Time Travel	78	113	semantics		
+UB:114	2	Deferred UB	114	143	types-and-values		
+UB:144	3	Undef Values	144	214	types-and-values		
+UB:215	3	Poison Values	215	238	types-and-values		
+UB:239	3	Propagation of Poison Through Select	239	284	types-and-values		
+UB:285	2	The Freeze Instruction	285	384	types-and-values		
+UB:385	2	Writing Tests Without Undefined Behavior	385	423	-	not about semantics	
+UB:424	2	Summary	424	439	types-and-values	not about semantics	
+AT:10	2	Introduction	10	57	memory-model	not about semantics	
+AT:58	2	Optimization outside atomic	58	107	memory-model		
+AT:108	2	Atomic instructions	108	137	memory-model		
+AT:138	2	Atomic orderings	138	144	memory-model		
+AT:147	3	NotAtomic	147	183	memory-model		
+AT:184	3	Unordered	184	222	memory-model		
+AT:223	3	Monotonic	223	253	memory-model		
+AT:254	3	Acquire	254	282	memory-model		
+AT:283	3	Release	283	307	memory-model		
+AT:308	3	AcquireRelease	308	328	memory-model		
+AT:329	3	SequentiallyConsistent	329	357	memory-model		
+AT:358	2	Atomics and IR optimization	358	406	-	not about semantics	
+AT:407	2	Atomics and Codegen	407	484	-	not about semantics	
+AT:485	2	Libcalls: `__atomic_*`	485	562	-	not about semantics	
+AT:563	2	Libcalls: `__sync_*`	563	660	-	not about semantics	
+C:	2	C library functions	0	0	library		
+C:_ZSt9terminatev	term	`_ZSt9terminatev`	0	0			
+C:_ZdaPv	term	`_ZdaPv`	0	0			
+C:_ZdaPvm	term	`_ZdaPvm`	0	0			
+C:_ZdlPv	term	`_ZdlPv`	0	0			
+C:_ZdlPvm	term	`_ZdlPvm`	0	0			
+C:_Znam	term	`_Znam`	0	0			
+C:_Znwm	term	`_Znwm`	0	0			
+C:__assert_fail	term	`__assert_fail`	0	0			
+C:__errno_location	term	`__errno_location`	0	0			
+C:__isoc23_strtol	term	`__isoc23_strtol`	0	0			
+C:__isoc23_strtoll	term	`__isoc23_strtoll`	0	0			
+C:__isoc23_strtoul	term	`__isoc23_strtoul`	0	0			
+C:__isoc23_strtoull	term	`__isoc23_strtoull`	0	0			
+C:__strtol_internal	term	`__strtol_internal`	0	0			
+C:__strtoll_internal	term	`__strtoll_internal`	0	0			
+C:__strtoul_internal	term	`__strtoul_internal`	0	0			
+C:__strtoull_internal	term	`__strtoull_internal`	0	0			
+C:abort	term	`abort`	0	0			
+C:atof	term	`atof`	0	0			
+C:atoi	term	`atoi`	0	0			
+C:atol	term	`atol`	0	0			
+C:atoll	term	`atoll`	0	0			
+C:calloc	term	`calloc`	0	0			
+C:ceil	term	`ceil`	0	0			
+C:ceilf	term	`ceilf`	0	0			
+C:copysign	term	`copysign`	0	0			
+C:copysignf	term	`copysignf`	0	0			
+C:exit	term	`exit`	0	0			
+C:fabs	term	`fabs`	0	0			
+C:fabsf	term	`fabsf`	0	0			
+C:floor	term	`floor`	0	0			
+C:floorf	term	`floorf`	0	0			
+C:free	term	`free`	0	0			
+C:malloc	term	`malloc`	0	0			
+C:memcpy	term	`memcpy`	0	0			
+C:memmove	term	`memmove`	0	0			
+C:memset	term	`memset`	0	0			
+C:nearbyint	term	`nearbyint`	0	0			
+C:nearbyintf	term	`nearbyintf`	0	0			
+C:printf	term	`printf`	0	0			
+C:putchar	term	`putchar`	0	0			
+C:puts	term	`puts`	0	0			
+C:realloc	term	`realloc`	0	0			size 0 frees the block and returns null, under the named assumption `realloc-zero-frees`
+C:rint	term	`rint`	0	0			
+C:rintf	term	`rintf`	0	0			
+C:round	term	`round`	0	0			
+C:roundeven	term	`roundeven`	0	0			
+C:roundevenf	term	`roundevenf`	0	0			
+C:roundf	term	`roundf`	0	0			
+C:sqrt	term	`sqrt`	0	0			
+C:sqrtf	term	`sqrtf`	0	0			
+C:strlen	term	`strlen`	0	0			
+C:bcmp	term	`bcmp`	0	0			
+C:memchr	term	`memchr`	0	0			
+C:memcmp	term	`memcmp`	0	0			
+C:memrchr	term	`memrchr`	0	0			
+C:rawmemchr	term	`rawmemchr`	0	0			
+C:strcasecmp	term	`strcasecmp`	0	0			
+C:strchr	term	`strchr`	0	0			
+C:strchrnul	term	`strchrnul`	0	0			
+C:strcmp	term	`strcmp`	0	0			
+C:strcoll	term	`strcoll`	0	0			
+C:strcspn	term	`strcspn`	0	0			
+C:strncasecmp	term	`strncasecmp`	0	0			
+C:strncmp	term	`strncmp`	0	0			
+C:strnlen	term	`strnlen`	0	0			
+C:strpbrk	term	`strpbrk`	0	0			
+C:strrchr	term	`strrchr`	0	0			
+C:strspn	term	`strspn`	0	0			
+C:strstr	term	`strstr`	0	0			
+C:__strdup	term	`__strdup`	0	0			
+C:__strndup	term	`__strndup`	0	0			
+C:bzero	term	`bzero`	0	0			
+C:memccpy	term	`memccpy`	0	0			
+C:mempcpy	term	`mempcpy`	0	0			
+C:stpcpy	term	`stpcpy`	0	0			
+C:stpncpy	term	`stpncpy`	0	0			
+C:strcat	term	`strcat`	0	0			
+C:strcpy	term	`strcpy`	0	0			
+C:strdup	term	`strdup`	0	0			
+C:strncat	term	`strncat`	0	0			
+C:strncpy	term	`strncpy`	0	0			
+C:strndup	term	`strndup`	0	0			
+C:strxfrm	term	`strxfrm`	0	0			
+C:__memccpy_chk	term	`__memccpy_chk`	0	0			
+C:__memcpy_chk	term	`__memcpy_chk`	0	0			
+C:__memmove_chk	term	`__memmove_chk`	0	0			
+C:__mempcpy_chk	term	`__mempcpy_chk`	0	0			
+C:__memset_chk	term	`__memset_chk`	0	0			
+C:__stpcpy_chk	term	`__stpcpy_chk`	0	0			
+C:__stpncpy_chk	term	`__stpncpy_chk`	0	0			
+C:__strcat_chk	term	`__strcat_chk`	0	0			
+C:__strcpy_chk	term	`__strcpy_chk`	0	0			
+C:__strlen_chk	term	`__strlen_chk`	0	0			
+C:__strncat_chk	term	`__strncat_chk`	0	0			
+C:__strncpy_chk	term	`__strncpy_chk`	0	0			
+C:__ctype_b_loc	term	`__ctype_b_loc`	0	0			
+C:__ctype_tolower_loc	term	`__ctype_tolower_loc`	0	0			
+C:__ctype_toupper_loc	term	`__ctype_toupper_loc`	0	0			
+C:isalnum	term	`isalnum`	0	0			
+C:isalpha	term	`isalpha`	0	0			
+C:isascii	term	`isascii`	0	0			
+C:isblank	term	`isblank`	0	0			
+C:iscntrl	term	`iscntrl`	0	0			
+C:isdigit	term	`isdigit`	0	0			
+C:isgraph	term	`isgraph`	0	0			
+C:islower	term	`islower`	0	0			
+C:isprint	term	`isprint`	0	0			
+C:ispunct	term	`ispunct`	0	0			
+C:isspace	term	`isspace`	0	0			
+C:isupper	term	`isupper`	0	0			
+C:isxdigit	term	`isxdigit`	0	0			
+C:strtod	term	`strtod`	0	0			
+C:strtof	term	`strtof`	0	0			
+C:strtol	term	`strtol`	0	0			
+C:strtold	term	`strtold`	0	0			
+C:strtoll	term	`strtoll`	0	0			
+C:strtoul	term	`strtoul`	0	0			
+C:strtoull	term	`strtoull`	0	0			
+C:toascii	term	`toascii`	0	0			
+C:tolower	term	`tolower`	0	0			
+C:toupper	term	`toupper`	0	0			
+C:getenv	term	`getenv`	0	0			
+C:secure_getenv	term	`secure_getenv`	0	0			
+C:__secure_getenv	term	`__secure_getenv`	0	0			
+C:strtok	term	`strtok`	0	0			
+C:strtok_r	term	`strtok_r`	0	0			
+C:__strtok_r	term	`__strtok_r`	0	0			
+C:strerror	term	`strerror`	0	0			
+C:read	term	`read`	0	0			
+C:write	term	`write`	0	0			
+C:close	term	`close`	0	0			
+C:lseek	term	`lseek`	0	0			
+C:fstat	term	`fstat`	0	0			
+C:clock_gettime	term	`clock_gettime`	0	0			
+C:getrandom	term	`getrandom`	0	0			
+C:getpid	term	`getpid`	0	0			
+C:getppid	term	`getppid`	0	0			
+C:_exit	term	`_exit`	0	0			
+C:_Exit	term	`_Exit`	0	0			
+C:syscall	term	`syscall`	0	0			
+C:trunc	term	`trunc`	0	0			
+C:truncf	term	`truncf`	0	0			
+C:__cxa_allocate_exception	term	`__cxa_allocate_exception`	0	0	calls-the-c-exception-runtime		
+C:__cxa_atexit	term	`__cxa_atexit`	0	0	library-allocation-and-the-ends-of-the-program		
+C:__cxa_begin_catch	term	`__cxa_begin_catch`	0	0	calls-the-c-exception-runtime		
+C:__cxa_end_catch	term	`__cxa_end_catch`	0	0	calls-the-c-exception-runtime		
+C:__cxa_finalize	term	`__cxa_finalize`	0	0	library-allocation-and-the-ends-of-the-program		
+C:__cxa_free_exception	term	`__cxa_free_exception`	0	0	calls-the-c-exception-runtime		
+C:__cxa_get_exception_ptr	term	`__cxa_get_exception_ptr`	0	0	calls-the-c-exception-runtime		
+C:__cxa_rethrow	term	`__cxa_rethrow`	0	0	calls-the-c-exception-runtime		
+C:__cxa_thread_atexit	term	`__cxa_thread_atexit`	0	0	library-allocation-and-the-ends-of-the-program		
+C:__cxa_thread_atexit_impl	term	`__cxa_thread_atexit_impl`	0	0	library-allocation-and-the-ends-of-the-program		
+C:__cxa_throw	term	`__cxa_throw`	0	0	calls-the-c-exception-runtime		
+C:pthread_cond_broadcast	term	`pthread_cond_broadcast`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:pthread_cond_destroy	term	`pthread_cond_destroy`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:pthread_cond_init	term	`pthread_cond_init`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:pthread_cond_signal	term	`pthread_cond_signal`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:pthread_cond_wait	term	`pthread_cond_wait`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:pthread_create	term	`pthread_create`	0	0	threads-the-thread-library		
+C:pthread_exit	term	`pthread_exit`	0	0	threads-the-thread-library		
+C:pthread_join	term	`pthread_join`	0	0	threads-the-thread-library		
+C:pthread_mutex_destroy	term	`pthread_mutex_destroy`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:pthread_mutex_init	term	`pthread_mutex_init`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:pthread_mutex_lock	term	`pthread_mutex_lock`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:pthread_mutex_trylock	term	`pthread_mutex_trylock`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:pthread_mutex_unlock	term	`pthread_mutex_unlock`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:pthread_self	term	`pthread_self`	0	0	threads-the-thread-library		
+C:__cxa_guard_abort	term	`__cxa_guard_abort`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:__cxa_guard_acquire	term	`__cxa_guard_acquire`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:__cxa_guard_release	term	`__cxa_guard_release`	0	0	threads-mutexes-condition-variables-and-one-time-initialisation		
+C:stdlib	term	other functions of the C and C++ libraries	0	0	library		
+C:other	term	other external functions	0	0		modelled	as an environment step, under named assumptions

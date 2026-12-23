@@ -1,0 +1,44 @@
+# F9 card. `expected` written from LangRef and C17 before any run.
+id: free_after_join
+family: f9
+title: Twin of free_race; main joins the reader before the free
+aspects: [thread.create_join, heap.malloc, heap.free, race.free, opt.levels]
+levels: [O0, O0nfl, O1, O2, O2nv]
+module_conditions: {noForeignLimits: true, noProgressDuties: true}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "42\n"
+    races: none
+    reason: |
+      The create orders the store of 42 before the thread's load and the join orders the load before
+      the free: the object is alive at the load, which sees only 42; seen is read after the join.
+    cite: ["LangRef c46feed:3819-3821", "LangRef c46feed:4110-4117", "LangRef c46feed:4160-4161"]
+  sc:
+    verdict: ret
+    value: 0
+    stdout: "42\n"
+    races: none
+    reason: Every interleaving.
+    cite: ["LangRef c46feed:4110-4117"]
+  c:
+    verdict: ret
+    value: 0
+    stdout: "42\n"
+    reason: Create and join synchronize; the read precedes the free.
+    cite: ["C17 7.22.3p2 [recalled]", "C17 7.26.5.1p2 [recalled]", "C17 7.26.5.6p2 [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, asan, genmc, dartagnan]
+notes: |
+  New program, twin of free_race.
+  Run 1: the card first used the base source with cflags; Dartagnan ran without
+  them (the runner passed cflags to GenMC only) and judged the base program, a runner bug. The variant now has its own wrapper source (src/<id>.c).
+  module_conditions: both true at O0 and O0nfl by run.py's textual check; at O1, O2, O2nv both
+  false (inferred nofree/captures(none) on the thread functions' parameter; mustprogress inferred
+  with willreturn on functions and intrinsics), so its proofs target O0 or O0nfl.
+  O2 check (run 2): the accesses stay in the O2 .ll; --races finds none and the output is the O0 one.

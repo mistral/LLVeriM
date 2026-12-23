@@ -1,0 +1,48 @@
+# F9 card. `expected` written from LangRef and C17 before any run.
+id: rare_race
+family: f9
+title: A race that exists only on schedules where the child runs PAD+1 atomics before main's next step
+aspects: [thread.create_join, atomics.seqcst, atomics.relaxed, race.plain, race.rule]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "0\n"}
+      - {verdict: ub}
+    reason: |
+      If the child's seq_cst gate load reads the initializer 0 (it precedes main's gate store in the
+      seq_cst order), the child stores x = 1, which main's later load may see: the two are unordered
+      (reading the initializer gives main nothing, and the join comes after), so they race, the load
+      returns undef and printf's noundef argument is UB. If the gate load reads 1 the child writes
+      nothing and main's load sees only the initializer: 0.
+    cite: ["LangRef c46feed:4127-4136", "LangRef c46feed:4138-4146", "LangRef c46feed:4157-4161", "LangRef c46feed:1727-1730"]
+  sc:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "0\n"}
+      - {verdict: ret, value: 0, stdout: "1\n"}
+    races: some
+    reason: main reads 1 only when the child read the gate closed and stored x before main's load.
+    cite: ["LangRef c46feed:4110-4117"]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ret, value: 0, stdout: "0\n"}
+      - {verdict: ub}
+    reason: The executions where the child writes x have a data race; the others are defined.
+    cite: ["C17 5.1.2.4p35 [recalled]"]
+modes:
+  det: true
+  outcomes: 256
+  races: true
+  race_rule: true
+timeout: 900
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  New program (run_ll.py's escalation 100, 1,000, 10,000, 60,000 is the method). The
+  card measures how many sampled schedules --races needs to see the race (outcomes 256, the runner's maximum, in one
+  run; the race entry's modes list the schedules that had it). PAD=2 by default.
+  Run 1 (PAD 2): the race shows on 89 of 257 schedules (first at sched:2), SC outcome 1 on 39;
+  under the rule 88-89 schedules ub. Not rare: card rare_race_deep (PAD 10) measures a rarer one.
+  O2 check (run 2): O2 keeps the behaviour: the race on 88 of 257 schedules under the rule (89 at O0).

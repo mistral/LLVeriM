@@ -1,0 +1,38 @@
+# F3 card, port. `expected` written from LangRef and C17 before any run.
+id: uaf
+family: f3
+title: Read through a pointer after free (port of stage-2 ub_use_after_free)
+aspects: [heap.malloc, heap.free, heap.uaf, heap.null, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: constants
+  note: Everything is in main; -O2 may elide the allocation and fold the read (the card compares the levels).
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: 1, stdout: ""}
+    reason: |
+      malloc returns a fresh block or null. Null returns 1. Otherwise the load of *p after free(p)
+      accesses an allocated object that is no longer alive: immediate UB. At -O1 and above the
+      optimiser may elide the malloc/free pair (allocation elision) and fold the load to undef or
+      poison; passing that to printf's noundef parameter is UB as well, so UB stays the only
+      behaviour of a successful allocation at every level.
+    cite: [LangRef c46feed:2134, LangRef c46feed:2155-2160, LangRef c46feed:3819-3824, LangRef c46feed:1727-1732]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: 1, stdout: ""}
+    reason: After free the pointer is indeterminate and the object's lifetime has ended.
+    cite: [C17 6.2.4p2 [recalled], C17 7.22.3.3p2 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1, 2]
+oracles: [native, llubi, asan]
+notes: |
+  Port of corpus/stage2/src/ub_use_after_free.c, unchanged but for rt.h replaced by declarations.
+  The stored 23.1.3 verdicts are `ub use after free` at O0/O1 and, at O2, Clang folds
+  the read to printf(..., i32 noundef undef), ours `ub argument 1 violates noundef` (allowlist rule 1).
+  Run (clang/llubi 23.1.5): ours ub at every level (O2: printf(i32 noundef undef), ll/uaf.O2.ll); llubi ub at O0, O1 but ret 0 printing "0" at O2 and O2nv: llubi does not treat the undef constant passed to a noundef parameter as UB (LangRef c46feed:1727-1732). An oracle-against-LangRef disagreement, not a finding. native informative (50, 247, 12, 9); ASan ub.

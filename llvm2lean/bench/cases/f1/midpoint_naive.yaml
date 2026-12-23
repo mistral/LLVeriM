@@ -1,0 +1,36 @@
+# F1 mutant card of midpoint, and the naive form whose bug a proof shows. Written before any run.
+id: midpoint_naive
+family: f1
+title: Naive midpoint (a + b) / 2, signed overflow at (INT_MAX, INT_MAX - 2)
+aspects: [int.overflow, int.poison, call.direct, call.attributes, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: main passes four constant pairs to the external noinline mid; check at -O2 that mid keeps add nsw
+expected:
+  ir:
+    verdict: ub
+    ub_kind: noundef-attribute
+    reason: |
+      The first call mid(INT_MAX, INT_MAX - 2) computes `add nsw`, poison on signed overflow; the
+      division by the constant 2 propagates poison; mid returns it (C returns carry no noundef)
+      and main passes it to printf's noundef argument: immediate UB.
+    cite:
+      - LangRef c46feed:11198-11201
+      - LangRef c46feed:5543-5545
+      - LangRef c46feed:5550-5566
+  c:
+    verdict: ub
+    reason: INT_MAX + (INT_MAX - 2) is not representable in int.
+    cite: [C17 6.5p5 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant midpoint_naive of card midpoint (breaks mid_spec), and the naive form with the bug;
+  midpoint is in turn its mutant. Reason corrected after run 2
+  (verdict unchanged): the UB is at printf's argument, not at mid's return, which has no noundef
+  in the IR (ll/midpoint_naive.O0.ll, O2.ll) [run].
+  O2 IR check [run]: mid is `add nsw` then `sdiv i32 %add, 2` (ll/midpoint_naive.O2.ll). Ours ub
+  ("argument 1 violates noundef"); llubi ub; ubsan reports the addition.

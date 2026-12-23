@@ -1,0 +1,43 @@
+# Reviewed over-approximations (docs: fidelity, "The reviewed allowlist"): llubi returns a value,
+# our semantics has only UB (or a poison return). compare.py consults rules 1-2 only for that row of
+# the table, and rule 3 (layout-dependent values) only when both sides return a value.
+#
+# Format: ID | FILE_GLOB | REGEX | reason
+#   FILE_GLOB  fnmatch over the record's file path (as given, or from its last `corpus/` on)
+#   REGEX      searched in our ub_message(s) and detail; ".*" matches any
+# Add per-file rules under an existing ID when the interpreter cannot name the cause.
+
+# 1. Uninitialised memory. For us it is poison; llubi reads a concrete value (0 under
+#    --deterministic, random bytes under --seed). A branch on it, or a poison return derived
+#    from it, is UB or poison only for us. Same rule as VeIR's LLUBI_CHECK.
+#    Our interpreter should tag such messages with "uninit".
+1 | * | (?i)uninit | uninitialised memory: poison for us, a concrete value for llubi
+# The files below read uninitialised memory or `undef` (poison for
+# us; docs: readings of LangRef, "Uninitialised memory reads as poison"; readings of LangRef, "undef
+# read as poison"); llubi --deterministic reads 0.
+1 | corpus/stage0/fidelity/undef.ll | .* | `add undef, 0`: undef is poison for us
+1 | corpus/stage0/fidelity/uninit.ll | .* | load from an uninitialised alloca
+1 | corpus/stage2/ll/ub_uninit_heap.O*.ll | .* | load from uninitialised malloc'd memory (the program's intended UB)
+1 | corpus/stage2/ll/ub_use_after_free.O2.ll | .* | Clang folded the use-after-free into `printf(..., i32 noundef undef)`
+1 | corpus/stage1/expanded/attribute_dereferenceable_ub_nullary_provenance.r1.ll | .* | the pointer comes from uninitialised memory: poison for us, null for llubi
+
+# 2. No provenance from integers (by design; docs: readings of LangRef, "No provenance from
+# integers"). `inttoptr` gives a pointer with no
+#    provenance: an access through it is `unsupported` for us, unless the `inttoptr` resolved the
+#    block it came from; llubi recovers provenance (PNVI-ae).
+2 | corpus/stage0/fidelity/i2p.ll | .* | access through an inttoptr pointer: no provenance (docs: readings of LangRef, "No provenance from integers")
+
+# 3. Layout-dependent values (docs: pointers, "Block addresses as internal choices"). Addresses are
+# an internal choice: llubi's bump
+#    allocator and our all-zero oracle pick different admissible layouts, so a value computed from
+#    an address differs. compare.py applies this rule only when both sides return a value.
+#    llubi's address is admissible under our semantics.
+3 | corpus/stage0/fidelity/ptraddr.ll | .* | returns an alloca's address: llubi's (8) is admissible; the all-zero oracle picks another (48)
+
+# 4. Alignment over every layout (docs: readings of LangRef, "Alignment checked over every layout").
+# An access at alignment `a` (a load, a store, or the
+#    read of a `byval` copy at the argument's `align`, LangRef: "the known alignment of the pointer
+#    specified to the call site") is UB unless the block's alignment and the offset are multiples of
+#    `a`: UB whenever some admissible layout misaligns it, reported in every run. llubi checks only
+#    the address it happened to choose.
+4 | corpus/stage1/*/byval.ll | misaligned access | `byval(i32) align 8` of a 4-aligned alloca: misaligned under some layout, so UB for us; llubi's address happened to be 8-aligned

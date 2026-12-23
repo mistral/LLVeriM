@@ -1,0 +1,33 @@
+# F7 card. `expected` written from LangRef, C17 and POSIX before any run.
+id: pthread_exit_main
+family: f7
+title: main ends with pthread_exit while a worker still runs
+aspects: [thread.exit, thread.create_join]
+levels: [O0, O0nfl, O1, O2, O2nv]
+inputs: {mechanism: constants, note: "values reach the threads through pthread_create's argument and shared globals; the optimiser cannot fold across the thread boundary (checked in the O2 .ll after the run)"}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    stdout: "worker 5\n"
+    races: none
+    reason: |
+      POSIX: pthread_exit in main ends the main thread only; the process goes on until its last
+      thread ends, then exits with status 0, after the worker printed worker 5 (input is written before
+      the creation, which synchronises). LLVM2Lean rejects pthread_exit in the main thread
+      (LLVM2Lean/IR/Concurrency/ThreadLib.lean:36,632, docs: threads and GPU launches, "The thread
+      library"): a hole.
+    cite: ["[posix] pthread_exit: the process exits with status 0 after the last thread terminates [recalled]", "[posix] pthread_exit [recalled]"]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, dartagnan, genmc]
+notes: |
+  New program. Counts the hole.
+  Convention: expected.ir states LangRef's and the library's behaviour, never
+  LLVM2Lean's hole; the first run's card had ir: unsupported, changed before any judgement was used.
+  LLVM2Lean's unsupported shows as a hole mismatch whose agreement names the known gap.
+  Run: run.py agreement mismatch: llvm2lean-run (det, sched) O0,O0nfl,O1,O2,O2nv unsupported; race rule O0,O0nfl,O1,O2,O2nv unsupported; native ret 0; tsan timeout. module_conditions (textual, noForeignLimits noProgressDuties): O0,O0nfl TT; O1,O2,O2nv FF. Dartagnan (rc11, bound 4): unsupported (not recognised.
+  Dartagnan: ERROR IllegalArgumentException (oracle gap). TSan's binary timed out on its one run (oracle anomaly).

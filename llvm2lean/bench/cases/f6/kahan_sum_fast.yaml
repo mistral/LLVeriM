@@ -1,0 +1,35 @@
+# F6 card. `expected` written from LangRef before any run.
+id: kahan_sum_fast
+family: f6
+title: Kahan summation under -ffast-math, where reassociation may drop the compensation (F6)
+aspects: [fp.fastmath, fp.arith, loop.counted, opt.levels]
+levels: [O0, O1, O2, O2nv]
+cflags: [-ffast-math]
+inputs: {mechanism: noinline, note: as kahan_sum}
+expected:
+  ir:
+    verdict: ret
+    value: 0
+    reason: |
+      -ffast-math puts `fast` on every fadd/fsub; `reassoc` lets LLVM rewrite (t - sum) - y to 0,
+      so the IR allows the naive result as well as Kahan's, at every level, the -O0 IR included
+      (rewrite-based flags): stdout is not compared. No NaN or infinity arises, so nnan/ninf add
+      no poison. LLVM2Lean rejects these flags (docs: floating point, "Fast math flags"): a hole,
+      not LangRef.
+    cite: [LangRef c46feed:4496-4499, LangRef c46feed:4552-4555, LangRef c46feed:4469-4477]
+  c:
+    verdict: ret
+    value: 0
+    reason: -ffast-math is outside ISO C; the program has no C-level UB.
+    cite: [C17 5.2.4.2.2 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, ubsan]
+notes: |
+  Variant (mutant) of kahan_sum. LLVM2Lean rejects the rewrite flags rather than modelling them as
+  a choice (docs: floating point, "Fast math flags"): for a safety claim that is sound (rejected),
+  and the hole is counted. Native shows which sum each level's IR computes.
+  Changed after run 1: `ir` was `unsupported` (the semantics' hole); it is now LangRef's
+  behaviour, by the card's own citations, and LLVM2Lean's `unsupported` is the hole draft
+  hole-fastmath-flags. Run 1: O0 `phi nsz` (mem2reg copies the flags), O1/O2nv `fadd fast`,
+  O2 `<2 x double>` arithmetic (the vectoriser, licensed by reassoc); native ret 0 everywhere.

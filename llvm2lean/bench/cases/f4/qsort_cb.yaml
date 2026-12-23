@@ -1,0 +1,43 @@
+# F4 card. `expected` written from C17 and LangRef before any run.
+id: qsort_cb
+family: f4
+title: The C library's qsort (corpus/libc's, linked into the IR) calling back into the module's comparator
+aspects: [call.libc, call.indirect]
+levels: [O0, O1, O2, O2nv]
+link_libc: true
+expected:
+  ir:
+    verdict: ret
+    value: 49
+    reason: |
+      The IR links corpus/libc/libc.c (link_libc), so qsort is that file's insertion sort, which
+      calls the module's comparator through the pointer: the six ints sorted ascending,
+      ok = 1, a[0] = -7, a[5] = 9, main returns 40 + 0 + 9 = 49 at every level. That is C's qsort
+      for this comparator, which LangRef makes the IR's behaviour for a declared qsort.
+    cite: [LangRef c46feed:14373-14377, C17 7.22.5.2 [recalled]]
+  c:
+    verdict: ret
+    value: 49
+    reason: qsort sorts the six ints ascending with the consistent comparator; ok = 1, a[0] = -7, a[5] = 9; 40 + 0 + 9.
+    cite: [C17 7.22.5.2 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  link_libc: the IR links corpus/libc/libc.c after optimisation, so qsort is defined
+  in the module and a proof about it is about libc.c's qsort, not C's specification of qsort (a
+  faithful built-in is deferred). The declared-qsort hole stays recorded as hole
+  f4-hole-stdlib-no-builtin. Run with link_libc (clang 23.1.5, an llvm2lean-run with sized
+  operator delete): ours ret 49 at every level (det), llubi ret 49 (agree),
+  native ret 49, asan/ubsan/msan ret 49 on the source (glibc's qsort); 0 mismatches.
+  The runs below are of the declared form, before the link.
+  Hole convention (README, *Expected behaviour*): `ir` was `unsupported`, LLVM2Lean's
+  verdict rather than LangRef's; it now states LangRef's behaviour (c46feed:14373-14377), the same
+  as `c`. LLVM2Lean's `unsupported` ("call to @qsort: a standard-library function without built-in
+  semantics", IR/Sem/Callback.lean:787-789; qsort in Libc.lean:637's list) is the hole
+  f4-hole-stdlib-no-builtin.
+  Probe: a functional proof cannot use a specification of qsort, since the
+  declaration is rejected; card qsort_local links libc.c's body instead.
+  Run (clang 23.1.5): ours
+  unsupported at every level (qsort declaration rejected, the expected hole); llubi unsupported;
+  native ret 49 (informative); sanitizers ret 49.

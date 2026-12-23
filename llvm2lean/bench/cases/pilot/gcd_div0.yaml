@@ -1,0 +1,26 @@
+# Pilot mutant card of gcd: operands of % swapped. `expected` written before any run.
+id: gcd_div0
+family: pilot
+title: Mutant of gcd, b % a instead of a % b, reaching a zero divisor (F1)
+aspects: [int.division, call.direct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ub
+    ub_kind: division
+    reason: |
+      gcd(1071,462) runs (1071,462) -> (462,462) -> (462,0) and returns 462; gcd(0,5) then
+      computes 5 % 0, a urem by zero, which is immediate UB. Every level computes the same calls
+      (gcd is noinline and external, so main cannot fold them).
+    cite: [LangRef c46feed:11555]
+  c:
+    verdict: ub
+    reason: The second operand of % is zero at gcd(0,5).
+    cite: [C17 6.5.5p5 [recalled]]
+modes:
+  det: true
+oracles: [native, llubi, ubsan]
+notes: |
+  Mutant gcd_div0 of card gcd. Native is informative (UB): SIGFPE is expected on x86-64 [recalled].
+  Runner (clang 23.1.5): native crash at every level; llubi "Division by zero." at every
+  level; ubsan "runtime error: division by zero" at O0.

@@ -1,0 +1,50 @@
+# Pilot card. `expected` written from LangRef and C17 before any run.
+id: mp
+family: pilot
+title: Message passing, plain payload then a release store of a flag, acquire spin, read (F8)
+aspects: [thread.create_join, atomics.relacq, race.free, progress.mustprogress, opt.levels]
+levels: [O0, O1, O2, O2nv]
+expected:
+  ir:
+    verdict: ret
+    value: 42
+    stdout: ""
+    races: none
+    reason: |
+      The reader leaves its loop only once its acquire load reads 1, which only the writer's release
+      store writes (the initializer is 0), so that store synchronizes-with the load: the payload store
+      happens-before the payload load, which may then see only the 42 (the initializer's write happens
+      before the 42), and no two accesses race. Creation and join synchronize, so main reads seen = 42.
+      The spin ends: the acquire (monotonic) load must eventually see the store. LangRef counts such a
+      loop as interacting with the environment (other synchronization), so its mustprogress owes nothing.
+    cite: [LangRef c46feed:4110-4117, LangRef c46feed:4130-4136, LangRef c46feed:4138-4146, LangRef c46feed:4148-4161, LangRef c46feed:4249-4253, LangRef c46feed:4255-4268, LangRef c46feed:8785-8789]
+  sc:
+    verdict: ret
+    value: 42
+    races: none
+    reason: In every SC interleaving the reader leaves the loop after the flag store, so after the payload store.
+    cite: [LangRef c46feed:4110-4117]
+  c:
+    verdict: ret
+    value: 42
+    reason: |
+      Release/acquire on flag makes the payload write happen before the payload read: no data race.
+      The loop's controlling expression performs atomic operations, so C11 does not let the
+      implementation assume it terminates.
+    cite: [C17 5.1.2.4p11 [recalled], C17 5.1.2.4p35 [recalled], C17 6.8.5p6 [recalled]]
+modes:
+  det: true
+  sched_seeds: [1, 2, 3, 4, 5, 6, 7, 8]
+  races: true
+  race_rule: true
+oracles: [native, tsan, genmc, dartagnan]
+notes: |
+  Probe for F5's spin_atomic_wait: the reader's loop carries llvm.loop.mustprogress at every
+  level (C11, non-constant condition), so the front end marks reader mustprogress.
+  Module.SafeThreads has Module.noProgressDuties as a conjunct, so it is false for this module at
+  O0 and O1: proved (mp_not_safeThreads, mp0_not_safeThreads), finding
+  safethreads-progress-duty. At O1 noForeignLimits failed too (nofree readnone captures(none) on
+  the thread functions' parameter) until the guessing heap kept the other threads' roots; it
+  holds now. The chain of LLVM2Lean/Tests/IR/Concurrency/EndToEnd.lean is not reached.
+  Oracles (runner, clang 23.1.5): native ret 42 at the four levels, tsan ret 42 with no
+  report at O0; GenMC, Dartagnan skipped (tools missing).

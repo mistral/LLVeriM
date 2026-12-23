@@ -1,0 +1,32 @@
+# F4 card. `expected` written before any run.
+id: cpp_static_local_throw
+family: f4
+title: A function-local static whose first initialisation throws is initialised again on the next call
+aspects: [cxx.static_init, cxx.exceptions, call.direct]
+levels: [O0, O1, O2, O2nv]
+cflags: [-fexceptions, -fcxx-exceptions]
+inputs: {mechanism: noinline, note: "get and compute are noinline and external"}
+expected:
+  ir:
+    verdict: ret
+    value: 30
+    stdout: "101 14 14 2\n"
+    reason: |
+      get(1): __cxa_guard_acquire returns 1, compute throws; the cleanup landing pad calls
+      __cxa_guard_abort and resumes; main catches (r = 101). get(2): the guard is clear again,
+      compute returns 14 and __cxa_guard_release sets it. get(3) sees it set: 14. attempts = 2.
+    cite: ["[stmt.dcl]p4 [recalled]", LangRef c46feed:10920-10940]
+  c:
+    verdict: ret
+    value: 30
+    stdout: "101 14 14 2\n"
+    reason: An initialisation that exits by an exception is retried the next time control enters the declaration.
+    cite: ["[stmt.dcl]p4 [recalled]"]
+modes:
+  det: true
+oracles: [native, llubi, asan, ubsan, msan]
+notes: |
+  The single-threaded guard path of SyncObjects (ThreadLib.lean:125-129: acquire, release, abort).
+  Run (clang 23.1.5): ours
+  ret 30 with the expected stdout at every level; native ret 30; llubi skip; sanitizers ret 30. O2
+  IR check: __cxa_guard_abort on the cleanup path remains.

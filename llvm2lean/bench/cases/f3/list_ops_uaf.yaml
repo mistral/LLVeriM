@@ -1,0 +1,34 @@
+# F3 mutant card of list_ops. `expected` written before any run.
+id: list_ops_uaf
+family: f3
+title: Mutant of list_ops, free_all reads a node's next after freeing it
+aspects: [heap.free, heap.uaf, heap.struct, opt.levels]
+levels: [O0, O1, O2, O2nv]
+inputs:
+  mechanism: noinline
+  note: free_all is external and noinline, so its free-then-load survives at -O2.
+expected:
+  ir:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: |
+      When every allocation succeeds, free_all's first iteration frees the head node and then
+      loads its next field: an access to an allocated object that is no longer alive, immediate UB.
+      The only other behaviour is an allocation returning null, which aborts first.
+    cite: [LangRef c46feed:3819-3824, LangRef c46feed:2140-2141]
+  c:
+    verdict: outcomes
+    outcomes:
+      - {verdict: ub}
+      - {verdict: ret, value: "abort", stdout: ""}
+    reason: The pointer's value is indeterminate after free, and h->next reads the dead object.
+    cite: [C17 6.2.4p2 [recalled], C17 7.22.3.3p2 [recalled]]
+modes:
+  det: true
+  oracle_seeds: [1]
+oracles: [native, llubi, asan]
+notes: |
+  Mutant list_ops_uaf of card list_ops (src/list_ops_uaf.c includes list_ops.c with MUTANT_UAF). Native is informative (UB); ASan should report heap-use-after-free.
+  Run (clang/llubi 23.1.5): ours ub at O0, O1, O2nv; O2 unsupported (vectorised calloc_sum, vector-int-arith-hole). llubi ub at every level; native crash (informative); ASan ub.
