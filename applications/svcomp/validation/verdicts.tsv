@@ -1,0 +1,13 @@
+task	source	ll	property	expected	oracle	fuel	status	subproperty
+c/loop-invariants64/linear-inequality-inv-d.yml	c/loop-invariants64/linear-inequality-inv-d.c	linear-inequality-inv-d.ll	unreach-call	true	seed=0	2000	run-completed	
+c/nondet-memory-examples/nondet_struct.yml	c/nondet-memory-examples/nondet_struct.c	nondet_struct.ll	unreach-call	false	seed=1	2000	violation	unreach-call
+c/nondet-memory-examples/nondet_enum.yml	c/nondet-memory-examples/nondet_enum.c	nondet_enum.ll	unreach-call	false	seed=1	2000	violation	unreach-call
+c/termination-crafted/NonTermination3-2.yml	c/termination-crafted/NonTermination3-2.c	NonTermination3-2.ll	valid-memsafety	true	seed=1	2000	run-completed	
+c/termination-crafted/NonTermination3-1.yml	c/termination-crafted/NonTermination3-1.c	NonTermination3-1.ll	valid-memsafety	false	env=0,0,0,0,0,0,0,0,0,0,0,10	2000	violation	valid-deref
+c/termination-restricted-15/WhileDecr.yml	c/termination-restricted-15/WhileDecr.c	WhileDecr.ll	no-overflow	true	seed=0	2000	run-completed	
+c/termination-restricted-15/java_Break.yml	c/termination-restricted-15/java_Break.c	java_Break.ll	no-overflow	true	seed=0	2000	run-completed	
+c/termination-crafted/NonTermination1.yml	c/termination-crafted/NonTermination1.c	NonTermination1.ll	no-overflow	false	seed=2	2000	violation	no-overflow
+c/termination-restricted-15/WhileDecr.yml	c/termination-restricted-15/WhileDecr.c	WhileDecr.ll	termination	true	seed=0	2000	terminated	termination
+c/termination-restricted-15/java_Break.yml	c/termination-restricted-15/java_Break.c	java_Break.ll	termination	true	seed=0	2000	terminated	termination
+c/termination-restricted-15/NO_00.yml	c/termination-restricted-15/NO_00.c	NO_00.ll	termination	false	seed=0	2000	lasso	termination
+c/termination-crafted/Madrid.yml	c/termination-crafted/Madrid.c	Madrid.ll	termination	false	seed=0	2000	lasso	termination

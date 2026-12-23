@@ -1,0 +1,10 @@
+# How the maintainers' CI checks this package (`../../fvm/CONTRIBUTING.md`, "Language packages";
+# read by `../../.github/scripts/packages.py`). Building the library closure of `LLVM2Lean` and
+# replaying the axiom gate over `SvComp` and its dependencies needs more memory than the default
+# 4 GiB runner.
+runner = "4x16gi-x86"
+early_warning_runner = "4x16gi-x86"
+timeout = 120
+targets = ["SvComp"]
+test = true
+early_warning_test = false

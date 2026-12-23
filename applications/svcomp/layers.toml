@@ -1,0 +1,12 @@
+# SvComp's row of FVM's layer and axiom gates (`../../fvm/CONTRIBUTING.md`, "Language packages"),
+# checked from this folder in the copy of FVM that Lake checked out:
+#   python3 -I .lake/packages/fvm/fvm/scripts/layers.py --language layers.toml
+#   sh .lake/packages/fvm/fvm/scripts/axioms.sh --language .
+#
+# The library code is under `SvComp`; tests sit under `SvComp.Tests`, with the root of the
+# `svcomp-check` executable beside them. `LLVM2Lean` is listed in `external` because FVM's layer
+# gate knows only FVM's own modules and treats sibling packages as external dependencies.
+roots = ["SvComp"]
+tests = ["SvComp.Tests", "MainSvCompCheck", "MainTest"]
+external = ["Init", "Std", "Lean", "LLVM2Lean"]
+libs = []

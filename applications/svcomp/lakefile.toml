@@ -1,0 +1,43 @@
+name = "svcomp"
+version = "0.2.1"
+# The repository holds several packages, each tagging its versions with its name.
+versionTags = { startsWith = "svcomp-v" }
+defaultTargets = ["SvComp", "Tests", "svcomp-check"]
+testDriver = "svcomp_test"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+# FVM, pinned at the release that the required `llvm2lean` release uses.
+[[require]]
+name = "fvm"
+git = "https://github.com/mistral/LLVeriM.git"
+rev = "fvm-v0.6.0"
+subDir = "fvm"
+
+# LLVM2Lean, the LLVM IR semantics that `SvComp` adapts for SV-COMP properties.
+[[require]]
+name = "llvm2lean"
+git = "https://github.com/mistral/LLVeriM.git"
+rev = "llvm2lean-v0.4.1"
+subDir = "llvm2lean"
+
+[[lean_lib]]
+name = "SvComp"
+
+# Tests sit under `SvComp.Tests`, listed after `SvComp` so Lake assigns them to `Tests`.
+[[lean_lib]]
+name = "Tests"
+roots = ["SvComp.Tests"]
+
+# Executable root outside the libraries (`MainSvCompCheck.lean` only calls `SvComp.main`).
+[[lean_exe]]
+name = "svcomp-check"
+root = "MainSvCompCheck"
+
+# Test driver (`lake test`): checks recorded `sv-benchmarks` verdicts without searching.
+[[lean_exe]]
+name = "svcomp_test"
+root = "MainTest"
