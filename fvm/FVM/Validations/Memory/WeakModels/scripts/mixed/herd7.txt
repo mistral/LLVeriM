@@ -1,0 +1,339 @@
+herd7 -version: 7.58+1, Rev: 1ae595498c7af7d9d2f00e29aea328b36663104c
+sha256 1d6bcac1194cded0f89717f3bf892c2105d8a17e7aff0304fa79ebc240b07d1d  aarch64.cat
+sha256 c9148abc267240a3e4866c866928c7260d9a3435ad5eb9e48d3e5a9e40af35f2  aarch64util.cat
+sha256 0d24db3b580dcaee96b025c3e9ad6b33217e4e34dd79a3765703eaaede1f1697  aarch64hwreqs.cat
+
+Test 2+2W+posb0b0+posb1b1 Allowed
+States 9
+0:X3=2; 1:X3=1024; [x]=1026;
+0:X3=2; 1:X3=1025; [x]=1026;
+0:X3=2; 1:X3=1026; [x]=1026;
+0:X3=770; 1:X3=1024; [x]=1026;
+0:X3=770; 1:X3=1025; [x]=1026;
+0:X3=770; 1:X3=1026; [x]=1026;
+0:X3=1026; 1:X3=1024; [x]=1026;
+0:X3=1026; 1:X3=1025; [x]=1026;
+0:X3=1026; 1:X3=1026; [x]=1026;
+Ok
+Witnesses
+Positive: 1 Negative: 8
+Condition exists (0:X3=1026 /\ 1:X3=1026 /\ [x]=1026)
+Observation 2+2W+posb0b0+posb1b1 Sometimes 1 8
+Time 2+2W+posb0b0+posb1b1 0.17
+Hash=c229f147bf6c178d9b536d25e3d51f72
+
+
+Test CoRW2+posb1b0+h0 Allowed
+States 6
+1:X0=0; 1:X3=2; [x]=257;
+1:X0=0; 1:X3=2; [x]=258;
+1:X0=0; 1:X3=257; [x]=257;
+1:X0=0; 1:X3=258; [x]=258;
+1:X0=1; 1:X3=257; [x]=257;
+1:X0=1; 1:X3=258; [x]=258;
+No
+Witnesses
+Positive: 0 Negative: 6
+Condition exists ((1:X0=0 \/ 1:X0=1) /\ 1:X3=258 /\ [x]=257)
+Observation CoRW2+posb1b0+h0 Never 0 6
+Time CoRW2+posb1b0+h0 0.01
+Hash=e66e66945cd186d00d05e8f49297de61
+
+
+Test MP+dmb.syb0b1+datab1b1-rfib1h0 Allowed
+States 4
+1:X0=0; 1:X5=256; [x]=258;
+1:X0=0; 1:X5=258; [x]=258;
+1:X0=1; 1:X5=256; [x]=258;
+1:X0=1; 1:X5=258; [x]=258;
+Ok
+Witnesses
+Positive: 1 Negative: 3
+Condition exists ([x]=258 /\ 1:X5=256 /\ 1:X0=1)
+Observation MP+dmb.syb0b1+datab1b1-rfib1h0 Sometimes 1 3
+Time MP+dmb.syb0b1+datab1b1-rfib1h0 0.01
+Hash=cfdf50dfec32221fb86855958f0510bb
+
+
+Test MP-Koeln Allowed
+States 3
+1:X0=0; 1:X3=0; [y]=514;
+1:X0=0; 1:X3=257; [y]=514;
+1:X0=2; 1:X3=257; [y]=514;
+No
+Witnesses
+Positive: 0 Negative: 3
+Condition exists ([y]=514 /\ 1:X0=2 /\ 1:X3=0)
+Observation MP-Koeln Never 0 3
+Time MP-Koeln 0.01
+Hash=675b44091c5d4fa9768321ed98ac629b
+
+
+Test MS1-hi Forbidden
+States 2
+1:X0=0; [x]=572657937;
+1:X0=572657937; [x]=572657937;
+Ok
+Witnesses
+Positive: 2 Negative: 0
+Condition ~exists (1:X0=572653568)
+Observation MS1-hi Never 0 2
+Time MS1-hi 0.00
+Hash=3d4ff82f848a998cd27c6212302ee56b
+
+
+Test MS1-lo Forbidden
+States 2
+1:X0=0; [x]=572657937;
+1:X0=572657937; [x]=572657937;
+Ok
+Witnesses
+Positive: 2 Negative: 0
+Condition ~exists (1:X0=4369)
+Observation MS1-lo Never 0 2
+Time MS1-lo 0.00
+Hash=3d4ff82f848a998cd27c6212302ee56b
+
+
+Test MS2-hi Allowed
+States 4
+2:X0=0; [x]=572657937;
+2:X0=4369; [x]=572657937;
+2:X0=572653568; [x]=572657937;
+2:X0=572657937; [x]=572657937;
+Ok
+Witnesses
+Positive: 1 Negative: 3
+Condition exists (2:X0=572653568)
+Observation MS2-hi Sometimes 1 3
+Time MS2-hi 0.00
+Hash=4992082d62cc5bb0c10f10faaf90b88e
+
+
+Test MS2-lo Allowed
+States 4
+2:X0=0; [x]=572657937;
+2:X0=4369; [x]=572657937;
+2:X0=572653568; [x]=572657937;
+2:X0=572657937; [x]=572657937;
+Ok
+Witnesses
+Positive: 1 Negative: 3
+Condition exists (2:X0=4369)
+Observation MS2-lo Sometimes 1 3
+Time MS2-lo 0.00
+Hash=4992082d62cc5bb0c10f10faaf90b88e
+
+
+Test MS3-half-wordFirst Forbidden
+States 6
+2:X0=0; [x]=858984721;
+2:X0=0; [x]=858993459;
+2:X0=4369; [x]=858993459;
+2:X0=858984721; [x]=858984721;
+2:X0=858993459; [x]=858984721;
+2:X0=858993459; [x]=858993459;
+Ok
+Witnesses
+Positive: 6 Negative: 0
+Condition ~exists (2:X0=4369 /\ [x]=858984721)
+Observation MS3-half-wordFirst Never 0 6
+Time MS3-half-wordFirst 0.00
+Hash=78eea88b3fb514682ec9ca67a0f18fa8
+
+
+Test MS3-half-wordLast Allowed
+States 6
+2:X0=0; [x]=858984721;
+2:X0=0; [x]=858993459;
+2:X0=4369; [x]=858993459;
+2:X0=858984721; [x]=858984721;
+2:X0=858993459; [x]=858984721;
+2:X0=858993459; [x]=858993459;
+Ok
+Witnesses
+Positive: 1 Negative: 5
+Condition exists (2:X0=4369 /\ [x]=858993459)
+Observation MS3-half-wordLast Sometimes 1 5
+Time MS3-half-wordLast 0.00
+Hash=78eea88b3fb514682ec9ca67a0f18fa8
+
+
+Test MS3-mix-wordLast Forbidden
+States 6
+2:X0=0; [x]=858984721;
+2:X0=0; [x]=858993459;
+2:X0=4369; [x]=858993459;
+2:X0=858984721; [x]=858984721;
+2:X0=858993459; [x]=858984721;
+2:X0=858993459; [x]=858993459;
+Ok
+Witnesses
+Positive: 6 Negative: 0
+Condition ~exists (2:X0=858984721 /\ [x]=858993459)
+Observation MS3-mix-wordLast Never 0 6
+Time MS3-mix-wordLast 0.01
+Hash=78eea88b3fb514682ec9ca67a0f18fa8
+
+
+Test MS3-mix Allowed
+States 6
+2:X0=0; [x]=858984721;
+2:X0=0; [x]=858993459;
+2:X0=4369; [x]=858993459;
+2:X0=858984721; [x]=858984721;
+2:X0=858993459; [x]=858984721;
+2:X0=858993459; [x]=858993459;
+Ok
+Witnesses
+Positive: 1 Negative: 5
+Condition exists (2:X0=858984721)
+Observation MS3-mix Sometimes 1 5
+Time MS3-mix 0.00
+Hash=78eea88b3fb514682ec9ca67a0f18fa8
+
+
+Test MS3-torn-hi Forbidden
+States 6
+2:X0=0; [x]=858984721;
+2:X0=0; [x]=858993459;
+2:X0=4369; [x]=858993459;
+2:X0=858984721; [x]=858984721;
+2:X0=858993459; [x]=858984721;
+2:X0=858993459; [x]=858993459;
+Ok
+Witnesses
+Positive: 6 Negative: 0
+Condition ~exists (2:X0=13107)
+Observation MS3-torn-hi Never 0 6
+Time MS3-torn-hi 0.00
+Hash=78eea88b3fb514682ec9ca67a0f18fa8
+
+
+Test MS3-torn-lo Forbidden
+States 6
+2:X0=0; [x]=858984721;
+2:X0=0; [x]=858993459;
+2:X0=4369; [x]=858993459;
+2:X0=858984721; [x]=858984721;
+2:X0=858993459; [x]=858984721;
+2:X0=858993459; [x]=858993459;
+Ok
+Witnesses
+Positive: 6 Negative: 0
+Condition ~exists (2:X0=858980352)
+Observation MS3-torn-lo Never 0 6
+Time MS3-torn-lo 0.01
+Hash=78eea88b3fb514682ec9ca67a0f18fa8
+
+
+Test MS4-mp-dmb.sy Forbidden
+States 3
+1:X0=0; [x]=572657937;
+1:X0=572653568; [x]=572657937;
+1:X0=572657937; [x]=572657937;
+Ok
+Witnesses
+Positive: 3 Negative: 0
+Condition ~exists (1:X0=4369)
+Observation MS4-mp-dmb.sy Never 0 3
+Time MS4-mp-dmb.sy 0.00
+Hash=e2bdc83bd13ae452ecd4e81a7fc696ea
+
+
+Test MS4-mp Forbidden
+States 3
+1:X0=0; [x]=572657937;
+1:X0=572653568; [x]=572657937;
+1:X0=572657937; [x]=572657937;
+Ok
+Witnesses
+Positive: 3 Negative: 0
+Condition ~exists (1:X0=4369)
+Observation MS4-mp Never 0 3
+Time MS4-mp 0.00
+Hash=32676544218ff095285f8963adfc4d46
+
+
+Test MS4NF-mp Allowed
+States 4
+1:X0=0; [x]=572657937;
+1:X0=4369; [x]=572657937;
+1:X0=572653568; [x]=572657937;
+1:X0=572657937; [x]=572657937;
+Ok
+Witnesses
+Positive: 1 Negative: 3
+Condition exists (1:X0=4369)
+Observation MS4NF-mp Sometimes 1 3
+Time MS4NF-mp 0.00
+Hash=c8650b1d5aaf1d7aaa255641eab03b7b
+
+
+Test MS5-a Forbidden
+States 6
+2:X0=0; [x]=286331153;
+2:X0=0; [x]=572662306;
+2:X0=286331153; [x]=286331153;
+2:X0=286331153; [x]=572662306;
+2:X0=572662306; [x]=286331153;
+2:X0=572662306; [x]=572662306;
+Ok
+Witnesses
+Positive: 6 Negative: 0
+Condition ~exists (2:X0=286335522)
+Observation MS5-a Never 0 6
+Time MS5-a 0.00
+Hash=ae95b28ed0c30c8bf1713c92f8326214
+
+
+Test MS5-b Forbidden
+States 6
+2:X0=0; [x]=286331153;
+2:X0=0; [x]=572662306;
+2:X0=286331153; [x]=286331153;
+2:X0=286331153; [x]=572662306;
+2:X0=572662306; [x]=286331153;
+2:X0=572662306; [x]=572662306;
+Ok
+Witnesses
+Positive: 6 Negative: 0
+Condition ~exists (2:X0=572657937)
+Observation MS5-b Never 0 6
+Time MS5-b 0.00
+Hash=ae95b28ed0c30c8bf1713c92f8326214
+
+
+Test MS7-ok Allowed
+States 6
+2:X0=0; [x]=286339891;
+2:X0=0; [x]=858993459;
+2:X0=286326784; [x]=858993459;
+2:X0=286339891; [x]=286339891;
+2:X0=858993459; [x]=286339891;
+2:X0=858993459; [x]=858993459;
+Ok
+Witnesses
+Positive: 1 Negative: 5
+Condition exists (2:X0=286339891 /\ [x]=286339891)
+Observation MS7-ok Sometimes 1 5
+Time MS7-ok 0.01
+Hash=56336b62f0e24a2a5713175c0ccc79af
+
+
+Test MS7-torn Forbidden
+States 6
+2:X0=0; [x]=286339891;
+2:X0=0; [x]=858993459;
+2:X0=286326784; [x]=858993459;
+2:X0=286339891; [x]=286339891;
+2:X0=858993459; [x]=286339891;
+2:X0=858993459; [x]=858993459;
+Ok
+Witnesses
+Positive: 6 Negative: 0
+Condition ~exists (2:X0=286339891 /\ [x]=858993459)
+Observation MS7-torn Never 0 6
+Time MS7-torn 0.01
+Hash=56336b62f0e24a2a5713175c0ccc79af
+

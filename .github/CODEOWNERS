@@ -1,0 +1,8 @@
+# The maintainers of each folder: FVM and LLVM2Lean Etienne Duchesne, svcomp Benno Stein,
+# vellvm-equiv Albert Jiang, and the four of them, Aditi Kabra included, for the repository's own
+# files.
+* @educhesne @albertqjiang @aditink @bennostein
+/fvm/ @educhesne
+/llvm2lean/ @educhesne
+/applications/svcomp/ @bennostein
+/applications/vellvm-equiv/ @albertqjiang

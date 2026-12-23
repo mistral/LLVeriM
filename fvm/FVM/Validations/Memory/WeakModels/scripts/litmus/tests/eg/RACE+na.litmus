@@ -1,0 +1,11 @@
+C RACE+na
+(* A plain write and a plain read of the same location, unordered: a data race,
+   undefined behaviour in C11. *)
+{ [x] = 0; }
+P0 (int* x) {
+  *x = 1;
+}
+P1 (int* x) {
+  int r0 = *x;
+}
+exists (1:r0=1)

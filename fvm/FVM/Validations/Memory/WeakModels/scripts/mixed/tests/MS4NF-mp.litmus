@@ -1,0 +1,13 @@
+AArch64 MS4NF-mp
+"MS4 without its fence: the new low half, the old high half (ms4nf_mp, lifted RVWMO): allowed"
+{
+uint32_t x; uint32_t 1:X0;
+
+0:X0=0x2222; 0:X1=x; 0:X2=0x1111;
+1:X1=x;
+}
+ P0              | P1          ;
+ STRH W0,[X1,#2] | LDR W0,[X1] ;
+ STRH W2,[X1]    |             ;
+locations [x;]
+exists (1:X0=0x00001111)

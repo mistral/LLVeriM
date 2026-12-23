@@ -1,0 +1,13 @@
+AArch64 MS5-b
+"MS5 two word writes, word read; one half from each write (ms5_b): forbidden"
+{
+uint32_t x; uint32_t 2:X0;
+
+0:X0=0x11111111; 0:X1=x;
+1:X0=0x22222222; 1:X1=x;
+2:X1=x;
+}
+ P0          | P1          | P2          ;
+ STR W0,[X1] | STR W0,[X1] | LDR W0,[X1] ;
+locations [x;]
+~exists (2:X0=0x22221111)

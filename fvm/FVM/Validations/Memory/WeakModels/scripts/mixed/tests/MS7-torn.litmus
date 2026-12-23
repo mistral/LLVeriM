@@ -1,0 +1,13 @@
+AArch64 MS7-torn
+"MS7 word write, half write on the high half, word read (ms7_torn): forbidden"
+{
+uint32_t x; uint32_t 2:X0;
+
+0:X0=0x33333333; 0:X1=x;
+1:X0=0x1111; 1:X1=x;
+2:X1=x;
+}
+ P0          | P1              | P2          ;
+ STR W0,[X1] | STRH W0,[X1,#2] | LDR W0,[X1] ;
+locations [x;]
+~exists (2:X0=0x11113333 /\ x=0x33333333)

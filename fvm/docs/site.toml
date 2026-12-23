@@ -1,0 +1,6 @@
+# FVM's card on the landing page of the repository's documentation site, which
+# .github/scripts/site.py generates (CONTRIBUTING.md, "Language packages"). The manual's folder in
+# the site is /fvm/, the default.
+name = "FVM"
+description = "The formal virtual machine: a core of generic layers, from loops and their program logic to a memory, that every language built on FVM uses, and libraries beside it, such as threads that share a memory."
+kind = "framework"

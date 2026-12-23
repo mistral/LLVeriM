@@ -1,0 +1,24 @@
+# The FVM manual: a Verso "Manual" genre document, built as its own Lake package so that
+# the `FVM` library never depends on Verso. Build from this directory:
+#   lake build && lake exe fvm-manual
+name = "fvmdocs"
+defaultTargets = ["fvm-manual"]
+
+# FVM's package, this directory's parent.
+[[require]]
+name = "fvm"
+path = ".."
+
+[[require]]
+name = "verso"
+git = "https://github.com/leanprover/verso"
+rev = "v4.35.0"
+
+# The manual's text: one module per chapter under `FVMManual/`.
+[[lean_lib]]
+name = "FVMManual"
+
+# Renders the manual to HTML under `_out/`.
+[[lean_exe]]
+name = "fvm-manual"
+root = "Main"

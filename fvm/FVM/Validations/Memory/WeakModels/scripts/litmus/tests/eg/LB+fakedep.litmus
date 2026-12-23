@@ -1,0 +1,14 @@
+C LB+fakedep
+(* Load buffering where P0's stored value syntactically depends on its load but not semantically
+   (r0 - r0 + 1 is always 1); P1 copies. Promising-style models allow it, syntactic-dependency
+   models (IMM, hardware) may forbid it. *)
+{ [x] = 0; [y] = 0; }
+P0 (atomic_int* x, atomic_int* y) {
+  int r0 = atomic_load_explicit(x, memory_order_relaxed);
+  atomic_store_explicit(y, r0 - r0 + 1, memory_order_relaxed);
+}
+P1 (atomic_int* x, atomic_int* y) {
+  int r1 = atomic_load_explicit(y, memory_order_relaxed);
+  atomic_store_explicit(x, r1, memory_order_relaxed);
+}
+exists (0:r0=1 /\ 1:r1=1)

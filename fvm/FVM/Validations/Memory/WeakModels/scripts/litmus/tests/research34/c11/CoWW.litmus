@@ -1,0 +1,8 @@
+C CoWW
+(* coherence of two writes of one thread. *)
+{ [x] = 0; [y] = 0; }
+P0 (atomic_int* x, atomic_int* y) {
+  atomic_store_explicit(x, 1, memory_order_relaxed);
+  atomic_store_explicit(x, 2, memory_order_relaxed);
+}
+exists (x=1)

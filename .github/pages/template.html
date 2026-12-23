@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- The landing page of the repository's documentation site, published at its root beside each
+     package's documentation under /<package>/. The team's CI generates it from this template with
+     .github/scripts/site.py, which reads each package's docs/site.toml, tags and
+     lake-manifest.json. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLVeriM</title>
+${stylesheet}
+<style>
+  /* The manual's fonts (its verso-vars.css, when the site has it) and content width, and colours
+     of the page's own, light and dark. */
+  :root {
+    color-scheme: light dark;
+    --text: #1b1b1b; --muted: #555; --bg: #fff; --card: #fafafa; --border: #d0d0d0;
+    --link: #0b57d0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #e8e8e8; --muted: #b4b4b4; --bg: #161616; --card: #1f1f1f; --border: #444;
+      --link: #8ab4f8;
+    }
+  }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.45;
+    font-family: var(--verso-text-font-family, "Helvetica Neue", "Segoe UI", Roboto, Arial,
+                 sans-serif);
+  }
+  main, footer { max-width: 47rem; margin: 0 auto; padding: 0 1.5rem; }
+  main { padding-top: 2.5rem; }
+  h1, h2, h3 {
+    font-family: var(--verso-structure-font-family, "Helvetica Neue", "Segoe UI", Roboto, Arial,
+                 sans-serif);
+    line-height: 1.2;
+  }
+  h1 { font-size: 2rem; margin: 0 0 0.5rem; }
+  h2 { margin-top: 2rem; }
+  code { font-family: var(--verso-code-font-family, monospace); }
+  a { color: var(--link); }
+  .goal { font-size: 1.15rem; color: var(--muted); margin-top: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+  .card {
+    border: 1px solid var(--border); border-radius: 0.5rem; background: var(--card);
+    padding: 1rem 1.25rem;
+  }
+  .card h3 {
+    margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+  }
+  .card p { margin: 0.5rem 0; }
+  .kind {
+    font-size: 0.8rem; font-weight: normal; color: var(--muted); border: 1px solid var(--border);
+    border-radius: 1rem; padding: 0 0.5rem;
+  }
+  .card dl {
+    display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0.75rem 0;
+  }
+  .card dt { font-weight: 600; }
+  .card dd { margin: 0; }
+  .links {
+    list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
+  }
+  table { border-collapse: collapse; width: 100%; }
+  th, td {
+    text-align: left; vertical-align: top; padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  thead th { border-bottom-width: 2px; }
+  footer { color: var(--muted); font-size: 0.9rem; margin-top: 2.5rem; padding-bottom: 2rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>LLVeriM: semantics of low-level languages in Lean</h1>
+<p class="goal">A formal virtual machine in Lean 4, and the languages built on it${languages}, for
+functional verification and safety.</p>
+
+<h2>Packages</h2>
+<p>Each package is a Lake package in a folder of its own, with its own versions and documentation.
+A project requires one from Git at one of its tags, <code>&lt;package&gt;-v&lt;version&gt;</code>
+(<a href="${repo}#requiring-a-package">Requiring a package</a>).</p>
+${cards}
+${compatibility}
+</main>
+<footer>
+<p>The repository: <a href="${repo}">${repo_name}</a>.</p>
+</footer>
+</body>
+</html>

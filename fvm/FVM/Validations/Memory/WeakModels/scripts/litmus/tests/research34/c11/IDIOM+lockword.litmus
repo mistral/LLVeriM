@@ -1,0 +1,32 @@
+C IDIOM+lockword
+(* lock word: a relaxed load seeds a compare-exchange (acquire on success, relaxed on failure),
+   relaxed data in the critical section, release unlock; condition: both enter and an increment is
+   lost. *)
+{ [x] = 0; [y] = 0; [e0] = 0; [e1] = 0; }
+P0 (atomic_int* x, atomic_int* y, atomic_int* e0) {
+  int r0 = atomic_load_explicit(x, memory_order_relaxed);
+  if (r0 == 0) {
+    int ok1 = atomic_compare_exchange_strong_explicit(x, e0, 1,
+        memory_order_acquire, memory_order_relaxed);
+    int r1 = atomic_load_explicit(e0, memory_order_relaxed);
+    if (r1 == 0) {
+      int r2 = atomic_load_explicit(y, memory_order_relaxed);
+      atomic_store_explicit(y, (r2 + 1), memory_order_relaxed);
+      atomic_store_explicit(x, 0, memory_order_release);
+    }
+  }
+}
+P1 (atomic_int* x, atomic_int* y, atomic_int* e1) {
+  int r0 = atomic_load_explicit(x, memory_order_relaxed);
+  if (r0 == 0) {
+    int ok1 = atomic_compare_exchange_strong_explicit(x, e1, 1,
+        memory_order_acquire, memory_order_relaxed);
+    int r1 = atomic_load_explicit(e1, memory_order_relaxed);
+    if (r1 == 0) {
+      int r2 = atomic_load_explicit(y, memory_order_relaxed);
+      atomic_store_explicit(y, (r2 + 1), memory_order_relaxed);
+      atomic_store_explicit(x, 0, memory_order_release);
+    }
+  }
+}
+exists (0:r0=0 /\ 0:r1=0 /\ 1:r0=0 /\ 1:r1=0 /\ y=1)

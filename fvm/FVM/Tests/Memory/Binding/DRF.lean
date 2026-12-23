@@ -1,0 +1,31 @@
+import FVM.Tests.Memory.Binding.DRF.Program
+import FVM.Tests.Memory.Binding.DRF.Binding
+import FVM.Tests.Memory.Binding.DRF.Lock
+import FVM.Tests.Memory.Binding.DRF.LockOut
+import FVM.Tests.Memory.Binding.DRF.LockProg
+import FVM.Tests.Memory.Binding.DRF.LockRule
+import FVM.Tests.Memory.Binding.DRF.LockToy
+import FVM.Tests.Memory.Binding.DRF.FreeRead
+import FVM.Tests.Memory.Binding.DRF.Cau
+import FVM.Tests.Memory.Binding.DRF.Coh
+import FVM.Tests.Memory.Binding.DRF.LockErase
+import FVM.Tests.Memory.Binding.DRF.LockReuse
+import FVM.Tests.Memory.Binding.DRF.GraphJ
+import FVM.Tests.Memory.Binding.DRF.Receptive
+import FVM.Tests.Memory.Binding.DRF.Laws
+import FVM.Tests.Memory.Binding.DRF.Lift
+import FVM.Tests.Memory.Binding.DRF.PrefixSc
+import FVM.Tests.Memory.Binding.DRF.Rvwmo
+import FVM.Tests.Memory.Binding.DRF.Tso
+import FVM.Tests.Memory.Binding.DRF.Stamped
+import FVM.Tests.Memory.Binding.DRF.Stamped.Graph
+import FVM.Tests.Memory.Binding.DRF.Stamped.Accept
+import FVM.Tests.Memory.Binding.DRF.Stamped.Cascade
+import FVM.Tests.Memory.Binding.DRF.Stamped.Whole
+import FVM.Tests.Memory.Binding.DRF.GraphAny
+import FVM.Tests.Memory.Binding.DRF.Agreed
+import FVM.Tests.Memory.Binding.DRF.PoOrdered
+import FVM.Tests.Memory.Binding.DRF.PoOrderedLogs
+import FVM.Tests.Memory.Binding.DRF.PoOrderedProg
+
+/-! Tests of the DRF theorems (`FVM.Libraries.Memory.Binding.DRF`). -/

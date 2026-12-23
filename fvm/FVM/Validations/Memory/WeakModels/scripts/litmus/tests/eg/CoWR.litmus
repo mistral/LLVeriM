@@ -1,0 +1,12 @@
+C CoWR
+(* Coherence write-read: a read after a write in program order cannot read a coherence-earlier
+   write. *)
+{ [x] = 0; }
+P0 (atomic_int* x) {
+  atomic_store_explicit(x, 1, memory_order_relaxed);
+  int r0 = atomic_load_explicit(x, memory_order_relaxed);
+}
+P1 (atomic_int* x) {
+  atomic_store_explicit(x, 2, memory_order_relaxed);
+}
+exists (0:r0=2 /\ x=1)

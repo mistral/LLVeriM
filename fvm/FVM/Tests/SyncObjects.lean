@@ -1,0 +1,11 @@
+import FVM.Tests.SyncObjects.Lock
+import FVM.Tests.SyncObjects.Logic
+import FVM.Tests.SyncObjects.Toy
+import FVM.Tests.SyncObjects.Signal
+import FVM.Tests.SyncObjects.Mutex
+import FVM.Tests.SyncObjects.Keeps
+import FVM.Tests.SyncObjects.Queue
+import FVM.Tests.SyncObjects.QueueLogic
+import FVM.Tests.SyncObjects.QueueRaces
+import FVM.Tests.SyncObjects.Allocator
+import FVM.Tests.SyncObjects.Unfold

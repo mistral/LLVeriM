@@ -1,0 +1,10 @@
+C RACE+na+ww
+(* Two plain writes of the same location, unordered: a write-write race. *)
+{ [x] = 0; }
+P0 (int* x) {
+  *x = 1;
+}
+P1 (int* x) {
+  *x = 2;
+}
+exists (x=1)

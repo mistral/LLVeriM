@@ -1,0 +1,13 @@
+AArch64 MS2-hi
+"MS2 a half write to each half, word read; one half new, the other old (ms2_hi): allowed"
+{
+uint32_t x; uint32_t 2:X0;
+
+0:X0=0x1111; 0:X1=x;
+1:X0=0x2222; 1:X1=x;
+2:X1=x;
+}
+ P0           | P1              | P2          ;
+ STRH W0,[X1] | STRH W0,[X1,#2] | LDR W0,[X1] ;
+locations [x;]
+exists (2:X0=0x22220000)

@@ -1,0 +1,85 @@
+# The mentions of an LLVM, Clang, llubi, LangRef or FVM version that differ from the pin,
+# each allowed on purpose (.github/scripts/version-pins.py, which documents the format and the
+# classes). Columns, tab-separated: path glob, mention (or a glob of it), class, reason. The first
+# row that matches a mention classifies it, so the specific rows come before the broad ones.
+# A row of class `stale` is known drift, listed in every report: recite the citation or regenerate
+# the file at the pin, then delete the row (the check fails on a row that allows nothing).
+#
+# Examples: self-test fixtures and the syntax of a tag.
+.github/scripts/lakefile.py	fvm-v*	example	self-test fixtures: tags and manifests of a synthetic repository
+.github/scripts/site.py	fvm-v*	example	self-test fixtures: tags of a synthetic repository
+.github/scripts/fvm-gates.sh	fvm-v0.9.0	example	self-test fixtures: manifests of a synthetic repository
+.github/scripts/fvm-gates.sh	fvm-v0.10.0	example	self-test fixtures: a release past fvm-v0.1.* that has the axiom gate
+fvm/scripts/api.py	fvm-v*	example	self-test fixtures: deprecation rows and a made-up tag
+fvm/scripts/hygiene.py	fvm-v*	example	self-test fixture: a lakefile requiring an older tag
+fvm/scripts/citations.py	fvm-v0.3.0	example	self-test fixture: a lakefile requiring an older tag
+fvm/scripts/layers.py	fvm-v0.1.0	example	self-test fixture: a lakefile requiring an older tag
+llvm2lean/LLVM2Lean/IR/Sem/GpuCtx.lean	LLVM 23.1.5	stale	the NVPTX special-register ranges as LLVM 23.1.5's llvm-dis printed them, cited at llvm2lean 0.4.1
+llvm2lean/LLVM2Lean/Tests/IR/Gpu/Ctx.lean	LLVM 23.1.5	stale	the NVPTX special-register ranges as LLVM 23.1.5's llvm-dis printed them, cited at llvm2lean 0.4.1
+llvm2lean/LLVM2Lean/Tests/Frontend/Elab/Fold.lean	LLVM 23.1.5	stale	LLVM 23.1.5's constant folding of a byte-type round trip, cited at llvm2lean 0.4.1
+llvm2lean/scripts/neg/neg.py	llvmorg-0	example	self-test: a cache path under a made-up tag
+llvm2lean/scripts/langref_recite.py	LangRef 23.1.3	example	usage: a citation label the script remaps (any label works)
+# FVM: what an older release did, the releases a rule treats apart, a deprecation's end.
+.github/scripts/fvm-gates.sh	fvm-v0.[123]*	historical	the release that brought the axiom gate, and the older ones the gate treats apart
+.github/workflows/lean_action_ci.yml	fvm-v0.3.0	historical	the release the memory was measured at
+llvm2lean/LLVM2Lean/Tests/IR/Concurrency/Bind/*	FVM *	historical	what an older FVM release did
+# LLVM: line citations of LLVM's source at llvmorg-23.1.3, recorded as unchanged at the pin.
+llvm2lean/LLVM2Lean/IR/Memory/Mem.lean	llvmorg-23.1.3	historical	cited at 23.1.3 and recorded unchanged at 23.1.6
+llvm2lean/LLVM2Lean/IR/Sem/Step.lean	llvmorg-23.1.3	historical	cited at 23.1.3 and recorded unchanged at 23.1.6
+llvm2lean/LLVM2Lean/IR/Progress/Violation.lean	llvmorg-23.1.3	historical	cited at 23.1.3 and recorded unchanged at 23.1.6
+llvm2lean/LLVM2Lean/IR/Syntax/Builtin.lean	llvmorg-23.1.3	historical	cited at 23.1.3 and recorded unchanged up to the pin
+llvm2lean/LLVM2Lean/Tests/InterpCli/aliasmd/tbaa_scalar_format_ub.ll	llvmorg-23.1.3	historical	recorded the same at 23.1.3 and at the LangRef commit
+llvm2lean/scripts/difftest/README.md	llvmorg-23.1.3	historical	where llubi's sites were counted, recorded the same at 23.1.6
+# vellvm-equiv: Vellvm's test programs, vendored unchanged, and LangRef quoted at an older release.
+applications/vellvm-equiv/third_party/vellvm/tests/*	clang version *	generated	Vellvm's own test programs, vendored unchanged: the Clang that compiled them upstream
+applications/vellvm-equiv/DIFFERENCES.md	LLVM 20.1.0	historical	LangRef at llvmorg-20.1.0, quoted beside the pinned text it differs from or matches
+applications/vellvm-equiv/differences/D-001[23].ll	llvmorg-20.1.0	historical	LangRef at llvmorg-20.1.0, quoted beside the pinned text it differs from
+# LLVM: vendored or copied files, and their provenance.
+llvm2lean/corpus/stage1/README.md	llvmorg-23.1.3	generated	the tag LLVM's llubi tests were copied at (tree hash recorded)
+llvm2lean/THIRD-PARTY.md	llvmorg-23.1.3	generated	the tag LLVM's llubi tests were copied at
+llvm2lean/THIRD-PARTY.md	Clang 14	generated	the compiler of the b1 inputs (third party)
+applications/svcomp/validation/ll/*	clang version 21.0.0	generated	IR compiled by Apple clang, from the validation set
+applications/vellvm-equiv/third_party/*	LangRef 24.0.0	generated	Vellvm's vendored tests
+llvm2lean/bench/b1/ll/*	clang version 14.0.0	generated	b1 inputs compiled by Ubuntu clang 14 (THIRD-PARTY.md)
+llvm2lean/LLVM2Lean/Tests/Bench/B1/*	clang version 14.0.0	generated	the b1 IR, embedded
+llvm2lean/bench/b2/*	*23.1.3	generated	b2 IR produced by gen.sh with clang 23.1.3 (README records it)
+llvm2lean/bench/cases/*/ll/*	clang version 23.1.5	generated	card IR, its producer in its ident
+llvm2lean/corpus/stage0/*	clang version 23.1.3	generated	corpus IR, its producer in its ident
+llvm2lean/docs/LLVM2LeanManual/*	clang version 23.1.[35]	generated	IR quoted in the manual, its producer in its ident
+llvm2lean/docs/LLVM2LeanManual/Proofs/Examples.lean	Clang 23.1.3	generated	the producer of the b2 IR it quotes
+llvm2lean/LLVM2Lean/Tests/*	clang version 23.1.[35]	generated	embedded IR, its producer in its ident
+# LLVM: records of a run, a measurement or a release history.
+llvm2lean/bench/cases/*.yaml	*23.1.[35]	historical	the card's run records
+llvm2lean/bench/cases/README.md	llubi 23.1.5	historical	the tools of f7's model-checker record, made before the pin
+llvm2lean/bench/cases/README.md	Clang 23.1.5	historical	the compiler of the one IR file made before the pin, which has no summary row
+llvm2lean/docs/LLVM2LeanManual/Fidelity.lean	llubi 23.1.5	historical	the tools of f7's model-checker record, made before the pin
+llvm2lean/corpus/llvm-readings/README.md	LLVM 23.1.3	historical	the release the readings were compared with
+llvm2lean/corpus/os-ub/gen.sh	clang 14	historical	the host's system Clang headers
+llvm2lean/corpus/sjlj/gen.sh	clang 14	historical	the host's system Clang headers
+llvm2lean/docs/LLVM2LeanManual/HowToVerify.lean	clang 23.1.5	historical	names the producer as differing from the pin
+llvm2lean/docs/LLVM2LeanManual/*	LLVM 18	historical	when Clang's data layout string changed
+llvm2lean/LLVM2Lean/Frontend/Elab/Module.lean	LLVM 18	historical	when Clang's data layout string changed
+llvm2lean/LLVM2Lean/Frontend/Elab/Func.lean	LLVM 22	historical	when an intrinsic's signature changed
+llvm2lean/LLVM2Lean/Frontend/Elab/Func.lean	LLVM 7	historical	when an intrinsic's signature changed
+llvm2lean/LLVM2Lean/IR/Syntax/Ast.lean	LLVM 24	historical	an attribute of a later release
+llvm2lean/LLVM2Lean/Frontend/Verified.lean	LLVM 23.1.3	historical	the release a check was run with
+llvm2lean/LLVM2Lean/IR/Memory/DataLayout.lean	Clang 23.1.3	historical	the compiler the layout was measured with
+llvm2lean/LLVM2Lean/Tests/*	[Cc]lang 23.1.*	generated	the compiler that produced the embedded IR, named beside it
+llvm2lean/LLVM2Lean/Tests/*	llubi 23.1.[35]	historical	the llubi run the expected verdicts were checked against
+llvm2lean/LLVM2Lean/Validations/*	llubi 23.1.3	historical	the llubi run the programs were checked against
+llvm2lean/LLVM2Lean/Tests/Frontend/Elab/ProofMode.lean	LLVM 23.1.3	historical	the release the triples were probed with (the claim in Module.lean is listed stale)
+llvm2lean/LLVM2Lean/Tests/*	LLVM 23.1.3	historical	the release the expected values were produced or checked with
+# Stale: known drift. Recite the citation (langref_recite.py for LangRef ranges) or regenerate.
+llvm2lean/corpus/neg/*	llvmorg-23.1.3	stale	generated by scripts/neg, whose TAG is now llvmorg-23.1.6: regenerate
+llvm2lean/corpus/stage0/*	llvmorg-23.1.3	stale	line citations of LLVM's source at an older tag
+llvm2lean/LLVM2Lean/Frontend/*	llvmorg-23.1.3	stale	line citations of LLVM's source at an older tag
+llvm2lean/LLVM2Lean/IR/*	llvmorg-23.1.3	stale	line citations of LLVM's source at an older tag
+llvm2lean/LLVM2Lean/Tests/*	llvmorg-23.1.3	stale	line citations of LLVM's source at an older tag
+llvm2lean/docs/LLVM2LeanManual/*	llvmorg-23.1.3	stale	citations of LLVM's source at an older tag
+fvm/docs/FVMManual/Credits.lean	llvmorg-23.1.3	stale	the tag of LLVM's source the language cites: moves with the recitation
+llvm2lean/scripts/corpus/build.py	llvmorg-23.1.3	stale	a citation of llubi's source at an older tag
+llvm2lean/scripts/difftest/*.py	llvmorg-23.1.3	stale	citations of llubi's source at an older tag
+llvm2lean/LLVM2Lean/Tests/IR/Sem/Pairs/*	LangRef 23.1.3	stale	LangRef line citations at an older release: recite to the LangRef pin
+llvm2lean/LLVM2Lean/Frontend/*	LLVM 23.1.[35]	stale	a claim on current LLVM behaviour named at an older release
+llvm2lean/LLVM2Lean/Frontend/*	Clang 23.1.5	stale	a claim on what Clang emits named at an older release
+llvm2lean/scripts/litmus/to_c.py	clang 23.1.5	stale	the default compiler's version, now whatever Homebrew holds

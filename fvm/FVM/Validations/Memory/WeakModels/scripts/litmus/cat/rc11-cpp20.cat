@@ -1,0 +1,70 @@
+RC11
+
+(*
+ * Repaired C11 codel, following
+ * "Repairing Sequential Consistency in C/C++11" in PLDI 2017  , by
+ * Ori Lahav, Viktor Vafeiadis, Jeehoon Kang, Chung-Kil Hur, and Derek Dreyer
+ * Cat coding by Sicon Colin.
+ *)
+
+(*
+ * This file is Dat3M's cat/rc11.cat, revision b81ec6c55503e824bb0ddc4ebac6c6f0a63d56d8
+ * (github.com/hernanponcedeleon/Dat3M), with the release sequence of C++20: only the
+ * definition of rs differs. Dat3M's licence:
+ *
+ * Copyright 2019 Hernan Ponce-de-Leon, Florian Furbach, Natalia Gavrilenko
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ *)
+
+(*
+ * Dat3M's file has the same header and definitions as herdtools7's herd/libdir/rc11.cat
+ * (github.com/herd/herdtools7, release 7.58), with its relations renamed (sb to po, mo to co, rb
+ * to fr). herdtools7 is Copyright 2013-present Institut National de Recherche en Informatique et
+ * en Automatique and the authors (Jade Alglave, Luc Maranget), under the CeCILL-B licence, whose
+ * text is fvm/LICENSES/CeCILL-B.txt.
+ *)
+
+// This is needed for herd which can create a single event for rmw instructions
+let myrmw = [RMW] | rmw
+
+let eco = (rf | co | fr)+
+let rs = [W & (RLX | REL | ACQ_REL | ACQ | SC)]; (rf; myrmw)*
+let sw = [(REL | ACQ_REL | SC)]; ([F]; po)?; rs; rf; [R & (RLX | REL | ACQ | ACQ_REL | SC)]; (po; [F])?; [(ACQ | ACQ_REL | SC)]
+let hb = (po | sw)+
+
+let pol = po \ loc
+let hbl = hb & loc
+let scb = po | pol; hb; pol | hbl | co | fr
+let pscb = ([SC] | [F & SC]; hb?); scb; ([SC] | hb? ; [F & SC])
+let pscf = [F & SC]; (hb | hb; eco; hb); [F & SC]
+let psc = pscb | pscf
+
+irreflexive hb; eco? as coherence1
+irreflexive (myrmw; eco) as coherencermw
+empty (myrmw & (fr; co)) as atomicity
+acyclic psc as SC
+acyclic (po | rf) as no-thin-air
+
+(* data_races *)
+// We treat initial events as non-atomic thus we need to explicit remove them
+let conflict = ext & ((((W * _) | (_ * W)) & loc) \ ((IW * _) | (_ * IW)))
+let race = conflict \ (A * A) \ hb \ (hb^-1) 
+
+flag ~empty race as racy 

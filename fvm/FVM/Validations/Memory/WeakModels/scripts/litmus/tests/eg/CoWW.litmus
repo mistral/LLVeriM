@@ -1,0 +1,8 @@
+C CoWW
+(* Coherence write-write: two writes in program order are coherence-ordered the same way. *)
+{ [x] = 0; }
+P0 (atomic_int* x) {
+  atomic_store_explicit(x, 1, memory_order_relaxed);
+  atomic_store_explicit(x, 2, memory_order_relaxed);
+}
+exists (x=1)

@@ -1,0 +1,304 @@
+# FVM's package, the directory fvm/ of its repository. A language requires it from Git with
+# `subDir = "fvm"`, at the tag `fvm-v<version>` (CONTRIBUTING.md, "Versions and tags");
+# scripts/package.sh checks that an outside project can.
+name = "fvm"
+version = "0.6.0"
+# The repository holds several packages, each tagging its versions with its name.
+versionTags = { startsWith = "fvm-v" }
+defaultTargets = ["FVM", "FVMTests", "IEEEFloat", "IEEEFloatTests", "IEEEFloatValidation",
+  "FrontendKit", "FrontendKitTests", "ConcurrencyGraph", "ConcurrencyGraphTests",
+  "ConcurrencyModel", "ConcurrencyModelTests", "ConcurrencyPool", "ConcurrencyPoolTests",
+  "ConcurrencyPoolLogic", "ConcurrencyPoolLogicTests", "ConcurrencyPoolGraph",
+  "ConcurrencyPoolGraphTests", "MemoryWeakModels", "MemoryWeakModelsTests",
+  "MemoryWeakModelsValidation", "MemoryRaces", "MemoryRacesTests", "MemoryBinding",
+  "MemoryBindingTests", "MemoryProduct", "MemoryProductTests", "SyncObjects",
+  "SyncObjectsTests", "GpuKit", "GpuKitTests", "OS", "OSTests",
+  "OSValidation", "TestKit", "TestKitTests", "AllTests"]
+testDriver = "AllTests"
+
+# For every module of the package. `warningAsError`: a warning fails `lake build`, so a `sorry`, an
+# unused variable or a missing docstring cannot land.
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+# The core of the formal virtual machine: the generic layers that every semantics built on FVM uses,
+# which depend on a language only through the parameters it supplies. It never imports a language.
+[[lean_lib]]
+name = "FVM"
+roots = ["FVM.Core"]
+# Core's linter: every public definition, structure and inductive type, with its fields and
+# constructors, has a docstring (theorems are not checked). The tests' helpers need none.
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `FVM`, by default one module per library module (`FVM.Core.X` is tested in
+# `FVM.Tests.Core.X`).
+[[lean_lib]]
+name = "FVMTests"
+roots = ["FVM.Tests.Core"]
+
+# Libraries sit beside the core and the core never imports them (CONTRIBUTING, "Libraries"). Each is
+# two lean_libs, both in `defaultTargets`: the library, with the core's linter, and its tests. A
+# library with experiments against outside references has a third, its validation, which checks
+# their recorded results (CONTRIBUTING, "Tests and validation"). Its name is the library's name
+# without the dots, and its root, that name under `FVM.Libraries`, `FVM.Tests` or `FVM.Validations`,
+# is given as `roots`. scripts/layers.py checks this file against its table of libraries, and
+# AllTests.lean imports the roots of the tests and of the validation. For a library `Group.Name`:
+#
+#   [[lean_lib]]
+#   name = "GroupName"
+#   roots = ["FVM.Libraries.Group.Name"]
+#   leanOptions = { linter.missingDocs = true }
+#
+#   [[lean_lib]]
+#   name = "GroupNameTests"
+#   roots = ["FVM.Tests.Group.Name"]
+#
+#   [[lean_lib]]  # a library with experiments only
+#   name = "GroupNameValidation"
+#   roots = ["FVM.Validations.Group.Name"]
+
+# IEEE 754 binary floating point: formats, encodings, classes, rounding in every mode, exception
+# flags and the operations, over Lean's `Float.Model`. It imports only `Init`.
+[[lean_lib]]
+name = "IEEEFloat"
+roots = ["FVM.Libraries.IEEEFloat"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `IEEEFloat`: formats, encodings and classes, one operation of each family under RISC-V's
+# interface, and the minimum and maximum.
+[[lean_lib]]
+name = "IEEEFloatTests"
+roots = ["FVM.Tests.IEEEFloat"]
+
+# Validation of `IEEEFloat`: reference tables computed on exact rationals from IEEE 754-2019 by
+# `FVM/Validations/IEEEFloat/scripts/gen.py`, recorded, and checked against the library.
+[[lean_lib]]
+name = "IEEEFloatValidation"
+roots = ["FVM.Validations.IEEEFloat"]
+
+# A front end's toolkit: the SHA-256 digest of a program text, dominators, natural loops and
+# reducibility on an abstract control-flow graph, the checking monad, and programs as literals of a
+# proof file. It imports `Init`, and `Lean` only in its meta module
+# `FVM.Libraries.FrontendKit.Literal`.
+[[lean_lib]]
+name = "FrontendKit"
+roots = ["FVM.Libraries.FrontendKit"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `FrontendKit`, one module per library module (`FVM.Libraries.FrontendKit.X` is tested in
+# `FVM.Tests.FrontendKit.X`).
+[[lean_lib]]
+name = "FrontendKitTests"
+roots = ["FVM.Tests.FrontendKit"]
+
+# Execution graphs: per-thread label sequences with reads-from and coherence, finite, partial or
+# infinite, their prefixes and linearizations, and a graph extended by one label. It imports the
+# core up to the trace layer; the core never imports it.
+[[lean_lib]]
+name = "ConcurrencyGraph"
+roots = ["FVM.Libraries.Concurrency.Graph"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `Concurrency.Graph`, by default one module per library module, on small litmus graphs.
+[[lean_lib]]
+name = "ConcurrencyGraphTests"
+roots = ["FVM.Tests.Concurrency.Graph"]
+
+# Models of execution graphs: graph models in a fragment of the cat language, SC, a barrier's
+# phases in them, and the extension of a consistent graph. It imports `Concurrency.Graph`.
+[[lean_lib]]
+name = "ConcurrencyModel"
+roots = ["FVM.Libraries.Concurrency.Model"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `Concurrency.Model`, by default one module per library module, with the tests' modes and
+# shared graphs (`FVM.Tests.Concurrency.Model.Support`) and a decision procedure for the models of
+# small graphs (`FVM.Tests.Concurrency.Model.Check`), which the Memory libraries' tests reuse.
+[[lean_lib]]
+name = "ConcurrencyModelTests"
+roots = ["FVM.Tests.Concurrency.Model"]
+
+# A pool of threads over one shared memory: its run, one computation of the trace base judged whole
+# by a model of runs, what follows undefined behaviour, re-orderings of runs, barriers, and an
+# executable run that compiled code runs in place. It imports the core up to the memory layer and
+# `Concurrency.Graph` (the kind of a drop, an arrival or a spawn).
+[[lean_lib]]
+name = "ConcurrencyPool"
+roots = ["FVM.Libraries.Concurrency.Pool"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `Concurrency.Pool`, by default one module per library module, most of them on a toy
+# language (`FVM.Tests.Concurrency.Pool.Toy`).
+[[lean_lib]]
+name = "ConcurrencyPoolTests"
+roots = ["FVM.Tests.Concurrency.Pool"]
+
+# The pool logic: a program logic for the pool's threads, proved adequate once for any number of
+# threads. It imports the core up to the memory layer and `Concurrency.Pool`.
+[[lean_lib]]
+name = "ConcurrencyPoolLogic"
+roots = ["FVM.Libraries.Concurrency.PoolLogic"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `Concurrency.PoolLogic`, by default one module per library module, and a lock proved with
+# the logic (`FVM.Tests.Concurrency.PoolLogic.Mutex`).
+[[lean_lib]]
+name = "ConcurrencyPoolLogicTests"
+roots = ["FVM.Tests.Concurrency.PoolLogic"]
+
+# The graph of a pool run: the logging memory, the graph read off the keys a run's events carry,
+# the exactness of a memory that checks each step, and graph models as models of runs. It imports
+# the core up to the memory layer, `Concurrency.Graph` and `Concurrency.Pool`.
+[[lean_lib]]
+name = "ConcurrencyPoolGraph"
+roots = ["FVM.Libraries.Concurrency.PoolGraph"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `Concurrency.PoolGraph`, by default one module per library module.
+[[lean_lib]]
+name = "ConcurrencyPoolGraphTests"
+roots = ["FVM.Tests.Concurrency.PoolGraph"]
+
+# Weak memory models over the execution graphs of `Concurrency.Graph` (RC11, coherence-only, RVWMO
+# and TSO) and C11's orderings. It imports `Concurrency.Graph` and `Concurrency.Model`; the core
+# never imports it.
+[[lean_lib]]
+name = "MemoryWeakModels"
+roots = ["FVM.Libraries.Memory.WeakModels"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `Memory.WeakModels`; they import the tests of `Concurrency.Model`.
+[[lean_lib]]
+name = "MemoryWeakModelsTests"
+roots = ["FVM.Tests.Memory.WeakModels"]
+
+# Validation of `Memory.WeakModels`: the litmus suite, the library's verdicts on C11 litmus tests
+# with Dat3M's and herd7's recorded beside them
+# (`FVM/Validations/Memory/WeakModels/scripts/litmus/`); it imports the library's tests.
+[[lean_lib]]
+name = "MemoryWeakModelsValidation"
+roots = ["FVM.Validations.Memory.WeakModels"]
+
+# The clock pass: happens-before along a pool run, one event at a time, and the races it finds;
+# tested, not proved. It imports the pool's events (`Concurrency.Pool`) and the models' mode
+# classifiers (`Concurrency.Model`); the core never imports it.
+[[lean_lib]]
+name = "MemoryRaces"
+roots = ["FVM.Libraries.Memory.Races"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `Memory.Races`: small runs of the pass over the modes of the tests of
+# `Concurrency.Model`.
+[[lean_lib]]
+name = "MemoryRacesTests"
+roots = ["FVM.Tests.Memory.Races"]
+
+# Bindings: what ties a graph model to a language's pool runs, judged through the pool graph, the
+# race rule that gives a racing read the language's value, the DRF theorems, and race freedom from
+# a proof in the pool logic. It imports the core up to the memory layer, the five Concurrency
+# libraries and `Memory.WeakModels`; the core never imports it.
+[[lean_lib]]
+name = "MemoryBinding"
+roots = ["FVM.Libraries.Memory.Binding"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `Memory.Binding`: toy languages bound to SC, RC11 and coherence-only, the DRF theorems on
+# litmus graphs, and race freedom proved in the pool logic on small programs.
+[[lean_lib]]
+name = "MemoryBindingTests"
+roots = ["FVM.Tests.Memory.Binding"]
+
+# Products of memories: one lens onto two disjoint components of a language state, the product of
+# two memory models with its laws, and local triples lifted from one memory to the pair. It imports
+# the core up to the memory layer and no library; the core never imports it.
+[[lean_lib]]
+name = "MemoryProduct"
+roots = ["FVM.Libraries.Memory.Product"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `Memory.Product`: two toy memories side by side, the product's laws instantiated, and a
+# triple about one memory lifted to the pair.
+[[lean_lib]]
+name = "MemoryProductTests"
+roots = ["FVM.Tests.Memory.Product"]
+
+# Synchronisation objects over atomic operations: the mutex, the condition variable and the
+# one-time-initialisation guard as protocols over the atomic operations an instance supplies, and
+# the mutex's lock resource. It imports the core up to the memory layer, `Concurrency.Pool`,
+# `Concurrency.PoolLogic`, `Memory.WeakModels` (C11's orderings), `Memory.Races` and
+# `Memory.Binding`; the core does not import it.
+[[lean_lib]]
+name = "SyncObjects"
+roots = ["FVM.Libraries.SyncObjects"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `SyncObjects`: the protocols on a toy instance with every interleaving explored, and the
+# lock resource and its triples at a second points-to.
+[[lean_lib]]
+name = "SyncObjectsTests"
+roots = ["FVM.Tests.SyncObjects"]
+
+# The language-free half of a GPU kernel's launch: a launch's geometry and its threads' places, a
+# launched thread's barrier bookkeeping and the key of an arrival, the host's launch skeleton, and
+# the launch rule. It imports the five concurrency libraries; the core does not import it.
+[[lean_lib]]
+name = "GpuKit"
+roots = ["FVM.Libraries.GpuKit"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `GpuKit`: the bookkeeping's counts, the key's unique reading and the host's requests.
+[[lean_lib]]
+name = "GpuKitTests"
+roots = ["FVM.Tests.GpuKit"]
+
+# The operating system: the kernel locations a system call touches and how, the kernel's state of
+# one process, the environment's answers, a kernel critical section's specification and what an
+# instance supplies to run one. It imports the core up to the memory layer, `Concurrency.Pool`
+# (thread ids), `Memory.WeakModels` (C11's orderings) and `SyncObjects` (the futex's wait queue);
+# the core does not import it.
+[[lean_lib]]
+name = "OS"
+roots = ["FVM.Libraries.OS"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `OS`: the words' numbers, the state's maps, and kernel critical sections run on a toy
+# instance; the OS state as a memory model, alone and beside the core's toy memory.
+[[lean_lib]]
+name = "OSTests"
+roots = ["FVM.Tests.OS"]
+
+# The validation of `OS`: the native probe's output on x86-64 Linux, recorded and checked against
+# the library, and `FVM/Validations/OS/scripts/`, the probe, its runner and the recheck script of
+# the library's constants and kernel readings.
+[[lean_lib]]
+name = "OSValidation"
+roots = ["FVM.Validations.OS"]
+
+# A compiled test runner's kit, provisional: a case, the driver that a runner's `main` calls,
+# `#guard_case` (a `#guard` that a runner runs and the build does not) and the lint of a runner's
+# imports, `#check_light_init`. It imports `Init` and `Std`, and `Lean` in its meta modules
+# `FVM.Libraries.TestKit.GuardCase` and `FVM.Libraries.TestKit.LightInit`.
+[[lean_lib]]
+name = "TestKit"
+roots = ["FVM.Libraries.TestKit"]
+leanOptions = { linter.missingDocs = true }
+
+# Tests of `TestKit`: the driver's selection, cases declared by `#guard_case`, which the runner
+# `fvm-cases` runs, and the lint on a module with heavy and light definitions.
+[[lean_lib]]
+name = "TestKitTests"
+roots = ["FVM.Tests.TestKit"]
+
+# The test driver, `lake test`: imports the tests of the core and of every library, and the
+# validation of every library that has one.
+[[lean_lib]]
+name = "AllTests"
+
+# FVM's compiled test runner: the `#guard_case`s of the modules that `AllCases` imports, run by
+# `lake exe fvm-cases` (scripts/check.sh's stage `cases`). Its root defines `main` and sits outside
+# the libraries, like the test driver; building it runs the lint `#check_light_init`.
+[[lean_exe]]
+name = "fvm-cases"
+root = "AllCases"

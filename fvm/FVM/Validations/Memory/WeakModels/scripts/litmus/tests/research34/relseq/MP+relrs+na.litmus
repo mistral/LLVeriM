@@ -1,0 +1,15 @@
+C MP+relrs+na
+(* As MP+relrs+acq with non-atomic data: a race under the newer release sequence
+   (rc11-cpp20.cat) only. *)
+{ [x] = 0; [y] = 0; }
+P0 (int* x, atomic_int* y) {
+  *x = 1;
+  atomic_store_explicit(y, 1, memory_order_release);
+  atomic_store_explicit(y, 2, memory_order_relaxed);
+}
+P1 (int* x, atomic_int* y) {
+  int r0 = atomic_load_explicit(y, memory_order_acquire);
+  int r1 = -1;
+  if (r0 == 2) { r1 = *x; }
+}
+exists (1:r0=2 /\ 1:r1=0)
